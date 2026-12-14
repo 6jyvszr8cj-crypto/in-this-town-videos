@@ -557,7 +557,56 @@ export function throne() {
   return g;
 }
 
+/** Großer schwarzer Helikopter mit goldenen Streifen; Rotor dreht sich (userData.update). */
+export function helicopter({ night = false } = {}) {
+  const g = G();
+  const black = mat('#0d0d10', { metalness: 0.7, roughness: 0.25 });
+  const gold = mat('#ffcc33', { metalness: 0.9, roughness: 0.25, emissive: '#5a3c00', emissiveIntensity: 0.3 });
+  const glass = mat('#1b2a3a', { metalness: 0.4, roughness: 0.05, emissive: '#0d1a28', emissiveIntensity: 0.4 });
+  g.add(block(9, 4.2, 4.6, null, { y: 3.6, r: 1.2, material: black }));          // Rumpf (Front +x)
+  g.add(block(3.2, 3.0, 4.0, null, { x: 3.6, y: 4.0, r: 1.0, material: glass })); // Cockpit
+  g.add(block(9.2, 0.35, 4.7, null, { y: 3.0, r: 0.1, material: gold }));        // Goldstreifen
+  g.add(block(9, 1.2, 1.2, null, { x: -8, y: 4.6, r: 0.4, material: black }));   // Heckausleger
+  g.add(block(1.6, 3.0, 0.3, null, { x: -12.2, y: 5.6, r: 0.2, material: black }));
+  g.add(block(1.6, 0.3, 0.3, null, { x: -12.2, y: 7.0, r: 0.1, material: gold }));
+  for (const z of [-1.9, 1.9]) {
+    g.add(block(8, 0.3, 0.3, null, { y: 0.15, z, r: 0.1, material: gold }));        // Kufen
+    for (const x of [-2.5, 2.5]) g.add(block(0.25, 1.4, 0.25, null, { x, y: 0.8, z, r: 0.05, material: black }));
+  }
+  g.add(block(1.2, 0.8, 1.2, null, { y: 6.1, r: 0.3, material: black }));
+  const rotor = new THREE.Group();
+  rotor.position.y = 6.6;
+  for (let i = 0; i < 4; i++) {
+    const b = block(17, 0.12, 0.8, null, { r: 0.05, material: mat('#1a1a1a') });
+    b.rotation.y = i * Math.PI / 2 / 2;
+    rotor.add(b);
+  }
+  g.add(rotor);
+  const tail = new THREE.Group();
+  tail.position.set(-12.2, 5.6, 0.3);
+  tail.add(block(0.15, 3.2, 0.3, null, { r: 0.03, material: mat('#1a1a1a') }));
+  g.add(tail);
+  // Suchscheinwerfer nach unten + Positionslichter
+  g.add(block(0.8, 0.5, 0.8, null, { x: 3.5, y: 1.6, r: 0.2, material: mat('#ffffff', { emissive: '#fff1c4', emissiveIntensity: 3 }) }));
+  const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 6, 30, 24, 1, true), new THREE.MeshBasicMaterial({ color: '#fff1c4', transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+  cone.position.set(3.5, -13.5, 0);
+  g.add(cone);
+  const beamLight = new THREE.PointLight('#fff1c4', 60, 30, 1.2);
+  beamLight.position.set(3.5, -2, 0);
+  g.add(beamLight);
+  const navR = block(0.4, 0.4, 0.4, null, { x: -12.2, y: 7.3, r: 0.1, material: mat('#ff2020', { emissive: '#ff2020', emissiveIntensity: 4 }), shadow: false });
+  const navG = block(0.4, 0.4, 0.4, null, { x: 0, y: 5.8, z: 2.4, r: 0.1, material: mat('#20ff60', { emissive: '#20ff60', emissiveIntensity: 3 }), shadow: false });
+  g.add(navR, navG);
+  g.userData.update = (t) => {
+    rotor.rotation.y = t * 22; tail.rotation.z = t * 30;
+    navR.visible = Math.floor(t * 2) % 2 === 0;
+    cone.visible = beamLight.visible = cone.getWorldPosition(new THREE.Vector3()).y > -5; // nur in der Luft
+  };
+  return g;
+}
+
 export const PROPS = {
+  helicopter,
   sports_car: sportsCar, money_stack: moneyStack, gold_bars: goldBars, palm, throne,
   tree, lamp_post: lampPost, bench, car, sign, money_jar: moneyJar, coins, coin: (o) => coins({ ...o, count: 1 }),
   money_bag: moneyBag, banana, banana_peel: (o) => banana({ ...o, peel: true }), dog, cloud,

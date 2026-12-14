@@ -8,6 +8,7 @@ import { PROPS } from './props.js';
 import { cameraShot } from './camera.js';
 import { createEffect } from './effects.js';
 import { RankBadge, RankBeam, Appear } from './ranks.js';
+import { MoneyBadge, SkyDarken, Land, Explosion, EnergyClash, Disintegrate } from './battle.js';
 import { rng, hashString } from './util.js';
 
 const CROWD_IDS = /^(townsfolk|crowd|people|villagers|kids|students|raiders|warriors|vikings|soldiers|guests)$/i;
@@ -94,7 +95,7 @@ export class Director {
     const scene = new THREE.Scene();
     const timeOfDay = spec.time_of_day || 'day';
     const set = buildSet(spec.setting, { night: timeOfDay === 'night' });
-    addEnvironment(scene, { timeOfDay, interior: set.interior, size: set.size, mood: set.mood });
+    const env = addEnvironment(scene, { timeOfDay, interior: set.interior, size: set.size, mood: set.mood });
     scene.add(set.group);
 
     const actors = [];
@@ -160,6 +161,9 @@ export class Director {
 
     // Requisiten (große Requisiten bestimmen den Bildausschnitt mit)
     const framing = [];
+    const propsById = {};
+    const propObjs = [];
+    const propUpdaters = [];
     for (const p of spec.props || []) {
       const make = PROPS[p.type];
       if (!make) { console.warn(`Unbekanntes Requisit: ${p.type}`); continue; }
@@ -172,13 +176,16 @@ export class Director {
       const sitter = /throne|chair|sofa/.test(p.type) && actors.find((a) => a.anchor.distanceTo(obj.position) < 0.5);
       if (sitter && !p.rotation) obj.rotation.y = sitter.facing;
       scene.add(obj);
-      if (!/cloud|coin|throne/.test(p.type)) framing.push(obj.position.clone().setY(0));
+      propObjs.push(obj);
+      if (p.id) propsById[p.id] = obj;
+      if (obj.userData.update) propUpdaters.push({ update: obj.userData.update });
+      if (!/cloud|coin|throne|helicopter/.test(p.type)) framing.push(obj.position.clone().setY(0));
     }
 
     scene.traverse((o) => { if (o.isMesh && o.material && o.material.transparent) o.castShadow = false; });
 
     // Effekte (Zeiten kommen aufgelöst aus cues.json)
-    const effects = [...crowdBadges];
+    const effects = [...crowdBadges, ...propUpdaters];
     const shakes = [];
     const glitches = [];
     // Rang-Hologramme der Hauptfiguren
@@ -188,6 +195,14 @@ export class Director {
       return badges[id];
     };
     for (const a of actors) if (a.spec.rank) badgeOf(a.c.id);
+    // Geldzähler
+    const money = {};
+    const moneyOf = (id) => {
+      if (!money[id] && byId[id]) { money[id] = new MoneyBadge(byId[id], byId[id].spec.money ?? null, { seed: `${spec.id}:$${id}` }); effects.push(money[id]); }
+      return money[id];
+    };
+    for (const a of actors) if (a.spec.money != null) moneyOf(a.c.id);
+    const fxCtx = { scene, env, set, mainCenter, actor: (id) => byId[id], prop: (id) => propsById[id], extra: propObjs, others: [...actors, ...crowd] };
     for (const e of this.cues.effects.filter((x) => x.scene === spec.id)) {
       if (e.type === 'shake') { shakes.push(e.t); continue; }
       if (e.type === 'glitch') { glitches.push({ t: e.t, dur: e.duration || 0.6 }); continue; }
@@ -199,6 +214,12 @@ export class Director {
         effects.push(new RankBeam({ ...e, duration: d }, { scene, actor: (id) => byId[id] }));
         continue;
       }
+      if (e.type === 'money_set') {
+        moneyOf(e.target)?.set(e.t, { value: e.value, rate: e.rate, mode: e.mode });
+        continue;
+      }
+      const BATTLE = { sky_black: SkyDarken, land: Land, explosion: Explosion, energy_clash: EnergyClash, disintegrate: Disintegrate };
+      if (BATTLE[e.type]) { effects.push(new BATTLE[e.type](e, fxCtx)); continue; }
       if (e.type === 'action') {
         const targets = byId[e.target] ? [byId[e.target]] : (CROWD_IDS.test(e.target) ? crowd : []);
         for (const a of targets) { a.baseAction ??= a.action; (a.schedule ??= []).push({ t: e.t - start, action: e.action }); a.schedule.sort((x, y) => x.t - y.t); }

@@ -5,6 +5,7 @@ const PRESETS = {
   morning: { top: '#7cc6fe', bottom: '#ffe8c2', sun: '#fff1d6', sunI: 2.4, hemiSky: '#cfe8ff', hemiGround: '#a7c18a', hemiI: 1.15, sunPos: [-30, 28, 22], fog: '#dff0ff' },
   day:     { top: '#3d9bff', bottom: '#cfeaff', sun: '#ffffff', sunI: 2.8, hemiSky: '#d6ecff', hemiGround: '#9cc27a', hemiI: 1.25, sunPos: [24, 40, 26], fog: '#cfe7ff' },
   evening: { top: '#3b3b8f', bottom: '#ff9a62', sun: '#ffb070', sunI: 2.2, hemiSky: '#ffc9a3', hemiGround: '#6b5a7a', hemiI: 0.95, sunPos: [36, 14, 10], fog: '#f2a77e' },
+  black_sky: { top: '#000000', bottom: '#2a1a05', sun: '#ffcf7a', sunI: 1.0, hemiSky: '#4a3d22', hemiGround: '#0b0906', hemiI: 0.55, sunPos: [-20, 22, 30], fog: '#0a0703' },
   night:   { top: '#05081c', bottom: '#1d2b5a', sun: '#9fb6ff', sunI: 0.75, hemiSky: '#3b4f8f', hemiGround: '#1a1a2e', hemiI: 0.55, sunPos: [-20, 30, 15], fog: '#141c3a' },
 };
 
@@ -29,11 +30,13 @@ export function addEnvironment(scene, { timeOfDay = 'day', interior = false, siz
   const voidMood = mood === 'void';
   const dark = mood === 'dark' || voidMood;
   const p = PRESETS[timeOfDay] || PRESETS.day;
+  let sky = null;
   if (interior) {
     scene.background = new THREE.Color(voidMood ? '#010208' : dark ? '#07060d' : '#f3ede2');
     if (voidMood) scene.fog = new THREE.Fog('#010208', 35, 95);
   } else {
-    scene.add(skyDome(p.top, p.bottom));
+    sky = skyDome(p.top, p.bottom);
+    scene.add(sky);
     scene.fog = new THREE.Fog(p.fog, size * 2.2, size * 6);
   }
 
@@ -66,5 +69,5 @@ export function addEnvironment(scene, { timeOfDay = 'day', interior = false, siz
     rim.position.set(-10, 14, -30);
     scene.add(rim);
   }
-  return { preset: p, sun, hemi, night: timeOfDay === 'night' };
+  return { preset: p, sun, hemi, fill, sky, night: timeOfDay === 'night' || timeOfDay === 'black_sky' };
 }

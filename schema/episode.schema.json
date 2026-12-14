@@ -209,7 +209,8 @@
               "morning",
               "day",
               "evening",
-              "night"
+              "night",
+              "black_sky"
             ]
           },
           "camera": {
@@ -371,6 +372,11 @@
                     "random"
                   ],
                   "description": "Rang-Hologramm über dem Kopf ('random' nur für Mengen)"
+                },
+                "money": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Geldzähler über dem Kopf (Startwert in Dollar)"
                 }
               }
             }
@@ -431,7 +437,8 @@
                     "money_stack",
                     "gold_bars",
                     "palm",
-                    "throne"
+                    "throne",
+                    "helicopter"
                   ]
                 },
                 "position": {
@@ -501,6 +508,10 @@
                 "textColor": {
                   "type": "string",
                   "description": "für sign"
+                },
+                "id": {
+                  "type": "string",
+                  "description": "Name, mit dem Effekte (z. B. land) das Requisit ansprechen"
                 }
               }
             }
@@ -618,7 +629,13 @@
                     "rank_set",
                     "appear",
                     "glitch",
-                    "action"
+                    "action",
+                    "money_set",
+                    "sky_black",
+                    "land",
+                    "explosion",
+                    "energy_clash",
+                    "disintegrate"
                   ]
                 },
                 "target": {
@@ -716,6 +733,57 @@
                     "touch"
                   ],
                   "description": "action: neue Aktion für target ab diesem Zeitpunkt"
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "money_set: neuer Kontostand"
+                },
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "normal",
+                    "infinite",
+                    "hidden"
+                  ]
+                },
+                "height": {
+                  "type": "number",
+                  "description": "land: Starthöhe"
+                },
+                "pos": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "description": "explosion: Ort, wenn kein target"
+                },
+                "offset": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "bias": {
+                  "type": "number",
+                  "minimum": -0.4,
+                  "maximum": 0.4,
+                  "description": "energy_clash: >0 Gold gewinnt, <0 Schwarz gewinnt"
+                },
+                "keep": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "disintegrate: Figuren, die nicht verschwinden"
+                },
+                "rate": {
+                  "type": "number",
+                  "description": "money_set: Dollar pro Sekunde, die abfließen"
                 }
               }
             }

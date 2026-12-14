@@ -1,0 +1,1116 @@
+{
+  "id": "i-stole-the-kings-secret-power",
+  "title": "In This Town, I Stole the King's Secret Power (Part 2)",
+  "premise": "Part 2 of Mogging Makes You Rich: the richest man arrives, and Max learns his power was a gift.",
+  "duration": {
+    "min": 55,
+    "max": 57
+  },
+  "voice": {
+    "name": "am_adam",
+    "speed": 1.12,
+    "lang": "en-us",
+    "pace": "fast"
+  },
+  "music": {
+    "track": "synth:dramatic",
+    "volume": 0.5
+  },
+  "caption_keywords": [
+    "king",
+    "rich",
+    "richest",
+    "million",
+    "millions",
+    "billion",
+    "dollars",
+    "money",
+    "aura",
+    "mogging",
+    "golden",
+    "gold",
+    "black",
+    "power",
+    "planned",
+    "god",
+    "mode",
+    "infinite",
+    "vanishing",
+    "disappearing",
+    "nothing",
+    "weaker",
+    "helicopter",
+    "crown",
+    "find"
+  ],
+  "end_card": {
+    "text": "PART 3\nCOMING SOON",
+    "duration": 3.6
+  },
+  "cast": [
+    {
+      "id": "max",
+      "name": "Max",
+      "role": "hero",
+      "look": {
+        "skin": "#eac086",
+        "shirt": "#3a86ff",
+        "pants": "#22223b",
+        "hair": "#111111",
+        "hair_style": "cap",
+        "face": "neutral",
+        "chain": "gold",
+        "accessory": "sunglasses"
+      }
+    },
+    {
+      "id": "king",
+      "name": "The King",
+      "role": "king",
+      "look": {
+        "shirt": "#111111",
+        "pants": "#0b0b0b",
+        "tie": "#ffcc33",
+        "accessory": "crown",
+        "chain": "gold",
+        "cape": "#111111",
+        "hair": "#111111",
+        "hair_style": "short",
+        "face": "smug"
+      }
+    },
+    {
+      "id": "townsfolk",
+      "role": "adult",
+      "look": {}
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "I had a mansion, a gold throne, and twelve million dollars. I thought I was the richest person in town... until THE KING joined.",
+      "setting": "mansion",
+      "time_of_day": "day",
+      "music": "intro",
+      "shots": [
+        {
+          "camera": "rank_shot",
+          "focus": "max"
+        },
+        {
+          "camera": "low_angle",
+          "focus": "max"
+        },
+        {
+          "camera": "drone"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "sit",
+          "position": "center",
+          "money": 12000000,
+          "facing": "camera"
+        }
+      ],
+      "props": [
+        {
+          "type": "throne",
+          "position": "center"
+        },
+        {
+          "type": "sports_car",
+          "color": "#ffcc33",
+          "position": "left",
+          "offset": [
+            -4,
+            0,
+            -3
+          ]
+        },
+        {
+          "type": "money_stack",
+          "position": "right",
+          "offset": [
+            2,
+            0,
+            -1
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "type": "money_rain",
+          "at": 0,
+          "duration": 5
+        },
+        {
+          "type": "sky_black",
+          "on_word": "until",
+          "duration": 1.1
+        },
+        {
+          "type": "shake",
+          "on_word": "king"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "cha_ching",
+          "at": 0.1
+        },
+        {
+          "name": "bling",
+          "on_word": "throne"
+        },
+        {
+          "name": "riser",
+          "on_word": "thought",
+          "volume": 0.8
+        },
+        {
+          "name": "bass_drop",
+          "on_word": "king"
+        },
+        {
+          "name": "impact",
+          "on_word": "king"
+        }
+      ]
+    },
+    {
+      "id": "helicopter",
+      "narration": "A giant black helicopter landed right on my lawn. A man stepped out. Golden crown. Black suit. And his money counter said... nine hundred ninety-nine billion dollars.",
+      "setting": "mansion",
+      "time_of_day": "black_sky",
+      "music": "tension",
+      "shots": [
+        {
+          "camera": "drone"
+        },
+        {
+          "camera": "low_angle",
+          "focus": "king"
+        },
+        {
+          "camera": "punch_in",
+          "focus": "king"
+        },
+        {
+          "camera": "low_angle",
+          "focus": "king"
+        },
+        {
+          "camera": "rank_shot",
+          "focus": "king"
+        },
+        {
+          "camera": "rank_shot",
+          "focus": "king"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "shocked",
+          "position": "front_left",
+          "money": 12000000,
+          "facing": "king"
+        },
+        {
+          "id": "king",
+          "action": "idle",
+          "position": "right",
+          "facing": "max"
+        }
+      ],
+      "props": [
+        {
+          "id": "heli",
+          "type": "helicopter",
+          "position": "back",
+          "offset": [
+            6,
+            0,
+            -8
+          ],
+          "rotation": -25,
+          "scale": 1.4
+        }
+      ],
+      "effects": [
+        {
+          "type": "land",
+          "at": 0,
+          "target": "heli",
+          "duration": 2.6,
+          "height": 36
+        },
+        {
+          "type": "shake",
+          "on_word": "landed"
+        },
+        {
+          "type": "appear",
+          "on_word": "stepped",
+          "target": "king"
+        },
+        {
+          "type": "money_set",
+          "on_word": "nine",
+          "target": "king",
+          "value": 999999999999
+        },
+        {
+          "type": "action",
+          "on_word": "nine",
+          "target": "king",
+          "action": "flex"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "riser",
+          "at": 0
+        },
+        {
+          "name": "impact",
+          "on_word": "landed"
+        },
+        {
+          "name": "whoosh",
+          "on_word": "stepped"
+        },
+        {
+          "name": "bling",
+          "on_word": "crown"
+        },
+        {
+          "name": "vine_boom",
+          "on_word": "billion"
+        },
+        {
+          "name": "cha_ching",
+          "on_word": "dollars",
+          "nth": 1
+        }
+      ]
+    },
+    {
+      "id": "laugh",
+      "narration": "He looked at me and laughed.",
+      "setting": "mansion",
+      "time_of_day": "black_sky",
+      "shots": [
+        {
+          "camera": "medium"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "shocked",
+          "position": "left",
+          "money": 12000000,
+          "facing": "king"
+        },
+        {
+          "id": "king",
+          "action": "laugh",
+          "position": "right",
+          "money": 999999999999,
+          "facing": "max"
+        }
+      ],
+      "props": [
+        {
+          "type": "helicopter",
+          "position": "back",
+          "offset": [
+            6,
+            0,
+            -8
+          ],
+          "rotation": -25,
+          "scale": 1.4
+        }
+      ],
+      "sfx": [
+        {
+          "name": "record_scratch",
+          "on_word": "laughed",
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "id": "taunt",
+      "narration": "\"You think you're rich? You're nothing compared to me.\"",
+      "voice": {
+        "name": "am_onyx",
+        "speed_factor": 0.86
+      },
+      "setting": "mansion",
+      "time_of_day": "black_sky",
+      "shots": [
+        {
+          "camera": "punch_in",
+          "focus": "king"
+        },
+        {
+          "camera": "close_up",
+          "focus": "max"
+        }
+      ],
+      "characters": [
+        {
+          "id": "king",
+          "action": "talk",
+          "position": "right",
+          "money": 999999999999,
+          "facing": "camera"
+        },
+        {
+          "id": "max",
+          "action": "sad",
+          "position": "left",
+          "money": 12000000,
+          "facing": "king"
+        }
+      ],
+      "props": [
+        {
+          "type": "helicopter",
+          "position": "back",
+          "offset": [
+            6,
+            0,
+            -8
+          ],
+          "rotation": -25,
+          "scale": 1.4
+        }
+      ],
+      "sfx": [
+        {
+          "name": "vine_boom",
+          "on_word": "nothing",
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "id": "aura",
+      "narration": "So I activated my golden mogging aura.",
+      "setting": "mansion",
+      "time_of_day": "black_sky",
+      "music": "drop",
+      "shots": [
+        {
+          "camera": "low_angle",
+          "focus": "max"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "mog",
+          "position": "center",
+          "money": 12000000,
+          "facing": "camera"
+        }
+      ],
+      "effects": [
+        {
+          "type": "gold_aura",
+          "on_word": "activated",
+          "target": "max",
+          "scale": 1.6
+        },
+        {
+          "type": "shake",
+          "on_word": "activated"
+        },
+        {
+          "type": "explosion",
+          "on_word": "aura",
+          "target": "max",
+          "scale": 0.8,
+          "color": "#ffcc33"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "vine_boom",
+          "on_word": "activated"
+        },
+        {
+          "name": "bling",
+          "on_word": "aura"
+        },
+        {
+          "name": "explosion",
+          "on_word": "aura",
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "id": "battle",
+      "narration": "The fight shook the entire city. Gold energy against black energy.",
+      "setting": "neo_city",
+      "time_of_day": "black_sky",
+      "shots": [
+        {
+          "camera": "drone"
+        },
+        {
+          "camera": "medium"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "fight",
+          "position": "left",
+          "money": 12000000,
+          "facing": "king"
+        },
+        {
+          "id": "king",
+          "action": "fight",
+          "position": "right",
+          "money": 999999999999,
+          "facing": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "energy_clash",
+          "at": 0.2,
+          "from": "max",
+          "to": "king",
+          "duration": 8
+        },
+        {
+          "type": "gold_aura",
+          "at": 0,
+          "target": "max",
+          "scale": 1.2
+        },
+        {
+          "type": "gold_aura",
+          "at": 0,
+          "target": "king",
+          "color": "#8a2be2",
+          "scale": 1.2
+        },
+        {
+          "type": "explosion",
+          "on_word": "shook",
+          "pos": [
+            -14,
+            12,
+            -24
+          ],
+          "scale": 1.5
+        },
+        {
+          "type": "explosion",
+          "on_word": "city",
+          "pos": [
+            13,
+            16,
+            -28
+          ],
+          "scale": 1.4,
+          "color": "#b06bff"
+        },
+        {
+          "type": "shake",
+          "on_word": "shook"
+        },
+        {
+          "type": "shake",
+          "on_word": "black"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "explosion",
+          "on_word": "shook"
+        },
+        {
+          "name": "explosion",
+          "on_word": "city",
+          "volume": 0.8
+        },
+        {
+          "name": "impact",
+          "on_word": "gold"
+        },
+        {
+          "name": "impact",
+          "on_word": "black"
+        }
+      ]
+    },
+    {
+      "id": "buildings",
+      "narration": "Buildings cracked. Windows exploded.",
+      "setting": "neo_plaza",
+      "time_of_day": "black_sky",
+      "shots": [
+        {
+          "camera": "dutch",
+          "focus": "max"
+        },
+        {
+          "camera": "low_angle",
+          "focus": "king"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "fight",
+          "position": "left",
+          "money": 11500000,
+          "facing": "king"
+        },
+        {
+          "id": "king",
+          "action": "fight",
+          "position": "right",
+          "money": 999999999999,
+          "facing": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "energy_clash",
+          "at": 0,
+          "from": "max",
+          "to": "king",
+          "duration": 6,
+          "bias": -0.15
+        },
+        {
+          "type": "explosion",
+          "on_word": "cracked",
+          "pos": [
+            -20,
+            10,
+            -30
+          ],
+          "scale": 1.6
+        },
+        {
+          "type": "explosion",
+          "on_word": "exploded",
+          "pos": [
+            18,
+            14,
+            -26
+          ],
+          "scale": 1.8,
+          "color": "#b06bff"
+        },
+        {
+          "type": "explosion",
+          "on_word": "windows",
+          "pos": [
+            0,
+            18,
+            -40
+          ],
+          "scale": 1.4
+        },
+        {
+          "type": "shake",
+          "on_word": "cracked"
+        },
+        {
+          "type": "shake",
+          "on_word": "exploded"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "explosion",
+          "on_word": "cracked"
+        },
+        {
+          "name": "explosion",
+          "on_word": "exploded"
+        },
+        {
+          "name": "glitch",
+          "on_word": "windows",
+          "volume": 0.5
+        }
+      ]
+    },
+    {
+      "id": "losing",
+      "narration": "But every hit made me weaker. My millions were flying straight into his pocket. Ten million. Five million. Two.",
+      "setting": "neo_city",
+      "time_of_day": "black_sky",
+      "shots": [
+        {
+          "camera": "medium"
+        },
+        {
+          "camera": "punch_in",
+          "focus": "king"
+        },
+        {
+          "camera": "rank_shot",
+          "focus": "max"
+        },
+        {
+          "camera": "rank_shot",
+          "focus": "max"
+        },
+        {
+          "camera": "rank_shot",
+          "focus": "max"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "fight",
+          "position": "left",
+          "money": 11000000,
+          "facing": "king"
+        },
+        {
+          "id": "king",
+          "action": "evil",
+          "position": "right",
+          "money": 999999999999,
+          "facing": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "energy_clash",
+          "at": 0,
+          "from": "max",
+          "to": "king",
+          "duration": 3.0,
+          "bias": -0.35
+        },
+        {
+          "type": "gold_aura",
+          "at": 0,
+          "target": "king",
+          "color": "#8a2be2",
+          "scale": 1.5
+        },
+        {
+          "type": "action",
+          "on_word": "weaker",
+          "target": "max",
+          "action": "mogged"
+        },
+        {
+          "type": "money_set",
+          "on_word": "weaker",
+          "target": "max",
+          "value": 11000000,
+          "rate": 350000
+        },
+        {
+          "type": "money_stream",
+          "on_word": "millions",
+          "from": "max",
+          "to": "king",
+          "duration": 4
+        },
+        {
+          "type": "money_set",
+          "on_word": "ten",
+          "target": "max",
+          "value": 10000000,
+          "rate": 350000
+        },
+        {
+          "type": "money_set",
+          "on_word": "five",
+          "target": "max",
+          "value": 5000000,
+          "rate": 350000
+        },
+        {
+          "type": "money_set",
+          "on_word": "two",
+          "target": "max",
+          "value": 2000000,
+          "rate": 600000
+        },
+        {
+          "type": "shake",
+          "on_word": "hit"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "impact",
+          "on_word": "hit"
+        },
+        {
+          "name": "cha_ching",
+          "on_word": "millions"
+        },
+        {
+          "name": "power_down",
+          "on_word": "ten"
+        },
+        {
+          "name": "power_down",
+          "on_word": "five"
+        },
+        {
+          "name": "power_down",
+          "on_word": "two"
+        }
+      ]
+    },
+    {
+      "id": "smile",
+      "narration": "Then he stopped and smiled.",
+      "setting": "neo_city",
+      "time_of_day": "black_sky",
+      "music": "break",
+      "shots": [
+        {
+          "camera": "punch_in",
+          "focus": "king"
+        }
+      ],
+      "characters": [
+        {
+          "id": "king",
+          "action": "idle",
+          "position": "right",
+          "money": 999999999999,
+          "facing": "camera"
+        },
+        {
+          "id": "max",
+          "action": "sad",
+          "position": "left",
+          "money": 0,
+          "facing": "king"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "heartbeat",
+          "on_word": "stopped"
+        }
+      ]
+    },
+    {
+      "id": "truth",
+      "narration": "\"I gave you your power. I wanted you to become strong enough to find me.\"",
+      "voice": {
+        "name": "am_onyx",
+        "speed_factor": 0.86
+      },
+      "setting": "neo_city",
+      "time_of_day": "black_sky",
+      "music": "tension",
+      "shots": [
+        {
+          "camera": "punch_in",
+          "focus": "king"
+        },
+        {
+          "camera": "close_up",
+          "focus": "max"
+        }
+      ],
+      "characters": [
+        {
+          "id": "king",
+          "action": "talk",
+          "position": "right",
+          "money": 999999999999,
+          "facing": "camera"
+        },
+        {
+          "id": "max",
+          "action": "shocked",
+          "position": "left",
+          "money": 0,
+          "facing": "king"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "vine_boom",
+          "on_word": "power",
+          "volume": 0.8
+        },
+        {
+          "name": "impact",
+          "on_word": "find",
+          "volume": 0.7
+        }
+      ]
+    },
+    {
+      "id": "planned",
+      "narration": "Everything was planned. Every mog. Every dollar. Every step.",
+      "setting": "neo_plaza",
+      "time_of_day": "black_sky",
+      "shots": [
+        {
+          "camera": "close_up",
+          "focus": "max"
+        },
+        {
+          "camera": "low_angle",
+          "focus": "king"
+        },
+        {
+          "camera": "dutch",
+          "focus": "max"
+        },
+        {
+          "camera": "punch_in",
+          "focus": "max"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "shocked",
+          "position": "left",
+          "money": 0,
+          "facing": "king"
+        },
+        {
+          "id": "king",
+          "action": "evil",
+          "position": "right",
+          "money": 999999999999,
+          "facing": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "shake",
+          "on_word": "planned"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "vine_boom",
+          "on_word": "planned"
+        },
+        {
+          "name": "heartbeat",
+          "on_word": "mog",
+          "volume": 0.8
+        },
+        {
+          "name": "heartbeat",
+          "on_word": "step",
+          "volume": 0.9
+        }
+      ]
+    },
+    {
+      "id": "god",
+      "narration": "So I unlocked my final ability. The one I swore I'd never use. God mode.",
+      "setting": "neo_city",
+      "time_of_day": "black_sky",
+      "music": "reveal",
+      "shots": [
+        {
+          "camera": "low_angle",
+          "focus": "max"
+        },
+        {
+          "camera": "punch_in",
+          "focus": "max"
+        },
+        {
+          "camera": "rank_shot",
+          "focus": "max"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "mog",
+          "position": "center",
+          "money": 0,
+          "facing": "camera",
+          "look": {
+            "cape": "#ffcc33"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "type": "gold_aura",
+          "on_word": "god",
+          "target": "max",
+          "color": "#ffd23f",
+          "scale": 2.2
+        },
+        {
+          "type": "explosion",
+          "on_word": "god",
+          "target": "max",
+          "scale": 0.8,
+          "color": "#ffcc33"
+        },
+        {
+          "type": "shake",
+          "on_word": "god"
+        },
+        {
+          "type": "action",
+          "on_word": "god",
+          "target": "max",
+          "action": "flex"
+        },
+        {
+          "type": "money_set",
+          "on_word": "mode",
+          "target": "max",
+          "mode": "infinite"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "riser",
+          "at": 0,
+          "volume": 0.8
+        },
+        {
+          "name": "bass_drop",
+          "on_word": "god"
+        },
+        {
+          "name": "explosion",
+          "on_word": "god",
+          "volume": 0.7
+        },
+        {
+          "name": "rank_up",
+          "on_word": "mode"
+        }
+      ]
+    },
+    {
+      "id": "vanish",
+      "narration": "My money counter turned to infinite. But then... the buildings started vanishing. One by one. Wait... why is the entire town disappearing?",
+      "setting": "neo_city",
+      "time_of_day": "black_sky",
+      "shots": [
+        {
+          "camera": "rank_shot",
+          "focus": "max"
+        },
+        {
+          "camera": "drone"
+        },
+        {
+          "camera": "wide"
+        },
+        {
+          "camera": "drone"
+        },
+        {
+          "camera": "rank_shot",
+          "focus": "max"
+        },
+        {
+          "camera": "dolly_out"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "flex",
+          "position": "center",
+          "money": 0,
+          "facing": "camera",
+          "look": {
+            "cape": "#ffcc33"
+          }
+        },
+        {
+          "id": "townsfolk",
+          "action": "shocked"
+        }
+      ],
+      "effects": [
+        {
+          "type": "money_set",
+          "at": 0,
+          "target": "max",
+          "mode": "infinite"
+        },
+        {
+          "type": "gold_aura",
+          "at": 0,
+          "target": "max",
+          "color": "#ffd23f",
+          "scale": 2.0
+        },
+        {
+          "type": "disintegrate",
+          "on_word": "vanishing",
+          "duration": 6.5,
+          "keep": [
+            "max"
+          ]
+        },
+        {
+          "type": "action",
+          "on_word": "wait",
+          "target": "max",
+          "action": "shocked"
+        },
+        {
+          "type": "glitch",
+          "on_word": "disappearing",
+          "duration": 0.6
+        }
+      ],
+      "sfx": [
+        {
+          "name": "glitch",
+          "on_word": "vanishing"
+        },
+        {
+          "name": "whoosh",
+          "on_word": "one"
+        },
+        {
+          "name": "glitch",
+          "on_word": "one",
+          "volume": 0.7,
+          "nth": 2
+        },
+        {
+          "name": "heartbeat",
+          "on_word": "wait"
+        },
+        {
+          "name": "glitch",
+          "on_word": "disappearing"
+        }
+      ]
+    }
+  ]
+}

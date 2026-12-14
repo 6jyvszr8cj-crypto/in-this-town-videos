@@ -16,13 +16,11 @@ export const RANKS = {
 const GLITCH_POOL = ['bronze', 'silver', 'gold', 'diamond', 'admin', 'unknown'];
 
 const texCache = new Map();
-function badgeTexture(key) {
-  if (texCache.has(key)) return texCache.get(key);
-  const R = RANKS[key] || { label: String(key).toUpperCase(), color: '#ffffff', shape: 'none' };
-  const W = 768, H = 224;
-  const c = document.createElement('canvas');
-  c.width = W; c.height = H;
+/** Zeichnet ein Hologramm-Abzeichen (R: label, color, shape, accent, caption) in die Leinwand. */
+export function drawBadge(c, R) {
+  const W = c.width, H = c.height;
   const g = c.getContext('2d');
+  g.clearRect(0, 0, W, H);
   const r = 46;
   const box = () => {
     g.beginPath();
@@ -68,7 +66,9 @@ function badgeTexture(key) {
   g.closePath();
   g.fill();
   g.restore();
-  if (R.shape === 'none') {
+  if (R.shape === 'coin') {
+    g.fillStyle = '#3b2a00'; g.font = 'bold 84px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('$', cx, cy + 4);
+  } else if (R.shape === 'none') {
     g.fillStyle = '#0b1030'; g.font = 'bold 80px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('?', cx, cy + 4);
   } else if (R.shape === 'eye') {
     g.fillStyle = '#0b1030'; g.beginPath(); g.arc(cx, cy, 20, 0, Math.PI * 2); g.fill();
@@ -81,7 +81,7 @@ function badgeTexture(key) {
   g.textAlign = 'left'; g.textBaseline = 'middle';
   g.fillStyle = 'rgba(255,255,255,0.65)';
   g.font = 'bold 34px sans-serif';
-  g.fillText('RANK', 210, 64);
+  g.fillText(R.caption || 'RANK', 210, 64);
   let size = 92;
   g.font = `900 ${size}px sans-serif`;
   while (g.measureText(label).width > W - 250 && size > 40) { size -= 4; g.font = `900 ${size}px sans-serif`; }
@@ -95,6 +95,15 @@ function badgeTexture(key) {
   g.fillText(label, 208, 136);
   g.restore();
 
+}
+
+function badgeTexture(key) {
+  if (texCache.has(key)) return texCache.get(key);
+  const R = RANKS[key] || { label: String(key).toUpperCase(), color: '#ffffff', shape: 'none' };
+  const W = 768, H = 224;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  drawBadge(c, R);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 4;

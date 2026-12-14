@@ -483,7 +483,20 @@ def sfx_alarm():
     return reverb(lowpass(out, 5000), 0.8, 0.2)
 
 
+def sfx_explosion():
+    dur = 2.2
+    n = int(dur * SR)
+    t = t_axis(dur)
+    noise = RNG.standard_normal(n)
+    body = lowpass(noise, 900, 2) * np.exp(-t / 0.5) * 1.6
+    crack = highpass(noise, 2500) * np.exp(-t / 0.06) * 0.6
+    ph, _ = sweep_phase(90, 30, dur)
+    boom = np.sin(ph) * np.exp(-t / 0.7)
+    return reverb(np.tanh((body + crack + boom) * 1.8), 1.6, 0.3)
+
+
 SFX = {
+    "explosion": sfx_explosion,
     "rank_up": sfx_rank_up, "level_up": sfx_rank_up, "power_down": sfx_power_down, "blip": sfx_blip,
     "teleport": sfx_teleport, "alarm": sfx_alarm,
     "vine_boom": sfx_vine_boom, "bling": sfx_bling, "coin": sfx_coin, "cha_ching": sfx_cha_ching,
