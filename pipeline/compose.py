@@ -1,0 +1,119 @@
+"""Bild, Ton und Untertitel mit ffmpeg zum fertigen 9:16-MP4 zusammenfügen.
+
+Bildquelle:
+- build/frames/00000.png … (vom 3D-Renderer, ab Phase 2), oder
+- ein Platzhalter: farbige Fläche pro Szene mit Ort/Kamera als Beschriftung.
+
+Ton (Phase 1): Sprecherstimme, normalisiert auf -14 LUFS.
+Musik und Soundeffekte kommen in Phase 3 hinzu.
+"""
+import json
+import os
+import shutil
+import subprocess
+import textwrap
+from pathlib import Path
+
+from .paths import FONTS, FPS, HEIGHT, WIDTH, build_dir
+
+FONT_FILE = FONTS / "Inter-ExtraBold.otf"
+
+SETTING_COLORS = {
+    "town_square": "0x7ec8e3",
+    "town_hall": "0xc9a66b",
+    "house_interior": "0xf4a261",
+    "street": "0x8ecae6",
+    "school": "0xe9c46a",
+    "park": "0x80b918",
+    "shop": "0xe5989b",
+}
+FALLBACK_COLOR = "0x9aa5b1"
+
+# Sprach-Kompressor: glättet Spitzen, damit -14 LUFS ohne Übersteuern erreichbar sind
+VOICE_CHAIN = "highpass=f=70,acompressor=threshold=-22dB:ratio=3:attack=5:release=120:knee=4"
+
+
+def _ffmpeg(args: list[str], cwd: Path) -> None:
+    cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *args]
+    res = subprocess.run(cmd, cwd=cwd)
+    if res.returncode != 0:
+        raise SystemExit(f"ffmpeg fehlgeschlagen ({res.returncode}): {' '.join(cmd)}")
+
+
+def _placeholder_filter(episode: dict, timings: dict, out: Path, font_rel: str) -> str:
+    """Farbfläche pro Szene + Beschriftung, solange es noch keine 3D-Bilder gibt."""
+    labels = out / "labels"
+    if labels.exists():
+        shutil.rmtree(labels)
+    labels.mkdir()
+    scenes = {s["id"]: s for s in episode["scenes"]}
+    steps = []
+    for i, st in enumerate(timings["scenes"]):
+        sc = scenes[st["id"]]
+        a, b = st["start"] if i else 0, st["end"]
+        color = SETTING_COLORS.get(sc.get("setting", ""), FALLBACK_COLOR)
+        enable = f"enable='between(t,{a:.3f},{b:.3f})'"
+        steps.append(f"drawbox=x=0:y=0:w=iw:h=ih:color={color}:t=fill:{enable}")
+        label = f"{i + 1}/{len(timings['scenes'])}  {sc.get('setting', '?')}  ·  {sc.get('camera', '?')}"
+        (labels / f"{i:02d}.txt").write_text(label, encoding="utf-8")
+        steps.append(
+            f"drawtext=fontfile={font_rel}:textfile=labels/{i:02d}.txt:fontsize=44:fontcolor=white@0.85:"
+            f"x=(w-text_w)/2:y=170:box=1:boxcolor=black@0.35:boxborderw=18:{enable}"
+        )
+    title = "\n".join(textwrap.wrap(episode["title"].upper(), 20))
+    (labels / "title.txt").write_text(title, encoding="utf-8")
+    first_end = timings["scenes"][0]["end"]
+    steps.append(
+        f"drawtext=fontfile={font_rel}:textfile=labels/title.txt:fontsize=72:fontcolor=white:"
+        f"text_align=C:line_spacing=12:borderw=6:bordercolor=black:x=(w-text_w)/2:y=330:enable='between(t,0,{first_end:.3f})'"
+    )
+    return ",".join(steps)
+
+
+def _loudnorm_filter(out: Path, wav: str, target: float = -14.0) -> str:
+    """Zwei Durchgänge: erst messen, dann linear auf das Ziel normalisieren (genauer als ein Durchgang)."""
+    base = f"loudnorm=I={target}:TP=-1.5:LRA=11"
+    res = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-nostats", "-i", wav, "-af", f"{VOICE_CHAIN},{base}:print_format=json",
+         "-f", "null", "-"],
+        cwd=out, capture_output=True, text=True,
+    )
+    m = json.loads(res.stderr[res.stderr.rindex("{"):res.stderr.rindex("}") + 1])
+    return (
+        f"{base}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
+        f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true"
+    )
+
+
+def render(episode: dict, episode_dir: Path) -> Path:
+    out = build_dir(episode_dir)
+    timings = json.loads((out / "timings.json").read_text(encoding="utf-8"))
+    duration = timings["duration"]
+    fonts_rel = os.path.relpath(FONTS, out)
+    font_rel = os.path.relpath(FONT_FILE, out)
+
+    frames = out / "frames"
+    if frames.exists() and any(frames.glob("*.png")):
+        video_in = ["-framerate", str(FPS), "-i", "frames/%05d.png"]
+        vf = f"[0:v]scale={WIDTH}:{HEIGHT}:flags=lanczos,setsar=1"
+    else:
+        video_in = ["-f", "lavfi", "-i", f"color=c={FALLBACK_COLOR}:s={WIDTH}x{HEIGHT}:r={FPS}:d={duration:.3f}"]
+        vf = "[0:v]" + _placeholder_filter(episode, timings, out, font_rel)
+
+    vf += f",ass=subtitles.ass:fontsdir={fonts_rel},format=yuv420p[v]"
+    af = f"[1:a]{VOICE_CHAIN},aresample=48000,{_loudnorm_filter(out, 'voice.wav')},aresample=48000[a]"
+    (out / "filter.txt").write_text(vf + ";\n" + af, encoding="utf-8")
+
+    final = out / "final.mp4"
+    _ffmpeg([
+        *video_in,
+        "-i", "voice.wav",
+        "-filter_complex_script", "filter.txt",
+        "-map", "[v]", "-map", "[a]",
+        "-t", f"{duration:.3f}",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-r", str(FPS),
+        "-c:a", "aac", "-b:a", "192k",
+        "-movflags", "+faststart",
+        "final.mp4",
+    ], cwd=out)
+    return final

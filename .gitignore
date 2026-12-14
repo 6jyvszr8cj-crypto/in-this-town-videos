@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# Große Modelldateien (werden von scripts/setup.sh geladen)
+models/
+
+# Erzeugte Dateien pro Episode (Audio, Untertitel, MP4)
+episodes/*/build/

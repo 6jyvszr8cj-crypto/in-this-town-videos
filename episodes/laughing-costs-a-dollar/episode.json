@@ -1,0 +1,195 @@
+{
+  "id": "laughing-costs-a-dollar",
+  "title": "In This Town, Laughing Costs One Dollar",
+  "premise": "Every laugh costs one dollar, paid into a jar at the town hall.",
+  "target_duration": 60,
+  "voice": {
+    "name": "am_michael",
+    "speed": 1.0,
+    "lang": "en-us"
+  },
+  "music": {
+    "track": null,
+    "volume": 0.25
+  },
+  "cast": [
+    {
+      "id": "max",
+      "name": "Max",
+      "role": "main kid",
+      "look": {
+        "shirt": "#e63946",
+        "pants": "#1d3557"
+      }
+    },
+    {
+      "id": "mayor",
+      "name": "Mayor Grumble",
+      "role": "mayor",
+      "look": {
+        "shirt": "#2b2d42",
+        "accessory": "top_hat"
+      }
+    },
+    {
+      "id": "mom",
+      "name": "Mom",
+      "role": "Max's mom"
+    },
+    {
+      "id": "townsfolk",
+      "name": "Townsfolk",
+      "role": "background crowd"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "In this town, laughing costs one dollar. Every single time.",
+      "setting": "town_square",
+      "time_of_day": "day",
+      "camera": "dolly_in",
+      "characters": [
+        {
+          "id": "townsfolk",
+          "action": "walk"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "coin",
+          "at": 1.2
+        }
+      ]
+    },
+    {
+      "id": "jar",
+      "narration": "In the middle of the town hall, there is a giant glass jar. It is taller than a house, and it is full of dollars.",
+      "setting": "town_hall",
+      "camera": "orbit",
+      "characters": [
+        {
+          "id": "mayor",
+          "action": "idle"
+        }
+      ]
+    },
+    {
+      "id": "rule",
+      "narration": "Mayor Grumble made the rule after someone laughed at his very tall hat. Since then, nobody has laughed out loud. Not once. For ten whole years.",
+      "setting": "town_hall",
+      "camera": "close_up",
+      "characters": [
+        {
+          "id": "mayor",
+          "action": "point"
+        }
+      ]
+    },
+    {
+      "id": "max-intro",
+      "narration": "But Max has a problem. Max is nine years old, and Max laughs at everything.",
+      "setting": "house_interior",
+      "time_of_day": "morning",
+      "camera": "wide",
+      "characters": [
+        {
+          "id": "max",
+          "action": "idle"
+        },
+        {
+          "id": "mom",
+          "action": "talk"
+        }
+      ]
+    },
+    {
+      "id": "broke",
+      "narration": "A dog in a sweater? One dollar. A cloud that looks like a potato? Two dollars. His dad slipping on a banana peel in front of the whole street? Forty seven dollars.",
+      "setting": "street",
+      "camera": "pan",
+      "characters": [
+        {
+          "id": "max",
+          "action": "shocked"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "coin",
+          "at": 1.0
+        },
+        {
+          "name": "coin",
+          "at": 2.6
+        },
+        {
+          "name": "slip",
+          "at": 4.0
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "narration": "So Max came up with a plan. For three months, he saved every coin he could find. Then he walked straight into the town hall.",
+      "setting": "street",
+      "camera": "dolly_in",
+      "characters": [
+        {
+          "id": "max",
+          "action": "walk"
+        }
+      ]
+    },
+    {
+      "id": "pay",
+      "narration": "He dropped one hundred dollars into the jar, looked the mayor in the eyes, and laughed for one hundred seconds straight.",
+      "setting": "town_hall",
+      "camera": "close_up",
+      "characters": [
+        {
+          "id": "max",
+          "action": "jump"
+        },
+        {
+          "id": "mayor",
+          "action": "shocked"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "coin_pile",
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "narration": "And then, for the first time in ten years, the mayor started laughing too. Now the whole town laughs every Friday, and the jar pays you.",
+      "setting": "town_square",
+      "time_of_day": "evening",
+      "camera": "orbit",
+      "characters": [
+        {
+          "id": "mayor",
+          "action": "wave"
+        },
+        {
+          "id": "max",
+          "action": "wave"
+        },
+        {
+          "id": "townsfolk",
+          "action": "jump"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "crowd_cheer",
+          "at": 3.0
+        }
+      ],
+      "pause_after": 0.8
+    }
+  ]
+}
