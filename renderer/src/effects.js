@@ -3,7 +3,6 @@
 import * as THREE from 'three';
 import { rng, clamp, easeOut } from './util.js';
 
-const GOLD = new THREE.Color('#ffc83d');
 
 function glowMat(color, opacity = 1, extra = {}) {
   return new THREE.MeshBasicMaterial({
@@ -51,23 +50,25 @@ class GoldAura {
     if (!this.actor) return;
     this.t0 = e.t; this.end = e.end;
     const s = e.scale || 1;
+    const col = new THREE.Color(e.color || '#ffc83d');
+    const light = col.clone().lerp(new THREE.Color('#ffffff'), 0.45);
     this.group = new THREE.Group();
     this.group.visible = false;
     // Lichtsäule
-    const pm = glowMat(GOLD, 0.55, { map: pillarTexture() });
+    const pm = glowMat(col, 0.55, { map: pillarTexture() });
     this.pillar = new THREE.Mesh(new THREE.CylinderGeometry(2.0 * s, 2.4 * s, 9 * s, 32, 1, true), pm);
     this.pillar.position.y = 4.5 * s;
     this.group.add(this.pillar);
     // Ringe am Boden (pulsierend nach außen)
     this.rings = [0, 1, 2].map(() => {
-      const r = new THREE.Mesh(new THREE.RingGeometry(0.85, 1.0, 48), glowMat(GOLD, 0.9));
+      const r = new THREE.Mesh(new THREE.RingGeometry(0.85, 1.0, 48), glowMat(col, 0.9));
       r.rotation.x = -Math.PI / 2;
       r.position.y = 0.06;
       this.group.add(r);
       return r;
     });
     // Schockwelle beim Einschalten
-    this.wave = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.0, 64), glowMat('#fff2b0', 1));
+    this.wave = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.0, 64), glowMat(light, 1));
     this.wave.rotation.x = -Math.PI / 2;
     this.wave.position.y = 0.1;
     this.group.add(this.wave);
@@ -75,12 +76,12 @@ class GoldAura {
     const r = rng(`aura:${e.target}:${e.t}`);
     const sparkGeo = new THREE.BoxGeometry(0.14, 0.14, 0.14);
     this.sparks = Array.from({ length: Math.round(36 * s) }, () => {
-      const m = new THREE.Mesh(sparkGeo, glowMat(r.chance(0.5) ? '#ffe066' : '#fff6d0', 1));
+      const m = new THREE.Mesh(sparkGeo, glowMat(r.chance(0.5) ? col : light, 1));
       m.userData = { a: r() * Math.PI * 2, rad: r.range(1.2, 2.6) * s, speed: r.range(1.2, 2.6), phase: r(), spin: r.range(-2, 2) };
       this.group.add(m);
       return m;
     });
-    this.light = new THREE.PointLight('#ffc83d', 0, 14 * s, 1.5);
+    this.light = new THREE.PointLight(col, 0, 14 * s, 1.5);
     this.light.position.y = 3;
     this.group.add(this.light);
     this.scale = s;

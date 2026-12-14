@@ -31,7 +31,7 @@ Auf dem Mac: `brew install ffmpeg node python`.
 # → episodes/laughing-costs-a-dollar/build/final.mp4
 ```
 
-Episoden: `laughing-costs-a-dollar` (Stadt, Geldglas), `the-warrior-who-never-fights` (Wikinger, eigene Geschichte), `mogging-makes-you-rich` (Mogging, Goldaura, Geldregen, Villa, Abspann).
+Episoden: `laughing-costs-a-dollar` (Stadt, Geldglas), `the-warrior-who-never-fights` (Wikinger, eigene Geschichte), `mogging-makes-you-rich` (Mogging, Goldaura, Geldregen, Villa, Abspann), `everyone-has-a-secret-rank` (Zukunftsstadt, Rang-Hologramme, Admin).
 
 | Befehl | Zweck |
 |---|---|
@@ -66,17 +66,17 @@ Jede Szene hat Erzähltext, Ort, Tageszeit, Kamera, Figuren mit Aktion/Position 
 
 | Bereich | Werte |
 |---|---|
-| Orte (`setting`) | `town_square`, `street`, `park`, `town_hall`, `house_interior`, `school`, `shop`, `viking_village`, `shore`, `farm`, `mansion`, `penthouse` |
+| Orte (`setting`) | `town_square`, `street`, `park`, `town_hall`, `house_interior`, `school`, `shop`, `viking_village`, `shore`, `farm`, `mansion`, `penthouse`, `neo_city` (Zukunftsstadt), `neo_plaza` (Platz mit Rangliste), `system_void` (Inneres des Systems) |
 | Tageszeit | `morning`, `day`, `evening`, `night` (Licht, Himmel, beleuchtete Fenster) |
-| Kamera | `wide`, `medium`, `close_up`, `dolly_in`, `dolly_out`, `orbit`, `pan`, `top_down`, `low_angle`, `tracking`, `over_shoulder`, `punch_in` (Ruck aufs Gesicht), `dutch` (schräg), `drone` (Anflug von oben) |
-| Aktionen | `idle`, `walk`, `run`, `wave`, `point`, `jump`, `cheer`, `shocked`, `talk`, `laugh`, `angry`, `sad`, `sit`, `dance`, `fight`, `kneel`, `mog` (überlegen, Arme verschränkt, leuchtende Augen), `mogged` (schrumpft), `flex`, `evil` |
+| Kamera | `wide`, `medium`, `close_up`, `dolly_in`, `dolly_out`, `orbit`, `pan`, `top_down`, `low_angle`, `tracking`, `over_shoulder`, `punch_in` (Ruck aufs Gesicht), `dutch` (schräg), `drone` (Anflug von oben), `rank_shot` (Gesicht + Rang-Hologramm) |
+| Aktionen | `idle`, `walk`, `run`, `wave`, `point`, `jump`, `cheer`, `shocked`, `talk`, `laugh`, `angry`, `sad`, `sit`, `dance`, `fight`, `kneel`, `mog` (überlegen, Arme verschränkt, leuchtende Augen), `mogged` (schrumpft), `flex`, `evil`, `touch` (Hand ausstrecken) |
 | In der Hand (`holding`) | `sword`, `wooden_sword`, `axe`, `shield`, `sword_and_shield`, `torch` |
-| Positionen | `center`, `left`, `right`, `front(_left/_right)`, `back(_left/_right)`, `far_left`, `far_right` |
+| Positionen | `center`, `left`, `right`, `front(_left/_right)`, `back(_left/_right)`, `far_left`, `far_right`, `near_left`/`near_right` (nah beieinander, z. B. für `touch`) |
 | Requisiten | `money_jar`, `coins`, `money_bag`, `sign` (mit `text`), `podium`, `dog` (mit `sweater`), `banana`, `banana_peel`, `potato_cloud`, `cloud`, `car`, `tree`, `bench`, `lamp_post`, `table`, `desk`, `chair`, `sofa`, `tv`, `bed`, `plant`, `fountain`, `statue`, `flag`, `cake`, `ball`, `phone`, `books`, `fence`, `counter`, `shelf`, `trash_can`, `longship`, `campfire`, `barrel`, `haystack`, `wheat_field`, `feast_table`, `weapon_pile`, `sports_car` (mit `color`), `money_stack`, `gold_bars`, `palm`, `throne` |
 
-Figuren werden in `cast` definiert (`look`: `skin`, `shirt`, `pants`, `hair`, `hair_style`, `face`, `accessory`, `beard`, `chain`, `tie`);
+Figuren werden in `cast` definiert (`look`: `skin`, `shirt`, `pants`, `hair`, `hair_style`, `face`, `accessory`, `beard`, `chain`, `tie`, `cape`);
 eine Szene kann `look` pro Figur überschreiben, `facing` (`camera` oder andere Figur) setzt die Blickrichtung.
-Accessoires: `glasses`, `sunglasses`, `cap`, `top_hat`, `crown`, `bow`, `viking_helmet`, `hood`. Gesichter u. a. `smug`, `mog`, `evil`.
+Accessoires: `glasses`, `sunglasses`, `cap`, `top_hat`, `crown`, `bow`, `viking_helmet`, `hood`. Gesichter u. a. `smug`, `mog`, `evil`, `admin` (ohne Mund, leuchtende Augen).
 Fehlende Werte werden aus der `id` reproduzierbar gewählt. Die Figur-IDs `townsfolk`, `crowd`, `villagers`, `kids`, `raiders`, `warriors` usw. erzeugen eine Menge;
 sie übernimmt Helm/Bart/Frisur aus ihrem `cast`-Eintrag und `holding` aus der Szene.
 
@@ -94,9 +94,25 @@ sie übernimmt Helm/Bart/Frisur aus ihrem `cast`-Eintrag und `holding` aus der S
 `on_word` = genau dann, wenn der Sprecher das Wort sagt (`nth`, `offset_s` optional); `at` = Sekunden ab Szenenbeginn.
 Musikabschnitte: `intro`, `build`, `drop`, `tension`, `break`, `reveal`, `silence`.
 Soundeffekte: `vine_boom`, `bling`, `coin`, `cha_ching`, `whoosh`, `riser`, `impact`, `heartbeat`, `honk`, `sad_trombone`,
-`record_scratch`, `glitch`, `bass_drop`, `car_horn`, `final_hit`.
-Auf Episodenebene: `music.track: "synth:dramatic"` (selbst erzeugt, lizenzfrei), `voice.pace: "fast"` (kürzere Pausen),
+`record_scratch`, `glitch`, `bass_drop`, `car_horn`, `final_hit`, `rank_up`, `power_down`, `blip`, `teleport`, `alarm`.
+Auf Episodenebene: `music.track: "synth:dramatic"` oder `"synth:cyber"` (selbst erzeugt, lizenzfrei), `voice.pace: "fast"` (kürzere Pausen),
 `caption_keywords` (immer gelb in den Untertiteln), `end_card` (`text`, `duration`: Schwarzbild mit Text am Ende).
+
+### Ränge (Hologramme über dem Kopf)
+
+Figuren bekommen `"rank"`: `unranked`, `bronze`, `silver`, `gold`, `diamond`, `admin`, `system_owner`, `unknown`
+(bei Mengen auch `random`). Effekte dazu:
+
+```json
+{ "type": "rank_steal", "from": "butler", "to": "max", "rank": "bronze", "on_word": "jumped" },
+{ "type": "rank_set", "target": "max", "rank": "system_owner", "on_word": "system" },
+{ "type": "appear", "target": "admin", "on_word": "appeared" },
+{ "type": "glitch", "on_word": "glitched", "duration": 0.8 },
+{ "type": "action", "target": "max", "action": "flex", "on_word": "head" }
+```
+
+`action` wechselt die Aktion einer Figur (oder einer ganzen Menge) mitten in der Szene; `gold_aura` hat optional `color`.
+Dialog mit anderer Stimme: in der Szene `"voice": { "name": "am_onyx", "speed_factor": 0.82 }`.
 
 ## Aufbau
 
@@ -105,7 +121,7 @@ episodes/<id>/episode.json   Geschichte + Szenen
 episodes/<id>/build/         erzeugt (nicht in Git): voice.wav, timings.json, subtitles.ass, video.mp4, final.mp4
 pipeline/                    Python: voice.py (Kokoro), cues.py (Zeitpunkte), sound.py (Musik/SFX-Synthese), mix.py, subtitles.py (ASS), compose.py (ffmpeg), doctor.py
 renderer/                    3D: render.mjs (Steuerung), browser.mjs (headless Chromium), page.html
-renderer/src/                Three.js: director.js, character.js, sets.js, props.js, camera.js, effects.js, environment.js
+renderer/src/                Three.js: director.js, character.js, sets.js, props.js, camera.js, effects.js, ranks.js, environment.js
 assets/                      Schriften, Musik, SFX – jede Datei in assets/LICENSES.md eintragen
 models/                      Kokoro-Modelle (von setup.sh geladen, nicht in Git)
 ```

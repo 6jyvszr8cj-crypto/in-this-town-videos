@@ -164,8 +164,11 @@ def synthesize(episode: dict, episode_dir: Path, speed: float | None = None) -> 
         s_start = t
         sentences = []
         parts = split_sentences(scene["narration"])
+        # eigene Stimme für Dialog (z. B. eine zweite Figur): scene.voice = {name, lang, speed_factor}
+        sv = {**v, **scene.get("voice", {})}
+        sspeed = speed * sv.get("speed_factor", 1.0)
         for i, sent in enumerate(parts):
-            audio, sr = k.create(sent, voice=v["name"], speed=speed, lang=v["lang"])
+            audio, sr = k.create(sent, voice=sv["name"], speed=sspeed, lang=sv["lang"])
             assert sr == SAMPLE_RATE, sr
             audio = _trim(np.asarray(audio, dtype=np.float32))
             dur = len(audio) / SAMPLE_RATE
@@ -173,7 +176,7 @@ def synthesize(episode: dict, episode_dir: Path, speed: float | None = None) -> 
                 "text": sent,
                 "start": round(t, 3),
                 "end": round(t + dur, 3),
-                "words": _word_timings(sent, t + EDGE_PAD, t + dur - EDGE_PAD, audio, v),
+                "words": _word_timings(sent, t + EDGE_PAD, t + dur - EDGE_PAD, audio, sv),
             })
             chunks.append(audio)
             t += dur

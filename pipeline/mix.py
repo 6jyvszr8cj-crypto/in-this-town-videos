@@ -42,7 +42,7 @@ def build(episode: dict, episode_dir: Path) -> Path:
     if mus_cfg.get("track", "").startswith("synth:") and cues["music"]:
         secs = cues["music"]
         ranges = [(s["t"], secs[i + 1]["t"] if i + 1 < len(secs) else total, s["section"]) for i, s in enumerate(secs)]
-        m = sound.music(total, ranges)
+        m = sound.music(total, ranges, mus_cfg["track"].split(":", 1)[1])
         target = -27 + 20 * np.log10(max(mus_cfg.get("volume", 0.5), 0.05) / 0.5)   # 0.5 ≈ 11 dB unter der Stimme
         m *= 10 ** ((target - _rms_db(m)) / 20)
     else:

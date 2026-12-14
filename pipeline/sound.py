@@ -1,6 +1,7 @@
 """Musik und Soundeffekte per Synthese – kostenlos, lizenzfrei, reproduzierbar.
 
-Musik: dramatischer Trap/Epic-Beat (140 BPM, a-Moll, Am–F–Dm–E). Abschnitte pro Szene:
+Musik: dramatischer Trap/Epic-Beat (140 BPM). Stile: "dramatic" (a-Moll, Am–F–Dm–E, Glocken)
+und "cyber" (c-Moll, Cm–Ab–Eb–Bb, Synth-Arpeggio in Sechzehnteln). Abschnitte pro Szene:
   intro · build · drop · tension · break · reveal  (Feld "music" in einer Szene; gilt bis zur nächsten Angabe)
 Soundeffekte: siehe SFX unten. Alles 48 kHz Stereo, float32.
 """
@@ -31,6 +32,13 @@ PROGRESSION = [
     ("F1", ["F3", "A3", "C4"]),
     ("D2", ["D3", "F3", "A3"]),
     ("E1", ["E3", "G#3", "B3"]),
+]
+
+CYBER_PROGRESSION = [
+    ("C2", ["C4", "Eb4", "G4"]),
+    ("Ab1", ["Ab3", "C4", "Eb4"]),
+    ("Eb2", ["Eb3", "G3", "Bb3"]),
+    ("Bb1", ["Bb3", "D4", "F4"]),
 ]
 
 # ---------------- Grundbausteine ----------------
@@ -137,6 +145,12 @@ def bell(freq, dur=0.6):
     return x * env_exp(len(t), 0.18) * 0.5
 
 
+def pluck(freq, dur=0.18):
+    t = t_axis(dur)
+    x = saw(freq, t, 0.0) + 0.6 * np.sign(np.sin(2 * np.pi * freq * 1.005 * t))
+    return lowpass(x, 3200, 2) * env_exp(len(t), 0.07) * 0.22
+
+
 def pad_layer(total, chord_for_time):
     """Breite Fläche aus verstimmten Sägezähnen, Akkord pro Takt."""
     out = np.zeros(int(total * SR))
@@ -210,12 +224,14 @@ def gain_curve(total, sections, layer_idx, smooth=0.12):
     return g
 
 
-def music(total: float, sections: list[tuple[float, float, str]]) -> np.ndarray:
+def music(total: float, sections: list[tuple[float, float, str]], style: str = "dramatic") -> np.ndarray:
     """sections: Liste (start, ende, abschnitt). Gibt Stereo-Array (n, 2) zurück."""
     n = int(total * SR)
+    prog = CYBER_PROGRESSION if style == "cyber" else PROGRESSION
+    cyber = style == "cyber"
 
     def chord_for_time(t):
-        return PROGRESSION[int(t // BAR) % len(PROGRESSION)]
+        return prog[int(t // BAR) % len(prog)]
 
     layers = {k: np.zeros(n) for k in LAYERS}
     layers["pad"] = pad_layer(total, chord_for_time)[:n]
@@ -237,7 +253,12 @@ def music(total: float, sections: list[tuple[float, float, str]]) -> np.ndarray:
             place(layers["hat"], H, t + STEP / 2, 0.4)
         if st == 14:
             place(layers["hat"], HO, t, 0.5)
-        if st % 2 == 0:                               # Glocken-Arpeggio
+        if cyber:                                     # Synth-Arpeggio in Sechzehnteln
+            _, chord = chord_for_time(t)
+            pat = [0, 1, 2, 1, 0, 2, 1, 2]
+            f = note(chord[pat[st % 8]]) * (2 if st % 4 == 0 else 1)
+            place(layers["bell"], pluck(f), t, 0.9)
+        elif st % 2 == 0:                             # Glocken-Arpeggio
             _, chord = chord_for_time(t)
             pat = [0, 2, 1, 2, 0, 2, 1, 2]
             f = note(chord[pat[(st // 2) % 8]]) * 2
@@ -413,7 +434,58 @@ def sfx_final_hit():
     return out
 
 
+def sfx_rank_up():
+    """Aufsteigendes, glitzerndes Arpeggio (Rang-Aufstieg)."""
+    out = np.zeros(int(1.4 * SR))
+    for i, n in enumerate(["C5", "E5", "G5", "C6", "E6"]):
+        t = t_axis(0.5)
+        f = note(n)
+        x = np.sin(2 * np.pi * f * t) + 0.5 * np.sign(np.sin(2 * np.pi * f * t)) * 0.4 + 0.3 * np.sin(2 * np.pi * f * 2 * t)
+        place(out, x * env_exp(len(t), 0.16) * 0.35, i * 0.06)
+    shimmer = highpass(RNG.standard_normal(int(0.9 * SR)), 6000) * env_exp(int(0.9 * SR), 0.3) * 0.12
+    place(out, shimmer, 0.25)
+    return reverb(out, 1.0, 0.3)
+
+
+def sfx_power_down():
+    dur = 1.1
+    ph, _ = sweep_phase(900, 70, dur)
+    t = t_axis(dur)
+    x = np.sign(np.sin(ph)) * 0.35 + 0.5 * np.sin(ph * 0.5)
+    x = np.round(x * 6) / 6  # Bitcrush
+    return lowpass(x, 4000) * np.minimum(1, (dur - t) / 0.2)
+
+
+def sfx_blip():
+    t = t_axis(0.16)
+    x = np.sin(2 * np.pi * 1760 * t) * (t < 0.06) + np.sin(2 * np.pi * 2637 * t) * (t >= 0.07)
+    return x * np.minimum(1, (0.16 - t) / 0.02) * 0.4
+
+
+def sfx_teleport():
+    dur = 1.0
+    ph, _ = sweep_phase(200, 2400, dur)
+    t = t_axis(dur)
+    x = np.sin(ph) * 0.5 + bandpass(RNG.standard_normal(len(t)), 1500, 9000) * 0.3
+    x *= np.sin(np.pi * t / dur) ** 0.5
+    out = np.zeros(int(1.8 * SR))
+    place(out, x, 0)
+    place(out, sfx_impact() * 0.6, dur * 0.9)
+    return reverb(out, 1.3, 0.3)
+
+
+def sfx_alarm():
+    out = np.zeros(int(1.6 * SR))
+    for i in range(4):
+        t = t_axis(0.18)
+        f = 880 if i % 2 == 0 else 660
+        place(out, np.sign(np.sin(2 * np.pi * f * t)) * 0.18 * np.minimum(1, (0.18 - t) / 0.02), i * 0.2)
+    return reverb(lowpass(out, 5000), 0.8, 0.2)
+
+
 SFX = {
+    "rank_up": sfx_rank_up, "level_up": sfx_rank_up, "power_down": sfx_power_down, "blip": sfx_blip,
+    "teleport": sfx_teleport, "alarm": sfx_alarm,
     "vine_boom": sfx_vine_boom, "bling": sfx_bling, "coin": sfx_coin, "cha_ching": sfx_cha_ching,
     "whoosh": sfx_whoosh, "riser": sfx_riser, "impact": sfx_impact, "heartbeat": sfx_heartbeat,
     "honk": sfx_honk, "sad_trombone": sfx_sad_trombone, "record_scratch": sfx_record_scratch,

@@ -9,6 +9,7 @@ const STAGE_ANCHORS = {
   front: [0, 0, 3.5], front_left: [-3.2, 0, 3.5], front_right: [3.2, 0, 3.5],
   back: [0, 0, -5], back_left: [-6, 0, -5], back_right: [6, 0, -5],
   far_left: [-8, 0, 1], far_right: [8, 0, 1],
+  near_left: [-1.7, 0, 0.5], near_right: [1.7, 0, 0.5],
 };
 
 function tiledTexture(c1, c2, { repeat = 10, size = 256, grout = null, pattern = 'checker' } = {}) {
@@ -450,7 +451,210 @@ function penthouse({ night }) {
   return { group: g, size: 30, interior: true, mood: 'dark' };
 }
 
+// ---------------- Zukunftsstadt ----------------
+function neonGridTexture(bg, line, { repeat = 20, size = 256, width = 4 } = {}) {
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const g = c.getContext('2d');
+  g.fillStyle = bg; g.fillRect(0, 0, size, size);
+  g.strokeStyle = line; g.lineWidth = width;
+  g.strokeRect(0, 0, size, size);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(repeat, repeat);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
+}
+
+/** Leuchtender Boden: Rasterlinien glühen (emissiveMap). */
+function glowGround(w, d, bg, line, { repeat = 20, z = 0, y = 0, intensity = 1.2 } = {}) {
+  const tex = neonGridTexture(bg, line, { repeat });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({
+    map: tex, emissiveMap: tex, emissive: '#ffffff', emissiveIntensity: intensity * 0.35, roughness: 0.35, metalness: 0.4,
+  }));
+  m.rotation.x = -Math.PI / 2;
+  m.position.set(0, y, z);
+  m.receiveShadow = true;
+  return m;
+}
+
+/** Hologramm-Tafel: halbtransparent, leuchtend, mit Rahmen und Scanlines. */
+function holoPanel({ title = '', lines = [], color = '#38f6ff', w = 8, h = 5, font = 64 } = {}) {
+  const cw = 1024, ch = Math.round(1024 * h / w);
+  const c = document.createElement('canvas');
+  c.width = cw; c.height = ch;
+  const g = c.getContext('2d');
+  g.fillStyle = 'rgba(10,30,60,0.35)'; g.fillRect(0, 0, cw, ch);
+  g.fillStyle = 'rgba(255,255,255,0.06)';
+  for (let y = 0; y < ch; y += 10) g.fillRect(0, y, cw, 3);
+  g.shadowColor = color; g.shadowBlur = 30;
+  g.strokeStyle = color; g.lineWidth = 12; g.strokeRect(10, 10, cw - 20, ch - 20);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  let y = 0;
+  if (title) {
+    g.fillStyle = color; g.font = `900 ${Math.round(font * 1.25)}px sans-serif`;
+    y = font * 1.35;
+    g.fillText(title, cw / 2, y);
+    y += font * 0.6;
+  }
+  const step = lines.length ? (ch - y - 30) / lines.length : 0;
+  lines.forEach(([text, col], i) => {
+    g.fillStyle = col || '#ffffff';
+    g.font = `800 ${font}px sans-serif`;
+    g.fillText(text, cw / 2, y + step * (i + 0.5) + 10);
+  });
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.MeshBasicMaterial({ map: tex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false });
+  m.toneMapped = false;
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m);
+  mesh.renderOrder = 5;
+  return mesh;
+}
+
+/** Glasturm mit Neonkanten und leuchtenden Fensterbändern. */
+function neoTower({ w = 10, d = 10, h = 40, seed = 'tw', night = false } = {}) {
+  const r = rng(seed);
+  const g = new THREE.Group();
+  const neon = r.pick(['#38f6ff', '#ff2bd6', '#7c5cff', '#38f6ff', '#ffd23f']);
+  g.add(block(w, h, d, null, { y: h / 2, r: 0.2, material: mat(night ? '#0d1226' : '#2a3352', { metalness: 0.7, roughness: 0.18 }) }));
+  const nm = mat(neon, { emissive: neon, emissiveIntensity: night ? 2.2 : 1.2 });
+  for (const sx of [-1, 1]) g.add(block(0.3, h, 0.3, null, { x: sx * w / 2, y: h / 2, z: d / 2, r: 0, material: nm, shadow: false }));
+  const wm = mat('#bfe9ff', { emissive: night ? '#7fd8ff' : '#5bb8e8', emissiveIntensity: night ? 1.1 : 0.45, metalness: 0.3, roughness: 0.1 });
+  for (let y = 3; y < h - 2; y += r.range(3, 5)) g.add(block(w - 1.2, 0.7, 0.12, null, { y, z: d / 2 + 0.05, r: 0, material: wm, shadow: false }));
+  g.add(block(w * 0.6, 3, d * 0.6, null, { y: h + 1.5, r: 0.2, material: mat('#1a2140', { metalness: 0.6, roughness: 0.3 }) }));
+  g.add(block(w * 0.62, 0.3, d * 0.62, null, { y: h + 3.1, r: 0, material: nm, shadow: false }));
+  return g;
+}
+
+function neoLamp(night) {
+  const g = new THREE.Group();
+  g.add(cylinder(0.15, 0.2, 7, '#3a4466', { y: 3.5, seg: 8 }));
+  g.add(block(0.25, 2.6, 0.25, null, { y: 6.2, r: 0.05, material: mat('#38f6ff', { emissive: '#38f6ff', emissiveIntensity: night ? 3 : 1.5 }), shadow: false }));
+  return g;
+}
+
+function hoverCar(color, seed) {
+  const car = P.sportsCar({ color, seed });
+  const glow = new THREE.Mesh(new THREE.CircleGeometry(2.8, 24), new THREE.MeshBasicMaterial({ color: '#38f6ff', transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending, depthWrite: false }));
+  glow.rotation.x = -Math.PI / 2;
+  glow.position.y = -0.2;
+  car.add(glow);
+  return car;
+}
+
+const RANK_BOARD = [['DIAMOND · 1%', '#5ff4ff'], ['GOLD · 9%', '#ffcc33'], ['SILVER · 20%', '#d6e2ee'], ['BRONZE · 70%', '#e08a4a'], ['UNRANKED · 1', '#9aa0a6']];
+
+function neoCity({ night }) {
+  const g = new THREE.Group();
+  g.add(glowGround(400, 400, night ? '#0a0e1f' : '#3a4260', night ? '#1f6f9a' : '#55617f', { repeat: 60, intensity: night ? 1.5 : 0.6 }));
+  g.add(glowGround(400, 10, '#202640', '#38f6ff', { repeat: 40, z: -9, y: 0.03, intensity: night ? 2.5 : 1.2 }));
+  g.add(ground(400, 8, '#c7cddc', { z: 1, y: 0.02 }));
+  g.add(block(400, 0.2, 0.3, null, { y: 0.1, z: -3.2, r: 0, material: mat('#38f6ff', { emissive: '#38f6ff', emissiveIntensity: night ? 2.5 : 1.2 }), shadow: false }));
+  const r = rng('neocity');
+  for (let i = -6; i <= 6; i++) {
+    const tw = neoTower({ seed: `nc${i}`, night, w: r.range(9, 13), d: 10, h: r.range(22, 55) });
+    place(g, tw, i * 15, 0, -26 - r.range(0, 10));
+  }
+  for (let i = -3; i <= 3; i++) place(g, neoTower({ seed: `nb${i}`, night, w: 14, d: 14, h: r.range(60, 90) }), i * 30 + 10, 0, -75);
+  // Hologramm-Werbung an den Türmen
+  const ads = [
+    { title: 'RANK = LIFE', lines: [['CHECK ABOVE YOUR HEAD', '#ffffff']], color: '#ff2bd6' },
+    { title: 'DIAMOND', lines: [['MEMBERS ONLY', '#5ff4ff']], color: '#5ff4ff' },
+    { title: 'TOP RANKS', lines: RANK_BOARD.slice(0, 4), color: '#ffd23f' },
+  ];
+  ads.forEach((a, i) => {
+    const panel = holoPanel({ ...a, w: 10, h: 6, font: 70 });
+    panel.position.set(-18 + i * 18, 14 + (i % 2) * 5, -19);
+    g.add(panel);
+  });
+  for (let x = -40; x <= 40; x += 10) if (Math.abs(x) > 5) place(g, neoLamp(night), x, 0, -2.6);
+  place(g, hoverCar('#ff2bd6', 'hc1'), -18, 4.5, -9, 0);
+  place(g, hoverCar('#38f6ff', 'hc2'), 14, 7, -14, Math.PI);
+  place(g, hoverCar('#ffd23f', 'hc3'), 30, 10, -22, 0);
+  if (!night) addClouds(g, 'neocity', 4);
+  const glow = new THREE.PointLight('#38f6ff', night ? 60 : 20, 40, 1.5);
+  glow.position.set(0, 8, -6);
+  g.add(glow);
+  return { group: g, size: 44 };
+}
+
+function neoPlaza({ night }) {
+  const g = new THREE.Group();
+  g.add(glowGround(400, 400, night ? '#0a0e1f' : '#3a4260', night ? '#1f6f9a' : '#55617f', { repeat: 60, intensity: night ? 1.5 : 0.6 }));
+  g.add(glowGround(56, 46, night ? '#141a33' : '#dfe6f5', night ? '#38f6ff' : '#9fb3d9', { repeat: 14, z: -6, y: 0.02, intensity: night ? 1.6 : 0.4 }));
+  // riesige Rangliste in der Mitte hinten
+  g.add(block(10, 2, 4, null, { y: 1, z: -18, r: 0.3, material: mat('#1a2140', { metalness: 0.7, roughness: 0.25 }) }));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(5.5, 0.12, 8, 64), new THREE.MeshBasicMaterial({ color: '#38f6ff' }));
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.set(0, 2.1, -18);
+  g.add(ring);
+  const board = holoPanel({ title: 'TOWN RANKS', lines: RANK_BOARD, color: '#38f6ff', w: 13, h: 15, font: 78 });
+  board.position.set(0, 10, -18);
+  g.add(board);
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 5, 18, 32, 1, true), new THREE.MeshBasicMaterial({ color: '#38f6ff', transparent: true, opacity: 0.08, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+  beam.position.set(0, 10, -18);
+  g.add(beam);
+  const r = rng('plaza');
+  for (let i = 0; i < 4; i++) {
+    place(g, neoTower({ seed: `pL${i}`, night, h: r.range(25, 50) }), -34, 0, -30 + i * 14, Math.PI / 2);
+    place(g, neoTower({ seed: `pR${i}`, night, h: r.range(25, 50) }), 34, 0, -30 + i * 14, -Math.PI / 2);
+  }
+  for (let i = -3; i <= 3; i++) place(g, neoTower({ seed: `pB${i}`, night, w: 12, h: r.range(35, 70) }), i * 14, 0, -48);
+  const side = [
+    holoPanel({ title: 'BRONZE?', lines: [['LOL', '#e08a4a']], color: '#e08a4a', w: 7, h: 4.5 }),
+    holoPanel({ title: 'RANK UP', lines: [['TODAY ONLY', '#ffffff']], color: '#ff2bd6', w: 7, h: 4.5 }),
+  ];
+  side[0].position.set(-17, 9, -22); side[0].rotation.y = 0.35;
+  side[1].position.set(17, 9, -22); side[1].rotation.y = -0.35;
+  g.add(...side);
+  for (const [x, z] of [[-14, -2], [14, -2], [-14, 10], [14, 10]]) place(g, neoLamp(night), x, 0, z);
+  place(g, hoverCar('#7c5cff', 'hp1'), -22, 8, -30, 0.4);
+  if (!night) addClouds(g, 'plaza', 4);
+  const glow = new THREE.PointLight('#38f6ff', night ? 70 : 25, 40, 1.4);
+  glow.position.set(0, 9, -14);
+  g.add(glow);
+  return { group: g, size: 44 };
+}
+
+/** Das Innere des Systems: schwarzer Raum, Leuchtraster, schwebende Code-Tafeln. */
+function systemVoid() {
+  const g = new THREE.Group();
+  g.add(glowGround(300, 300, '#02030a', '#00c8ff', { repeat: 75, intensity: 2.2 }));
+  const r = rng('void');
+  const texts = [['ACCESS LEVEL', [['MAX', '#ffffff']]], ['ERROR', [['RANK OVERFLOW', '#ff3355']]], ['ADMIN', [['ONLY', '#ff3355']]], ['01001101', [['01000001', '#38f6ff'], ['01011000', '#38f6ff']]], ['SYSTEM', [['OWNER: ???', '#ffd23f']]]];
+  for (let i = 0; i < 14; i++) {
+    const [title, lines] = texts[i % texts.length];
+    const col = title === 'ERROR' || title === 'ADMIN' ? '#ff3355' : '#38f6ff';
+    const p = holoPanel({ title, lines, color: col, w: r.range(5, 8), h: r.range(3.5, 5), font: 64 });
+    const a = r.range(-1.2, 1.2);
+    const d = r.range(18, 34);
+    p.position.set(Math.sin(a) * d, r.range(3, 16), -Math.cos(a) * d + 4);
+    p.rotation.y = -a * 0.8;
+    g.add(p);
+  }
+  // schwebende Drahtgitter-Würfel
+  for (let i = 0; i < 18; i++) {
+    const s2 = r.range(0.8, 2.5);
+    const cube = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(s2, s2, s2)), new THREE.LineBasicMaterial({ color: r.chance(0.3) ? '#ff2bd6' : '#38f6ff' }));
+    cube.position.set(r.range(-26, 26), r.range(2, 18), r.range(-34, -6));
+    cube.rotation.set(r() * 3, r() * 3, 0);
+    g.add(cube);
+  }
+  const big = holoPanel({ title: 'SYSTEM', lines: [['LEVEL 999', '#ff3355']], color: '#ff3355', w: 16, h: 7, font: 90 });
+  big.position.set(0, 13, -30);
+  g.add(big);
+  for (const [x, c] of [[-8, '#38f6ff'], [8, '#ff2bd6']]) {
+    const l = new THREE.PointLight(c, 80, 30, 1.4);
+    l.position.set(x, 7, 2);
+    g.add(l);
+  }
+  return { group: g, size: 30, interior: true, mood: 'void' };
+}
+
 const SETS = {
+  neo_city: neoCity, neo_plaza: neoPlaza, system_void: systemVoid, void: systemVoid,
   mansion, penthouse,
   town_square: townSquare, street, park,
   town_hall: townHall, house_interior: houseInterior, school, classroom: school, shop, store: shop,

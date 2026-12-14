@@ -1,0 +1,1058 @@
+{
+  "id": "everyone-has-a-secret-rank",
+  "title": "In This Town, Everyone Has a Secret Rank... Except Me",
+  "premise": "Everyone has a rank floating above their head, Max is unranked, and his touch steals ranks.",
+  "duration": {
+    "min": 55,
+    "max": 57.5
+  },
+  "voice": {
+    "name": "am_adam",
+    "speed": 1.1,
+    "lang": "en-us",
+    "pace": "fast"
+  },
+  "music": {
+    "track": "synth:cyber",
+    "volume": 0.5
+  },
+  "caption_keywords": [
+    "rank",
+    "ranks",
+    "unranked",
+    "bronze",
+    "silver",
+    "gold",
+    "diamond",
+    "admin",
+    "system",
+    "owner",
+    "millionaire",
+    "hologram",
+    "forbidden",
+    "power",
+    "touch",
+    "laughed",
+    "lowest",
+    "stronger",
+    "level",
+    "glitched",
+    "appeared",
+    "aura"
+  ],
+  "end_card": {
+    "text": "TO BE\nCONTINUED...",
+    "duration": 2.8
+  },
+  "cast": [
+    {
+      "id": "max",
+      "name": "Max",
+      "role": "teen",
+      "look": {
+        "shirt": "#151515",
+        "pants": "#0d0d0d",
+        "hair": "#111111",
+        "hair_style": "cap",
+        "chain": "gold"
+      }
+    },
+    {
+      "id": "rich_guy",
+      "role": "adult",
+      "look": {
+        "shirt": "#7c5cff",
+        "accessory": "sunglasses",
+        "chain": "gold",
+        "face": "smug"
+      }
+    },
+    {
+      "id": "butler",
+      "role": "butler",
+      "look": {
+        "shirt": "#f5f5f5",
+        "pants": "#111111",
+        "tie": "#111111",
+        "hair": "#bdbdbd",
+        "hair_style": "short",
+        "accessory": "glasses",
+        "face": "smug"
+      }
+    },
+    {
+      "id": "cop",
+      "role": "police officer",
+      "look": {
+        "shirt": "#1d3a8a",
+        "pants": "#14213d",
+        "hair_style": "cap",
+        "hair": "#222222",
+        "face": "grumpy"
+      }
+    },
+    {
+      "id": "banker",
+      "role": "banker",
+      "look": {
+        "shirt": "#2b2d42",
+        "pants": "#2b2d42",
+        "tie": "#d62828",
+        "accessory": "top_hat",
+        "face": "smug"
+      }
+    },
+    {
+      "id": "queen",
+      "role": "girl",
+      "look": {
+        "shirt": "#9b5de5",
+        "pants": "#5a189a",
+        "hair": "#f2c14e",
+        "hair_style": "long",
+        "accessory": "crown",
+        "chain": "gold",
+        "face": "smug"
+      }
+    },
+    {
+      "id": "admin",
+      "name": "The Admin",
+      "role": "adult",
+      "look": {
+        "skin": "#f2f2f2",
+        "shirt": "#ffffff",
+        "pants": "#e8e8e8",
+        "hair_style": "bald",
+        "face": "admin",
+        "tie": "#38f6ff",
+        "cape": "#ffffff"
+      }
+    },
+    {
+      "id": "townsfolk",
+      "role": "adult",
+      "look": {}
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "In this town, everyone has a secret rank floating above their head. Your rank decides your money, your power, and how people treat you.",
+      "setting": "neo_city",
+      "time_of_day": "morning",
+      "music": "intro",
+      "shots": [
+        {
+          "camera": "rank_shot",
+          "focus": "rich_guy"
+        },
+        {
+          "camera": "dolly_out"
+        }
+      ],
+      "characters": [
+        {
+          "id": "rich_guy",
+          "action": "flex",
+          "position": "center",
+          "rank": "gold",
+          "facing": "camera"
+        },
+        {
+          "id": "townsfolk",
+          "action": "walk",
+          "rank": "random"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "at": 0
+        },
+        {
+          "name": "blip",
+          "on_word": "rank"
+        },
+        {
+          "name": "blip",
+          "on_word": "floating"
+        },
+        {
+          "name": "cha_ching",
+          "on_word": "money"
+        },
+        {
+          "name": "impact",
+          "on_word": "power"
+        }
+      ]
+    },
+    {
+      "id": "millionaire",
+      "narration": "Max was already a millionaire. He had the mansion, the cars, and the gold chain. But one morning, a hologram appeared above his head.",
+      "setting": "mansion",
+      "time_of_day": "morning",
+      "music": "build",
+      "shots": [
+        {
+          "camera": "drone"
+        },
+        {
+          "camera": "low_angle",
+          "focus": "max"
+        },
+        {
+          "camera": "rank_shot",
+          "focus": "max"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "flex",
+          "position": "front",
+          "facing": "camera"
+        }
+      ],
+      "props": [
+        {
+          "type": "sports_car",
+          "color": "#ffcc33",
+          "position": "left",
+          "offset": [
+            -3,
+            0,
+            -2
+          ]
+        },
+        {
+          "type": "money_stack",
+          "position": "right",
+          "offset": [
+            2,
+            0,
+            -1
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "type": "rank_set",
+          "on_word": "hologram",
+          "target": "max",
+          "rank": "unknown"
+        },
+        {
+          "type": "action",
+          "on_word": "morning",
+          "target": "max",
+          "action": "idle"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "bling",
+          "on_word": "chain"
+        },
+        {
+          "name": "riser",
+          "on_word": "morning",
+          "volume": 0.8
+        },
+        {
+          "name": "blip",
+          "on_word": "hologram"
+        },
+        {
+          "name": "glitch",
+          "on_word": "hologram",
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "id": "unranked",
+      "narration": "It said: UNRANKED. The lowest rank in the entire town.",
+      "setting": "mansion",
+      "time_of_day": "morning",
+      "music": "tension",
+      "shots": [
+        {
+          "camera": "rank_shot",
+          "focus": "max"
+        },
+        {
+          "camera": "punch_in",
+          "focus": "max"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "shocked",
+          "position": "center",
+          "rank": "unknown",
+          "facing": "camera"
+        }
+      ],
+      "effects": [
+        {
+          "type": "rank_set",
+          "on_word": "unranked",
+          "target": "max",
+          "rank": "unranked"
+        },
+        {
+          "type": "shake",
+          "on_word": "unranked"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "power_down",
+          "on_word": "unranked"
+        },
+        {
+          "name": "vine_boom",
+          "on_word": "lowest"
+        }
+      ]
+    },
+    {
+      "id": "laughed",
+      "narration": "Everyone laughed at him. Kids laughed. Grandmas laughed. Even his own butler had Bronze.",
+      "setting": "neo_plaza",
+      "time_of_day": "day",
+      "music": "build",
+      "shots": [
+        {
+          "camera": "wide"
+        },
+        {
+          "camera": "pan"
+        },
+        {
+          "camera": "orbit"
+        },
+        {
+          "camera": "rank_shot",
+          "focus": "butler"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "sad",
+          "position": "center",
+          "rank": "unranked"
+        },
+        {
+          "id": "butler",
+          "action": "laugh",
+          "position": "right",
+          "rank": "bronze",
+          "facing": "max"
+        },
+        {
+          "id": "townsfolk",
+          "action": "laugh",
+          "rank": "random"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "honk",
+          "on_word": "laughed"
+        },
+        {
+          "name": "honk",
+          "on_word": "laughed",
+          "volume": 0.7,
+          "nth": 2
+        },
+        {
+          "name": "honk",
+          "on_word": "laughed",
+          "volume": 0.7,
+          "nth": 3
+        },
+        {
+          "name": "blip",
+          "on_word": "bronze"
+        },
+        {
+          "name": "vine_boom",
+          "on_word": "bronze",
+          "volume": 0.7
+        }
+      ]
+    },
+    {
+      "id": "bronze",
+      "narration": "So Max tapped the butler on the shoulder. And the Bronze rank jumped straight onto his head.",
+      "setting": "neo_plaza",
+      "time_of_day": "day",
+      "music": "drop",
+      "shots": [
+        {
+          "camera": "medium"
+        },
+        {
+          "camera": "rank_shot",
+          "focus": "max"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "touch",
+          "position": "near_left",
+          "rank": "unranked",
+          "facing": "butler"
+        },
+        {
+          "id": "butler",
+          "action": "shocked",
+          "position": "near_right",
+          "rank": "bronze",
+          "facing": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "rank_steal",
+          "on_word": "jumped",
+          "from": "butler",
+          "to": "max",
+          "rank": "bronze"
+        },
+        {
+          "type": "gold_aura",
+          "on_word": "head",
+          "target": "max",
+          "color": "#e08a4a",
+          "scale": 0.8
+        },
+        {
+          "type": "action",
+          "on_word": "jumped",
+          "target": "butler",
+          "action": "mogged"
+        },
+        {
+          "type": "action",
+          "on_word": "head",
+          "target": "max",
+          "action": "flex"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "on_word": "tapped"
+        },
+        {
+          "name": "rank_up",
+          "on_word": "jumped"
+        },
+        {
+          "name": "bling",
+          "on_word": "head"
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "narration": "That's when he discovered his forbidden power. One touch, and your rank became his.",
+      "setting": "neo_city",
+      "time_of_day": "day",
+      "shots": [
+        {
+          "camera": "tracking",
+          "focus": "max"
+        },
+        {
+          "camera": "punch_in",
+          "focus": "max"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "walk",
+          "position": "center",
+          "rank": "bronze"
+        },
+        {
+          "id": "townsfolk",
+          "action": "shocked",
+          "rank": "random"
+        }
+      ],
+      "effects": [
+        {
+          "type": "gold_aura",
+          "on_word": "forbidden",
+          "target": "max",
+          "color": "#e08a4a"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "impact",
+          "on_word": "forbidden"
+        },
+        {
+          "name": "vine_boom",
+          "on_word": "touch"
+        }
+      ]
+    },
+    {
+      "id": "silver",
+      "narration": "A police officer? Silver.",
+      "setting": "neo_city",
+      "time_of_day": "evening",
+      "shots": [
+        {
+          "camera": "rank_shot",
+          "focus": "cop"
+        },
+        {
+          "camera": "rank_shot",
+          "focus": "max"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "touch",
+          "position": "near_left",
+          "rank": "bronze",
+          "facing": "cop",
+          "look": {
+            "accessory": "sunglasses"
+          }
+        },
+        {
+          "id": "cop",
+          "action": "shocked",
+          "position": "near_right",
+          "rank": "silver",
+          "facing": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "rank_steal",
+          "on_word": "silver",
+          "from": "cop",
+          "to": "max",
+          "rank": "silver"
+        },
+        {
+          "type": "action",
+          "on_word": "silver",
+          "target": "cop",
+          "action": "mogged"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "blip",
+          "on_word": "officer"
+        },
+        {
+          "name": "rank_up",
+          "on_word": "silver"
+        }
+      ]
+    },
+    {
+      "id": "gold",
+      "narration": "A rich banker? Gold. Every upgrade made Max stronger.",
+      "setting": "neo_plaza",
+      "time_of_day": "evening",
+      "shots": [
+        {
+          "camera": "rank_shot",
+          "focus": "banker"
+        },
+        {
+          "camera": "rank_shot",
+          "focus": "max"
+        },
+        {
+          "camera": "low_angle",
+          "focus": "max"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "touch",
+          "position": "near_right",
+          "rank": "silver",
+          "facing": "banker",
+          "look": {
+            "accessory": "sunglasses",
+            "cape": "#ffcc33"
+          }
+        },
+        {
+          "id": "banker",
+          "action": "shocked",
+          "position": "near_left",
+          "rank": "gold",
+          "facing": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "rank_steal",
+          "on_word": "gold",
+          "from": "banker",
+          "to": "max",
+          "rank": "gold"
+        },
+        {
+          "type": "action",
+          "on_word": "gold",
+          "target": "banker",
+          "action": "mogged"
+        },
+        {
+          "type": "gold_aura",
+          "on_word": "upgrade",
+          "target": "max",
+          "scale": 1.3
+        },
+        {
+          "type": "action",
+          "on_word": "upgrade",
+          "target": "max",
+          "action": "flex"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "blip",
+          "on_word": "banker"
+        },
+        {
+          "name": "rank_up",
+          "on_word": "gold"
+        },
+        {
+          "name": "cha_ching",
+          "on_word": "gold",
+          "volume": 0.6
+        },
+        {
+          "name": "impact",
+          "on_word": "stronger"
+        }
+      ]
+    },
+    {
+      "id": "diamond",
+      "narration": "Then he touched the queen of the town. Diamond. His aura got so bright, the whole town bowed.",
+      "setting": "neo_city",
+      "time_of_day": "night",
+      "music": "drop",
+      "shots": [
+        {
+          "camera": "medium"
+        },
+        {
+          "camera": "rank_shot",
+          "focus": "max"
+        },
+        {
+          "camera": "drone"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "touch",
+          "position": "near_left",
+          "rank": "gold",
+          "facing": "queen",
+          "look": {
+            "accessory": "sunglasses",
+            "cape": "#ffcc33"
+          }
+        },
+        {
+          "id": "queen",
+          "action": "shocked",
+          "position": "near_right",
+          "rank": "diamond",
+          "facing": "max"
+        },
+        {
+          "id": "townsfolk",
+          "action": "shocked",
+          "rank": "random"
+        }
+      ],
+      "effects": [
+        {
+          "type": "rank_steal",
+          "on_word": "diamond",
+          "from": "queen",
+          "to": "max",
+          "rank": "diamond"
+        },
+        {
+          "type": "shake",
+          "on_word": "diamond"
+        },
+        {
+          "type": "gold_aura",
+          "on_word": "aura",
+          "target": "max",
+          "scale": 1.9
+        },
+        {
+          "type": "action",
+          "on_word": "aura",
+          "target": "max",
+          "action": "flex"
+        },
+        {
+          "type": "action",
+          "on_word": "bowed",
+          "target": "queen",
+          "action": "kneel"
+        },
+        {
+          "type": "action",
+          "on_word": "bowed",
+          "target": "townsfolk",
+          "action": "kneel"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "rank_up",
+          "on_word": "diamond"
+        },
+        {
+          "name": "bling",
+          "on_word": "diamond"
+        },
+        {
+          "name": "riser",
+          "on_word": "aura",
+          "volume": 0.7
+        },
+        {
+          "name": "bass_drop",
+          "on_word": "bowed"
+        }
+      ]
+    },
+    {
+      "id": "admin",
+      "narration": "But suddenly, the sky glitched. And a man in white appeared out of nowhere. The Admin.",
+      "setting": "neo_city",
+      "time_of_day": "night",
+      "music": "break",
+      "shots": [
+        {
+          "camera": "punch_in",
+          "focus": "max"
+        },
+        {
+          "camera": "dolly_in"
+        },
+        {
+          "camera": "rank_shot",
+          "focus": "admin"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "shocked",
+          "position": "left",
+          "rank": "diamond",
+          "facing": "admin",
+          "look": {
+            "accessory": "sunglasses",
+            "cape": "#ffcc33"
+          }
+        },
+        {
+          "id": "admin",
+          "action": "idle",
+          "position": "right",
+          "rank": "admin",
+          "facing": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "glitch",
+          "on_word": "glitched",
+          "duration": 0.9
+        },
+        {
+          "type": "appear",
+          "on_word": "appeared",
+          "target": "admin"
+        },
+        {
+          "type": "gold_aura",
+          "on_word": "appeared",
+          "target": "admin",
+          "color": "#38f6ff",
+          "scale": 1.2
+        },
+        {
+          "type": "shake",
+          "on_word": "admin",
+          "nth": 1
+        }
+      ],
+      "sfx": [
+        {
+          "name": "alarm",
+          "on_word": "suddenly",
+          "volume": 0.7
+        },
+        {
+          "name": "glitch",
+          "on_word": "glitched"
+        },
+        {
+          "name": "teleport",
+          "on_word": "appeared"
+        },
+        {
+          "name": "vine_boom",
+          "on_word": "admin"
+        }
+      ]
+    },
+    {
+      "id": "dialogue",
+      "narration": "\"You weren't supposed to reach this level.\"",
+      "voice": {
+        "name": "am_onyx",
+        "speed_factor": 0.82
+      },
+      "setting": "system_void",
+      "time_of_day": "night",
+      "music": "tension",
+      "shots": [
+        {
+          "camera": "punch_in",
+          "focus": "admin"
+        }
+      ],
+      "characters": [
+        {
+          "id": "admin",
+          "action": "talk",
+          "position": "right",
+          "rank": "admin",
+          "facing": "camera"
+        },
+        {
+          "id": "max",
+          "action": "shocked",
+          "position": "left",
+          "rank": "diamond",
+          "facing": "admin",
+          "look": {
+            "accessory": "sunglasses",
+            "cape": "#ffcc33"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "type": "glitch",
+          "at": 0,
+          "duration": 0.35
+        }
+      ],
+      "sfx": [
+        {
+          "name": "glitch",
+          "at": 0,
+          "volume": 0.6
+        },
+        {
+          "name": "heartbeat",
+          "on_word": "level",
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "id": "reveal",
+      "narration": "Max looked up at his rank. It wasn't Diamond anymore. It said... SYSTEM OWNER.",
+      "setting": "system_void",
+      "time_of_day": "night",
+      "music": "reveal",
+      "shots": [
+        {
+          "camera": "medium"
+        },
+        {
+          "camera": "rank_shot",
+          "focus": "max"
+        },
+        {
+          "camera": "punch_in",
+          "focus": "max"
+        },
+        {
+          "camera": "rank_shot",
+          "focus": "max"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "shocked",
+          "position": "center",
+          "rank": "diamond",
+          "facing": "camera",
+          "look": {
+            "accessory": "crown",
+            "cape": "#c1121f"
+          }
+        },
+        {
+          "id": "admin",
+          "action": "idle",
+          "position": "back_right",
+          "rank": "admin",
+          "facing": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "rank_set",
+          "on_word": "system",
+          "target": "max",
+          "rank": "system_owner"
+        },
+        {
+          "type": "glitch",
+          "on_word": "system",
+          "duration": 0.7
+        },
+        {
+          "type": "shake",
+          "on_word": "owner"
+        },
+        {
+          "type": "gold_aura",
+          "on_word": "owner",
+          "target": "max",
+          "color": "#ff2a2a",
+          "scale": 2.3
+        },
+        {
+          "type": "action",
+          "on_word": "owner",
+          "target": "max",
+          "action": "mog"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "heartbeat",
+          "on_word": "looked"
+        },
+        {
+          "name": "glitch",
+          "on_word": "system"
+        },
+        {
+          "name": "impact",
+          "on_word": "owner"
+        },
+        {
+          "name": "bass_drop",
+          "on_word": "owner",
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ending",
+      "narration": "But if Max owns the system now... then who created the Admin?",
+      "setting": "system_void",
+      "time_of_day": "night",
+      "shots": [
+        {
+          "camera": "rank_shot",
+          "focus": "max"
+        },
+        {
+          "camera": "dutch",
+          "focus": "admin"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "mog",
+          "position": "left",
+          "rank": "system_owner",
+          "facing": "admin",
+          "look": {
+            "accessory": "crown",
+            "cape": "#c1121f"
+          }
+        },
+        {
+          "id": "admin",
+          "action": "evil",
+          "position": "right",
+          "rank": "admin",
+          "facing": "camera"
+        }
+      ],
+      "effects": [
+        {
+          "type": "gold_aura",
+          "at": 0,
+          "target": "max",
+          "color": "#ff2a2a",
+          "scale": 1.6
+        },
+        {
+          "type": "rank_set",
+          "on_word": "created",
+          "target": "admin",
+          "rank": "unknown"
+        },
+        {
+          "type": "glitch",
+          "on_word": "created",
+          "duration": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "name": "riser",
+          "on_word": "owns",
+          "volume": 0.7
+        },
+        {
+          "name": "glitch",
+          "on_word": "created"
+        }
+      ]
+    }
+  ]
+}

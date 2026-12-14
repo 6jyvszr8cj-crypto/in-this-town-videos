@@ -26,10 +26,12 @@ function skyDome(top, bottom) {
  * @param {number} size  halbe Ausdehnung des Sets – bestimmt den Schattenbereich
  */
 export function addEnvironment(scene, { timeOfDay = 'day', interior = false, size = 40, mood = null } = {}) {
-  const dark = mood === 'dark';
+  const voidMood = mood === 'void';
+  const dark = mood === 'dark' || voidMood;
   const p = PRESETS[timeOfDay] || PRESETS.day;
   if (interior) {
-    scene.background = new THREE.Color(dark ? '#07060d' : '#f3ede2');
+    scene.background = new THREE.Color(voidMood ? '#010208' : dark ? '#07060d' : '#f3ede2');
+    if (voidMood) scene.fog = new THREE.Fog('#010208', 35, 95);
   } else {
     scene.add(skyDome(p.top, p.bottom));
     scene.fog = new THREE.Fog(p.fog, size * 2.2, size * 6);
@@ -60,7 +62,7 @@ export function addEnvironment(scene, { timeOfDay = 'day', interior = false, siz
   scene.add(fill);
 
   if (dark) { // Rimlicht von hinten für Silhouetten
-    const rim = new THREE.DirectionalLight('#ff9a3c', 1.4);
+    const rim = new THREE.DirectionalLight(voidMood ? '#38f6ff' : '#ff9a3c', 1.4);
     rim.position.set(-10, 14, -30);
     scene.add(rim);
   }

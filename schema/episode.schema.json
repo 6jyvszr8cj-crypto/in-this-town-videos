@@ -133,7 +133,8 @@
                 "type": "string"
               },
               "face": {
-                "type": "string"
+                "type": "string",
+                "description": "neutral, happy, laugh, talk, shocked, grumpy, sad, smug, mog, evil, admin"
               },
               "accessory": {
                 "type": "string",
@@ -150,6 +151,10 @@
               "tie": {
                 "type": "string",
                 "description": "Krawattenfarbe, z. B. #d62828"
+              },
+              "cape": {
+                "type": "string",
+                "description": "Umhangfarbe, z. B. #ffcc33"
               }
             }
           }
@@ -191,7 +196,10 @@
               "beach",
               "farm",
               "mansion",
-              "penthouse"
+              "penthouse",
+              "neo_city",
+              "neo_plaza",
+              "system_void"
             ],
             "description": "Umgebung"
           },
@@ -220,7 +228,8 @@
               "over_shoulder",
               "punch_in",
               "dutch",
-              "drone"
+              "drone",
+              "rank_shot"
             ],
             "description": "Kameraeinstellung"
           },
@@ -262,7 +271,8 @@
                     "mog",
                     "mogged",
                     "flex",
-                    "evil"
+                    "evil",
+                    "touch"
                   ]
                 },
                 "position": {
@@ -278,7 +288,9 @@
                     "back_left",
                     "back_right",
                     "far_left",
-                    "far_right"
+                    "far_right",
+                    "near_left",
+                    "near_right"
                   ],
                   "description": "Platz auf der Spielfläche; Standard je nach Anzahl der Figuren"
                 },
@@ -320,7 +332,8 @@
                       "type": "string"
                     },
                     "face": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "neutral, happy, laugh, talk, shocked, grumpy, sad, smug, mog, evil, admin"
                     },
                     "accessory": {
                       "type": "string",
@@ -337,8 +350,27 @@
                     "tie": {
                       "type": "string",
                       "description": "Krawattenfarbe, z. B. #d62828"
+                    },
+                    "cape": {
+                      "type": "string",
+                      "description": "Umhangfarbe, z. B. #ffcc33"
                     }
                   }
+                },
+                "rank": {
+                  "type": "string",
+                  "enum": [
+                    "unranked",
+                    "bronze",
+                    "silver",
+                    "gold",
+                    "diamond",
+                    "admin",
+                    "system_owner",
+                    "unknown",
+                    "random"
+                  ],
+                  "description": "Rang-Hologramm über dem Kopf ('random' nur für Mengen)"
                 }
               }
             }
@@ -415,7 +447,9 @@
                     "back_left",
                     "back_right",
                     "far_left",
-                    "far_right"
+                    "far_right",
+                    "near_left",
+                    "near_right"
                   ],
                   "default": "back"
                 },
@@ -541,7 +575,8 @@
                     "over_shoulder",
                     "punch_in",
                     "dutch",
-                    "drone"
+                    "drone",
+                    "rank_shot"
                   ]
                 },
                 "focus": {
@@ -578,7 +613,12 @@
                     "gold_aura",
                     "money_stream",
                     "money_rain",
-                    "shake"
+                    "shake",
+                    "rank_steal",
+                    "rank_set",
+                    "appear",
+                    "glitch",
+                    "action"
                   ]
                 },
                 "target": {
@@ -618,7 +658,87 @@
                   "type": "number",
                   "minimum": 0,
                   "description": "Sekunden ab Szenenbeginn (wenn kein on_word)"
+                },
+                "rank": {
+                  "type": "string",
+                  "enum": [
+                    "unranked",
+                    "bronze",
+                    "silver",
+                    "gold",
+                    "diamond",
+                    "admin",
+                    "system_owner",
+                    "unknown"
+                  ]
+                },
+                "leave": {
+                  "type": "string",
+                  "enum": [
+                    "unranked",
+                    "bronze",
+                    "silver",
+                    "gold",
+                    "diamond",
+                    "admin",
+                    "system_owner",
+                    "unknown"
+                  ],
+                  "description": "rank_steal: Rang, der beim Bestohlenen bleibt (Standard unranked)"
+                },
+                "color": {
+                  "type": "string",
+                  "description": "gold_aura: Farbe"
+                },
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "idle",
+                    "walk",
+                    "run",
+                    "wave",
+                    "point",
+                    "jump",
+                    "cheer",
+                    "shocked",
+                    "talk",
+                    "laugh",
+                    "angry",
+                    "sad",
+                    "sit",
+                    "dance",
+                    "fight",
+                    "kneel",
+                    "mog",
+                    "mogged",
+                    "flex",
+                    "evil",
+                    "touch"
+                  ],
+                  "description": "action: neue Aktion für target ab diesem Zeitpunkt"
                 }
+              }
+            }
+          },
+          "voice": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "andere Stimme für diese Szene (Dialog)",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "lang": {
+                "type": "string",
+                "enum": [
+                  "en-us",
+                  "en-gb"
+                ]
+              },
+              "speed_factor": {
+                "type": "number",
+                "minimum": 0.6,
+                "maximum": 1.4
               }
             }
           }

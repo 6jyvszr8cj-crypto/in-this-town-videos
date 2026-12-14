@@ -100,6 +100,12 @@ export function cameraShot(type, c) {
       fov = 52;
       break;
     }
+    case 'rank_shot': { // Gesicht + schwebender Rang darüber, langsames Heranfahren
+      pos = V(head.x + lerp(1.2, 0.5, e), head.y + 1.0, head.z + lerp(12.5, 10.5, e));
+      look = V(head.x, head.y + 0.35, head.z);
+      fov = 42;
+      break;
+    }
     case 'wide':
     default: {
       const d = (c.interior ? lerp(17, 15, e) : lerp(24, 21.5, e)) + fit;
@@ -110,7 +116,7 @@ export function cameraShot(type, c) {
 
   // Figuren etwas höher ins Bild setzen: die Untertitel (≈ 65 % Bildhöhe) liegen dann auf Fußhöhe
   if (type === 'close_up') look.y -= 0.25;
-  else if (!['top_down', 'low_angle', 'over_shoulder', 'punch_in', 'drone'].includes(type)) look.y -= 1.1;
+  else if (!['top_down', 'low_angle', 'over_shoulder', 'punch_in', 'drone', 'rank_shot'].includes(type)) look.y -= 1.1;
 
   // leichte "Handkamera"-Bewegung für Lebendigkeit
   const t = c.t + c.seed;
@@ -125,4 +131,4 @@ export function cameraShot(type, c) {
   return { pos, look, fov, roll };
 }
 
-export const CAMERA_TYPES = ['wide', 'medium', 'close_up', 'dolly_in', 'dolly_out', 'orbit', 'pan', 'top_down', 'low_angle', 'tracking', 'over_shoulder', 'punch_in', 'dutch', 'drone'];
+export const CAMERA_TYPES = ['wide', 'medium', 'close_up', 'dolly_in', 'dolly_out', 'orbit', 'pan', 'top_down', 'low_angle', 'tracking', 'over_shoulder', 'punch_in', 'dutch', 'drone', 'rank_shot'];

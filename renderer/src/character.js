@@ -46,8 +46,8 @@ function drawFace(expr, blink) {
       g.fill();
       g.strokeStyle = ink; g.lineWidth = 8;
       g.beginPath(); g.moveTo(ex - 18, eyeY + 2); g.lineTo(ex + 18, eyeY + 2); g.stroke();
-    } else if (expr === 'mog' || expr === 'evil') { // schmale, leuchtende Augen
-      const glow = expr === 'mog' ? '#ffd60a' : '#ff3b1f';
+    } else if (expr === 'mog' || expr === 'evil' || expr === 'admin') { // schmale, leuchtende Augen
+      const glow = { mog: '#ffd60a', evil: '#ff3b1f', admin: '#38f6ff' }[expr];
       g.save();
       g.shadowColor = glow; g.shadowBlur = 24;
       g.fillStyle = glow;
@@ -84,6 +84,7 @@ function drawFace(expr, blink) {
   else if (expr === 'shocked') { brow(66, 56, 104, 50); brow(152, 50, 190, 56); }
   else if (expr === 'sad') { brow(66, 80, 104, 68); brow(152, 68, 190, 80); }
   else if (expr === 'smug') { brow(66, 72, 104, 72); brow(152, 62, 190, 54); }
+  else if (expr === 'admin') { /* keine Brauen: unheimlich glatt */ }
   else if (expr === 'mog' || expr === 'evil') { g.lineWidth = 12; brow(60, 70, 106, 90); brow(196, 70, 150, 90); }
   else { brow(68, 74, 102, 70); brow(154, 70, 188, 74); }
 
@@ -113,6 +114,7 @@ function drawFace(expr, blink) {
     case 'grumpy':
     case 'sad':
       g.beginPath(); g.arc(128, 205, 30, 1.2 * Math.PI, 1.8 * Math.PI); g.stroke(); break;
+    case 'admin': break; // kein Mund
     case 'smug':
     case 'mog': // schiefes Grinsen
       g.beginPath(); g.moveTo(96, 170); g.quadraticCurveTo(140, 182, 170, 150); g.stroke(); break;
@@ -153,6 +155,7 @@ export function resolveLook(id, role = '', look = {}) {
     accessory: look.accessory || (r.chance(0.15) ? r.pick(['glasses', 'cap']) : null),
     beard: look.beard || null,
     chain: look.chain || null,
+    cape: look.cape || null,
     tie: look.tie || null,
     scale: kid ? 0.82 : 1.0,
   };
@@ -313,6 +316,14 @@ export class Character {
       this.body.add(block(0.36, 1.25, 0.08, null, { y: 3.05, z: 0.52, r: 0.03, material: tm }));
       this.body.add(block(0.9, 0.14, 0.06, null, { y: 3.95, z: 0.51, r: 0.02, material: mat('#ffffff') }));
     }
+    if (L.cape) { // Umhang hinter dem Rücken, Drehpunkt an den Schultern
+      this.cape = new THREE.Group();
+      this.cape.position.set(0, 3.95, -0.56);
+      const cm = mat(L.cape, { roughness: 0.55, metalness: 0.2, emissive: L.cape, emissiveIntensity: 0.25 });
+      this.cape.add(block(2.3, 3.7, 0.12, null, { y: -1.85, r: 0.04, material: cm }));
+      this.cape.add(block(2.4, 0.3, 0.3, null, { y: 0, z: 0.05, r: 0.08, material: mat('#ffcc33', { metalness: 0.9, roughness: 0.25 }) }));
+      this.body.add(this.cape);
+    }
     if (L.chain) {
       const gold = mat('#ffcc33', { metalness: 0.9, roughness: 0.2, emissive: '#7a5200', emissiveIntensity: 0.35 });
       const links = 11;
@@ -384,6 +395,7 @@ export class Character {
     this.body.position.set(0, 0, 0);
     this.body.rotation.set(0, 0, 0);
     this.body.scale.set(1, 1, 1);
+    if (this.cape) this.cape.rotation.set(0.1 + Math.sin(T * 2.6) * 0.05, 0, Math.sin(T * 1.7) * 0.03);
     armL.rotation.z = 0.06;
     armR.rotation.z = -0.06;
     let face = this.look.face;
@@ -535,6 +547,21 @@ export class Character {
         face = 'happy';
         break;
       }
+      case 'touch': { // Hand ausstrecken und berühren
+        const k = easeOut(clamp(t / 0.4));
+        armR.rotation.x = -1.45 * k;
+        armR.rotation.y = 0.15;
+        armL.rotation.x = 0.35 * k;
+        armL.rotation.z = 0.15;
+        this.body.rotation.x = 0.14 * k;
+        this.body.position.z = 0.25 * k;
+        legL.rotation.x = -0.3 * k;
+        legR.rotation.x = 0.2 * k;
+        this.neck.rotation.x = -0.05;
+        if (this.cape) this.cape.rotation.x += 0.2 * k;
+        face = 'mog';
+        break;
+      }
       case 'mog': { // zurücklehnen, Kinn hoch, Arme verschränkt
         const k = easeOut(clamp(t / 0.35));
         this.body.rotation.x = -0.14 * k;
@@ -588,6 +615,7 @@ export class Character {
         this.neck.rotation.y = Math.sin(T * 0.6) * 0.18;
       }
     }
+    if (this.look.face === 'admin') face = 'admin'; // der Admin verzieht nie eine Miene
     this.setFace(face, t);
   }
 }

@@ -7,6 +7,7 @@ import { buildSet } from './sets.js';
 import { PROPS } from './props.js';
 import { cameraShot } from './camera.js';
 import { createEffect } from './effects.js';
+import { RankBadge, RankBeam, Appear } from './ranks.js';
 import { rng, hashString } from './util.js';
 
 const CROWD_IDS = /^(townsfolk|crowd|people|villagers|kids|students|raiders|warriors|vikings|soldiers|guests)$/i;
@@ -38,6 +39,12 @@ class Actor {
 
   update(t, u) {
     const root = this.c.root;
+    // Aktionswechsel mitten in der Szene (Effekt "action" mit on_word)
+    let tt = t;
+    if (this.schedule) {
+      this.action = this.baseAction;
+      for (const sw of this.schedule) if (t >= sw.t) { this.action = sw.action; tt = t - sw.t; }
+    }
     if (MOVING.has(this.action)) {
       root.position.lerpVectors(this.from, this.to, u);
       const d = new THREE.Vector3().subVectors(this.to, this.from);
@@ -46,7 +53,7 @@ class Actor {
       root.position.copy(this.anchor);
       root.rotation.y = this.facing;
     }
-    this.c.pose(this.action, t);
+    this.c.pose(this.action, tt);
   }
 
   headWorld() {
@@ -111,7 +118,7 @@ export class Director {
     for (const a of actors) {
       const f = a.spec.facing;
       if (f === 'camera') a.facing = 0;
-      else if (f && byId[f]) a.facing = 0.75 * yawTo(a.anchor, byId[f].anchor);
+      else if (f && byId[f]) a.facing = (a.action === 'touch' ? 1 : 0.75) * yawTo(a.anchor, byId[f].anchor);
       else if (actors.length > 1) {
         const others = actors.filter((o) => o !== a);
         const c = others.reduce((v, o) => v.add(o.anchor), new THREE.Vector3()).divideScalar(others.length);
@@ -124,6 +131,7 @@ export class Director {
 
     // Menschenmenge: schaut zu den Hauptfiguren
     const crowd = [];
+    const crowdBadges = [];
     for (const ch of chars.filter((c) => CROWD_IDS.test(c.id))) {
       const r = rng(`crowd:${spec.id}`);
       const n = set.interior ? 6 : 9;
@@ -141,6 +149,10 @@ export class Director {
         const pos = new THREE.Vector3(x, 0, z);
         const facing = mainCenter ? 0.8 * yawTo(pos, mainCenter) + r.range(-0.2, 0.2) : r.range(-0.6, 0.6);
         const a = new Actor(character, pos, action, { crowd: true, seed: `${spec.id}:c${k}`, facing });
+        if (ch.rank) {
+          const rk = ch.rank === 'random' ? r.pick(['bronze', 'bronze', 'bronze', 'silver', 'silver', 'gold']) : ch.rank;
+          crowdBadges.push(new RankBadge(a, rk, { scale: 0.85, seed: `${spec.id}:cb${k}` }));
+        }
         crowd.push(a);
         scene.add(character.root);
       }
@@ -166,10 +178,33 @@ export class Director {
     scene.traverse((o) => { if (o.isMesh && o.material && o.material.transparent) o.castShadow = false; });
 
     // Effekte (Zeiten kommen aufgelöst aus cues.json)
-    const effects = [];
+    const effects = [...crowdBadges];
     const shakes = [];
+    const glitches = [];
+    // Rang-Hologramme der Hauptfiguren
+    const badges = {};
+    const badgeOf = (id) => {
+      if (!badges[id] && byId[id]) { badges[id] = new RankBadge(byId[id], byId[id].spec.rank || null, { seed: `${spec.id}:${id}` }); effects.push(badges[id]); }
+      return badges[id];
+    };
+    for (const a of actors) if (a.spec.rank) badgeOf(a.c.id);
     for (const e of this.cues.effects.filter((x) => x.scene === spec.id)) {
       if (e.type === 'shake') { shakes.push(e.t); continue; }
+      if (e.type === 'glitch') { glitches.push({ t: e.t, dur: e.duration || 0.6 }); continue; }
+      if (e.type === 'rank_set') { badgeOf(e.target)?.set(e.t, e.rank); continue; }
+      if (e.type === 'rank_steal') {
+        const d = e.duration || 0.6;
+        badgeOf(e.from)?.set(e.t + 0.1, e.leave || 'unranked');
+        badgeOf(e.to)?.set(e.t + d * 0.6, e.rank);
+        effects.push(new RankBeam({ ...e, duration: d }, { scene, actor: (id) => byId[id] }));
+        continue;
+      }
+      if (e.type === 'action') {
+        const targets = byId[e.target] ? [byId[e.target]] : (CROWD_IDS.test(e.target) ? crowd : []);
+        for (const a of targets) { a.baseAction ??= a.action; (a.schedule ??= []).push({ t: e.t - start, action: e.action }); a.schedule.sort((x, y) => x.t - y.t); }
+        continue;
+      }
+      if (e.type === 'appear') { effects.push(new Appear(e, { actor: (id) => byId[id] })); continue; }
       const fx = createEffect(e, { scene, actor: (id) => byId[id], set, mainCenter });
       if (fx) effects.push(fx);
     }
@@ -185,7 +220,7 @@ export class Director {
     shots.forEach((sh, i) => { sh.end = i + 1 < shots.length ? shots[i + 1].start : end; });
 
     const focusActor = actors.find((a) => a.c.id === spec.focus) || actors[0] || null;
-    return { spec, scene, set, actors, crowd, framing, effects, shakes, shots, byId, start, end, focusActor, seed: (hashString(spec.id) % 1000) / 10 };
+    return { spec, scene, set, actors, crowd, framing, effects, shakes, glitches, shots, byId, start, end, focusActor, seed: (hashString(spec.id) % 1000) / 10 };
   }
 
   sceneAt(t) {
@@ -241,13 +276,47 @@ export class Director {
       cam.pos.x += Math.sin(t * 91) * 0.35 * shake;
       cam.pos.y += Math.sin(t * 77 + 1) * 0.3 * shake;
     }
+    // digitaler Glitch: sprunghafte Kamera, farbige Störstreifen vor der Linse
+    let glitch = 0;
+    for (const g of s.glitches) if (t >= g.t && t < g.t + g.dur) glitch = 1 - (t - g.t) / g.dur * 0.5;
+    const gr = rng(`glitch${Math.floor(t * 24)}`);
+    if (glitch > 0) {
+      cam.pos.x += gr.range(-0.6, 0.6) * glitch;
+      cam.pos.y += gr.range(-0.4, 0.4) * glitch;
+      cam.fov *= 1 + gr.range(-0.12, 0.12) * glitch;
+    }
+    this.updateGlitchOverlay(s, glitch, gr);
     this.camera.position.copy(cam.pos);
     this.camera.lookAt(cam.look);
     if (cam.roll) this.camera.rotateZ(cam.roll);
     if (shake > 0) this.camera.rotateZ(Math.sin(t * 63) * 0.04 * shake);
+    if (glitch > 0 && gr.chance(0.5)) this.camera.rotateZ(gr.range(-0.08, 0.08));
     this.camera.fov = cam.fov;
     this.camera.updateProjectionMatrix();
     return { scene: s.scene, camera: this.camera };
+  }
+
+  updateGlitchOverlay(s, glitch, r) {
+    if (!this.glitchBars) {
+      this.glitchBars = Array.from({ length: 9 }, (_, i) => {
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({
+          color: ['#00f0ff', '#ff2bd6', '#ffffff'][i % 3], transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, fog: false,
+        }));
+        m.renderOrder = 100;
+        m.frustumCulled = false;
+        this.camera.add(m);
+        return m;
+      });
+    }
+    if (this.camera.parent !== s.scene) s.scene.add(this.camera);
+    const h = 2 * Math.tan((this.camera.fov * Math.PI) / 360); // Bildhöhe bei Abstand 1
+    for (const m of this.glitchBars) {
+      m.visible = glitch > 0 && r.chance(0.75);
+      if (!m.visible) continue;
+      m.position.set(r.range(-0.3, 0.3) * h * this.camera.aspect, r.range(-0.5, 0.5) * h, -1);
+      m.scale.set(r.range(0.3, 1.2) * h * this.camera.aspect, r.range(0.01, 0.07) * h, 1);
+      m.material.opacity = r.range(0.25, 0.7) * glitch;
+    }
   }
 
   summary() {
