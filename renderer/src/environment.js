@@ -25,19 +25,22 @@ function skyDome(top, bottom) {
  * Fügt Himmel + Licht zur Szene hinzu.
  * @param {number} size  halbe Ausdehnung des Sets – bestimmt den Schattenbereich
  */
-export function addEnvironment(scene, { timeOfDay = 'day', interior = false, size = 40 } = {}) {
+export function addEnvironment(scene, { timeOfDay = 'day', interior = false, size = 40, mood = null } = {}) {
+  const dark = mood === 'dark';
   const p = PRESETS[timeOfDay] || PRESETS.day;
   if (interior) {
-    scene.background = new THREE.Color('#f3ede2');
+    scene.background = new THREE.Color(dark ? '#07060d' : '#f3ede2');
   } else {
     scene.add(skyDome(p.top, p.bottom));
     scene.fog = new THREE.Fog(p.fog, size * 2.2, size * 6);
   }
 
-  const hemi = new THREE.HemisphereLight(interior ? '#fff6e8' : p.hemiSky, interior ? '#8a7a6a' : p.hemiGround, interior ? 1.5 : p.hemiI);
+  const hemi = dark
+    ? new THREE.HemisphereLight('#6a5aa8', '#1a0f08', 0.75)
+    : new THREE.HemisphereLight(interior ? '#fff6e8' : p.hemiSky, interior ? '#8a7a6a' : p.hemiGround, interior ? 1.5 : p.hemiI);
   scene.add(hemi);
 
-  const sun = new THREE.DirectionalLight(p.sun, interior ? 1.8 : p.sunI);
+  const sun = new THREE.DirectionalLight(dark ? '#ffcf8a' : p.sun, dark ? 1.6 : (interior ? 1.8 : p.sunI));
   sun.position.set(...(interior ? [12, 30, 24] : p.sunPos));
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
@@ -52,9 +55,14 @@ export function addEnvironment(scene, { timeOfDay = 'day', interior = false, siz
   scene.add(sun.target);
 
   // Aufhellung von vorne, damit Gesichter nie im Schatten absaufen
-  const fill = new THREE.DirectionalLight('#ffffff', interior ? 0.55 : (timeOfDay === 'night' ? 0.35 : 0.45));
+  const fill = new THREE.DirectionalLight(dark ? '#9fb0ff' : '#ffffff', dark ? 0.6 : interior ? 0.55 : (timeOfDay === 'night' ? 0.35 : 0.45));
   fill.position.set(0, 10, 40);
   scene.add(fill);
 
+  if (dark) { // Rimlicht von hinten für Silhouetten
+    const rim = new THREE.DirectionalLight('#ff9a3c', 1.4);
+    rim.position.set(-10, 14, -30);
+    scene.add(rim);
+  }
   return { preset: p, sun, hemi, night: timeOfDay === 'night' };
 }

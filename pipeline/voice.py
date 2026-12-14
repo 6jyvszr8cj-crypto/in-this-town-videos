@@ -1,7 +1,9 @@
 """Sprecherstimme mit Kokoro (lokal, kostenlos) erzeugen.
 
 Jeder Satz wird einzeln vertont. Daraus ergeben sich exakte Satz- und
-Szenenzeiten; Wortzeiten werden innerhalb eines Satzes nach Silben geschätzt.
+Szenenzeiten. Wortzeiten innerhalb eines Satzes: Jedes Wort wird zusätzlich
+einzeln vertont (relative Länge), und Sprechpausen im Satz-Audio werden an
+den Satzzeichen (Komma usw.) eingerastet.
 Ergebnis: build/voice.wav und build/timings.json
 """
 import json
@@ -16,6 +18,10 @@ from .paths import KOKORO_MODEL, KOKORO_VOICES, SAMPLE_RATE, build_dir
 LEAD_IN = 0.3          # Stille am Anfang des Videos
 SENTENCE_GAP = 0.22    # Pause zwischen Sätzen derselben Szene
 DEFAULT_SCENE_PAUSE = 0.35
+PACES = {  # (Vorlauf, Satzpause, Szenenpause)
+    "normal": (LEAD_IN, SENTENCE_GAP, DEFAULT_SCENE_PAUSE),
+    "fast": (0.15, 0.1, 0.2),
+}
 EDGE_PAD = 0.04        # Rand, der beim Stille-Trimmen stehen bleibt
 
 _kokoro = None
@@ -49,14 +55,53 @@ def _syllables(word: str) -> int:
     return max(1, n)
 
 
-def _word_timings(sentence: str, start: float, end: float) -> list[dict]:
-    words = sentence.split()
-    weights = []
-    for w in words:
-        wt = _syllables(w) + 0.3
-        if re.search(r"[,;:]$", w):
-            wt += 0.8  # Komma-Pause gehört zum Wort davor
-        weights.append(wt)
+_word_cache: dict = {}
+
+
+def _clean_word(word: str) -> str:
+    return re.sub(r"[^A-Za-z0-9']", "", word)
+
+
+def _word_len(word: str, v: dict) -> float:
+    """Länge des einzeln gesprochenen Wortes (Tempo 1.0) – Gewicht für die Verteilung."""
+    w = _clean_word(word)
+    if not w:
+        return 0.05
+    key = (w.lower(), v["name"], v["lang"])
+    if key not in _word_cache:
+        try:
+            audio, _ = _engine().create(w, voice=v["name"], speed=1.0, lang=v["lang"])
+            d = len(_trim(np.asarray(audio, dtype=np.float32), 0.01)) / SAMPLE_RATE
+            _word_cache[key] = max(0.06, d - 0.08)  # Ein-/Ausschwingen des Einzelworts abziehen
+        except Exception:
+            _word_cache[key] = 0.07 * (_syllables(w) + 0.3)
+    return _word_cache[key]
+
+
+def _pauses(audio: np.ndarray, min_len: float = 0.11) -> list[tuple[float, float]]:
+    """Stille Stellen innerhalb des (getrimmten) Satz-Audios in Sekunden."""
+    hop = int(0.01 * SAMPLE_RATE)
+    n = len(audio) // hop
+    if n < 3:
+        return []
+    rms = np.sqrt(np.mean(audio[: n * hop].reshape(n, hop) ** 2, axis=1))
+    quiet = rms < max(1e-4, 0.06 * float(np.percentile(rms, 90)))
+    out, i = [], 0
+    while i < n:
+        if quiet[i]:
+            j = i
+            while j < n and quiet[j]:
+                j += 1
+            a, b = i * 0.01, j * 0.01
+            if b - a >= min_len and a > 0.15 and b < n * 0.01 - 0.15:
+                out.append((a, b))
+            i = j
+        else:
+            i += 1
+    return out
+
+
+def _spread(words: list[str], weights: list[float], start: float, end: float) -> list[dict]:
     total = sum(weights) or 1.0
     out, t = [], start
     for w, wt in zip(words, weights):
@@ -64,6 +109,37 @@ def _word_timings(sentence: str, start: float, end: float) -> list[dict]:
         out.append({"text": w, "start": round(t, 3), "end": round(t + d, 3)})
         t += d
     return out
+
+
+def _word_timings(sentence: str, start: float, end: float, audio: np.ndarray | None = None, v: dict | None = None) -> list[dict]:
+    words = sentence.split()
+    if v is None or audio is None:
+        weights = [_syllables(w) + 0.3 + (0.8 if re.search(r"[,;:]$", w) else 0) for w in words]
+        return _spread(words, weights, start, end)
+    weights = [_word_len(w, v) for w in words]
+    # Wortgrenzen mit Satzzeichen, an denen eine Pause zu erwarten ist
+    breaks = [i for i, w in enumerate(words[:-1]) if re.search(r"[,;:\u2014\-\"\u201d]$", w)]
+    pauses = _pauses(audio)
+    # jede Satzzeichen-Grenze nur an eine Pause in der Nähe der erwarteten Stelle einrasten
+    span = end - start
+    cum = np.cumsum(weights) / (sum(weights) or 1.0)
+    matched, used = [], set()
+    for bi in breaks:
+        expect = cum[bi] * span + EDGE_PAD
+        best = min(((abs((pa + pb) / 2 - expect), k) for k, (pa, pb) in enumerate(pauses) if k not in used), default=None)
+        if best and best[0] < 0.22 * span:
+            used.add(best[1])
+            matched.append((bi, pauses[best[1]]))
+    matched.sort(key=lambda m: m[1][0])
+    if matched and all(a[0] < b[0] for a, b in zip(matched, matched[1:])):
+        out, seg_start, wi = [], start, 0
+        for bi, (pa, pb) in matched:
+            out += _spread(words[wi: bi + 1], weights[wi: bi + 1], seg_start, start - EDGE_PAD + pa)
+            seg_start, wi = start - EDGE_PAD + pb, bi + 1
+        out += _spread(words[wi:], weights[wi:], seg_start, end)
+        return out
+    weights = [wt + (0.25 if re.search(r"[,;:]$", w) else 0) for w, wt in zip(words, weights)]
+    return _spread(words, weights, start, end)
 
 
 def _trim(samples: np.ndarray, thresh: float = 0.008) -> np.ndarray:
@@ -80,8 +156,9 @@ def synthesize(episode: dict, episode_dir: Path, speed: float | None = None) -> 
     k = _engine()
     out = build_dir(episode_dir)
 
-    chunks = [np.zeros(int(LEAD_IN * SAMPLE_RATE), dtype=np.float32)]
-    t = LEAD_IN
+    lead, sgap, spause = PACES[v.get("pace", "normal")]
+    chunks = [np.zeros(int(lead * SAMPLE_RATE), dtype=np.float32)]
+    t = lead
     scenes = []
     for scene in episode["scenes"]:
         s_start = t
@@ -96,11 +173,11 @@ def synthesize(episode: dict, episode_dir: Path, speed: float | None = None) -> 
                 "text": sent,
                 "start": round(t, 3),
                 "end": round(t + dur, 3),
-                "words": _word_timings(sent, t + EDGE_PAD, t + dur - EDGE_PAD),
+                "words": _word_timings(sent, t + EDGE_PAD, t + dur - EDGE_PAD, audio, v),
             })
             chunks.append(audio)
             t += dur
-            gap = SENTENCE_GAP if i < len(parts) - 1 else scene.get("pause_after", DEFAULT_SCENE_PAUSE)
+            gap = sgap if i < len(parts) - 1 else scene.get("pause_after", spause)
             chunks.append(np.zeros(int(gap * SAMPLE_RATE), dtype=np.float32))
             t += gap
         scenes.append({"id": scene["id"], "start": round(s_start, 3), "end": round(t, 3), "sentences": sentences})
@@ -120,8 +197,9 @@ def synthesize(episode: dict, episode_dir: Path, speed: float | None = None) -> 
 
 
 def _fixed_pauses(episode: dict) -> float:
-    return LEAD_IN + sum(
-        (len(split_sentences(s["narration"])) - 1) * SENTENCE_GAP + s.get("pause_after", DEFAULT_SCENE_PAUSE)
+    lead, sgap, spause = PACES[episode["voice"].get("pace", "normal")]
+    return lead + sum(
+        (len(split_sentences(s["narration"])) - 1) * sgap + s.get("pause_after", spause)
         for s in episode["scenes"]
     )
 

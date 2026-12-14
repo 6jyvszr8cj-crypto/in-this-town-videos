@@ -1,11 +1,12 @@
-// Der Regisseur: baut aus episode.json + timings.json alle Szenen auf und
-// berechnet für jeden Zeitpunkt Figurenposen, Bewegungen und Kamera.
+// Der Regisseur: baut aus episode.json + timings.json (+ cues.json) alle Szenen auf und
+// berechnet für jeden Zeitpunkt Figurenposen, Bewegungen, Effekte und Kamera.
 import * as THREE from 'three';
 import { Character } from './character.js';
 import { addEnvironment } from './environment.js';
 import { buildSet } from './sets.js';
 import { PROPS } from './props.js';
 import { cameraShot } from './camera.js';
+import { createEffect } from './effects.js';
 import { rng, hashString } from './util.js';
 
 const CROWD_IDS = /^(townsfolk|crowd|people|villagers|kids|students|raiders|warriors|vikings|soldiers|guests)$/i;
@@ -16,6 +17,8 @@ const DEFAULT_LAYOUT = {
   4: ['front_left', 'front_right', 'back_left', 'back_right'],
 };
 const MOVING = new Set(['walk', 'run']);
+// Einstellungen, die eine Gruppe zeigen (Fokus = Bildmitte); alle anderen zielen auf einen Kopf
+const GROUP_SHOTS = new Set(['wide', 'medium', 'orbit', 'pan', 'dolly_in', 'dolly_out', 'drone', 'tracking', 'top_down']);
 
 class Actor {
   constructor(character, anchor, action, { crowd = false, seed = 'a', facing = null } = {}) {
@@ -52,12 +55,20 @@ class Actor {
     p.y += this.c.headHeight + this.c.body.position.y * this.c.look.scale * 0.75;
     return p;
   }
+
+  chestWorld() {
+    return this.c.root.position.clone().setY(3.2 * this.c.look.scale);
+  }
 }
 
+/** Drehwinkel (um y), mit dem eine Figur bei `from` zu `to` schaut; Figuren schauen in +z. */
+const yawTo = (from, to) => Math.atan2(to.x - from.x, to.z - from.z);
+
 export class Director {
-  constructor(episode, timings, { aspect = 9 / 16 } = {}) {
+  constructor(episode, timings, cues = null, { aspect = 9 / 16 } = {}) {
     this.episode = episode;
     this.timings = timings;
+    this.cues = cues || { effects: [] };
     this.duration = timings.duration;
     this.camera = new THREE.PerspectiveCamera(50, aspect, 0.1, 1000);
     this.cast = Object.fromEntries((episode.cast || []).map((c) => [c.id, c]));
@@ -68,15 +79,15 @@ export class Director {
       const start = i === 0 ? 0 : ts.start;
       const next = episode.scenes[i + 1];
       const end = next ? tScenes[next.id].start : this.duration;
-      return this.buildScene(spec, start, end, i);
+      return this.buildScene(spec, ts, start, end);
     });
   }
 
-  buildScene(spec, start, end, index) {
+  buildScene(spec, ts, start, end) {
     const scene = new THREE.Scene();
     const timeOfDay = spec.time_of_day || 'day';
     const set = buildSet(spec.setting, { night: timeOfDay === 'night' });
-    addEnvironment(scene, { timeOfDay, interior: set.interior, size: set.size });
+    addEnvironment(scene, { timeOfDay, interior: set.interior, size: set.size, mood: set.mood });
     scene.add(set.group);
 
     const actors = [];
@@ -85,15 +96,33 @@ export class Director {
     const layout = DEFAULT_LAYOUT[Math.min(main.length, 4)] || [];
     main.forEach((ch, i) => {
       const cast = this.cast[ch.id] || {};
-      const character = new Character(ch.id, { role: cast.role, look: cast.look, holding: ch.holding });
+      const look = { ...(cast.look || {}), ...(ch.look || {}) };
+      const character = new Character(ch.id, { role: cast.role, look, holding: ch.holding });
       const anchorName = ch.position || layout[i] || 'back';
       const anchor = set.anchors[anchorName] || set.anchors.center;
       const a = new Actor(character, anchor, ch.action, { seed: `${spec.id}:${ch.id}` });
+      a.spec = ch;
       actors.push(a);
       scene.add(character.root);
     });
 
-    // Menschenmenge im Hintergrund
+    // Blickrichtungen: explizit (andere Figur / Kamera) oder halb zueinander gedreht
+    const byId = Object.fromEntries(actors.map((a) => [a.c.id, a]));
+    for (const a of actors) {
+      const f = a.spec.facing;
+      if (f === 'camera') a.facing = 0;
+      else if (f && byId[f]) a.facing = 0.75 * yawTo(a.anchor, byId[f].anchor);
+      else if (actors.length > 1) {
+        const others = actors.filter((o) => o !== a);
+        const c = others.reduce((v, o) => v.add(o.anchor), new THREE.Vector3()).divideScalar(others.length);
+        a.facing = 0.45 * yawTo(a.anchor, c);
+      }
+    }
+    const mainCenter = actors.length
+      ? actors.reduce((v, a) => v.add(a.anchor), new THREE.Vector3()).divideScalar(actors.length)
+      : null;
+
+    // Menschenmenge: schaut zu den Hauptfiguren
     const crowd = [];
     for (const ch of chars.filter((c) => CROWD_IDS.test(c.id))) {
       const r = rng(`crowd:${spec.id}`);
@@ -101,13 +130,17 @@ export class Director {
       for (let k = 0; k < n; k++) {
         const x = r.range(-13, 13);
         const z = r.range(-11, -3.5);
-        // Menge: Aussehen aus cast (z. B. alle mit Helm), Farben pro Person zufällig
         const cl = (this.cast[ch.id] || {}).look || {};
-        const look = { accessory: cl.accessory, hair_style: cl.hair_style, face: cl.face, beard: cl.beard && r.chance(0.7) ? r.pick(['#4a2c17', '#a33b20', '#e8c07d', '#6b6b6b']) : undefined };
+        const look = {
+          accessory: cl.accessory, hair_style: cl.hair_style, face: cl.face, chain: cl.chain && r.chance(0.6) ? cl.chain : undefined,
+          beard: cl.beard && r.chance(0.7) ? r.pick(['#4a2c17', '#a33b20', '#e8c07d', '#6b6b6b']) : undefined,
+        };
         const role = (this.cast[ch.id] || {}).role || (k % 3 === 0 ? 'kid' : 'adult');
         const character = new Character(`${ch.id}-${hashString(spec.id) % 97}-${k}`, { role, look, holding: ch.holding });
         const action = ch.action === 'walk' && r.chance(0.3) ? 'idle' : (ch.action || 'idle');
-        const a = new Actor(character, new THREE.Vector3(x, 0, z), action, { crowd: true, seed: `${spec.id}:c${k}`, facing: r.range(-0.6, 0.6) });
+        const pos = new THREE.Vector3(x, 0, z);
+        const facing = mainCenter ? 0.8 * yawTo(pos, mainCenter) + r.range(-0.2, 0.2) : r.range(-0.6, 0.6);
+        const a = new Actor(character, pos, action, { crowd: true, seed: `${spec.id}:c${k}`, facing });
         crowd.push(a);
         scene.add(character.root);
       }
@@ -118,27 +151,63 @@ export class Director {
     for (const p of spec.props || []) {
       const make = PROPS[p.type];
       if (!make) { console.warn(`Unbekanntes Requisit: ${p.type}`); continue; }
-      const obj = make({ ...p, seed: `${spec.id}:${p.type}` });
+      const obj = make({ ...p, seed: `${spec.id}:${p.type}`, night: timeOfDay === 'night' });
       const anchor = set.anchors[p.position || 'back'] || set.anchors.back;
       obj.position.copy(anchor);
       if (p.offset) obj.position.add(new THREE.Vector3(...p.offset));
       if (p.scale) obj.scale.multiplyScalar(p.scale);
       if (p.rotation) obj.rotation.y += (p.rotation * Math.PI) / 180;
+      const sitter = /throne|chair|sofa/.test(p.type) && actors.find((a) => a.anchor.distanceTo(obj.position) < 0.5);
+      if (sitter && !p.rotation) obj.rotation.y = sitter.facing;
       scene.add(obj);
-      if (!/cloud|coin/.test(p.type)) framing.push(obj.position.clone().setY(0));
+      if (!/cloud|coin|throne/.test(p.type)) framing.push(obj.position.clone().setY(0));
     }
 
-    // Schärfere Schatten: Schattenkamera auf die Spielfläche zentrieren
     scene.traverse((o) => { if (o.isMesh && o.material && o.material.transparent) o.castShadow = false; });
 
-    const focusId = spec.focus;
-    const focusActor = actors.find((a) => a.c.id === focusId) || actors[0] || null;
-    return { spec, scene, set, actors, crowd, framing, start, end, focusActor, seed: (hashString(spec.id) % 1000) / 10 };
+    // Effekte (Zeiten kommen aufgelöst aus cues.json)
+    const effects = [];
+    const shakes = [];
+    for (const e of this.cues.effects.filter((x) => x.scene === spec.id)) {
+      if (e.type === 'shake') { shakes.push(e.t); continue; }
+      const fx = createEffect(e, { scene, actor: (id) => byId[id], set, mainCenter });
+      if (fx) effects.push(fx);
+    }
+
+    // Einstellungen: eine pro Satz (spec.shots), sonst eine für die ganze Szene
+    const shotSpecs = spec.shots && spec.shots.length ? spec.shots : [{ camera: spec.camera || 'wide', focus: spec.focus }];
+    const sentenceStarts = (ts.sentences || []).map((s) => s.start);
+    const shots = shotSpecs.slice(0, Math.max(1, sentenceStarts.length)).map((sh, i) => ({
+      camera: sh.camera || spec.camera || 'wide',
+      focus: sh.focus || spec.focus,
+      start: i === 0 ? start : Math.max(start, sentenceStarts[i] - 0.04),
+    }));
+    shots.forEach((sh, i) => { sh.end = i + 1 < shots.length ? shots[i + 1].start : end; });
+
+    const focusActor = actors.find((a) => a.c.id === spec.focus) || actors[0] || null;
+    return { spec, scene, set, actors, crowd, framing, effects, shakes, shots, byId, start, end, focusActor, seed: (hashString(spec.id) % 1000) / 10 };
   }
 
   sceneAt(t) {
     for (const s of this.scenes) if (t < s.end) return s;
     return this.scenes[this.scenes.length - 1];
+  }
+
+  groupFocus(s) {
+    // Bildausschnitt: alle Hauptfiguren + große Requisiten sollen ins Bild; läuft jemand, nur die Figuren
+    const moving = s.actors.some((a) => MOVING.has(a.action));
+    const pts = [...s.actors.map((a) => a.c.root.position), ...(moving ? [] : s.framing)];
+    const focus = new THREE.Vector3(0, 0, -6);
+    let spread = 12;
+    if (pts.length) {
+      let minX = Infinity, maxX = -Infinity;
+      for (const p of pts) { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); }
+      const zs = (s.actors.length ? s.actors.map((a) => a.c.root.position) : pts).map((p) => p.z);
+      focus.set((minX + maxX) / 2, 0, zs.reduce((a, b) => a + b, 0) / zs.length);
+      spread = maxX - minX + 2.5;
+      if (!s.actors.length) spread = Math.max(spread, 12);
+    }
+    return { focus, spread };
   }
 
   update(t) {
@@ -148,28 +217,35 @@ export class Director {
     const u = Math.min(1, local / dur);
     for (const a of s.actors) a.update(local, u);
     for (const a of s.crowd) a.update(local, u);
+    for (const fx of s.effects) fx.update(t);
 
-    // Bildausschnitt: alle Hauptfiguren + große Requisiten sollen ins Bild
-    // Läuft eine Hauptfigur, folgt die Kamera nur den Figuren
-    const moving = s.actors.some((a) => MOVING.has(a.action));
-    const pts = [...s.actors.map((a) => a.c.root.position), ...(moving ? [] : s.framing)];
-    const focus = new THREE.Vector3(0, 0, -6);
-    let spread = 12; // ohne Hauptfigur: Überblick über den Ort
-    if (pts.length) {
-      let minX = Infinity, maxX = -Infinity;
-      for (const p of pts) { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); }
-      const zs = (s.actors.length ? s.actors.map((a) => a.c.root.position) : pts).map((p) => p.z);
-      focus.set((minX + maxX) / 2, 0, zs.reduce((a, b) => a + b, 0) / zs.length);
-      spread = maxX - minX + 2.5;
-      if (!s.actors.length) spread = Math.max(spread, 12);
+    // aktuelle Einstellung
+    let shot = s.shots[0];
+    for (const sh of s.shots) if (t >= sh.start) shot = sh;
+    const st = Math.max(0, t - shot.start);
+    const su = Math.min(1, st / Math.max(0.001, shot.end - shot.start));
+    const target = (shot.focus && s.byId[shot.focus]) || s.focusActor;
+
+    let { focus, spread } = this.groupFocus(s);
+    if (shot.focus && target && GROUP_SHOTS.has(shot.camera)) {
+      focus = target.c.root.position.clone();
+      spread = 5;
     }
-    const head = s.focusActor ? s.focusActor.headWorld() : focus.clone().setY(4.7);
-    const shot = cameraShot(s.spec.camera || 'wide', { u, t: local, dur, focus, head, spread, interior: s.set.interior, seed: s.seed });
-    this.camera.position.copy(shot.pos);
-    this.camera.lookAt(shot.look);
-    if (this.camera.fov !== shot.fov) {
-      this.camera.fov = shot.fov;
+    const head = target ? target.headWorld() : focus.clone().setY(4.7);
+    const cam = cameraShot(shot.camera, { u: su, t: st, dur: shot.end - shot.start, focus, head, spread, interior: s.set.interior, seed: s.seed });
+
+    // Kamerawackeln bei Einschlägen
+    let shake = 0;
+    for (const t0 of s.shakes) if (t >= t0 && t < t0 + 0.7) shake = Math.max(shake, Math.exp(-(t - t0) / 0.16));
+    if (shake > 0) {
+      cam.pos.x += Math.sin(t * 91) * 0.35 * shake;
+      cam.pos.y += Math.sin(t * 77 + 1) * 0.3 * shake;
     }
+    this.camera.position.copy(cam.pos);
+    this.camera.lookAt(cam.look);
+    if (cam.roll) this.camera.rotateZ(cam.roll);
+    if (shake > 0) this.camera.rotateZ(Math.sin(t * 63) * 0.04 * shake);
+    this.camera.fov = cam.fov;
     this.camera.updateProjectionMatrix();
     return { scene: s.scene, camera: this.camera };
   }
@@ -177,7 +253,7 @@ export class Director {
   summary() {
     return {
       duration: this.duration,
-      scenes: this.scenes.map((s) => ({ id: s.spec.id, set: s.set.name, start: +s.start.toFixed(3), end: +s.end.toFixed(3), actors: s.actors.length, crowd: s.crowd.length })),
+      scenes: this.scenes.map((s) => ({ id: s.spec.id, set: s.set.name, start: +s.start.toFixed(3), end: +s.end.toFixed(3), actors: s.actors.length, crowd: s.crowd.length, shots: s.shots.length, effects: s.effects.length })),
     };
   }
 }

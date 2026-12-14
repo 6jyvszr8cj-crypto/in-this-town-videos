@@ -1,5 +1,5 @@
 // Einstiegspunkt im Browser. Node steuert über window.__itt:
-//   setup(episode, timings, opts) → baut alle Szenen
+//   setup(episode, timings, opts, cues) → baut alle Szenen
 //   frame(t)                      → rendert Zeitpunkt t (Sekunden) und gibt ein PNG (data-URL) zurück
 //   lab(kind)                     → Testbilder (Figuren-Aufstellung usw.)
 import * as THREE from 'three';
@@ -35,10 +35,10 @@ window.__itt = {
   loaded: true,
   revision: THREE.REVISION,
 
-  setup(episode, timings, opts = {}) {
+  setup(episode, timings, opts = {}, cues = null) {
     const { width = 1080, height = 1920, antialias = true, shadows = true } = opts;
     makeRenderer(width, height, { antialias, shadows });
-    director = new Director(episode, timings, { aspect: width / height });
+    director = new Director(episode, timings, cues, { aspect: width / height });
     return director.summary();
   },
 

@@ -5,8 +5,10 @@ Bildquelle:
 - ein Platzhalter: farbige Fläche pro Szene mit Ort/Kamera als Beschriftung
   (wenn noch nicht gerendert wurde oder das Rendering älter als die Stimme ist).
 
-Ton (Phase 1): Sprecherstimme, normalisiert auf -14 LUFS.
-Musik und Soundeffekte kommen in Phase 3 hinzu.
+Ton: build/mix.wav (Stimme + Musik + Soundeffekte, von pipeline/mix.py), sonst
+nur die Sprecherstimme, normalisiert auf -14 LUFS.
+Abspann (end_card): das Bild wird nach dem letzten Satz schwarz verlängert;
+der Text kommt aus den Untertiteln.
 """
 import json
 import os
@@ -89,7 +91,10 @@ def _loudnorm_filter(out: Path, wav: str, target: float = -14.0) -> str:
 def render(episode: dict, episode_dir: Path) -> Path:
     out = build_dir(episode_dir)
     timings = json.loads((out / "timings.json").read_text(encoding="utf-8"))
-    duration = timings["duration"]
+    voice_end = timings["duration"]
+    cues_file = out / "cues.json"
+    cues = json.loads(cues_file.read_text(encoding="utf-8")) if cues_file.exists() else None
+    duration = cues["total"] if cues and abs(cues["voice_end"] - voice_end) < 1e-3 else voice_end
     fonts_rel = os.path.relpath(FONTS, out)
     font_rel = os.path.relpath(FONT_FILE, out)
 
@@ -100,18 +105,27 @@ def render(episode: dict, episode_dir: Path) -> Path:
     if fresh:
         video_in = ["-i", "video.mp4"]
         vf = f"[0:v]scale={WIDTH}:{HEIGHT}:flags=lanczos,setsar=1,fps={FPS}"
+        if duration > voice_end:  # Abspann: Schwarzbild anhängen
+            vf += f",trim=end={voice_end:.3f},tpad=stop_mode=add:stop_duration={duration - voice_end + 0.2:.3f}:color=black"
     else:
         video_in = ["-f", "lavfi", "-i", f"color=c={FALLBACK_COLOR}:s={WIDTH}x{HEIGHT}:r={FPS}:d={duration:.3f}"]
         vf = "[0:v]" + _placeholder_filter(episode, timings, out, font_rel)
 
     vf += f",ass=subtitles.ass:fontsdir={fonts_rel},format=yuv420p[v]"
-    af = f"[1:a]{VOICE_CHAIN},aresample=48000,{_loudnorm_filter(out, 'voice.wav')},aresample=48000,aformat=channel_layouts=stereo[a]"
+    mix = out / "mix.wav"
+    if mix.exists() and mix.stat().st_mtime >= (out / "timings.json").stat().st_mtime:
+        audio_in = "mix.wav"
+        af = "[1:a]aresample=48000,aformat=channel_layouts=stereo[a]"
+    else:
+        audio_in = "voice.wav"
+        af = (f"[1:a]{VOICE_CHAIN},aresample=48000,{_loudnorm_filter(out, 'voice.wav')},aresample=48000,"
+              f"aformat=channel_layouts=stereo,apad[a]")
     (out / "filter.txt").write_text(vf + ";\n" + af, encoding="utf-8")
 
     final = out / "final.mp4"
     _ffmpeg([
         *video_in,
-        "-i", "voice.wav",
+        "-i", audio_in,
         "-filter_complex_script", "filter.txt",
         "-map", "[v]", "-map", "[a]",
         "-t", f"{duration:.3f}",

@@ -1,16 +1,20 @@
 """Untertitel im Shorts-Stil (.ass) aus build/timings.json erzeugen.
 
 - Großbuchstaben, fette Schrift, dicke Kontur
-- 1–3 Wörter gleichzeitig, das gesprochene Wort ist gelb hervorgehoben
+- 1–3 Wörter gleichzeitig; das gesprochene Wort springt kurz größer heraus
+- wichtige Wörter (caption_keywords) sind immer gelb; ohne Liste wird das
+  gesprochene Wort gelb (Karaoke-Stil)
+- optionaler Abspann (end_card): großer Text auf Schwarz nach dem letzten Satz
 - Position etwas unterhalb der Mitte (frei von TikTok-/Shorts-Bedienelementen)
 """
 import json
+import re
 from pathlib import Path
 
 from .paths import HEIGHT, WIDTH, build_dir
 
 MAX_WORDS = 3
-MAX_CHARS = 16
+MAX_CHARS = 14
 HOLD_GAP = 0.35  # kurze Lücken überbrücken, damit Untertitel nicht flackern
 
 WHITE = "&H00FFFFFF"
@@ -25,7 +29,8 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Main,Inter ExtraBold,104,{WHITE},{WHITE},&H00000000,&H80000000,0,0,0,0,100,100,1,0,1,8,4,2,60,60,640,1
+Style: Main,Inter ExtraBold,116,{WHITE},{WHITE},&H00000000,&H80000000,0,0,0,0,100,100,1,0,1,9,5,2,50,50,640,1
+Style: End,Inter ExtraBold,150,{WHITE},{WHITE},&H00000000,&H00000000,0,0,0,0,100,100,2,0,1,6,0,5,60,60,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -62,9 +67,18 @@ def _chunks(words: list[dict]) -> list[list[dict]]:
     return out
 
 
-def build(episode_dir: Path) -> Path:
+def _key(word: str) -> str:
+    w = re.sub(r"[^a-z0-9']", "", word.lower())
+    return re.sub(r"'s$", "", w).strip("'")
+
+
+def build(episode_dir: Path, episode: dict | None = None) -> Path:
     out = build_dir(episode_dir)
     timings = json.loads((out / "timings.json").read_text(encoding="utf-8"))
+    if episode is None:
+        f = episode_dir / "episode.json"
+        episode = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    keywords = {_key(k) for k in episode.get("caption_keywords", [])}
 
     chunks = []
     for scene in timings["scenes"]:
@@ -83,9 +97,23 @@ def build(episode_dir: Path) -> Path:
             parts = []
             for j, w in enumerate(chunk):
                 t = _clean(w["text"])
-                parts.append(f"{{\\c{HIGHLIGHT}}}{t}{{\\c{WHITE}}}" if j == wi else t)
-            pop = "{\\fscx88\\fscy88\\t(0,80,\\fscx100\\fscy100)}" if wi == 0 else ""
+                yellow = _key(w["text"]) in keywords if keywords else j == wi
+                col = HIGHLIGHT if yellow else WHITE
+                if j == wi:  # gesprochenes Wort: kurzer Pop
+                    t = f"{{\\c{col}\\fscx118\\fscy118\\t(0,120,\\fscx106\\fscy106)}}{t}{{\\c{WHITE}\\fscx100\\fscy100}}"
+                elif yellow:
+                    t = f"{{\\c{col}}}{t}{{\\c{WHITE}}}"
+                parts.append(t)
+            pop = ""
             lines.append(f"Dialogue: 0,{_ts(start)},{_ts(end)},Main,,0,0,0,,{pop}{' '.join(parts)}")
+
+    card = episode.get("end_card")
+    if card:
+        t0 = timings["duration"]
+        t1 = t0 + card.get("duration", 3.0)
+        text = card["text"].upper().replace("\n", "\\N")
+        lines.append(f"Dialogue: 1,{_ts(t0 + 0.35)},{_ts(t1)},End,,0,0,0,,"
+                     f"{{\\fad(120,0)\\fscx140\\fscy140\\t(0,260,\\fscx100\\fscy100)}}{text}")
 
     path = out / "subtitles.ass"
     path.write_text(HEADER + "\n".join(lines) + "\n", encoding="utf-8")

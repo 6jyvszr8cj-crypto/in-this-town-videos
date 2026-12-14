@@ -363,7 +363,95 @@ function shop({ night }) {
   return { group: g, size: 26, interior: true };
 }
 
+// ---------------- Luxus ----------------
+const goldMat = () => mat('#ffcc33', { metalness: 0.9, roughness: 0.22, emissive: '#5a3c00', emissiveIntensity: 0.25 });
+
+/** Weiße Villa mit Goldkanten, Pool, Palmen und goldenem Tor. */
+function mansion({ night }) {
+  const g = new THREE.Group();
+  g.add(ground(400, 400, '#5fbf5a'));
+  g.add(ground(60, 46, null, { z: -4, y: 0.02, texture: tiledTexture('#f5f1e8', '#e7dfcf', { repeat: 14, grout: '#d6ccb8' }) }));
+  const gold = goldMat();
+  const white = mat('#fbf8f1');
+  const glass = night ? mat('#ffd88a', { emissive: '#ffcc66', emissiveIntensity: 1.2 }) : mat('#7cc4ef', { roughness: 0.08, metalness: 0.4 });
+  const villa = new THREE.Group();
+  // drei Stockwerke, nach oben zurückversetzt
+  const floors = [[46, 7, 14, 0], [36, 6, 12, -1.5], [24, 5, 10, -3]];
+  let y = 0;
+  for (const [w, h, d, z] of floors) {
+    villa.add(block(w, h, d, null, { y: y + h / 2, z, r: 0.15, material: white }));
+    villa.add(block(w + 0.6, 0.5, d + 0.6, null, { y: y + h, z, r: 0.08, material: gold })); // Goldkante
+    for (let x = -w / 2 + 3; x <= w / 2 - 3; x += 4.2) villa.add(block(2.8, h * 0.6, 0.3, null, { x, y: y + h * 0.5, z: z + d / 2 + 0.05, r: 0.05, material: glass }));
+    y += h + 0.5;
+  }
+  for (let x = -14; x <= 14; x += 7) villa.add(cylinder(0.75, 0.85, 7, null, { x, y: 3.5, z: 7.6, material: white }));
+  villa.add(block(8, 6, 0.4, null, { y: 3, z: 7.1, r: 0.05, material: mat('#3b2412') }));
+  villa.add(block(8.6, 0.5, 0.6, null, { y: 6.2, z: 7.2, r: 0.05, material: gold }));
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(10, 2), new THREE.MeshStandardMaterial({ map: textTexture('MAX', { w: 1024, h: 204, bg: '#fbf8f1', fg: '#c9971a', font: 'bold 170px sans-serif' }) }));
+  sign.position.set(0, 16.5, 4.2);
+  villa.add(sign);
+  place(g, villa, 0, 0, -30);
+  // Pool links
+  g.add(block(14, 0.3, 8, null, { x: -16, y: 0.15, z: -8, r: 0.1, material: white }));
+  g.add(block(12.5, 0.32, 6.5, null, { x: -16, y: 0.17, z: -8, r: 0.05, material: mat('#38bdf8', { roughness: 0.05, metalness: 0.3, emissive: '#0ea5e9', emissiveIntensity: 0.35 }) }));
+  // Palmen
+  for (const [x, z] of [[-24, -16], [-9, -16], [9, -16], [24, -16], [-26, 2], [26, 2]]) place(g, P.palm({ seed: `mp${x}${z}` }), x, 0, z);
+  // goldenes Tor hinten rechts
+  for (const x of [17, 27]) g.add(block(1.2, 7, 1.2, null, { x, y: 3.5, z: -10, r: 0.1, material: gold }));
+  for (let x = 18; x <= 26; x += 1.2) g.add(block(0.2, 5.5, 0.2, null, { x, y: 2.75, z: -10, r: 0, material: gold }));
+  g.add(block(10, 0.5, 0.5, null, { x: 22, y: 5.5, z: -10, r: 0.05, material: gold }));
+  place(g, P.statue(), 14, 0, -18);
+  for (const [x, z] of [[-12, 4], [12, 4]]) place(g, P.lampPost({ night }), x, 0, z);
+  addClouds(g, 'mansion');
+  return { group: g, size: 44 };
+}
+
+/** Dunkles Penthouse: Marmor, Skyline-Fenster, Goldsäulen, roter Teppich. */
+function penthouse({ night }) {
+  const g = new THREE.Group();
+  const marble = tiledTexture('#1a1a22', '#24242e', { repeat: 10, grout: '#3a3220' });
+  room(g, { w: 40, d: 26, h: 24, wall: '#121018', trim: '#c9971a', floorTex: marble });
+  // Skyline-Fensterfront
+  g.add(block(34, 15, 0.3, null, { y: 9.5, z: -13.2, r: 0, material: mat('#0b1030', { emissive: '#101a50', emissiveIntensity: 0.6 }) }));
+  const r = rng('skyline');
+  for (let i = 0; i < 22; i++) {
+    const w = r.range(1.2, 2.6), h = r.range(3, 12);
+    const x = -16 + i * 1.5 + r.range(-0.3, 0.3);
+    g.add(block(w, h, 0.2, null, { x, y: 2 + h / 2, z: -13.0, r: 0, material: mat('#05060f') }));
+    for (let k = 0; k < Math.floor(h / 1.2); k++) if (r.chance(0.55)) {
+      g.add(block(0.3, 0.3, 0.05, null, { x: x + r.range(-w / 3, w / 3), y: 2.6 + k * 1.2, z: -12.88, r: 0, shadow: false, material: mat('#ffd27a', { emissive: '#ffc44d', emissiveIntensity: 1.6 }) }));
+    }
+  }
+  for (let x = -17; x <= 17; x += 5.6) g.add(block(0.35, 15, 0.4, null, { x, y: 9.5, z: -12.9, r: 0, material: mat('#c9971a', { metalness: 0.8, roughness: 0.3 }) }));
+  // Mond
+  const moon = cylinder(1.6, 1.6, 0.1, null, { x: 11, y: 14, z: -13.05, seg: 24, material: mat('#fff4d6', { emissive: '#fff4d6', emissiveIntensity: 1.5 }) });
+  moon.rotation.x = Math.PI / 2;
+  g.add(moon);
+  // Goldsäulen
+  const gold = goldMat();
+  for (const x of [-15, -9, 9, 15]) {
+    g.add(cylinder(0.9, 1.0, 20, null, { x, y: 10, z: -9, material: gold }));
+    const lamp = new THREE.PointLight('#ffb347', 22, 14, 1.6);
+    lamp.position.set(x, 5, -7.5);
+    g.add(lamp);
+  }
+  // roter Teppich zur Mitte hinten
+  g.add(ground(5, 40, '#9b1020', { z: 4, y: 0.03 }));
+  g.add(ground(5.6, 40, '#c9971a', { z: 4, y: 0.025 }));
+  // Spotlicht von oben auf die Spielfläche
+  const spot = new THREE.SpotLight('#ffe3a8', 260, 60, 0.6, 0.5, 1.3);
+  spot.position.set(0, 22, 6);
+  spot.target.position.set(0, 0, -3);
+  g.add(spot, spot.target);
+  place(g, P.plant(), -18, 0, -11);
+  place(g, P.plant(), 18, 0, -11);
+  place(g, P.goldBars(), -12.5, 0, -4);
+  place(g, P.moneyStack({ seed: 'ph' }), 12.5, 0, -4);
+  return { group: g, size: 30, interior: true, mood: 'dark' };
+}
+
 const SETS = {
+  mansion, penthouse,
   town_square: townSquare, street, park,
   town_hall: townHall, house_interior: houseInterior, school, classroom: school, shop, store: shop,
   viking_village: vikingVillage, shore, beach: shore, farm,

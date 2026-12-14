@@ -63,6 +63,15 @@
             "en-gb"
           ],
           "default": "en-us"
+        },
+        "pace": {
+          "type": "string",
+          "enum": [
+            "normal",
+            "fast"
+          ],
+          "default": "normal",
+          "description": "fast = kürzere Pausen zwischen Sätzen und Szenen (TikTok-Tempo)"
         }
       }
     },
@@ -75,7 +84,7 @@
             "string",
             "null"
           ],
-          "description": "Pfad relativ zu assets/music (Phase 3)"
+          "description": "'synth:dramatic' = lizenzfreie, prozedural erzeugte Musik; null = keine Musik"
         },
         "volume": {
           "type": "number",
@@ -128,11 +137,19 @@
               },
               "accessory": {
                 "type": "string",
-                "description": "glasses, cap, top_hat, crown, bow, viking_helmet, hood"
+                "description": "glasses, sunglasses, cap, top_hat, crown, bow, viking_helmet, hood"
               },
               "beard": {
                 "type": "string",
                 "description": "Bartfarbe, z. B. #a33b20"
+              },
+              "chain": {
+                "type": "string",
+                "description": "Goldkette um den Hals (Farbe/beliebiger Wert)"
+              },
+              "tie": {
+                "type": "string",
+                "description": "Krawattenfarbe, z. B. #d62828"
               }
             }
           }
@@ -172,7 +189,9 @@
               "viking_village",
               "shore",
               "beach",
-              "farm"
+              "farm",
+              "mansion",
+              "penthouse"
             ],
             "description": "Umgebung"
           },
@@ -198,7 +217,10 @@
               "top_down",
               "low_angle",
               "tracking",
-              "over_shoulder"
+              "over_shoulder",
+              "punch_in",
+              "dutch",
+              "drone"
             ],
             "description": "Kameraeinstellung"
           },
@@ -236,7 +258,11 @@
                     "sit",
                     "dance",
                     "fight",
-                    "kneel"
+                    "kneel",
+                    "mog",
+                    "mogged",
+                    "flex",
+                    "evil"
                   ]
                 },
                 "position": {
@@ -268,6 +294,51 @@
                     "torch"
                   ],
                   "description": "Gegenstand in der Hand"
+                },
+                "facing": {
+                  "type": "string",
+                  "description": "'camera' oder id einer anderen Figur"
+                },
+                "look": {
+                  "type": "object",
+                  "description": "Aussehen nur für diese Szene überschreiben",
+                  "additionalProperties": false,
+                  "properties": {
+                    "skin": {
+                      "type": "string"
+                    },
+                    "shirt": {
+                      "type": "string"
+                    },
+                    "pants": {
+                      "type": "string"
+                    },
+                    "hair": {
+                      "type": "string"
+                    },
+                    "hair_style": {
+                      "type": "string"
+                    },
+                    "face": {
+                      "type": "string"
+                    },
+                    "accessory": {
+                      "type": "string",
+                      "description": "glasses, sunglasses, cap, top_hat, crown, bow, viking_helmet, hood"
+                    },
+                    "beard": {
+                      "type": "string",
+                      "description": "Bartfarbe, z. B. #a33b20"
+                    },
+                    "chain": {
+                      "type": "string",
+                      "description": "Goldkette um den Hals (Farbe/beliebiger Wert)"
+                    },
+                    "tie": {
+                      "type": "string",
+                      "description": "Krawattenfarbe, z. B. #d62828"
+                    }
+                  }
                 }
               }
             }
@@ -323,7 +394,12 @@
                     "haystack",
                     "wheat_field",
                     "feast_table",
-                    "weapon_pile"
+                    "weapon_pile",
+                    "sports_car",
+                    "money_stack",
+                    "gold_bars",
+                    "palm",
+                    "throne"
                   ]
                 },
                 "position": {
@@ -387,6 +463,10 @@
                 "sail": {
                   "type": "string",
                   "description": "für longship: Segelfarbe"
+                },
+                "textColor": {
+                  "type": "string",
+                  "description": "für sign"
                 }
               }
             }
@@ -412,6 +492,19 @@
                   "type": "number",
                   "minimum": 0,
                   "maximum": 2
+                },
+                "on_word": {
+                  "type": "string",
+                  "description": "Zeitpunkt = wenn der Sprecher dieses Wort sagt"
+                },
+                "nth": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "bei mehrfach vorkommendem Wort: das n-te"
+                },
+                "offset_s": {
+                  "type": "number",
+                  "description": "Verschiebung zu on_word in Sekunden"
                 }
               }
             }
@@ -421,7 +514,140 @@
             "minimum": 0,
             "maximum": 3,
             "default": 0.35
+          },
+          "shots": {
+            "type": "array",
+            "description": "Eine Einstellung pro Satz (schneller Schnitt). Ohne Angabe gilt camera/focus für die ganze Szene.",
+            "items": {
+              "type": "object",
+              "required": [
+                "camera"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "camera": {
+                  "type": "string",
+                  "enum": [
+                    "wide",
+                    "medium",
+                    "close_up",
+                    "dolly_in",
+                    "dolly_out",
+                    "orbit",
+                    "pan",
+                    "top_down",
+                    "low_angle",
+                    "tracking",
+                    "over_shoulder",
+                    "punch_in",
+                    "dutch",
+                    "drone"
+                  ]
+                },
+                "focus": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "music": {
+            "type": "string",
+            "enum": [
+              "intro",
+              "build",
+              "drop",
+              "tension",
+              "break",
+              "reveal",
+              "silence"
+            ],
+            "description": "Musikabschnitt ab Beginn dieser Szene"
+          },
+          "effects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "type"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "gold_aura",
+                    "money_stream",
+                    "money_rain",
+                    "shake"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "description": "Figur für gold_aura"
+                },
+                "from": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                },
+                "duration": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 10
+                },
+                "scale": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 5
+                },
+                "on_word": {
+                  "type": "string",
+                  "description": "Zeitpunkt = wenn der Sprecher dieses Wort sagt"
+                },
+                "nth": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "bei mehrfach vorkommendem Wort: das n-te"
+                },
+                "offset_s": {
+                  "type": "number",
+                  "description": "Verschiebung zu on_word in Sekunden"
+                },
+                "at": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Sekunden ab Szenenbeginn (wenn kein on_word)"
+                }
+              }
+            }
           }
+        }
+      }
+    },
+    "caption_keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Wörter, die in den Untertiteln immer gelb hervorgehoben werden"
+    },
+    "end_card": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "Text auf schwarzem Bild am Ende; \\n = neue Zeile"
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 8,
+          "default": 3
         }
       }
     }

@@ -33,10 +33,10 @@ function ffmpeg(args, opts = {}) {
 
 const waitExit = (p) => new Promise((res, rej) => p.on('close', (code) => (code === 0 ? res() : rej(new Error(`ffmpeg Exit ${code}`)))));
 
-async function renderChunk({ episode, timings, size, from, to, outFile, onFrame }) {
+async function renderChunk({ episode, timings, cues, size, from, to, outFile, onFrame }) {
   const { browser, page } = await openPage(size);
   try {
-    await page.evaluate(([e, t, o]) => window.__itt.setup(e, t, o), [episode, timings, size]);
+    await page.evaluate(([e, t, o, c]) => window.__itt.setup(e, t, o, c), [episode, timings, size, cues]);
     const enc = ffmpeg(['-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'png', '-i', '-',
       '-c:v', 'libx264', '-preset', 'fast', '-crf', size.draft ? '22' : '14', '-pix_fmt', 'yuv420p', '-r', String(FPS), outFile]);
     const done = waitExit(enc);
@@ -72,6 +72,8 @@ async function main() {
   const timingsFile = path.join(build, 'timings.json');
   if (!fs.existsSync(timingsFile)) throw new Error('build/timings.json fehlt – zuerst "python -m pipeline voice" ausführen');
   const timings = JSON.parse(fs.readFileSync(timingsFile, 'utf8'));
+  const cuesFile = path.join(build, 'cues.json');
+  const cues = fs.existsSync(cuesFile) ? JSON.parse(fs.readFileSync(cuesFile, 'utf8')) : null;
   const size = args.draft
     ? { width: 540, height: 960, antialias: false, shadows: true, draft: true }
     : { width: 1080, height: 1920, antialias: true, shadows: true, draft: false };
@@ -80,7 +82,7 @@ async function main() {
     const dir = path.join(build, 'stills');
     fs.mkdirSync(dir, { recursive: true });
     const { browser, page } = await openPage(size);
-    const info = await page.evaluate(([e, t, o]) => window.__itt.setup(e, t, o), [episode, timings, size]);
+    const info = await page.evaluate(([e, t, o, c]) => window.__itt.setup(e, t, o, c), [episode, timings, size, cues]);
     for (const t of args.stills) {
       const url = await page.evaluate((x) => window.__itt.frame(x), t);
       const f = path.join(dir, `t${t.toFixed(2).padStart(6, '0')}.png`);
@@ -92,7 +94,7 @@ async function main() {
     return;
   }
 
-  const total = Math.ceil(timings.duration * FPS);
+  const total = Math.ceil((cues?.voice_end ?? timings.duration) * FPS);
   const cpus = os.cpus().length;
   const workers = Math.max(1, Math.min(args.workers || (os.platform() === 'darwin' ? 2 : Math.max(1, cpus - 1)), 8));
   const tmp = path.join(build, 'segments');
@@ -119,7 +121,7 @@ async function main() {
     const from = w * per, to = Math.min(total, (w + 1) * per);
     if (from < to) chunks.push({ from, to, outFile: path.join(tmp, `seg${w}.mp4`) });
   }
-  await Promise.all(chunks.map((c) => renderChunk({ episode, timings, size, ...c, onFrame })));
+  await Promise.all(chunks.map((c) => renderChunk({ episode, timings, cues, size, ...c, onFrame })));
 
   const list = path.join(tmp, 'list.txt');
   fs.writeFileSync(list, chunks.map((c) => `file '${path.basename(c.outFile)}'`).join('\n'));

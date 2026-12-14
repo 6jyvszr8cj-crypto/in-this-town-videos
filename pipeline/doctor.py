@@ -42,7 +42,7 @@ def check_ffmpeg():
 
 
 def check_python_packages():
-    pkgs = ["kokoro-onnx", "onnxruntime", "soundfile", "numpy", "jsonschema"]
+    pkgs = ["kokoro-onnx", "onnxruntime", "soundfile", "numpy", "scipy", "jsonschema"]
     return ", ".join(f"{p} {md.version(p)}" for p in pkgs)
 
 

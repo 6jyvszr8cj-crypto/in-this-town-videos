@@ -462,7 +462,103 @@ export function weaponPile() {
   return g;
 }
 
+// ---------------- Luxus ----------------
+const GOLD = () => mat('#ffcc33', { metalness: 0.9, roughness: 0.22, emissive: '#5a3c00', emissiveIntensity: 0.25 });
+
+/** Flacher Sportwagen mit Spoiler und goldenen Felgen; Front zeigt nach +x. */
+export function sportsCar({ color = '#e63946', night = false } = {}) {
+  const g = G();
+  const paint = mat(color, { metalness: 0.55, roughness: 0.22 });
+  const glass = mat('#0e1a2b', { metalness: 0.5, roughness: 0.08 });
+  g.add(block(8, 1.1, 3.6, null, { y: 1.0, r: 0.35, material: paint }));            // Wanne
+  g.add(block(2.6, 0.5, 3.4, null, { x: 2.6, y: 1.65, r: 0.25, material: paint }));  // Motorhaube
+  const cab = block(3.4, 1.0, 3.0, null, { x: -0.5, y: 2.0, r: 0.4, material: glass });
+  g.add(cab);
+  g.add(block(3.6, 0.18, 3.1, null, { x: -0.5, y: 2.5, r: 0.08, material: paint }));
+  g.add(block(0.5, 0.9, 3.4, null, { x: -3.8, y: 2.0, r: 0.08, material: mat('#111') })); // Spoilerstützen
+  g.add(block(1.2, 0.14, 3.8, null, { x: -3.9, y: 2.5, r: 0.05, material: paint }));
+  for (const x of [-2.6, 2.6]) for (const z of [-1.75, 1.75]) {
+    const w = cylinder(0.78, 0.78, 0.55, '#111111', { x, y: 0.78, z, seg: 18 });
+    w.rotation.x = Math.PI / 2;
+    g.add(w);
+    const rim = cylinder(0.45, 0.45, 0.6, null, { x, y: 0.78, z, seg: 10, material: GOLD() });
+    rim.rotation.x = Math.PI / 2;
+    g.add(rim);
+  }
+  for (const z of [-1.2, 1.2]) {
+    g.add(block(0.15, 0.3, 0.9, null, { x: 4.0, y: 1.25, z, r: 0.05, material: mat('#ffffff', { emissive: '#fff6c8', emissiveIntensity: night ? 2.5 : 1.2 }) }));
+    g.add(block(0.15, 0.25, 0.9, null, { x: -4.0, y: 1.2, z, r: 0.05, material: mat('#ff2b2b', { emissive: '#ff2b2b', emissiveIntensity: 1.5 }) }));
+  }
+  return g;
+}
+
+/** Bündel Geldscheine, zu Türmen gestapelt. */
+export function moneyStack({ seed = 'stack', towers = 5 } = {}) {
+  const g = G();
+  const r = rng(seed);
+  const bill = mat('#3fa34d', { roughness: 0.8 });
+  const band = mat('#f4e8c1');
+  for (let i = 0; i < towers; i++) {
+    const x = (i % 3 - 1) * 1.7 + r.range(-0.2, 0.2);
+    const z = -Math.floor(i / 3) * 1.4 + r.range(-0.2, 0.2);
+    const n = r.int(4, 9);
+    for (let k = 0; k < n; k++) {
+      const b = block(1.5, 0.36, 0.8, null, { x, y: 0.18 + k * 0.38, z, r: 0.04, material: bill });
+      b.rotation.y = r.range(-0.15, 0.15);
+      b.add(block(0.25, 0.38, 0.82, null, { r: 0.02, material: band }));
+      g.add(b);
+    }
+  }
+  return g;
+}
+
+export function goldBars({ seed = 'gold' } = {}) {
+  const g = G();
+  const rows = [[-1.2, 0, 0], [0, 0, 0], [1.2, 0, 0], [-0.6, 0.5, 0], [0.6, 0.5, 0], [0, 1.0, 0]];
+  for (const [x, y, z] of rows) g.add(block(1.1, 0.5, 0.6, null, { x, y: 0.25 + y, z, r: 0.08, material: GOLD() }));
+  return g;
+}
+
+export function palm({ seed = 'palm' } = {}) {
+  const g = G();
+  const r = rng(seed);
+  const trunk = mat('#a47148');
+  const h = r.range(8, 11);
+  for (let i = 0; i < 8; i++) {
+    const s = block(0.8 - i * 0.03, h / 8, 0.8 - i * 0.03, null, { x: Math.sin(i * 0.3) * 0.3 * i / 8, y: (i + 0.5) * h / 8, r: 0.08, material: trunk });
+    g.add(s);
+  }
+  const leaf = mat('#2f9e44', { roughness: 0.8 });
+  for (let k = 0; k < 7; k++) {
+    const a = (k / 7) * Math.PI * 2;
+    const l = block(0.9, 0.18, 4.2, null, { r: 0.08, material: leaf });
+    l.position.set(Math.sin(a) * 1.8, h + 0.1, Math.cos(a) * 1.8);
+    l.rotation.y = a;
+    l.rotation.x = 0.45;
+    g.add(l);
+  }
+  return g;
+}
+
+/** Goldener Thron: Sitzfläche bei y ≈ 1.0 (passend zur Aktion "sit"), Lehne hinten. */
+export function throne() {
+  const g = G();
+  const gold = GOLD();
+  const velvet = mat('#8b0f1e', { roughness: 0.9 });
+  g.add(block(3.0, 1.0, 2.6, null, { y: 0.5, z: -0.2, r: 0.12, material: gold }));
+  g.add(block(2.6, 0.18, 2.3, null, { y: 1.04, z: -0.15, r: 0.08, material: velvet }));
+  g.add(block(3.0, 5.2, 0.5, null, { y: 2.6, z: -1.45, r: 0.12, material: gold }));
+  g.add(block(2.4, 4.0, 0.2, null, { y: 3.0, z: -1.15, r: 0.08, material: velvet }));
+  for (const s of [-1, 1]) {
+    g.add(block(0.45, 1.0, 2.4, null, { x: s * 1.5, y: 1.6, z: -0.2, r: 0.1, material: gold }));
+    g.add(block(0.6, 0.6, 0.6, null, { x: s * 1.3, y: 5.45, z: -1.45, r: 0.2, material: gold }));
+  }
+  g.add(block(0.8, 0.8, 0.3, null, { y: 5.6, z: -1.45, r: 0.2, material: mat('#e11d48', { emissive: '#e11d48', emissiveIntensity: 0.8 }) }));
+  return g;
+}
+
 export const PROPS = {
+  sports_car: sportsCar, money_stack: moneyStack, gold_bars: goldBars, palm, throne,
   tree, lamp_post: lampPost, bench, car, sign, money_jar: moneyJar, coins, coin: (o) => coins({ ...o, count: 1 }),
   money_bag: moneyBag, banana, banana_peel: (o) => banana({ ...o, peel: true }), dog, cloud,
   potato_cloud: (o) => cloud({ ...o, shape: 'potato' }), table, desk, chair, podium, sofa, tv, plant, fountain, statue,

@@ -1,7 +1,7 @@
 // Klötzchenfiguren: Kopf, Rumpf, 2 Arme, 2 Beine – eigener Stil, keine fremden Assets.
 // Die Figur steht mit den Füßen auf y=0 und schaut in +z-Richtung.
 import * as THREE from 'three';
-import { block, cylinder, mat, rng, clamp } from './util.js';
+import { block, cylinder, mat, rng, clamp, easeOut } from './util.js';
 
 const SKIN = ['#f6d7b0', '#eac086', '#d8a26e', '#c68642', '#8d5524', '#5c3a1e', '#ffdbac', '#f1c27d'];
 const SHIRT = ['#e63946', '#457b9d', '#2a9d8f', '#f4a261', '#9b5de5', '#00bbf9', '#f15bb5', '#43aa8b', '#ffbe0b', '#3a86ff', '#fb5607', '#8338ec'];
@@ -39,6 +39,29 @@ function drawFace(expr, blink) {
       g.lineTo(ex, eyeY - 8);
       g.lineTo(ex + 18, eyeY + 10);
       g.stroke();
+    } else if (expr === 'smug') { // halb geschlossene Lider
+      g.fillStyle = ink;
+      g.beginPath();
+      g.ellipse(ex, eyeY + 4, 14, 13, 0, 0, Math.PI);
+      g.fill();
+      g.strokeStyle = ink; g.lineWidth = 8;
+      g.beginPath(); g.moveTo(ex - 18, eyeY + 2); g.lineTo(ex + 18, eyeY + 2); g.stroke();
+    } else if (expr === 'mog' || expr === 'evil') { // schmale, leuchtende Augen
+      const glow = expr === 'mog' ? '#ffd60a' : '#ff3b1f';
+      g.save();
+      g.shadowColor = glow; g.shadowBlur = 24;
+      g.fillStyle = glow;
+      g.beginPath();
+      const dir = ex < 128 ? 1 : -1; // innen tiefer → böser Blick
+      g.moveTo(ex - 22, eyeY - 2 - dir * 4);
+      g.lineTo(ex + 22, eyeY - 2 + dir * 4);
+      g.lineTo(ex + 16, eyeY + 10);
+      g.lineTo(ex - 16, eyeY + 10);
+      g.closePath();
+      g.fill();
+      g.fillStyle = '#ffffff';
+      g.fillRect(ex - 4, eyeY + 0, 8, 6);
+      g.restore();
     } else {
       const rx = expr === 'shocked' ? 17 : 13;
       const ry = expr === 'shocked' ? 22 : 19;
@@ -60,6 +83,8 @@ function drawFace(expr, blink) {
   if (expr === 'grumpy') { brow(64, 66, 104, 82); brow(192, 66, 152, 82); }
   else if (expr === 'shocked') { brow(66, 56, 104, 50); brow(152, 50, 190, 56); }
   else if (expr === 'sad') { brow(66, 80, 104, 68); brow(152, 68, 190, 80); }
+  else if (expr === 'smug') { brow(66, 72, 104, 72); brow(152, 62, 190, 54); }
+  else if (expr === 'mog' || expr === 'evil') { g.lineWidth = 12; brow(60, 70, 106, 90); brow(196, 70, 150, 90); }
   else { brow(68, 74, 102, 70); brow(154, 70, 188, 74); }
 
   // Mund
@@ -88,6 +113,15 @@ function drawFace(expr, blink) {
     case 'grumpy':
     case 'sad':
       g.beginPath(); g.arc(128, 205, 30, 1.2 * Math.PI, 1.8 * Math.PI); g.stroke(); break;
+    case 'smug':
+    case 'mog': // schiefes Grinsen
+      g.beginPath(); g.moveTo(96, 170); g.quadraticCurveTo(140, 182, 170, 150); g.stroke(); break;
+    case 'evil': { // breites Grinsen mit Zähnen
+      g.beginPath(); g.moveTo(70, 150); g.quadraticCurveTo(128, 230, 186, 150); g.closePath(); g.fill();
+      g.fillStyle = '#ffffff';
+      for (let i = 0; i < 6; i++) g.fillRect(84 + i * 15, 154, 11, 14);
+      break;
+    }
     default: // neutral: leichtes Lächeln
       g.beginPath(); g.arc(128, 160, 26, 0.22 * Math.PI, 0.78 * Math.PI); g.stroke();
   }
@@ -118,6 +152,8 @@ export function resolveLook(id, role = '', look = {}) {
     face: look.face || (/mayor/i.test(role) ? 'grumpy' : 'neutral'),
     accessory: look.accessory || (r.chance(0.15) ? r.pick(['glasses', 'cap']) : null),
     beard: look.beard || null,
+    chain: look.chain || null,
+    tie: look.tie || null,
     scale: kid ? 0.82 : 1.0,
   };
 }
@@ -210,6 +246,10 @@ function addAccessory(head, acc) {
     const fm = mat('#111111');
     for (const x of [-0.3, 0.3]) head.add(block(0.42, 0.3, 0.05, null, { x, y: 0.08, z: 0.68, r: 0.02, material: fm }));
     head.add(block(0.2, 0.05, 0.05, null, { y: 0.12, z: 0.68, r: 0, material: fm }));
+  } else if (acc === 'sunglasses') {
+    const fm = mat('#0b0b0b', { metalness: 0.6, roughness: 0.15 });
+    for (const x of [-0.3, 0.3]) head.add(block(0.5, 0.3, 0.06, null, { x, y: 0.1, z: 0.7, r: 0.04, material: fm }));
+    head.add(block(1.3, 0.07, 0.06, null, { y: 0.22, z: 0.7, r: 0, material: fm }));
   } else if (acc === 'crown') {
     head.add(cylinder(0.65, 0.65, 0.35, '#facc15', { y: 0.9, seg: 8, material: mat('#facc15', { metalness: 0.6, roughness: 0.3 }) }));
   } else if (acc === 'cap') {
@@ -267,6 +307,25 @@ export class Character {
     // Rumpf
     this.body.add(block(2.0, 2.0, 1.0, null, { y: 3.0, material: shirt }));
     this.body.add(block(2.02, 0.22, 1.02, null, { y: 2.08, material: pants, r: 0.03 })); // Gürtel
+    if (L.tie) {
+      const tm = mat(L.tie);
+      this.body.add(block(0.32, 0.24, 0.1, null, { y: 3.85, z: 0.52, r: 0.03, material: tm }));
+      this.body.add(block(0.36, 1.25, 0.08, null, { y: 3.05, z: 0.52, r: 0.03, material: tm }));
+      this.body.add(block(0.9, 0.14, 0.06, null, { y: 3.95, z: 0.51, r: 0.02, material: mat('#ffffff') }));
+    }
+    if (L.chain) {
+      const gold = mat('#ffcc33', { metalness: 0.9, roughness: 0.2, emissive: '#7a5200', emissiveIntensity: 0.35 });
+      const links = 11;
+      for (let i = 0; i < links; i++) {
+        const a = (i / (links - 1)) * Math.PI; // Bogen über die Brust
+        const x = Math.cos(a) * 0.72;
+        const y = 3.95 - Math.sin(a) * 0.85;
+        this.body.add(block(0.17, 0.17, 0.1, null, { x, y, z: 0.54, r: 0.05, material: gold }));
+      }
+      const pend = block(0.5, 0.5, 0.12, null, { y: 2.92, z: 0.56, r: 0.06, material: gold });
+      pend.add(block(0.3, 0.06, 0.04, null, { z: 0.08, r: 0, material: mat('#7a5200') }));
+      this.body.add(pend);
+    }
 
     // Arme (Drehpunkt an der Schulter); Index 0 = linker Arm (+x), 1 = rechter Arm (-x)
     this.arms = [1.5, -1.5].map((x) => {
@@ -324,6 +383,7 @@ export class Character {
     for (const p of [armL, armR, legL, legR, this.neck]) p.rotation.set(0, 0, 0);
     this.body.position.set(0, 0, 0);
     this.body.rotation.set(0, 0, 0);
+    this.body.scale.set(1, 1, 1);
     armL.rotation.z = 0.06;
     armR.rotation.z = -0.06;
     let face = this.look.face;
@@ -473,6 +533,52 @@ export class Character {
         legL.rotation.x = Math.max(0, s) * 0.6;
         legR.rotation.x = Math.max(0, -s) * 0.6;
         face = 'happy';
+        break;
+      }
+      case 'mog': { // zurücklehnen, Kinn hoch, Arme verschränkt
+        const k = easeOut(clamp(t / 0.35));
+        this.body.rotation.x = -0.14 * k;
+        this.neck.rotation.x = -0.22 * k + Math.sin(T * 1.4) * 0.02;
+        armL.rotation.x = armR.rotation.x = -1.35 * k;
+        armL.rotation.z = -0.95 * k;
+        armR.rotation.z = 0.95 * k;
+        this.neck.rotation.y = Math.sin(T * 0.8) * 0.06;
+        this.body.position.y = Math.sin(T * 2) * 0.02;
+        face = t < 0.15 ? 'smug' : 'mog';
+        break;
+      }
+      case 'mogged': { // schrumpfen, zurückweichen, erst geschockt, dann traurig
+        const k = easeOut(clamp(t / 0.6));
+        const sc = 1 - 0.2 * k;
+        this.body.scale.set(sc + Math.sin(T * 30) * 0.01 * (1 - k), sc, sc);
+        this.body.position.z = -0.6 * k;
+        this.body.rotation.x = 0.12 * k;
+        this.neck.rotation.x = t < 0.7 ? -0.15 : 0.32;
+        if (t < 0.7) { armL.rotation.z = 1.6; armR.rotation.z = -1.6; armL.rotation.x = armR.rotation.x = -0.5; }
+        else { armL.rotation.z = 0.02; armR.rotation.z = -0.02; }
+        face = t < 0.7 ? 'shocked' : 'sad';
+        break;
+      }
+      case 'flex': { // Arme hoch, Bizeps, wippen
+        const b = Math.abs(Math.sin(T * 5));
+        this.body.position.y = b * 0.18;
+        armL.rotation.z = 1.55; armR.rotation.z = -1.55;
+        armL.rotation.y = armR.rotation.y = 0;
+        armL.rotation.x = armR.rotation.x = -0.15 - b * 0.25;
+        this.neck.rotation.x = -0.12;
+        this.body.rotation.y = Math.sin(T * 2.5) * 0.12;
+        face = face === 'mog' ? 'mog' : 'smug';
+        break;
+      }
+      case 'evil': { // Arme ausbreiten, nach vorne lehnen
+        const k = easeOut(clamp(t / 0.5));
+        armL.rotation.z = 1.1 * k + Math.sin(T * 3) * 0.08;
+        armR.rotation.z = -1.1 * k - Math.sin(T * 3) * 0.08;
+        armL.rotation.x = armR.rotation.x = -0.6 * k;
+        this.body.rotation.x = 0.12 * k;
+        this.neck.rotation.x = 0.12 * k;
+        this.body.position.y = Math.abs(Math.sin(T * 9)) * 0.04;
+        face = 'evil';
         break;
       }
       default: { // idle: atmen, leicht schwanken, umschauen

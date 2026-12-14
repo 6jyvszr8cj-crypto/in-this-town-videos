@@ -15,13 +15,13 @@ export function cameraShot(type, c) {
   // Abstand so wählen, dass alle Figuren ins schmale Hochformat passen
   const fit = Math.max(0, spread - 4) * 1.8 * (c.interior ? 0.85 : 1);
   const f = focus;
-  let pos, look, fov = 50;
+  let pos, look, fov = 50, roll = 0;
 
   switch (type) {
     case 'close_up': {
       const d = lerp(9.0, 7.8, e);
       pos = V(head.x + lerp(1.0, 0.4, e), head.y + 0.3, head.z + d);
-      look = V(head.x, head.y - 1.5, head.z);
+      look = V(head.x, head.y - 1.1, head.z);
       fov = 40;
       break;
     }
@@ -76,6 +76,30 @@ export function cameraShot(type, c) {
       pos = V(head.x - 2.2, head.y + 0.6, head.z + 3.5);
       look = V(f.x + 2, 3.5, f.z - 3);
       break;
+    case 'punch_in': { // schneller Ruck von halbnah auf das Gesicht (0,3 s), dann langsames Weiterziehen
+      const k = easeOut(clamp(c.t / 0.3));
+      const d = lerp(13 + fit * 0.6, 7.2, k) - 0.6 * e;
+      pos = V(head.x + lerp(0.8, 0.3, k), lerp(5.0, head.y + 0.4, k), head.z + d);
+      look = V(head.x, lerp(2.8, head.y - 0.9, k), head.z);
+      fov = lerp(48, 38, k);
+      break;
+    }
+    case 'dutch': { // schräge Kamera, leicht untersicht, langsam heranfahren
+      pos = V(f.x + 2.5, 3.2, f.z + lerp(12, 10, e) + fit * 0.8);
+      look = V(f.x, 3.6, f.z);
+      roll = lerp(0.16, 0.24, e);
+      fov = 46;
+      break;
+    }
+    case 'drone': { // hoher, schwungvoller Anflug über das Gelände
+      const a = lerp(-0.7, 0.35, e);
+      const r = lerp(46, 30, e) + fit;
+      pos = V(f.x + Math.sin(a) * r, lerp(26, 13, e), f.z + Math.cos(a) * r);
+      look = V(f.x, lerp(1.5, 3.5, e), f.z - 3);
+      roll = lerp(-0.06, 0, e);
+      fov = 52;
+      break;
+    }
     case 'wide':
     default: {
       const d = (c.interior ? lerp(17, 15, e) : lerp(24, 21.5, e)) + fit;
@@ -86,7 +110,7 @@ export function cameraShot(type, c) {
 
   // Figuren etwas höher ins Bild setzen: die Untertitel (≈ 65 % Bildhöhe) liegen dann auf Fußhöhe
   if (type === 'close_up') look.y -= 0.25;
-  else if (!['top_down', 'low_angle', 'over_shoulder'].includes(type)) look.y -= 1.1;
+  else if (!['top_down', 'low_angle', 'over_shoulder', 'punch_in', 'drone'].includes(type)) look.y -= 1.1;
 
   // leichte "Handkamera"-Bewegung für Lebendigkeit
   const t = c.t + c.seed;
@@ -98,7 +122,7 @@ export function cameraShot(type, c) {
     pos.x = clamp(pos.x, -13, 13);
     pos.y = Math.min(pos.y, 11.5);
   }
-  return { pos, look, fov };
+  return { pos, look, fov, roll };
 }
 
-export const CAMERA_TYPES = ['wide', 'medium', 'close_up', 'dolly_in', 'dolly_out', 'orbit', 'pan', 'top_down', 'low_angle', 'tracking', 'over_shoulder'];
+export const CAMERA_TYPES = ['wide', 'medium', 'close_up', 'dolly_in', 'dolly_out', 'orbit', 'pan', 'top_down', 'low_angle', 'tracking', 'over_shoulder', 'punch_in', 'dutch', 'drone'];
