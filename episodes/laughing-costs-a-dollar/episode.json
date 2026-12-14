@@ -2,7 +2,10 @@
   "id": "laughing-costs-a-dollar",
   "title": "In This Town, Laughing Costs One Dollar",
   "premise": "Every laugh costs one dollar, paid into a jar at the town hall.",
-  "target_duration": 60,
+  "duration": {
+    "min": 45,
+    "max": 60
+  },
   "voice": {
     "name": "am_michael",
     "speed": 1.0,

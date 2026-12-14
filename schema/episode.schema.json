@@ -9,7 +9,15 @@
     "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
     "title": { "type": "string", "minLength": 3 },
     "premise": { "type": "string", "description": "Die seltsame Regel der Stadt in einem Satz." },
-    "target_duration": { "type": "number", "default": 60, "minimum": 10, "maximum": 180 },
+    "duration": {
+      "type": "object",
+      "description": "Erlaubte Videolänge in Sekunden. Das Sprechtempo wird automatisch angepasst, bis die Länge passt.",
+      "additionalProperties": false,
+      "properties": {
+        "min": { "type": "number", "minimum": 10, "maximum": 180, "default": 45 },
+        "max": { "type": "number", "minimum": 10, "maximum": 180, "default": 60 }
+      }
+    },
     "voice": {
       "type": "object",
       "additionalProperties": false,

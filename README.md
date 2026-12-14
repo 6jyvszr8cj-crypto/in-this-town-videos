@@ -1,6 +1,6 @@
 # in-this-town-videos
 
-Automatisierte Produktion von „In This Town“-Kurzvideos (9:16, ~60 s, MP4):
+Automatisierte Produktion von „In This Town“-Kurzvideos (Englisch, 9:16, 45–60 s, MP4):
 Geschichte → KI-Erzählerstimme → Untertitel → 3D-Szenen → Musik/SFX → fertiges Video.
 Alles läuft mit kostenloser Open-Source-Software, ohne bezahlte APIs.
 
@@ -31,9 +31,10 @@ Auf dem Mac: `brew install ffmpeg node python`.
 ```
 
 Einzelschritte: `validate`, `voice`, `subs`, `compose` (gleiche Syntax).
-`voice` passt das Sprechtempo automatisch an `target_duration` an (Bereich 0.85–1.25);
+`voice` passt das Sprechtempo automatisch an, bis die Länge in `duration.min`–`duration.max` liegt
+(Standard 45–60 s; Tempo-Bereich 0.85–1.25);
 reicht das nicht, warnt die Pipeline und der Text muss gekürzt/verlängert werden.
-Faustregel: **~165 Wörter ≈ 60 Sekunden** bei Tempo 1.0.
+Faustregel bei Tempo 1.0: **~125 Wörter ≈ 45 s, ~160 Wörter ≈ 60 s**.
 
 ## Aufbau
 

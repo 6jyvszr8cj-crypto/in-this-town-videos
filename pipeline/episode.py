@@ -7,6 +7,7 @@ import jsonschema
 from .paths import SCHEMA
 
 DEFAULT_VOICE = {"name": "am_michael", "speed": 1.0, "lang": "en-us"}
+DEFAULT_DURATION = {"min": 45, "max": 60}
 
 
 def resolve_dir(arg: str) -> Path:
@@ -39,5 +40,7 @@ def load(episode_dir: Path) -> dict:
         raise SystemExit("Szenen-IDs müssen eindeutig sein")
 
     data["voice"] = {**DEFAULT_VOICE, **data.get("voice", {})}
-    data.setdefault("target_duration", 60)
+    data["duration"] = {**DEFAULT_DURATION, **data.get("duration", {})}
+    if data["duration"]["min"] > data["duration"]["max"]:
+        raise SystemExit("duration.min darf nicht größer als duration.max sein")
     return data

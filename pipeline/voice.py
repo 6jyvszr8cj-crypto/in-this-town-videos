@@ -119,30 +119,38 @@ def synthesize(episode: dict, episode_dir: Path, speed: float | None = None) -> 
     return timings
 
 
-def synthesize_fit(episode: dict, episode_dir: Path, tolerance: float = 0.05, rounds: int = 3) -> dict:
-    """Vertont und passt die Sprechgeschwindigkeit an, bis die Ziellänge (±5 %) erreicht ist.
+def _fixed_pauses(episode: dict) -> float:
+    return LEAD_IN + sum(
+        (len(split_sentences(s["narration"])) - 1) * SENTENCE_GAP + s.get("pause_after", DEFAULT_SCENE_PAUSE)
+        for s in episode["scenes"]
+    )
 
-    Die Geschwindigkeit bleibt im natürlichen Bereich 0.85–1.25; reicht das nicht,
-    muss der Text gekürzt bzw. verlängert werden (Warnung).
+
+def synthesize_fit(episode: dict, episode_dir: Path, rounds: int = 3) -> dict:
+    """Vertont und passt das Sprechtempo an, bis die Länge in [duration.min, duration.max] liegt.
+
+    Liegt die Länge schon im Bereich, bleibt das Tempo aus episode.json unverändert.
+    Das Tempo bleibt im natürlichen Bereich 0.85–1.25; reicht das nicht, muss
+    der Text gekürzt bzw. verlängert werden (Warnung).
     """
-    target = episode["target_duration"]
+    lo, hi = episode["duration"]["min"], episode["duration"]["max"]
     speed = episode["voice"]["speed"]
     timings = synthesize(episode, episode_dir, speed)
+    pauses = _fixed_pauses(episode)
     for _ in range(rounds):
         dur = timings["duration"]
-        if abs(dur - target) / target <= tolerance:
+        if lo <= dur <= hi:
             break
-        pauses = LEAD_IN + sum(
-            (len(split_sentences(s["narration"])) - 1) * SENTENCE_GAP + s.get("pause_after", DEFAULT_SCENE_PAUSE)
-            for s in episode["scenes"]
-        )
+        # knapp innerhalb der Grenze zielen, damit Rundungen nicht wieder herausfallen
+        target = hi - 1.0 if dur > hi else lo + 1.0
         new_speed = speed * (dur - pauses) / max(1.0, target - pauses)
         new_speed = min(1.25, max(0.85, new_speed))
-        if abs(new_speed - speed) < 0.01:
+        if abs(new_speed - speed) < 0.005:
             break
         speed = new_speed
         timings = synthesize(episode, episode_dir, speed)
     dur = timings["duration"]
-    if abs(dur - target) / target > tolerance:
-        print(f"⚠️  Länge {dur:.1f}s weicht von Ziel {target}s ab – Text kürzen oder verlängern.")
+    if not lo <= dur <= hi:
+        hint = "kürzen" if dur > hi else "verlängern"
+        print(f"⚠️  Länge {dur:.1f}s liegt außerhalb {lo}–{hi}s – Text {hint}.")
     return timings

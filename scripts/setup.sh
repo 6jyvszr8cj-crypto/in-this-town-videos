@@ -24,4 +24,6 @@ done
 # 3) Node-Pakete (Three.js)
 npm install --silent
 
-echo "✅ Fertig. Test: ./.venv/bin/python -m pipeline make episodes/laughing-costs-a-dollar"
+# 4) Alles prüfen
+./.venv/bin/python -m pipeline doctor
+echo "Test-Video: ./.venv/bin/python -m pipeline make episodes/laughing-costs-a-dollar"
