@@ -9,9 +9,10 @@ import { cameraShot } from './camera.js';
 import { createEffect } from './effects.js';
 import { RankBadge, RankBeam, Appear } from './ranks.js';
 import { MoneyBadge, SkyDarken, Land, Explosion, EnergyClash, Disintegrate } from './battle.js';
+import { Swap, Throw, SixSevenStream, Hearts, Portal } from './brainrot.js';
 import { rng, hashString } from './util.js';
 
-const CROWD_IDS = /^(townsfolk|crowd|people|villagers|kids|students|raiders|warriors|vikings|soldiers|guests)$/i;
+const CROWD_IDS = /^(townsfolk|crowd|people|villagers|kids|students|raiders|warriors|vikings|soldiers|guests|brainrots)$/i;
 const DEFAULT_LAYOUT = {
   1: ['center'],
   2: ['left', 'right'],
@@ -107,7 +108,8 @@ export class Director {
       const look = { ...(cast.look || {}), ...(ch.look || {}) };
       const character = new Character(ch.id, { role: cast.role, look, holding: ch.holding });
       const anchorName = ch.position || layout[i] || 'back';
-      const anchor = set.anchors[anchorName] || set.anchors.center;
+      const anchor = (set.anchors[anchorName] || set.anchors.center).clone();
+      if (ch.offset) anchor.add(new THREE.Vector3(...ch.offset));
       const a = new Actor(character, anchor, ch.action, { seed: `${spec.id}:${ch.id}` });
       a.spec = ch;
       actors.push(a);
@@ -144,6 +146,11 @@ export class Director {
           accessory: cl.accessory, hair_style: cl.hair_style, face: cl.face, chain: cl.chain && r.chance(0.6) ? cl.chain : undefined,
           beard: cl.beard && r.chance(0.7) ? r.pick(['#4a2c17', '#a33b20', '#e8c07d', '#6b6b6b']) : undefined,
         };
+        if (cl.palette === 'neon') { // Brainrot-Bürger: knallbunt, Glupschaugen
+          const NEON = ['#7cff4f', '#ff4fd8', '#4fe3ff', '#ffe14d', '#ff8a3d', '#a66bff', '#ff4f6d', '#3dffb0'];
+          Object.assign(look, { skin: r.pick(NEON), shirt: r.pick(NEON), pants: r.pick(NEON), face: 'derp',
+            hair_style: r.pick(['spiky', 'curly', 'bald', 'spiky']), hair: r.pick(NEON), accessory: r.pick([null, 'cap', 'sunglasses', 'bow', 'glasses']) });
+        }
         const role = (this.cast[ch.id] || {}).role || (k % 3 === 0 ? 'kid' : 'adult');
         const character = new Character(`${ch.id}-${hashString(spec.id) % 97}-${k}`, { role, look, holding: ch.holding });
         const action = ch.action === 'walk' && r.chance(0.3) ? 'idle' : (ch.action || 'idle');
@@ -218,7 +225,8 @@ export class Director {
         moneyOf(e.target)?.set(e.t, { value: e.value, rate: e.rate, mode: e.mode });
         continue;
       }
-      const BATTLE = { sky_black: SkyDarken, land: Land, explosion: Explosion, energy_clash: EnergyClash, disintegrate: Disintegrate };
+      const BATTLE = { sky_black: SkyDarken, land: Land, explosion: Explosion, energy_clash: EnergyClash, disintegrate: Disintegrate,
+        swap: Swap, throw: Throw, projectiles: SixSevenStream, hearts: Hearts, portal: Portal };
       if (BATTLE[e.type]) { effects.push(new BATTLE[e.type](e, fxCtx)); continue; }
       if (e.type === 'action') {
         const targets = byId[e.target] ? [byId[e.target]] : (CROWD_IDS.test(e.target) ? crowd : []);
@@ -288,8 +296,12 @@ export class Director {
       spread = 5;
     }
     const head = target ? target.headWorld() : focus.clone().setY(4.7);
-    const cam = cameraShot(shot.camera, { u: su, t: st, dur: shot.end - shot.start, focus, head, spread, interior: s.set.interior, seed: s.seed });
+    // Riesen im Bild: Gruppeneinstellungen weiter weg und höher
+    const tallest = Math.max(0, ...s.actors.map((a) => a.c.headHeight));
+    if (GROUP_SHOTS.has(shot.camera) && !(shot.focus && target && target.c.look.scale <= 1.2)) spread = Math.max(spread, tallest * 0.8);
+    const cam = cameraShot(shot.camera, { u: su, t: st, dur: shot.end - shot.start, focus, head, spread, interior: s.set.interior, seed: s.seed, size: target ? target.c.look.scale : 1 });
 
+    if (GROUP_SHOTS.has(shot.camera) && tallest > 8) { cam.look.y += (tallest - 6) * 0.4; cam.pos.y += (tallest - 6) * 0.3; }
     // Kamerawackeln bei Einschlägen
     let shake = 0;
     for (const t0 of s.shakes) if (t >= t0 && t < t0 + 0.7) shake = Math.max(shake, Math.exp(-(t - t0) / 0.16));

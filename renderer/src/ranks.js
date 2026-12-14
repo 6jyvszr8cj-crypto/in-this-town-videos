@@ -12,6 +12,9 @@ export const RANKS = {
   admin: { label: 'ADMIN', color: '#ff3355', shape: 'eye' },
   system_owner: { label: 'SYSTEM OWNER', color: '#ff2a2a', accent: '#ffd23f', shape: 'crown' },
   unknown: { label: '? ? ?', color: '#b388ff', shape: 'none' },
+  level67: { label: 'LEVEL 67', color: '#ff2bd6', accent: '#ffe14d', shape: 'star', caption: 'BOSS' },
+  infinite_rizz: { label: '∞ RIZZ', color: '#ff6ad5', accent: '#ffd23f', shape: 'heart', caption: 'POWER' },
+  brainrot: { label: 'BRAINROT', color: '#7cff4f', shape: 'none', caption: 'STATUS' },
 };
 const GLITCH_POOL = ['bronze', 'silver', 'gold', 'diamond', 'admin', 'unknown'];
 
@@ -58,6 +61,8 @@ export function drawBadge(c, R) {
     g.moveTo(cx - 56, cy - 18); g.lineTo(cx - 30, cy - 52); g.lineTo(cx + 30, cy - 52); g.lineTo(cx + 56, cy - 18); g.lineTo(cx, cy + 62);
   } else if (R.shape === 'eye') {
     g.ellipse(cx, cy, 60, 34, 0, 0, Math.PI * 2);
+  } else if (R.shape === 'heart') {
+    g.moveTo(cx, cy + 56); g.bezierCurveTo(cx - 90, cy - 6, cx - 40, cy - 72, cx, cy - 26); g.bezierCurveTo(cx + 40, cy - 72, cx + 90, cy - 6, cx, cy + 56);
   } else if (R.shape === 'crown') {
     g.moveTo(cx - 60, cy + 44); g.lineTo(cx - 60, cy - 36); g.lineTo(cx - 30, cy); g.lineTo(cx, cy - 58); g.lineTo(cx + 30, cy); g.lineTo(cx + 60, cy - 36); g.lineTo(cx + 60, cy + 44);
   } else {

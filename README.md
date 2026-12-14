@@ -31,7 +31,7 @@ Auf dem Mac: `brew install ffmpeg node python`.
 # → episodes/laughing-costs-a-dollar/build/final.mp4
 ```
 
-Episoden: `laughing-costs-a-dollar` (Stadt, Geldglas), `the-warrior-who-never-fights` (Wikinger, eigene Geschichte), `mogging-makes-you-rich` (Mogging, Goldaura, Geldregen, Villa, Abspann), `everyone-has-a-secret-rank` (Zukunftsstadt, Rang-Hologramme, Admin), `i-stole-the-kings-secret-power` (Part 2 zu Mogging: King, Helikopter, Energie-Duell, God Mode).
+Episoden: `laughing-costs-a-dollar` (Stadt, Geldglas), `the-warrior-who-never-fights` (Wikinger, eigene Geschichte), `mogging-makes-you-rich` (Mogging, Goldaura, Geldregen, Villa, Abspann), `everyone-has-a-secret-rank` (Zukunftsstadt, Rang-Hologramme, Admin), `i-stole-the-kings-secret-power` (Part 2 zu Mogging: King, Helikopter, Energie-Duell, God Mode), `the-king-turned-everyone-into-brainrots` (Part 3: Brainrot-Virus, Six-Seven-Tänzer, Boss LEVEL 67, Infinite Rizz, Portal).
 
 | Befehl | Zweck |
 |---|---|
@@ -128,6 +128,19 @@ Figuren bekommen `"money": 12000000` (Kontostand über dem Kopf, unter 3 Mio. ro
 { "type": "disintegrate", "on_word": "vanishing", "duration": 6.5, "keep": ["max"] }
 ```
 
+### Brainrots (Part 3)
+
+Aussehen: `"size": 2.6` (Riesen; Kameras rahmen automatisch weiter), Gesichter `derp` und `shadow`, Masse mit `"palette": "neon"`.
+Aktionen `six_seven` und `rizz`. Ränge `level67`, `infinite_rizz`, `brainrot`. Figuren-`offset: [x,y,z]` verschiebt vom Anker. Effekte (renderer/src/brainrot.js):
+
+```json
+{ "type": "swap", "from": "bob", "to": "bob67", "on_word": "turned" },          // Verwandlung mit Puff + Konfetti
+{ "type": "throw", "target": "max", "duration": 2, "height": 8, "land_at": [-12, 0, -6] },
+{ "type": "projectiles", "from": "boss", "to": "max", "count": 14, "duration": 3 },  // fliegende "67"
+{ "type": "hearts", "target": "max", "duration": 4 },
+{ "type": "portal", "pos": [0, 13, -20], "radius": 12 }
+```
+
 ## Aufbau
 
 ```
@@ -135,7 +148,7 @@ episodes/<id>/episode.json   Geschichte + Szenen
 episodes/<id>/build/         erzeugt (nicht in Git): voice.wav, timings.json, subtitles.ass, video.mp4, final.mp4
 pipeline/                    Python: voice.py (Kokoro), cues.py (Zeitpunkte), sound.py (Musik/SFX-Synthese), mix.py, subtitles.py (ASS), compose.py (ffmpeg), doctor.py
 renderer/                    3D: render.mjs (Steuerung), browser.mjs (headless Chromium), page.html
-renderer/src/                Three.js: director.js, character.js, sets.js, props.js, camera.js, effects.js, ranks.js, battle.js, environment.js
+renderer/src/                Three.js: director.js, character.js, sets.js, props.js, camera.js, effects.js, ranks.js, battle.js, brainrot.js, environment.js
 assets/                      Schriften, Musik, SFX – jede Datei in assets/LICENSES.md eintragen
 models/                      Kokoro-Modelle (von setup.sh geladen, nicht in Git)
 ```

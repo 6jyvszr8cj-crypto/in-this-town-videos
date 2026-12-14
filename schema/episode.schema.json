@@ -134,7 +134,7 @@
               },
               "face": {
                 "type": "string",
-                "description": "neutral, happy, laugh, talk, shocked, grumpy, sad, smug, mog, evil, admin"
+                "description": "neutral, happy, laugh, talk, shocked, grumpy, sad, smug, mog, evil, admin, derp, shadow"
               },
               "accessory": {
                 "type": "string",
@@ -155,6 +155,19 @@
               "cape": {
                 "type": "string",
                 "description": "Umhangfarbe, z. B. #ffcc33"
+              },
+              "size": {
+                "type": "number",
+                "minimum": 0.3,
+                "maximum": 8,
+                "description": "Größenfaktor (Riesen-Boss z. B. 2.6)"
+              },
+              "palette": {
+                "type": "string",
+                "enum": [
+                  "neon"
+                ],
+                "description": "Mengen: knallbunte Brainrot-Bürger"
               }
             }
           }
@@ -273,7 +286,9 @@
                     "mogged",
                     "flex",
                     "evil",
-                    "touch"
+                    "touch",
+                    "six_seven",
+                    "rizz"
                   ]
                 },
                 "position": {
@@ -334,7 +349,7 @@
                     },
                     "face": {
                       "type": "string",
-                      "description": "neutral, happy, laugh, talk, shocked, grumpy, sad, smug, mog, evil, admin"
+                      "description": "neutral, happy, laugh, talk, shocked, grumpy, sad, smug, mog, evil, admin, derp, shadow"
                     },
                     "accessory": {
                       "type": "string",
@@ -355,6 +370,19 @@
                     "cape": {
                       "type": "string",
                       "description": "Umhangfarbe, z. B. #ffcc33"
+                    },
+                    "size": {
+                      "type": "number",
+                      "minimum": 0.3,
+                      "maximum": 8,
+                      "description": "Größenfaktor (Riesen-Boss z. B. 2.6)"
+                    },
+                    "palette": {
+                      "type": "string",
+                      "enum": [
+                        "neon"
+                      ],
+                      "description": "Mengen: knallbunte Brainrot-Bürger"
                     }
                   }
                 },
@@ -369,7 +397,10 @@
                     "admin",
                     "system_owner",
                     "unknown",
-                    "random"
+                    "random",
+                    "level67",
+                    "infinite_rizz",
+                    "brainrot"
                   ],
                   "description": "Rang-Hologramm über dem Kopf ('random' nur für Mengen)"
                 },
@@ -377,6 +408,15 @@
                   "type": "number",
                   "minimum": 0,
                   "description": "Geldzähler über dem Kopf (Startwert in Dollar)"
+                },
+                "offset": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "description": "Verschiebung zur Position"
                 }
               }
             }
@@ -635,7 +675,12 @@
                     "land",
                     "explosion",
                     "energy_clash",
-                    "disintegrate"
+                    "disintegrate",
+                    "swap",
+                    "throw",
+                    "projectiles",
+                    "hearts",
+                    "portal"
                   ]
                 },
                 "target": {
@@ -651,7 +696,7 @@
                 "duration": {
                   "type": "number",
                   "minimum": 0.1,
-                  "maximum": 10
+                  "maximum": 30
                 },
                 "scale": {
                   "type": "number",
@@ -686,7 +731,10 @@
                     "diamond",
                     "admin",
                     "system_owner",
-                    "unknown"
+                    "unknown",
+                    "level67",
+                    "infinite_rizz",
+                    "brainrot"
                   ]
                 },
                 "leave": {
@@ -730,7 +778,9 @@
                     "mogged",
                     "flex",
                     "evil",
-                    "touch"
+                    "touch",
+                    "six_seven",
+                    "rizz"
                   ],
                   "description": "action: neue Aktion für target ab diesem Zeitpunkt"
                 },
@@ -784,6 +834,30 @@
                 "rate": {
                   "type": "number",
                   "description": "money_set: Dollar pro Sekunde, die abfließen"
+                },
+                "land_at": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "description": "throw: Landepunkt relativ zur Position"
+                },
+                "radius": {
+                  "type": "number",
+                  "description": "portal: Radius"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 60
+                },
+                "start_progress": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "disintegrate: so weit ist der Zerfall bei Szenenbeginn schon"
                 }
               }
             }

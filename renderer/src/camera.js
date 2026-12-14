@@ -11,6 +11,7 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
  */
 export function cameraShot(type, c) {
   const { u, focus, head, spread } = c;
+  const sz = Math.max(1, c.size || 1); // Riesen: Nahaufnahmen weiter weg
   const e = easeInOut(u);
   // Abstand so wählen, dass alle Figuren ins schmale Hochformat passen
   const fit = Math.max(0, spread - 4) * 1.8 * (c.interior ? 0.85 : 1);
@@ -19,9 +20,9 @@ export function cameraShot(type, c) {
 
   switch (type) {
     case 'close_up': {
-      const d = lerp(9.0, 7.8, e);
-      pos = V(head.x + lerp(1.0, 0.4, e), head.y + 0.3, head.z + d);
-      look = V(head.x, head.y - 1.1, head.z);
+      const d = lerp(9.0, 7.8, e) * sz;
+      pos = V(head.x + lerp(1.0, 0.4, e), head.y + 0.3 * sz, head.z + d);
+      look = V(head.x, head.y - 1.1 * sz, head.z);
       fov = 40;
       break;
     }
@@ -78,9 +79,9 @@ export function cameraShot(type, c) {
       break;
     case 'punch_in': { // schneller Ruck von halbnah auf das Gesicht (0,3 s), dann langsames Weiterziehen
       const k = easeOut(clamp(c.t / 0.3));
-      const d = lerp(13 + fit * 0.6, 7.2, k) - 0.6 * e;
-      pos = V(head.x + lerp(0.8, 0.3, k), lerp(5.0, head.y + 0.4, k), head.z + d);
-      look = V(head.x, lerp(2.8, head.y - 0.9, k), head.z);
+      const d = (lerp(13 + fit * 0.6, 7.2, k) - 0.6 * e) * sz;
+      pos = V(head.x + lerp(0.8, 0.3, k), lerp(5.0 * sz, head.y + 0.4 * sz, k), head.z + d);
+      look = V(head.x, lerp(2.8 * sz, head.y - 0.9 * sz, k), head.z);
       fov = lerp(48, 38, k);
       break;
     }
@@ -101,8 +102,8 @@ export function cameraShot(type, c) {
       break;
     }
     case 'rank_shot': { // Gesicht + schwebender Rang darüber, langsames Heranfahren
-      pos = V(head.x + lerp(1.2, 0.5, e), head.y + 1.0, head.z + lerp(12.5, 10.5, e));
-      look = V(head.x, head.y + 0.35, head.z);
+      pos = V(head.x + lerp(1.2, 0.5, e), head.y + 1.0 * sz, head.z + lerp(12.5, 10.5, e) * sz);
+      look = V(head.x, head.y + 0.35 * sz, head.z);
       fov = 42;
       break;
     }

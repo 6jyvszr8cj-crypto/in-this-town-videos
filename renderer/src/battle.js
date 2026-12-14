@@ -249,7 +249,7 @@ export class EnergyClash {
 // ---------------- Die Stadt verschwindet ----------------
 export class Disintegrate {
   constructor(e, ctx) {
-    this.t0 = e.t; this.dur = e.duration || 5;
+    this.t0 = e.t; this.dur = e.duration || 5; this.p0 = e.start_progress || 0;
     const center = ctx.mainCenter || new THREE.Vector3();
     const keep = new Set(e.keep || []);
     const r = rng(`dis:${e.t}`);
@@ -257,7 +257,8 @@ export class Disintegrate {
     const items = [];
     for (const o of ctx.set.group.children) items.push(o);
     for (const o of ctx.extra || []) items.push(o);
-    for (const a of ctx.others || []) if (!keep.has(a.c.id)) items.push(a.c.root);
+    const kept = (id) => [...keep].some((k) => id === k || id.startsWith(`${k}-`));
+    for (const a of ctx.others || []) if (!kept(a.c.id)) items.push(a.c.root);
     const dist = items.map((o) => o.getWorldPosition(new THREE.Vector3()).distanceTo(center));
     const maxD = Math.max(1, ...dist);
     this.items = items.map((o, i) => {
@@ -275,7 +276,7 @@ export class Disintegrate {
   }
 
   update(t) {
-    const p = (t - this.t0) / this.dur;
+    const p = this.p0 + (t - this.t0) / this.dur;
     for (const it of this.items) {
       const k = clamp((p - it.at) / 0.12);
       if (p < it.at - 0.02) { it.o.visible = true; it.o.scale.copy(it.s0); continue; }

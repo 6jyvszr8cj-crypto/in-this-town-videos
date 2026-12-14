@@ -39,6 +39,18 @@ function drawFace(expr, blink) {
       g.lineTo(ex, eyeY - 8);
       g.lineTo(ex + 18, eyeY + 10);
       g.stroke();
+    } else if (expr === 'derp') { // Glupschaugen: links riesig, rechts klein, Pupillen schielen
+      const big = ex < 128;
+      const R = big ? 30 : 18;
+      g.fillStyle = '#ffffff'; g.strokeStyle = ink; g.lineWidth = 6;
+      g.beginPath(); g.arc(ex, eyeY - (big ? 6 : -4), R, 0, Math.PI * 2); g.fill(); g.stroke();
+      g.fillStyle = ink;
+      g.beginPath(); g.arc(ex + (big ? 12 : -7), eyeY - (big ? 2 : -8), big ? 9 : 7, 0, Math.PI * 2); g.fill();
+    } else if (expr === 'shadow') { // nur rot glühende Schlitze
+      g.save(); g.shadowColor = '#ff1a1a'; g.shadowBlur = 30; g.fillStyle = '#ff2a2a';
+      const dir = ex < 128 ? 1 : -1;
+      g.beginPath(); g.moveTo(ex - 26, eyeY - 6 - dir * 6); g.lineTo(ex + 26, eyeY - 6 + dir * 6); g.lineTo(ex + 18, eyeY + 6); g.lineTo(ex - 18, eyeY + 6); g.closePath(); g.fill();
+      g.restore();
     } else if (expr === 'smug') { // halb geschlossene Lider
       g.fillStyle = ink;
       g.beginPath();
@@ -84,7 +96,8 @@ function drawFace(expr, blink) {
   else if (expr === 'shocked') { brow(66, 56, 104, 50); brow(152, 50, 190, 56); }
   else if (expr === 'sad') { brow(66, 80, 104, 68); brow(152, 68, 190, 80); }
   else if (expr === 'smug') { brow(66, 72, 104, 72); brow(152, 62, 190, 54); }
-  else if (expr === 'admin') { /* keine Brauen: unheimlich glatt */ }
+  else if (expr === 'admin' || expr === 'shadow') { /* keine Brauen */ }
+  else if (expr === 'derp') { brow(56, 52, 100, 62); brow(158, 86, 192, 80); }
   else if (expr === 'mog' || expr === 'evil') { g.lineWidth = 12; brow(60, 70, 106, 90); brow(196, 70, 150, 90); }
   else { brow(68, 74, 102, 70); brow(154, 70, 188, 74); }
 
@@ -114,7 +127,13 @@ function drawFace(expr, blink) {
     case 'grumpy':
     case 'sad':
       g.beginPath(); g.arc(128, 205, 30, 1.2 * Math.PI, 1.8 * Math.PI); g.stroke(); break;
-    case 'admin': break; // kein Mund
+    case 'admin': case 'shadow': break; // kein Mund
+    case 'derp': { // breites Grinsen mit Zunge
+      g.beginPath(); g.moveTo(72, 160); g.quadraticCurveTo(128, 232, 190, 150); g.closePath(); g.fill();
+      g.fillStyle = '#ff6b8a'; g.beginPath(); g.ellipse(146, 196, 20, 24, 0.3, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#ffffff'; g.fillRect(92, 162, 14, 12); g.fillRect(150, 158, 14, 12);
+      break;
+    }
     case 'smug':
     case 'mog': // schiefes Grinsen
       g.beginPath(); g.moveTo(96, 170); g.quadraticCurveTo(140, 182, 170, 150); g.stroke(); break;
@@ -157,7 +176,7 @@ export function resolveLook(id, role = '', look = {}) {
     chain: look.chain || null,
     cape: look.cape || null,
     tie: look.tie || null,
-    scale: kid ? 0.82 : 1.0,
+    scale: (kid ? 0.82 : 1.0) * (look.size || 1),
   };
 }
 
@@ -534,6 +553,40 @@ export class Character {
         this.neck.rotation.x = 0.3 + Math.sin(T * 1.2) * 0.03;
         armL.rotation.x = armR.rotation.x = -0.35;
         face = face === 'grumpy' ? 'sad' : face;
+        break;
+      }
+      case 'six_seven': { // Handflächen nach oben, abwechselnd hoch und runter ("sechs ... sieben")
+        const w = Math.sin(T * 9);
+        armL.rotation.x = -1.25 + w * 0.38;
+        armR.rotation.x = -1.25 - w * 0.38;
+        armL.rotation.z = 0.25; armR.rotation.z = -0.25;
+        armL.rotation.y = 0.35; armR.rotation.y = -0.35;
+        this.body.position.y = Math.abs(Math.sin(T * 9)) * 0.14;
+        this.body.rotation.z = w * 0.06;
+        this.neck.rotation.z = -w * 0.14;
+        this.neck.rotation.y = Math.sin(T * 4.5) * 0.18;
+        legL.rotation.x = Math.max(0, w) * 0.25;
+        legR.rotation.x = Math.max(0, -w) * 0.25;
+        if (face === 'neutral' || face === 'grumpy') face = 'derp';
+        break;
+      }
+      case 'rizz': { // Hüftschwung, Fingerpistolen, kleiner Hüpfer auf jedem Schlag
+        const beat = T * 2.6 * Math.PI;
+        const sway = Math.sin(beat);
+        this.body.rotation.z = sway * 0.16;
+        this.body.rotation.y = Math.sin(beat / 2) * 0.35;
+        this.body.position.x = sway * 0.25;
+        this.body.position.y = Math.max(0, Math.sin(beat * 2)) * 0.22;
+        armR.rotation.x = -1.5 + Math.abs(Math.sin(beat)) * 0.4;
+        armR.rotation.z = -0.15;
+        armL.rotation.x = -1.2 - Math.abs(Math.cos(beat)) * 0.4;
+        armL.rotation.z = 0.5;
+        legL.rotation.x = Math.max(0, sway) * 0.55;
+        legR.rotation.x = Math.max(0, -sway) * 0.55;
+        legL.rotation.z = 0.08; legR.rotation.z = -0.08;
+        this.neck.rotation.z = -sway * 0.2;
+        this.neck.rotation.x = -0.12;
+        face = 'smug';
         break;
       }
       case 'dance': {

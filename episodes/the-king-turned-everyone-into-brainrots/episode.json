@@ -1,0 +1,1140 @@
+{
+  "id": "the-king-turned-everyone-into-brainrots",
+  "title": "In This Town, the King Turned Everyone Into Brainrots (Part 3)",
+  "premise": "Part 3: the King's brainrot virus turns the town into six-seven dancers, and Max fights back with infinite rizz.",
+  "duration": {
+    "min": 54,
+    "max": 57
+  },
+  "voice": {
+    "name": "am_adam",
+    "speed": 1.1,
+    "lang": "en-us",
+    "pace": "fast"
+  },
+  "music": {
+    "track": "synth:dramatic",
+    "volume": 0.5
+  },
+  "caption_keywords": [
+    "town",
+    "brainrot",
+    "virus",
+    "colorful",
+    "goofy",
+    "unhinged",
+    "bob",
+    "six",
+    "seven",
+    "dancing",
+    "grandma",
+    "giant",
+    "boss",
+    "level",
+    "rule",
+    "aura",
+    "mogging",
+    "golden",
+    "dance",
+    "attack",
+    "damage",
+    "flew",
+    "twice",
+    "rizz",
+    "infinite",
+    "army",
+    "switched",
+    "king",
+    "real",
+    "army"
+  ],
+  "end_card": {
+    "text": "PART 4\nCOMING SOON",
+    "duration": 2.8
+  },
+  "cast": [
+    {
+      "id": "max",
+      "name": "Max",
+      "role": "hero",
+      "look": {
+        "skin": "#eac086",
+        "shirt": "#3a86ff",
+        "pants": "#22223b",
+        "hair": "#111111",
+        "hair_style": "cap",
+        "face": "neutral",
+        "chain": "gold",
+        "accessory": "sunglasses"
+      }
+    },
+    {
+      "id": "bob",
+      "name": "Mister Bob",
+      "role": "baker",
+      "look": {
+        "shirt": "#ffffff",
+        "pants": "#8d5a3b",
+        "hair": "#6b4423",
+        "hair_style": "short",
+        "face": "happy",
+        "skin": "#f1c27d"
+      }
+    },
+    {
+      "id": "bob67",
+      "name": "Brainrot Bob",
+      "role": "baker",
+      "look": {
+        "skin": "#7cff4f",
+        "shirt": "#ff4fd8",
+        "pants": "#4fe3ff",
+        "hair": "#ffe14d",
+        "hair_style": "spiky",
+        "face": "derp"
+      }
+    },
+    {
+      "id": "grandma",
+      "role": "grandma",
+      "look": {
+        "skin": "#ffd1dc",
+        "shirt": "#a66bff",
+        "pants": "#ffe14d",
+        "hair": "#e5e5e5",
+        "hair_style": "curly",
+        "accessory": "glasses",
+        "face": "derp"
+      }
+    },
+    {
+      "id": "boss",
+      "name": "Brainrot Boss",
+      "role": "boss",
+      "look": {
+        "size": 2.6,
+        "skin": "#a66bff",
+        "shirt": "#ffe14d",
+        "pants": "#ff4fd8",
+        "hair": "#7cff4f",
+        "hair_style": "spiky",
+        "chain": "gold",
+        "face": "derp"
+      }
+    },
+    {
+      "id": "king",
+      "name": "The King",
+      "role": "king",
+      "look": {
+        "shirt": "#111111",
+        "pants": "#0b0b0b",
+        "tie": "#ffcc33",
+        "accessory": "crown",
+        "chain": "gold",
+        "cape": "#111111",
+        "hair": "#111111",
+        "hair_style": "short",
+        "face": "smug"
+      }
+    },
+    {
+      "id": "shadow",
+      "name": "???",
+      "role": "giant",
+      "look": {
+        "size": 4.2,
+        "skin": "#050505",
+        "shirt": "#050505",
+        "pants": "#050505",
+        "hair_style": "bald",
+        "face": "shadow",
+        "accessory": "crown"
+      }
+    },
+    {
+      "id": "brainrots",
+      "role": "adult",
+      "look": {
+        "palette": "neon"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "shout",
+      "narration": "\"What happened to my town?!\"",
+      "voice": {
+        "speed_factor": 1.05
+      },
+      "setting": "town_square",
+      "time_of_day": "black_sky",
+      "music": "intro",
+      "shots": [
+        {
+          "camera": "punch_in",
+          "focus": "max"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "shocked",
+          "position": "center",
+          "facing": "camera"
+        },
+        {
+          "id": "brainrots",
+          "action": "six_seven"
+        }
+      ],
+      "effects": [
+        {
+          "type": "disintegrate",
+          "at": 0,
+          "duration": 14,
+          "keep": [
+            "max",
+            "brainrots"
+          ]
+        },
+        {
+          "type": "shake",
+          "on_word": "town"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "record_scratch",
+          "at": 0
+        },
+        {
+          "name": "vine_boom",
+          "on_word": "town"
+        }
+      ]
+    },
+    {
+      "id": "virus",
+      "narration": "The King had released a brainrot virus. Anyone it touched turned colorful, goofy, and completely unhinged. My neighbors were the first to go.",
+      "setting": "town_square",
+      "time_of_day": "black_sky",
+      "shots": [
+        {
+          "camera": "drone"
+        },
+        {
+          "camera": "medium"
+        },
+        {
+          "camera": "dolly_in"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "shocked",
+          "position": "front_left",
+          "facing": "camera"
+        },
+        {
+          "id": "brainrots",
+          "action": "six_seven"
+        }
+      ],
+      "effects": [
+        {
+          "type": "disintegrate",
+          "at": 0,
+          "duration": 16,
+          "keep": [
+            "max",
+            "brainrots"
+          ],
+          "start_progress": 0.2
+        },
+        {
+          "type": "glitch",
+          "on_word": "virus",
+          "duration": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "name": "glitch",
+          "on_word": "virus"
+        },
+        {
+          "name": "blip",
+          "on_word": "colorful"
+        },
+        {
+          "name": "honk",
+          "on_word": "goofy"
+        },
+        {
+          "name": "record_scratch",
+          "on_word": "unhinged",
+          "volume": 0.7
+        }
+      ]
+    },
+    {
+      "id": "sneeze",
+      "narration": "Mister Bob from the bakery sneezed once... and turned into this.",
+      "setting": "street",
+      "time_of_day": "evening",
+      "music": "build",
+      "shots": [
+        {
+          "camera": "close_up",
+          "focus": "bob"
+        },
+        {
+          "camera": "punch_in",
+          "focus": "bob67"
+        }
+      ],
+      "characters": [
+        {
+          "id": "bob",
+          "action": "idle",
+          "position": "center",
+          "facing": "camera"
+        },
+        {
+          "id": "bob67",
+          "action": "six_seven",
+          "position": "center",
+          "facing": "camera"
+        },
+        {
+          "id": "max",
+          "action": "shocked",
+          "position": "left",
+          "facing": "bob"
+        }
+      ],
+      "effects": [
+        {
+          "type": "action",
+          "on_word": "sneezed",
+          "target": "bob",
+          "action": "shocked"
+        },
+        {
+          "type": "swap",
+          "on_word": "turned",
+          "from": "bob",
+          "to": "bob67"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "on_word": "sneezed"
+        },
+        {
+          "name": "glitch",
+          "on_word": "turned"
+        },
+        {
+          "name": "bling",
+          "on_word": "turned"
+        },
+        {
+          "name": "vine_boom",
+          "on_word": "this"
+        }
+      ]
+    },
+    {
+      "id": "hands",
+      "narration": "His hands started going up and down. Six. Seven. Six. Seven.",
+      "setting": "street",
+      "time_of_day": "evening",
+      "shots": [
+        {
+          "camera": "medium"
+        },
+        {
+          "camera": "punch_in",
+          "focus": "bob67"
+        },
+        {
+          "camera": "close_up",
+          "focus": "max"
+        },
+        {
+          "camera": "punch_in",
+          "focus": "bob67"
+        },
+        {
+          "camera": "close_up",
+          "focus": "max"
+        }
+      ],
+      "characters": [
+        {
+          "id": "bob67",
+          "action": "six_seven",
+          "position": "center",
+          "facing": "camera"
+        },
+        {
+          "id": "max",
+          "action": "shocked",
+          "position": "left",
+          "facing": "bob67"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "blip",
+          "on_word": "six"
+        },
+        {
+          "name": "blip",
+          "on_word": "seven"
+        },
+        {
+          "name": "blip",
+          "on_word": "six",
+          "nth": 2
+        },
+        {
+          "name": "vine_boom",
+          "on_word": "seven",
+          "nth": 2
+        }
+      ]
+    },
+    {
+      "id": "chant",
+      "narration": "\"Six seven! Six seven!\"",
+      "voice": {
+        "name": "am_puck",
+        "speed_factor": 1.1
+      },
+      "setting": "street",
+      "time_of_day": "evening",
+      "shots": [
+        {
+          "camera": "wide"
+        }
+      ],
+      "characters": [
+        {
+          "id": "bob67",
+          "action": "six_seven",
+          "position": "center",
+          "facing": "camera"
+        },
+        {
+          "id": "brainrots",
+          "action": "six_seven"
+        }
+      ],
+      "effects": [
+        {
+          "type": "explosion",
+          "at": 0.1,
+          "pos": [
+            0,
+            6,
+            -8
+          ],
+          "scale": 0.9,
+          "color": "#ff4fd8"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "honk",
+          "at": 0.1
+        },
+        {
+          "name": "honk",
+          "on_word": "seven",
+          "volume": 0.8,
+          "nth": 2
+        }
+      ]
+    },
+    {
+      "id": "street",
+      "narration": "The whole street started dancing. Nobody could stop. Even grandma.",
+      "setting": "street",
+      "time_of_day": "evening",
+      "shots": [
+        {
+          "camera": "orbit"
+        },
+        {
+          "camera": "pan"
+        },
+        {
+          "camera": "punch_in",
+          "focus": "grandma"
+        }
+      ],
+      "characters": [
+        {
+          "id": "grandma",
+          "action": "six_seven",
+          "position": "center",
+          "facing": "camera"
+        },
+        {
+          "id": "bob67",
+          "action": "six_seven",
+          "position": "right"
+        },
+        {
+          "id": "brainrots",
+          "action": "six_seven"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "bling",
+          "on_word": "dancing"
+        },
+        {
+          "name": "record_scratch",
+          "on_word": "grandma"
+        }
+      ]
+    },
+    {
+      "id": "boss",
+      "narration": "Then the ground shook. A giant brainrot boss stomped into the square. Level sixty-seven.",
+      "setting": "town_square",
+      "time_of_day": "black_sky",
+      "music": "tension",
+      "shots": [
+        {
+          "camera": "close_up",
+          "focus": "max"
+        },
+        {
+          "camera": "wide"
+        },
+        {
+          "camera": "rank_shot",
+          "focus": "boss"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "shocked",
+          "position": "front_left",
+          "facing": "boss"
+        },
+        {
+          "id": "boss",
+          "action": "walk",
+          "position": "back",
+          "rank": "level67",
+          "offset": [
+            0,
+            0,
+            -4
+          ],
+          "facing": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "shake",
+          "on_word": "shook"
+        },
+        {
+          "type": "shake",
+          "on_word": "stomped"
+        },
+        {
+          "type": "action",
+          "on_word": "level",
+          "target": "boss",
+          "action": "flex"
+        },
+        {
+          "type": "shake",
+          "on_word": "level"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "impact",
+          "on_word": "shook"
+        },
+        {
+          "name": "impact",
+          "on_word": "stomped"
+        },
+        {
+          "name": "bass_drop",
+          "on_word": "level"
+        },
+        {
+          "name": "rank_up",
+          "on_word": "sixty-seven"
+        }
+      ]
+    },
+    {
+      "id": "rule",
+      "narration": "\"Six seven is the only rule!\"",
+      "voice": {
+        "name": "am_fenrir",
+        "speed_factor": 0.85
+      },
+      "setting": "town_square",
+      "time_of_day": "black_sky",
+      "shots": [
+        {
+          "camera": "punch_in",
+          "focus": "boss"
+        }
+      ],
+      "characters": [
+        {
+          "id": "boss",
+          "action": "six_seven",
+          "position": "center",
+          "rank": "level67",
+          "offset": [
+            0,
+            0,
+            -3
+          ],
+          "facing": "camera"
+        },
+        {
+          "id": "max",
+          "action": "shocked",
+          "position": "front_left",
+          "facing": "boss"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "vine_boom",
+          "on_word": "rule"
+        }
+      ]
+    },
+    {
+      "id": "aura",
+      "narration": "So I activated my golden mogging aura.",
+      "setting": "town_square",
+      "time_of_day": "black_sky",
+      "music": "drop",
+      "shots": [
+        {
+          "camera": "low_angle",
+          "focus": "max"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "mog",
+          "position": "left"
+        },
+        {
+          "id": "boss",
+          "action": "six_seven",
+          "position": "right",
+          "rank": "level67",
+          "offset": [
+            2.5,
+            0,
+            -1
+          ],
+          "facing": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "gold_aura",
+          "on_word": "activated",
+          "target": "max",
+          "scale": 1.6
+        },
+        {
+          "type": "explosion",
+          "on_word": "aura",
+          "target": "max",
+          "scale": 0.7
+        },
+        {
+          "type": "shake",
+          "on_word": "activated"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "vine_boom",
+          "on_word": "activated"
+        },
+        {
+          "name": "bling",
+          "on_word": "aura"
+        }
+      ]
+    },
+    {
+      "id": "attack",
+      "narration": "He hit me with a dance attack. Seriously. Six seven blasts everywhere. It did nine thousand damage.",
+      "setting": "town_square",
+      "time_of_day": "black_sky",
+      "shots": [
+        {
+          "camera": "medium"
+        },
+        {
+          "camera": "close_up",
+          "focus": "max"
+        },
+        {
+          "camera": "dutch",
+          "focus": "boss"
+        },
+        {
+          "camera": "close_up",
+          "focus": "max"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "mog",
+          "position": "left"
+        },
+        {
+          "id": "boss",
+          "action": "six_seven",
+          "position": "right",
+          "rank": "level67",
+          "offset": [
+            2.5,
+            0,
+            -1
+          ],
+          "facing": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "gold_aura",
+          "at": 0,
+          "target": "max",
+          "scale": 1.3
+        },
+        {
+          "type": "projectiles",
+          "on_word": "dance",
+          "from": "boss",
+          "to": "max",
+          "duration": 3.2,
+          "count": 22
+        },
+        {
+          "type": "explosion",
+          "on_word": "blasts",
+          "target": "max",
+          "scale": 0.8,
+          "color": "#ff4fd8"
+        },
+        {
+          "type": "explosion",
+          "on_word": "everywhere",
+          "target": "max",
+          "scale": 0.9,
+          "color": "#ffe14d"
+        },
+        {
+          "type": "shake",
+          "on_word": "blasts"
+        },
+        {
+          "type": "shake",
+          "on_word": "damage"
+        },
+        {
+          "type": "action",
+          "on_word": "blasts",
+          "target": "max",
+          "action": "shocked"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "on_word": "dance"
+        },
+        {
+          "name": "explosion",
+          "on_word": "blasts"
+        },
+        {
+          "name": "explosion",
+          "on_word": "everywhere",
+          "volume": 0.7
+        },
+        {
+          "name": "vine_boom",
+          "on_word": "damage"
+        }
+      ]
+    },
+    {
+      "id": "thrown",
+      "narration": "I flew across the entire town. Twice.",
+      "setting": "town_square",
+      "time_of_day": "black_sky",
+      "shots": [
+        {
+          "camera": "wide"
+        },
+        {
+          "camera": "top_down",
+          "focus": "max"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "shocked",
+          "position": "center",
+          "facing": "camera"
+        }
+      ],
+      "effects": [
+        {
+          "type": "throw",
+          "at": 0.05,
+          "target": "max",
+          "duration": 1.3,
+          "height": 8,
+          "land_at": [
+            -12,
+            0,
+            -6
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "at": 0.05
+        },
+        {
+          "name": "impact",
+          "on_word": "twice"
+        },
+        {
+          "name": "sad_trombone",
+          "on_word": "twice",
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "id": "rizz",
+      "narration": "I was down. My money was gone. I had one move left. Infinite rizz.",
+      "setting": "park",
+      "time_of_day": "evening",
+      "music": "break",
+      "shots": [
+        {
+          "camera": "close_up",
+          "focus": "max"
+        },
+        {
+          "camera": "medium"
+        },
+        {
+          "camera": "punch_in",
+          "focus": "max"
+        },
+        {
+          "camera": "rank_shot",
+          "focus": "max"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "sad",
+          "position": "center",
+          "facing": "camera"
+        }
+      ],
+      "effects": [
+        {
+          "type": "rank_set",
+          "on_word": "infinite",
+          "target": "max",
+          "rank": "infinite_rizz"
+        },
+        {
+          "type": "action",
+          "on_word": "infinite",
+          "target": "max",
+          "action": "rizz"
+        },
+        {
+          "type": "gold_aura",
+          "on_word": "infinite",
+          "target": "max",
+          "color": "#ff6ad5",
+          "scale": 1.8
+        },
+        {
+          "type": "hearts",
+          "on_word": "rizz",
+          "target": "max",
+          "duration": 4
+        },
+        {
+          "type": "shake",
+          "on_word": "rizz"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "heartbeat",
+          "on_word": "down",
+          "volume": 0.8
+        },
+        {
+          "name": "riser",
+          "on_word": "one",
+          "volume": 0.8
+        },
+        {
+          "name": "rank_up",
+          "on_word": "rizz"
+        },
+        {
+          "name": "bling",
+          "on_word": "rizz"
+        }
+      ]
+    },
+    {
+      "id": "party",
+      "narration": "I hit the most ridiculous dance of my life. And the whole brainrot army switched sides. Even the boss.",
+      "setting": "park",
+      "time_of_day": "evening",
+      "music": "drop",
+      "shots": [
+        {
+          "camera": "orbit"
+        },
+        {
+          "camera": "wide"
+        },
+        {
+          "camera": "rank_shot",
+          "focus": "boss"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "rizz",
+          "position": "center",
+          "rank": "infinite_rizz",
+          "facing": "camera"
+        },
+        {
+          "id": "boss",
+          "action": "six_seven",
+          "position": "back",
+          "rank": "level67",
+          "offset": [
+            0,
+            0,
+            -6
+          ],
+          "facing": "camera"
+        },
+        {
+          "id": "brainrots",
+          "action": "six_seven"
+        }
+      ],
+      "effects": [
+        {
+          "type": "gold_aura",
+          "at": 0,
+          "target": "max",
+          "color": "#ff6ad5",
+          "scale": 1.5
+        },
+        {
+          "type": "hearts",
+          "at": 0,
+          "target": "max",
+          "duration": 12
+        },
+        {
+          "type": "action",
+          "on_word": "switched",
+          "target": "brainrots",
+          "action": "rizz"
+        },
+        {
+          "type": "action",
+          "on_word": "boss",
+          "target": "boss",
+          "action": "rizz"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "bling",
+          "on_word": "ridiculous"
+        },
+        {
+          "name": "cha_ching",
+          "on_word": "switched"
+        },
+        {
+          "name": "vine_boom",
+          "on_word": "boss"
+        }
+      ]
+    },
+    {
+      "id": "king",
+      "narration": "Then the King came back.",
+      "setting": "neo_city",
+      "time_of_day": "black_sky",
+      "music": "tension",
+      "shots": [
+        {
+          "camera": "medium",
+          "focus": "king"
+        }
+      ],
+      "characters": [
+        {
+          "id": "king",
+          "action": "evil",
+          "position": "center",
+          "facing": "camera"
+        }
+      ],
+      "effects": [
+        {
+          "type": "appear",
+          "on_word": "came",
+          "target": "king"
+        },
+        {
+          "type": "gold_aura",
+          "on_word": "came",
+          "target": "king",
+          "color": "#8a2be2",
+          "scale": 1.2
+        }
+      ],
+      "sfx": [
+        {
+          "name": "teleport",
+          "on_word": "came"
+        },
+        {
+          "name": "heartbeat",
+          "on_word": "back",
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "id": "real",
+      "narration": "\"You defeated my army... but you haven't met the REAL six seven.\"",
+      "voice": {
+        "name": "am_onyx",
+        "speed_factor": 0.86
+      },
+      "setting": "neo_city",
+      "time_of_day": "black_sky",
+      "music": "reveal",
+      "shots": [
+        {
+          "camera": "punch_in",
+          "focus": "king"
+        },
+        {
+          "camera": "dolly_out"
+        }
+      ],
+      "characters": [
+        {
+          "id": "king",
+          "action": "talk",
+          "position": "front",
+          "facing": "camera"
+        },
+        {
+          "id": "shadow",
+          "action": "idle",
+          "position": "back",
+          "offset": [
+            0,
+            0,
+            -12
+          ],
+          "facing": "camera"
+        }
+      ],
+      "effects": [
+        {
+          "type": "portal",
+          "on_word": "met",
+          "pos": [
+            0,
+            13,
+            -20
+          ],
+          "radius": 12
+        },
+        {
+          "type": "appear",
+          "on_word": "real",
+          "target": "shadow"
+        },
+        {
+          "type": "shake",
+          "on_word": "real"
+        },
+        {
+          "type": "glitch",
+          "on_word": "seven",
+          "duration": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "name": "teleport",
+          "on_word": "met"
+        },
+        {
+          "name": "bass_drop",
+          "on_word": "real"
+        },
+        {
+          "name": "impact",
+          "on_word": "seven"
+        }
+      ]
+    }
+  ]
+}
