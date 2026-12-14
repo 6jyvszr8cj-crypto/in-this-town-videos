@@ -156,6 +156,7 @@ export function pattern(kind, color = '#c46a4a') {
 const matCache = new Map();
 /** Material mit Muster; repeat = Wiederholungen [x, y]. */
 export function patternMat(kind, color, repeat = [1, 1], opts = {}) {
+  repeat = repeat.map((v) => Math.max(0.25, Math.round(v * 2) / 2)); // wenige Varianten → wenige Texturen im Speicher
   const key = JSON.stringify([kind, color, repeat, opts]);
   if (matCache.has(key)) return matCache.get(key);
   const p = pattern(kind, color);

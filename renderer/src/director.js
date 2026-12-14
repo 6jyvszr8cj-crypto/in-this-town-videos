@@ -313,6 +313,8 @@ export class Director {
   }
 
   update(tReal) {
+    const cur = this.sceneAt(this.freezeAt != null && tReal >= this.freezeAt ? this.freezeAt : tReal);
+    if (cur.set.group.parent !== cur.scene) cur.scene.add(cur.set.group); // geteilte Kulisse umhängen
     // Standbild: ab "freeze" bleibt alles stehen (Blitz läuft in Echtzeit weiter)
     const frozen = this.freezeAt != null && tReal >= this.freezeAt;
     const t = frozen ? this.freezeAt : tReal;

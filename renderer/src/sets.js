@@ -666,9 +666,17 @@ const SETS = {
 
 export const SET_NAMES = Object.keys(SETS);
 
+// Große, detaillierte Kulissen werden nur einmal gebaut und zwischen Szenen geteilt
+// (der Regisseur hängt die Gruppe jeweils in die aktuelle Szene) → viel weniger Speicher.
+const SHARED = new Set([mainStreet, mansionInterior, boutique, mansionRoof]);
+const shared = new Map();
+
 export function buildSet(name, { night = false } = {}) {
   const fn = SETS[name] || townSquare;
+  const key = `${fn.name}|${night}`;
+  if (SHARED.has(fn) && shared.has(key)) return { ...shared.get(key), shared: true };
   const s = fn({ night });
+  if (SHARED.has(fn)) shared.set(key, s);
   s.name = SETS[name] ? name : 'town_square';
   s.interior = !!s.interior;
   s.anchors = Object.fromEntries(Object.entries({ ...STAGE_ANCHORS, ...(s.anchors || {}) }).map(([k, v]) => [k, new THREE.Vector3(...v)]));
