@@ -7,8 +7,10 @@ import { Director } from './director.js';
 import { Character } from './character.js';
 import { addEnvironment } from './environment.js';
 import { block } from './util.js';
+import { Post } from './post.js';
 
 let renderer;
+let post = null;
 
 function makeRenderer(width, height, { antialias = true, shadows = true } = {}) {
   if (renderer) {
@@ -31,6 +33,20 @@ const snapshot = () => renderer.domElement.toDataURL('image/png');
 
 let director = null;
 
+/** Spiegelungen nur für Metall/Glas (Farben der übrigen Flächen bleiben kräftig) + Farbstimmung je Szene. */
+function prepareScene(s) {
+  const interior = !!s.set.interior;
+  const mood = s.set.mood;
+  const env = post.environmentFor('room', { interior: true });
+  s.scene.traverse((o) => {
+    const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+    for (const m of ms) if (m.isMeshStandardMaterial && m.metalness >= 0.3 && !m.envMap && (m.color.r + m.color.g + m.color.b) > 0.15) { m.envMap = env; m.envMapIntensity = 0.9; m.needsUpdate = true; }
+  });
+  s.grade = s.spec.grade || (mood === 'void' ? 'cool' : mood === 'dark' ? 'drama'
+    : s.timeOfDay === 'night' || s.timeOfDay === 'black_sky' ? 'night'
+    : s.timeOfDay === 'evening' ? 'warm' : interior ? 'warm' : 'neutral');
+}
+
 window.__itt = {
   loaded: true,
   revision: THREE.REVISION,
@@ -39,12 +55,17 @@ window.__itt = {
     const { width = 1080, height = 1920, antialias = true, shadows = true } = opts;
     makeRenderer(width, height, { antialias, shadows });
     director = new Director(episode, timings, cues, { aspect: width / height });
+    post = opts.post === false ? null : new Post(renderer, width, height, { ao: opts.ao !== false });
+    if (post) for (const s of director.scenes) prepareScene(s);
     return director.summary();
   },
 
   frame(t) {
-    const { scene, camera } = director.update(t);
-    renderer.render(scene, camera);
+    const { scene, camera, current } = director.update(t);
+    if (post) {
+      post.setGrade(current.frozen ? 'freeze' : current.grade, t);
+      post.render(scene, camera);
+    } else renderer.render(scene, camera);
     return snapshot();
   },
 

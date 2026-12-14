@@ -212,7 +212,15 @@
               "penthouse",
               "neo_city",
               "neo_plaza",
-              "system_void"
+              "system_void",
+              "main_street",
+              "town",
+              "downtown",
+              "mansion_interior",
+              "boutique",
+              "jewelry_store",
+              "mansion_roof",
+              "rooftop"
             ],
             "description": "Umgebung"
           },
@@ -306,7 +314,13 @@
                     "far_left",
                     "far_right",
                     "near_left",
-                    "near_right"
+                    "near_right",
+                    "sidewalk_left",
+                    "sidewalk_right",
+                    "shop_left",
+                    "shop_right",
+                    "crossing",
+                    "car_stage"
                   ],
                   "description": "Platz auf der Spielfläche; Standard je nach Anzahl der Figuren"
                 },
@@ -417,6 +431,12 @@
                   "minItems": 3,
                   "maxItems": 3,
                   "description": "Verschiebung zur Position"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 30,
+                  "description": "nur Menge (townsfolk, crowd …): Anzahl Figuren"
                 }
               }
             }
@@ -496,7 +516,13 @@
                     "far_left",
                     "far_right",
                     "near_left",
-                    "near_right"
+                    "near_right",
+                    "sidewalk_left",
+                    "sidewalk_right",
+                    "shop_left",
+                    "shop_right",
+                    "crossing",
+                    "car_stage"
                   ],
                   "default": "back"
                 },
@@ -680,7 +706,11 @@
                     "throw",
                     "projectiles",
                     "hearts",
-                    "portal"
+                    "portal",
+                    "comic_text",
+                    "car_crash",
+                    "flash",
+                    "freeze"
                   ]
                 },
                 "target": {
@@ -794,7 +824,8 @@
                   "enum": [
                     "normal",
                     "infinite",
-                    "hidden"
+                    "hidden",
+                    "minus_infinite"
                   ]
                 },
                 "height": {
@@ -851,13 +882,76 @@
                 "count": {
                   "type": "integer",
                   "minimum": 1,
-                  "maximum": 60
+                  "maximum": 400,
+                  "description": " / money_rain: Anzahl Scheine"
                 },
                 "start_progress": {
                   "type": "number",
                   "minimum": 0,
                   "maximum": 1,
                   "description": "disintegrate: so weit ist der Zerfall bei Szenenbeginn schon"
+                },
+                "value_to": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "money_set: Kontostand zählt in 'duration' Sekunden hoch/runter auf diesen Wert"
+                },
+                "low_below": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "money_set: unter diesem Betrag wird der Kontostand rot"
+                },
+                "text": {
+                  "type": "string",
+                  "description": "comic_text: Text (z. B. SOLD!)"
+                },
+                "star": {
+                  "type": "boolean",
+                  "description": "comic_text: Comic-Explosionsstern hinter dem Text"
+                },
+                "tilt": {
+                  "type": "number",
+                  "description": "comic_text: Neigung in Grad"
+                },
+                "size": {
+                  "type": "number",
+                  "description": "comic_text: Breite in Welteinheiten"
+                },
+                "axis": {
+                  "type": "string",
+                  "enum": [
+                    "x",
+                    "z"
+                  ],
+                  "description": "car_crash: Fahrtrichtung der Autos"
+                },
+                "colors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "car_crash: Farben der beiden Autos"
+                },
+                "distance": {
+                  "type": "number",
+                  "description": "car_crash: Anlauf-Strecke"
+                },
+                "sports": {
+                  "type": "boolean",
+                  "description": "car_crash: erstes Auto ist ein Sportwagen"
+                },
+                "wind": {
+                  "type": "number",
+                  "description": "money_rain: Windstärke – Scheine wirbeln endlos seitlich durchs Bild"
+                },
+                "screen": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "comic_text: fest im Bild statt in der Welt, [x, y] von -1 bis 1 (size 10 = Bildbreite)"
                 }
               }
             }
@@ -881,8 +975,25 @@
                 "type": "number",
                 "minimum": 0.6,
                 "maximum": 1.4
+              },
+              "phonemes": {
+                "type": "string",
+                "description": "Lautschrift (IPA, Kokoro) statt Text – für langgezogene Schreie; nur bei Szenen mit einem Satz"
               }
             }
+          },
+          "grade": {
+            "type": "string",
+            "enum": [
+              "neutral",
+              "warm",
+              "gold",
+              "cool",
+              "night",
+              "drama",
+              "freeze"
+            ],
+            "description": "Farbstimmung der Szene (sonst automatisch nach Tageszeit/Ort)"
           }
         }
       }
@@ -896,20 +1007,27 @@
     },
     "end_card": {
       "type": "object",
-      "required": [
-        "text"
-      ],
+      "required": [],
       "additionalProperties": false,
       "properties": {
         "text": {
           "type": "string",
-          "description": "Text auf schwarzem Bild am Ende; \\n = neue Zeile"
+          "description": "Text am Ende; \\n = neue Zeile (bei mode \"freeze\": groß über dem Standbild)"
         },
         "duration": {
           "type": "number",
           "minimum": 1,
           "maximum": 8,
           "default": 3
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "black",
+            "freeze"
+          ],
+          "default": "black",
+          "description": "black = Text auf Schwarz, freeze = letztes Bild bleibt stehen"
         }
       }
     }

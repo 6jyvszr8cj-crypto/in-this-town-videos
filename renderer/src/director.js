@@ -10,6 +10,7 @@ import { createEffect } from './effects.js';
 import { RankBadge, RankBeam, Appear } from './ranks.js';
 import { MoneyBadge, SkyDarken, Land, Explosion, EnergyClash, Disintegrate } from './battle.js';
 import { Swap, Throw, SixSevenStream, Hearts, Portal } from './brainrot.js';
+import { ComicText, CarCrash } from './comedy.js';
 import { rng, hashString } from './util.js';
 
 const CROWD_IDS = /^(townsfolk|crowd|people|villagers|kids|students|raiders|warriors|vikings|soldiers|guests|brainrots)$/i;
@@ -22,6 +23,19 @@ const DEFAULT_LAYOUT = {
 const MOVING = new Set(['walk', 'run']);
 // Einstellungen, die eine Gruppe zeigen (Fokus = Bildmitte); alle anderen zielen auf einen Kopf
 const GROUP_SHOTS = new Set(['wide', 'medium', 'orbit', 'pan', 'dolly_in', 'dolly_out', 'drone', 'tracking', 'top_down']);
+
+const BLEND = 0.25;
+
+/** Weg nach Zeit t mit Beschleunigungs- und Bremsphase (Trapez-Geschwindigkeit). */
+function easedDistance(t, dur, dist) {
+  const a = Math.min(0.45, dur / 4);
+  const v = dist / Math.max(0.001, dur - a);
+  if (t <= 0) return 0;
+  if (t < a) return (v * t * t) / (2 * a);
+  if (t < dur - a) return v * a / 2 + v * (t - a);
+  const tr = Math.max(0, dur - t);
+  return dist - (v * tr * tr) / (2 * a);
+}
 
 class Actor {
   constructor(character, anchor, action, { crowd = false, seed = 'a', facing = null } = {}) {
@@ -41,21 +55,39 @@ class Actor {
 
   update(t, u) {
     const root = this.c.root;
-    // Aktionswechsel mitten in der Szene (Effekt "action" mit on_word)
+    // Aktionswechsel mitten in der Szene (Effekt "action" mit on_word) – mit 0,25 s Überblendung
     let tt = t;
+    let prev = null;
     if (this.schedule) {
       this.action = this.baseAction;
-      for (const sw of this.schedule) if (t >= sw.t) { this.action = sw.action; tt = t - sw.t; }
+      let tPrev = t;
+      for (const sw of this.schedule) if (t >= sw.t) { prev = { action: this.action, t: tPrev, since: t - sw.t }; this.action = sw.action; tt = t - sw.t; tPrev = t; }
+      if (prev && prev.since > BLEND) prev = null;
     }
     if (MOVING.has(this.action)) {
-      root.position.lerpVectors(this.from, this.to, u);
+      // Anfahren und Abbremsen statt konstanter Geschwindigkeit; Schrittphase folgt dem Weg
+      const dur = u > 0 ? t / u : 1;
+      const dist = this.from.distanceTo(this.to);
+      const s = easedDistance(t, dur, dist);
+      root.position.lerpVectors(this.from, this.to, dist > 0 ? s / dist : 0);
       const d = new THREE.Vector3().subVectors(this.to, this.from);
       root.rotation.y = Math.atan2(d.x, d.z);
+      this.c.walkDistance = s + this.c.seed;
     } else {
       root.position.copy(this.anchor);
       root.rotation.y = this.facing;
+      this.c.walkDistance = null;
     }
-    this.c.pose(this.action, tt);
+    if (prev) {
+      const wd = this.c.walkDistance;
+      if (!MOVING.has(prev.action)) this.c.walkDistance = null;
+      this.c.pose(prev.action, prev.t);
+      const snap = this.c.capturePose();
+      this.c.walkDistance = wd;
+      this.c.pose(this.action, tt);
+      const k = prev.since / BLEND;
+      this.c.blendFrom(snap, k * k * (3 - 2 * k));
+    } else this.c.pose(this.action, tt);
   }
 
   headWorld() {
@@ -81,6 +113,8 @@ export class Director {
     this.duration = timings.duration;
     this.camera = new THREE.PerspectiveCamera(50, aspect, 0.1, 1000);
     this.cast = Object.fromEntries((episode.cast || []).map((c) => [c.id, c]));
+    this.flashes = [];
+    this.freezeAt = null;
     const tScenes = Object.fromEntries(timings.scenes.map((s) => [s.id, s]));
 
     this.scenes = episode.scenes.map((spec, i) => {
@@ -96,7 +130,7 @@ export class Director {
     const scene = new THREE.Scene();
     const timeOfDay = spec.time_of_day || 'day';
     const set = buildSet(spec.setting, { night: timeOfDay === 'night' });
-    const env = addEnvironment(scene, { timeOfDay, interior: set.interior, size: set.size, mood: set.mood });
+    const env = addEnvironment(scene, { timeOfDay, interior: set.interior, size: set.size, mood: set.mood, fogSize: set.fogSize });
     scene.add(set.group);
 
     const actors = [];
@@ -137,10 +171,11 @@ export class Director {
     const crowdBadges = [];
     for (const ch of chars.filter((c) => CROWD_IDS.test(c.id))) {
       const r = rng(`crowd:${spec.id}`);
-      const n = set.interior ? 6 : 9;
+      const n = ch.count || (set.interior ? 6 : 9);
+      const area = set.crowdArea || { x: [-13, 13], z: [-11, -3.5] };
       for (let k = 0; k < n; k++) {
-        const x = r.range(-13, 13);
-        const z = r.range(-11, -3.5);
+        const x = r.range(...area.x);
+        const z = r.range(...area.z);
         const cl = (this.cast[ch.id] || {}).look || {};
         const look = {
           accessory: cl.accessory, hair_style: cl.hair_style, face: cl.face, chain: cl.chain && r.chance(0.6) ? cl.chain : undefined,
@@ -193,6 +228,7 @@ export class Director {
 
     // Effekte (Zeiten kommen aufgelöst aus cues.json)
     const effects = [...crowdBadges, ...propUpdaters];
+    if (set.update) effects.push({ update: set.update }); // Passanten, Verkehr, Vögel der Kulisse
     const shakes = [];
     const glitches = [];
     // Rang-Hologramme der Hauptfiguren
@@ -209,9 +245,11 @@ export class Director {
       return money[id];
     };
     for (const a of actors) if (a.spec.money != null) moneyOf(a.c.id);
-    const fxCtx = { scene, env, set, mainCenter, actor: (id) => byId[id], prop: (id) => propsById[id], extra: propObjs, others: [...actors, ...crowd] };
+    const fxCtx = { scene, camera: this.camera, env, set, mainCenter, actor: (id) => byId[id], prop: (id) => propsById[id], extra: propObjs, others: [...actors, ...crowd] };
     for (const e of this.cues.effects.filter((x) => x.scene === spec.id)) {
       if (e.type === 'shake') { shakes.push(e.t); continue; }
+      if (e.type === 'flash') { this.flashes.push({ t: e.t, dur: e.duration || 0.35, color: e.color || '#ffffff' }); continue; }
+      if (e.type === 'freeze') { this.freezeAt = Math.min(this.freezeAt ?? Infinity, e.t); continue; }
       if (e.type === 'glitch') { glitches.push({ t: e.t, dur: e.duration || 0.6 }); continue; }
       if (e.type === 'rank_set') { badgeOf(e.target)?.set(e.t, e.rank); continue; }
       if (e.type === 'rank_steal') {
@@ -222,11 +260,11 @@ export class Director {
         continue;
       }
       if (e.type === 'money_set') {
-        moneyOf(e.target)?.set(e.t, { value: e.value, rate: e.rate, mode: e.mode });
+        moneyOf(e.target)?.set(e.t, { value: e.value, rate: e.rate, mode: e.mode, value_to: e.value_to, duration: e.duration, low_below: e.low_below });
         continue;
       }
       const BATTLE = { sky_black: SkyDarken, land: Land, explosion: Explosion, energy_clash: EnergyClash, disintegrate: Disintegrate,
-        swap: Swap, throw: Throw, projectiles: SixSevenStream, hearts: Hearts, portal: Portal };
+        swap: Swap, throw: Throw, projectiles: SixSevenStream, hearts: Hearts, portal: Portal, comic_text: ComicText, car_crash: CarCrash };
       if (BATTLE[e.type]) { effects.push(new BATTLE[e.type](e, fxCtx)); continue; }
       if (e.type === 'action') {
         const targets = byId[e.target] ? [byId[e.target]] : (CROWD_IDS.test(e.target) ? crowd : []);
@@ -249,7 +287,7 @@ export class Director {
     shots.forEach((sh, i) => { sh.end = i + 1 < shots.length ? shots[i + 1].start : end; });
 
     const focusActor = actors.find((a) => a.c.id === spec.focus) || actors[0] || null;
-    return { spec, scene, set, actors, crowd, framing, effects, shakes, glitches, shots, byId, start, end, focusActor, seed: (hashString(spec.id) % 1000) / 10 };
+    return { spec, scene, set, env, timeOfDay, actors, crowd, framing, effects, shakes, glitches, shots, byId, start, end, focusActor, seed: (hashString(spec.id) % 1000) / 10 };
   }
 
   sceneAt(t) {
@@ -274,13 +312,17 @@ export class Director {
     return { focus, spread };
   }
 
-  update(t) {
+  update(tReal) {
+    // Standbild: ab "freeze" bleibt alles stehen (Blitz läuft in Echtzeit weiter)
+    const frozen = this.freezeAt != null && tReal >= this.freezeAt;
+    const t = frozen ? this.freezeAt : tReal;
     const s = this.sceneAt(t);
     const local = Math.max(0, t - s.start);
     const dur = Math.max(0.001, s.end - s.start);
     const u = Math.min(1, local / dur);
     for (const a of s.actors) a.update(local, u);
     for (const a of s.crowd) a.update(local, u);
+    for (const c of this.camera.children) if (c.userData.screenFx) c.visible = false; // Bild-Texte anderer Szenen aus
     for (const fx of s.effects) fx.update(t);
 
     // aktuelle Einstellung
@@ -319,6 +361,8 @@ export class Director {
       cam.fov *= 1 + gr.range(-0.12, 0.12) * glitch;
     }
     this.updateGlitchOverlay(s, glitch, gr);
+    this.updateFlash(s, tReal);
+    s.frozen = frozen;
     this.camera.position.copy(cam.pos);
     this.camera.lookAt(cam.look);
     if (cam.roll) this.camera.rotateZ(cam.roll);
@@ -326,7 +370,23 @@ export class Director {
     if (glitch > 0 && gr.chance(0.5)) this.camera.rotateZ(gr.range(-0.08, 0.08));
     this.camera.fov = cam.fov;
     this.camera.updateProjectionMatrix();
-    return { scene: s.scene, camera: this.camera };
+    return { scene: s.scene, camera: this.camera, current: s };
+  }
+
+  updateFlash(s, t) {
+    if (!this.flashPlane) {
+      this.flashPlane = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0, depthTest: false, depthWrite: false, fog: false }));
+      this.flashPlane.renderOrder = 120;
+      this.flashPlane.frustumCulled = false;
+      this.flashPlane.position.z = -1;
+      this.camera.add(this.flashPlane);
+    }
+    if (this.camera.parent !== s.scene) s.scene.add(this.camera);
+    let a = 0, col = '#ffffff';
+    for (const f of this.flashes) if (t >= f.t && t < f.t + f.dur) { const k = 1 - (t - f.t) / f.dur; if (k > a) { a = k; col = f.color; } }
+    this.flashPlane.visible = a > 0;
+    this.flashPlane.material.opacity = Math.pow(a, 1.5) * 0.92;
+    this.flashPlane.material.color.set(col);
   }
 
   updateGlitchOverlay(s, glitch, r) {

@@ -168,7 +168,10 @@ def synthesize(episode: dict, episode_dir: Path, speed: float | None = None) -> 
         sv = {**v, **scene.get("voice", {})}
         sspeed = speed * sv.get("speed_factor", 1.0)
         for i, sent in enumerate(parts):
-            audio, sr = k.create(sent, voice=sv["name"], speed=sspeed, lang=sv["lang"])
+            if sv.get("phonemes") and len(parts) == 1:  # Lautschrift (z. B. langgezogene Schreie)
+                audio, sr = k.create(sv["phonemes"], voice=sv["name"], speed=sspeed, lang=sv["lang"], is_phonemes=True)
+            else:
+                audio, sr = k.create(sent, voice=sv["name"], speed=sspeed, lang=sv["lang"])
             assert sr == SAMPLE_RATE, sr
             audio = _trim(np.asarray(audio, dtype=np.float32))
             dur = len(audio) / SAMPLE_RATE

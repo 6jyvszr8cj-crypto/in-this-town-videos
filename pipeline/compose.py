@@ -105,7 +105,10 @@ def render(episode: dict, episode_dir: Path) -> Path:
     if fresh:
         video_in = ["-i", "video.mp4"]
         vf = f"[0:v]scale={WIDTH}:{HEIGHT}:flags=lanczos,setsar=1,fps={FPS}"
-        if duration > voice_end:  # Abspann: Schwarzbild anhängen
+        card = episode.get("end_card") or {}
+        if duration > voice_end and card.get("mode") == "freeze":  # Standbild: letztes Bild halten
+            vf += f",trim=end={voice_end:.3f},tpad=stop_mode=clone:stop_duration={duration - voice_end + 0.2:.3f}"
+        elif duration > voice_end:  # Abspann: Schwarzbild anhängen
             vf += f",trim=end={voice_end:.3f},tpad=stop_mode=add:stop_duration={duration - voice_end + 0.2:.3f}:color=black"
     else:
         video_in = ["-f", "lavfi", "-i", f"color=c={FALLBACK_COLOR}:s={WIDTH}x{HEIGHT}:r={FPS}:d={duration:.3f}"]

@@ -111,9 +111,13 @@ def build(episode_dir: Path, episode: dict | None = None) -> Path:
     if card:
         t0 = timings["duration"]
         t1 = t0 + card.get("duration", 3.0)
-        text = card["text"].upper().replace("\n", "\\N")
-        lines.append(f"Dialogue: 1,{_ts(t0 + 0.35)},{_ts(t1)},End,,0,0,0,,"
-                     f"{{\\fad(120,0)\\fscx140\\fscy140\\t(0,260,\\fscx100\\fscy100)}}{text}")
+        text = card.get("text", "").upper().replace("\n", "\\N")
+        if text and card.get("mode") == "freeze":  # Text groß über dem Standbild (gelb, unten)
+            lines.append(f"Dialogue: 1,{_ts(t0)},{_ts(t1)},Main,,0,0,0,,"
+                         f"{{\\c{HIGHLIGHT}\\fscx150\\fscy150\\t(0,200,\\fscx120\\fscy120)}}{text}")
+        elif text:
+            lines.append(f"Dialogue: 1,{_ts(t0 + 0.35)},{_ts(t1)},End,,0,0,0,,"
+                         f"{{\\fad(120,0)\\fscx140\\fscy140\\t(0,260,\\fscx100\\fscy100)}}{text}")
 
     path = out / "subtitles.ass"
     path.write_text(HEADER + "\n".join(lines) + "\n", encoding="utf-8")

@@ -26,7 +26,7 @@ function skyDome(top, bottom) {
  * Fügt Himmel + Licht zur Szene hinzu.
  * @param {number} size  halbe Ausdehnung des Sets – bestimmt den Schattenbereich
  */
-export function addEnvironment(scene, { timeOfDay = 'day', interior = false, size = 40, mood = null } = {}) {
+export function addEnvironment(scene, { timeOfDay = 'day', interior = false, size = 40, mood = null, fogSize = null } = {}) {
   const voidMood = mood === 'void';
   const dark = mood === 'dark' || voidMood;
   const p = PRESETS[timeOfDay] || PRESETS.day;
@@ -37,7 +37,7 @@ export function addEnvironment(scene, { timeOfDay = 'day', interior = false, siz
   } else {
     sky = skyDome(p.top, p.bottom);
     scene.add(sky);
-    scene.fog = new THREE.Fog(p.fog, size * 2.2, size * 6);
+    scene.fog = new THREE.Fog(p.fog, (fogSize || size) * 2.2, (fogSize || size) * 6);
   }
 
   const hemi = dark

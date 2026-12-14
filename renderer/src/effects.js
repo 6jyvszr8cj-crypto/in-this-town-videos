@@ -171,7 +171,8 @@ class MoneyRain {
     this.t0 = e.t; this.end = e.t + (e.duration || 4);
     const r = rng(`rain:${e.t}`);
     const c = ctx.mainCenter || new THREE.Vector3(0, 0, 0);
-    const n = 140;
+    const n = e.count || 140;
+    this.wind = e.wind || 0;   // >0: Scheine wirbeln seitlich durch die Straße und fallen endlos nach
     this.mesh = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.95, 0.48), billMaterial(), n);
     this.mesh.castShadow = false;
     this.mesh.frustumCulled = false;
@@ -191,9 +192,14 @@ class MoneyRain {
     const lt = t - this.t0;
     this.data.forEach((d, i) => {
       let y = d.y0 - lt * d.v;
+      let x = d.x;
+      if (this.wind) { // Kreislauf: oben neu einsetzen, seitlich treiben (Bereich ±12)
+        y = 0.3 + ((((d.y0 - lt * d.v * 0.7) % 22) + 22) % 22);
+        x = -12 + ((((d.x + lt * this.wind * (0.6 + d.sway) + 12) % 24) + 24) % 24);
+      }
       if (y < 0.05) y = 0.05; // liegen bleiben
       const flutter = y > 0.05 ? 1 : 0;
-      this.p.set(d.x + Math.sin(lt * 2 + d.ph) * d.sway * flutter, y, d.z + Math.cos(lt * 1.7 + d.ph) * d.sway * flutter);
+      this.p.set(x + Math.sin(lt * 2 + d.ph) * d.sway * flutter, y, d.z + Math.cos(lt * 1.7 + d.ph) * d.sway * flutter);
       this.e.set(flutter ? lt * d.rx + d.ph : -Math.PI / 2, flutter ? lt * d.ry : d.ph, flutter ? Math.sin(lt * 3 + d.ph) : 0);
       this.q.setFromEuler(this.e);
       this.m4.compose(this.p, this.q, this.s);

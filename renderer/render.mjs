@@ -15,10 +15,11 @@ import { openPage, dataUrlToBuffer, ROOT } from './browser.mjs';
 const FPS = 30;
 
 function parseArgs(argv) {
-  const a = { episode: null, draft: false, stills: null, workers: null, lab: false };
+  const a = { episode: null, draft: false, nopost: !!process.env.NO_POST, stills: null, workers: null, lab: false };
   for (let i = 0; i < argv.length; i++) {
     const x = argv[i];
     if (x === '--draft') a.draft = true;
+    if (x === '--no-post') a.nopost = true;
     else if (x === '--lab') a.lab = true;
     else if (x === '--stills') a.stills = argv[++i].split(',').map(Number);
     else if (x === '--workers') a.workers = Number(argv[++i]);
@@ -75,8 +76,8 @@ async function main() {
   const cuesFile = path.join(build, 'cues.json');
   const cues = fs.existsSync(cuesFile) ? JSON.parse(fs.readFileSync(cuesFile, 'utf8')) : null;
   const size = args.draft
-    ? { width: 540, height: 960, antialias: false, shadows: true, draft: true }
-    : { width: 1080, height: 1920, antialias: true, shadows: true, draft: false };
+    ? { width: 540, height: 960, antialias: false, shadows: true, draft: true, post: !args.nopost, ao: false }
+    : { width: 1080, height: 1920, antialias: !!args.nopost, shadows: true, draft: false, post: !args.nopost, ao: true };
 
   if (args.stills) {
     const dir = path.join(build, 'stills');

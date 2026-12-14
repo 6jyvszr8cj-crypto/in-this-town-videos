@@ -31,11 +31,11 @@ Auf dem Mac: `brew install ffmpeg node python`.
 # → episodes/laughing-costs-a-dollar/build/final.mp4
 ```
 
-Episoden: `laughing-costs-a-dollar` (Stadt, Geldglas), `the-warrior-who-never-fights` (Wikinger, eigene Geschichte), `mogging-makes-you-rich` (Mogging, Goldaura, Geldregen, Villa, Abspann), `everyone-has-a-secret-rank` (Zukunftsstadt, Rang-Hologramme, Admin), `i-stole-the-kings-secret-power` (Part 2 zu Mogging: King, Helikopter, Energie-Duell, God Mode), `the-king-turned-everyone-into-brainrots` (Part 3: Brainrot-Virus, Six-Seven-Tänzer, Boss LEVEL 67, Infinite Rizz, Portal).
+Episoden: `laughing-costs-a-dollar` (Stadt, Geldglas), `the-warrior-who-never-fights` (Wikinger, eigene Geschichte), `mogging-makes-you-rich` (Mogging, Goldaura, Geldregen, Villa, Abspann), `everyone-has-a-secret-rank` (Zukunftsstadt, Rang-Hologramme, Admin), `i-stole-the-kings-secret-power` (Part 2 zu Mogging: King, Helikopter, Energie-Duell, God Mode), `the-king-turned-everyone-into-brainrots` (Part 3: Brainrot-Virus, Six-Seven-Tänzer, Boss LEVEL 67, Infinite Rizz, Portal), `every-time-i-say-six-seven-i-get-rich` (eigenständig, erstes Video mit neuer Grafik: detaillierte Stadt, Villa, Boutique, Dach, Autounfall, Standbild-Ende).
 
 | Befehl | Zweck |
 |---|---|
-| `make <ep>` | alles: prüfen → Stimme → Cues → Untertitel → 3D → Tonmischung → MP4 (Cloud: ~7 min pro 60-s-Video) |
+| `make <ep>` | alles: prüfen → Stimme → Cues → Untertitel → 3D → Tonmischung → MP4 (Cloud: ~15 min pro 60-s-Video mit Nachbearbeitung) |
 | `make <ep> --draft` | schnelle Vorschau in halber Auflösung |
 | `make <ep> --no-3d` | ohne 3D (Platzhalter-Bild, ~1 min) – zum Prüfen von Text und Timing |
 | `stills <ep>` | ein Standbild pro Szene nach `build/stills/` – zum schnellen Prüfen von Bildausschnitten |
@@ -141,6 +141,38 @@ Aktionen `six_seven` und `rizz`. Ränge `level67`, `infinite_rizz`, `brainrot`. 
 { "type": "portal", "pos": [0, 13, -20], "radius": 12 }
 ```
 
+### Grafik (seit dem Qualitäts-Upgrade)
+
+- **Nachbearbeitung** (`renderer/src/post.js`): Umgebungsverdeckung (GTAO), Bloom, Kantenglättung (SMAA), Farbstimmung
+  je Szene (`"grade": "neutral" | "warm" | "gold" | "cool" | "night" | "drama"`), Vignette, leichtes Filmkorn.
+  Metall und Glas spiegeln eine Umgebungskarte. Abschalten (schneller): `node renderer/render.mjs <ep> --no-post`.
+- **Texturen** (`textures.js`): selbst erzeugte Backstein-, Putz-, Asphalt-, Gehweg-, Dachziegel-, Holz-, Marmor- und
+  Markisenmuster mit Relief.
+- **Neue Kulissen** (`town.js`): `main_street` (Straße mit Läden und Wohnhäusern auf beiden Seiten, Kreuzung mit
+  Querverkehr, Passanten, die aus Ladentüren kommen, Stadtmobiliar, Skyline, Rathaus), `mansion_interior` (Marmor,
+  Freitreppe, Kronleuchter), `boutique` (Goldketten-Vitrinen, Kleiderständer, Sportwagen-Bühne: Position `car_stage`),
+  `mansion_roof` (Dachterrasse über der Stadt). Statische Teile werden pro Material verschmolzen → schnell.
+- **Animation**: Schrittlänge passt zur Laufgeschwindigkeit (keine rutschenden Füße), Laufwege beschleunigen und
+  bremsen, Aktionswechsel werden 0,25 s überblendet.
+
+### Comedy-Effekte
+
+```json
+{ "type": "comic_text", "text": "SOLD!", "pos": [0, 14, -16], "star": true, "color": "#ff3b3b", "size": 12, "on_word": "mansion" },
+{ "type": "comic_text", "text": "LOAN", "screen": [0, 0.5], "size": 8, "on_word": "loan" },   // fest im Bild
+{ "type": "car_crash", "pos": [0, 0, -14], "on_word": "crashed", "offset_s": -1.3, "duration": 1.3 },
+{ "type": "money_set", "target": "max", "value_to": 100000, "duration": 1.0, "on_word": "seven" },  // zählt hoch
+{ "type": "money_set", "target": "max", "mode": "minus_infinite", "on_word": "minus" },
+{ "type": "money_rain", "wind": 4, "count": 220, "at": 0 },          // Scheine wirbeln durch die Straße
+{ "type": "flash", "on_word": "seven", "color": "#fff3b0", "duration": 0.3 },
+{ "type": "freeze", "on_word": "what", "offset_s": 0.15 }             // Standbild ab hier
+```
+
+Ende als Standbild statt Schwarzbild: `"end_card": {"text": "WHAT?!", "duration": 2.4, "mode": "freeze"}`.
+Musik `synth:fun` (fröhlicher Four-on-the-floor-Beat), neue SFX `boing`, `crash`, `airhorn`, `pop`, `slide_up`, `slide_down`.
+Langgezogene Schreie über Lautschrift: `"voice": {"speed_factor": 0.8, "phonemes": "sˈɪɪɪɪks... sˈɛɛɛɛvən!"}`.
+Mengen: `{"id": "townsfolk", "action": "six_seven", "count": 18}`.
+
 ## Aufbau
 
 ```
@@ -148,7 +180,7 @@ episodes/<id>/episode.json   Geschichte + Szenen
 episodes/<id>/build/         erzeugt (nicht in Git): voice.wav, timings.json, subtitles.ass, video.mp4, final.mp4
 pipeline/                    Python: voice.py (Kokoro), cues.py (Zeitpunkte), sound.py (Musik/SFX-Synthese), mix.py, subtitles.py (ASS), compose.py (ffmpeg), doctor.py
 renderer/                    3D: render.mjs (Steuerung), browser.mjs (headless Chromium), page.html
-renderer/src/                Three.js: director.js, character.js, sets.js, props.js, camera.js, effects.js, ranks.js, battle.js, brainrot.js, environment.js
+renderer/src/                Three.js: director.js, character.js, sets.js, props.js, camera.js, effects.js, ranks.js, battle.js, brainrot.js, comedy.js, town.js, textures.js, post.js, environment.js
 assets/                      Schriften, Musik, SFX – jede Datei in assets/LICENSES.md eintragen
 models/                      Kokoro-Modelle (von setup.sh geladen, nicht in Git)
 ```

@@ -68,7 +68,8 @@ def build(episode: dict, episode_dir: Path) -> dict:
         music.append({"t": 0.0, "section": "drop"})
     if end_card:
         music.append({"t": round(voice_end, 3), "section": "silence"})
-        sfx.append({"name": "final_hit", "t": round(voice_end, 3), "volume": 1.0})
+        if end_card.get("mode") != "freeze":
+            sfx.append({"name": "final_hit", "t": round(voice_end, 3), "volume": 1.0})
 
     cues = {"voice_end": voice_end, "total": round(total, 3), "sfx": sorted(sfx, key=lambda x: x["t"]),
             "effects": effects, "music": music, "end_card": end_card}

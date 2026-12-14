@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { block, cylinder, mat, rng, textTexture } from './util.js';
 import * as P from './props.js';
+import { mainStreet, mansionInterior, boutique, mansionRoof } from './town.js';
 
 const STAGE_ANCHORS = {
   center: [0, 0, 0], left: [-3.1, 0, 0], right: [3.1, 0, 0],
@@ -656,6 +657,8 @@ function systemVoid() {
 const SETS = {
   neo_city: neoCity, neo_plaza: neoPlaza, system_void: systemVoid, void: systemVoid,
   mansion, penthouse,
+  main_street: mainStreet, town: mainStreet, downtown: mainStreet,
+  mansion_interior: mansionInterior, boutique, jewelry_store: boutique, mansion_roof: mansionRoof, rooftop: mansionRoof,
   town_square: townSquare, street, park,
   town_hall: townHall, house_interior: houseInterior, school, classroom: school, shop, store: shop,
   viking_village: vikingVillage, shore, beach: shore, farm,

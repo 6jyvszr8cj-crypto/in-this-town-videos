@@ -393,6 +393,21 @@ export class Character {
     this.root.traverse((o) => { if (o.isMesh && o !== this.face) o.castShadow = true; });
   }
 
+  /** Gelenke, die eine Pose bestimmen (für weiche Übergänge zwischen Aktionen). */
+  get joints() { return [this.arms[0], this.arms[1], this.legs[0], this.legs[1], this.neck, this.body, this.cape].filter(Boolean); }
+
+  capturePose() { return this.joints.map((p) => [p.position.clone(), p.quaternion.clone(), p.scale.clone()]); }
+
+  /** Aktuelle Pose mit einer gespeicherten mischen: k = 0 → gespeichert, 1 → aktuell. */
+  blendFrom(snap, k) {
+    this.joints.forEach((p, i) => {
+      const [pos, q, sc] = snap[i];
+      p.position.copy(pos.clone().lerp(p.position, k));
+      p.quaternion.copy(q.clone().slerp(p.quaternion, k));
+      p.scale.copy(sc.clone().lerp(p.scale, k));
+    });
+  }
+
   /** Höhe des Kopfes über dem Boden (für Kamera-Nahaufnahmen). */
   get headHeight() { return 4.72 * this.look.scale; }
 
@@ -425,12 +440,14 @@ export class Character {
         const fast = action === 'run';
         const f = fast ? 13 : 8.5;
         const amp = fast ? 0.95 : 0.6;
-        const s = Math.sin(T * f);
+        // Schrittphase aus der zurückgelegten Strecke → Füße rutschen nicht
+        // (halber Schrittzyklus = 2·Beinlänge·sin(Amplitude) Weg)
+        const s = this.walkDistance != null ? Math.sin(this.walkDistance * Math.PI / (4 * Math.sin(amp))) : Math.sin(T * f);
         legL.rotation.x = s * amp;
         legR.rotation.x = -s * amp;
         armL.rotation.x = -s * amp * 0.9;
         armR.rotation.x = s * amp * 0.9;
-        this.body.position.y = Math.abs(Math.cos(T * f)) * (fast ? 0.22 : 0.12);
+        this.body.position.y = Math.abs(this.walkDistance != null ? Math.cos(this.walkDistance * Math.PI / (4 * Math.sin(amp))) : Math.cos(T * f)) * (fast ? 0.22 : 0.12);
         this.body.rotation.x = fast ? 0.18 : 0.03;
         if (face === 'neutral' && fast) face = 'shocked';
         break;

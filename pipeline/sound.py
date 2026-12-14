@@ -41,6 +41,14 @@ CYBER_PROGRESSION = [
     ("Bb1", ["Bb3", "D4", "F4"]),
 ]
 
+# C – G – Am – F (Dur: fröhlich, Comedy/Party)
+FUN_PROGRESSION = [
+    ("C2", ["C4", "E4", "G4"]),
+    ("G1", ["G3", "B3", "D4"]),
+    ("A1", ["A3", "C4", "E4"]),
+    ("F1", ["F3", "A3", "C4"]),
+]
+
 # ---------------- Grundbausteine ----------------
 
 def t_axis(dur: float) -> np.ndarray:
@@ -227,8 +235,9 @@ def gain_curve(total, sections, layer_idx, smooth=0.12):
 def music(total: float, sections: list[tuple[float, float, str]], style: str = "dramatic") -> np.ndarray:
     """sections: Liste (start, ende, abschnitt). Gibt Stereo-Array (n, 2) zurück."""
     n = int(total * SR)
-    prog = CYBER_PROGRESSION if style == "cyber" else PROGRESSION
+    prog = {"cyber": CYBER_PROGRESSION, "fun": FUN_PROGRESSION}.get(style, PROGRESSION)
     cyber = style == "cyber"
+    fun = style == "fun"
 
     def chord_for_time(t):
         return prog[int(t // BAR) % len(prog)]
@@ -243,17 +252,31 @@ def music(total: float, sections: list[tuple[float, float, str]], style: str = "
         t = s * STEP
         st = s % 16
         bar = s // 16
-        if st in (0, 7, 10):                         # Trap-Kick
-            place(layers["kick"], K, t)
-        if st == 8:                                   # Clap auf 3 (Half-Time)
-            place(layers["clap"], C, t)
+        if fun:                                       # Four-on-the-floor, Clap auf 2 und 4
+            if st % 4 == 0:
+                place(layers["kick"], K, t)
+            if st in (4, 12):
+                place(layers["clap"], C, t)
+            if st % 4 == 2:
+                place(layers["hat"], HO, t, 0.35)
+        else:
+            if st in (0, 7, 10):                     # Trap-Kick
+                place(layers["kick"], K, t)
+            if st == 8:                               # Clap auf 3 (Half-Time)
+                place(layers["clap"], C, t)
         if st % 2 == 0:
             place(layers["hat"], H, t, 0.8 if st % 4 == 0 else 0.55)
         if bar % 2 == 1 and st >= 12:                 # Hi-Hat-Rolls
             place(layers["hat"], H, t + STEP / 2, 0.4)
         if st == 14:
             place(layers["hat"], HO, t, 0.5)
-        if cyber:                                     # Synth-Arpeggio in Sechzehnteln
+        if fun:                                       # hüpfendes Pluck-Riff
+            _, chord = chord_for_time(t)
+            pat = [0, None, 2, 1, None, 2, 0, None, 1, None, 2, None, 1, 2, None, 0]
+            if pat[st] is not None:
+                f = note(chord[pat[st]]) * 2
+                place(layers["bell"], pluck(f, 0.14), t, 0.8)
+        elif cyber:                                   # Synth-Arpeggio in Sechzehnteln
             _, chord = chord_for_time(t)
             pat = [0, 1, 2, 1, 0, 2, 1, 2]
             f = note(chord[pat[st % 8]]) * (2 if st % 4 == 0 else 1)
@@ -263,9 +286,9 @@ def music(total: float, sections: list[tuple[float, float, str]], style: str = "
             pat = [0, 2, 1, 2, 0, 2, 1, 2]
             f = note(chord[pat[(st // 2) % 8]]) * 2
             place(layers["bell"], bell(f), t)
-        if st in (0, 10):
+        if st in ((0, 6, 12) if fun else (0, 10)):
             _, chord = chord_for_time(t)
-            place(layers["brass"], brass_stab(chord), t)
+            place(layers["brass"], brass_stab(chord), t, 0.7 if fun else 1.0)
     mix = np.zeros(n)
     for i, k in enumerate(LAYERS):
         mix += layers[k][:n] * gain_curve(total, sections, i)
@@ -495,7 +518,58 @@ def sfx_explosion():
     return reverb(np.tanh((body + crack + boom) * 1.8), 1.6, 0.3)
 
 
+def sfx_boing():
+    """Cartoon-Feder: Ton mit schnell schwingender Tonhöhe."""
+    dur = 0.7
+    t = t_axis(dur)
+    f = 180 + 120 * np.exp(-t * 4) * np.sin(2 * np.pi * 14 * t) + 60 * t
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    return np.sin(ph) * np.exp(-t * 3.2) * 0.6
+
+
+def sfx_crash():
+    """Blech-Crash: Rauschknall + metallische Obertöne + Glasklirren."""
+    out = np.zeros(int(1.6 * SR))
+    t = t_axis(1.2)
+    noise = RNG.standard_normal(len(t))
+    place(out, bandpass(noise, 300, 4000) * np.exp(-t * 5) * 0.9, 0)
+    for f in (233, 417, 691, 1103):
+        place(out, np.sin(2 * np.pi * f * t + RNG.uniform(0, 6)) * np.exp(-t * 6) * 0.18, 0)
+    for i in range(14):  # Glassplitter
+        d = 0.05
+        tt = t_axis(d)
+        place(out, np.sin(2 * np.pi * RNG.uniform(3000, 7000) * tt) * np.exp(-tt * 60) * 0.25, 0.08 + i * RNG.uniform(0.02, 0.06))
+    place(out, sfx_impact(), 0, 0.6)
+    return norm(out, 0.9)
+
+
+def sfx_airhorn():
+    """Selbst gebautes Signalhorn (drei Stöße)."""
+    out = np.zeros(int(1.3 * SR))
+    for k, d in enumerate((0.16, 0.16, 0.55)):
+        t = t_axis(d)
+        x = sum(saw(f, t, 0.003) for f in (466, 554, 698)) / 3
+        x = lowpass(x, 3500) * np.minimum(1, np.minimum(t / 0.01, (d - t) / 0.03))
+        place(out, x * 0.5, k * 0.22)
+    return out
+
+
+def sfx_pop():
+    t = t_axis(0.12)
+    ph, _ = sweep_phase(900, 300, 0.12)
+    return np.sin(ph) * np.exp(-t * 35) * 0.7
+
+
+def sfx_slide_whistle(up=True):
+    dur = 0.6
+    t = t_axis(dur)
+    ph, _ = sweep_phase(500 if up else 1600, 1600 if up else 500, dur)
+    return np.sin(ph) * np.minimum(1, np.minimum(t / 0.03, (dur - t) / 0.08)) * 0.35
+
+
 SFX = {
+    "boing": sfx_boing, "crash": sfx_crash, "car_crash": sfx_crash, "airhorn": sfx_airhorn, "pop": sfx_pop,
+    "slide_up": sfx_slide_whistle, "slide_down": lambda: sfx_slide_whistle(False),
     "explosion": sfx_explosion,
     "rank_up": sfx_rank_up, "level_up": sfx_rank_up, "power_down": sfx_power_down, "blip": sfx_blip,
     "teleport": sfx_teleport, "alarm": sfx_alarm,

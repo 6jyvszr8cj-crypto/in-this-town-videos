@@ -36,16 +36,20 @@ export class MoneyBadge {
   }
 
   state(t) {
-    let v = 0, rate = 0, mode = 'normal', t0 = 0, last = null;
+    let v = 0, rate = 0, mode = 'normal', t0 = 0, last = null, tween = null;
     for (const e of this.events) {
       if (e.t > t) break;
-      const cur = v - rate * (e.t - t0);
+      let cur = v - rate * (t0 === e.t ? 0 : (e.t - t0));
+      if (tween) { cur = tween.from + (tween.to - tween.from) * easeOut(clamp((e.t - tween.t0) / tween.dur)); tween = null; }
       v = e.value ?? cur;
-      rate = e.rate ?? (e.value != null ? 0 : rate);
-      mode = e.mode || (e.value != null || e.rate != null ? 'normal' : mode);
+      rate = e.rate ?? (e.value != null || e.value_to != null ? 0 : rate);
+      if (e.value_to != null) { tween = { from: cur, to: e.value_to, t0: e.t, dur: e.duration || 1.2 }; v = cur; rate = 0; }
+      mode = e.mode || (e.value != null || e.rate != null || e.value_to != null ? 'normal' : mode);
+      if (e.low_below != null) this.lowBelow = e.low_below;
       t0 = e.t; last = e;
     }
-    return { value: Math.max(0, v - rate * (t - t0)), mode, since: t - (last ? last.t : -1e9), draining: rate > 0 };
+    const value = tween ? tween.from + (tween.to - tween.from) * easeOut(clamp((t - tween.t0) / tween.dur)) : Math.max(0, v - rate * (t - t0));
+    return { value, mode, since: t - (last ? last.t : -1e9), draining: rate > 0, counting: !!tween && t - tween.t0 < tween.dur };
   }
 
   update(t) {
@@ -53,17 +57,19 @@ export class MoneyBadge {
     this.sprite.visible = st.mode !== 'hidden';
     if (!this.sprite.visible) return;
     const inf = st.mode === 'infinite';
-    const low = !inf && st.value < 3e6;
-    const key = inf ? 'INF' : fmt(st.value) + (low ? 'r' : '');
+    const minus = st.mode === 'minus_infinite';
+    const low = !inf && (minus || st.value < (this.lowBelow ?? 3e6));
+    const key = inf ? 'INF' : minus ? 'MINF' : fmt(st.value) + (low ? 'r' : '');
     if (key !== this.shown) {
       drawBadge(this.canvas, inf
         ? { label: '∞ INFINITE', color: '#fff3b0', accent: '#ffcc33', shape: 'coin', caption: 'MONEY' }
-        : { label: fmt(st.value), color: low ? '#ff3b3b' : '#ffcc33', shape: 'coin', caption: 'MONEY' });
+        : minus ? { label: '-∞ DOLLARS', color: '#ff3b3b', accent: '#ff3b3b', shape: 'coin', caption: 'BANK ACCOUNT' }
+          : { label: fmt(st.value), color: low ? '#ff3b3b' : '#ffcc33', shape: 'coin', caption: 'MONEY' });
       this.tex.needsUpdate = true;
       this.shown = key;
     }
-    const pop = st.since < 0.4 ? 1 + 0.4 * Math.sin(Math.PI * st.since / 0.4) : 1;
-    const shake = st.draining ? Math.sin(t * 60) * 0.06 : 0;
+    const pop = (st.since < 0.4 ? 1 + 0.4 * Math.sin(Math.PI * st.since / 0.4) : 1) * (st.counting ? 1.08 + Math.sin(t * 40) * 0.04 : 1) * (minus ? 1.25 : 1);
+    const shake = st.draining || minus ? Math.sin(t * 60) * (minus ? 0.12 : 0.06) : 0;
     const w = 3.6 * pop;
     this.sprite.scale.set(w, w * 224 / 768, 1);
     this.mat.color.setScalar(st.since < 0.3 ? 2 : 1);
