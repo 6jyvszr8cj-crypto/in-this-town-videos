@@ -349,9 +349,123 @@ export function bed({ color = '#3a86ff' } = {}) {
   return g;
 }
 
+export function longship({ sail = '#b23a48', length = 22 } = {}) {
+  const g = G();
+  const wood = mat('#7a4f2a', { roughness: 0.85 });
+  const dark = mat('#5c3a1e');
+  // Rumpf aus gestuften Planken
+  g.add(block(length, 1.2, 3.2, null, { y: 0.8, r: 0.4, material: dark }));
+  g.add(block(length * 0.92, 1.2, 4.4, null, { y: 1.8, r: 0.4, material: wood }));
+  g.add(block(length * 0.8, 0.8, 5.0, null, { y: 2.7, r: 0.3, material: wood }));
+  // Bug und Heck hochgezogen
+  for (const s of [-1, 1]) {
+    for (let i = 0; i < 4; i++) g.add(block(1.2, 1.2, 1.0, null, { x: s * (length / 2 + i * 0.7 - 0.6), y: 2.4 + i * 1.0, r: 0.2, material: wood }));
+  }
+  // Schilde an der Reling
+  const cols = ['#b23a48', '#e9c46a', '#2a6f97', '#f4f1de'];
+  for (let x = -length * 0.35; x <= length * 0.35; x += 1.9) {
+    const sh = cylinder(0.75, 0.75, 0.15, null, { x, y: 2.9, z: 2.6, seg: 16, material: mat(cols[Math.round(x) & 3]) });
+    sh.rotation.x = Math.PI / 2;
+    g.add(sh);
+  }
+  // Mast und Segel mit Streifen
+  g.add(block(0.4, 12, 0.4, null, { y: 9, material: wood }));
+  g.add(block(9, 0.35, 0.35, null, { y: 14.2, material: wood }));
+  for (let i = 0; i < 4; i++) g.add(block(8.6, 2.0, 0.15, i % 2 ? '#f4f1de' : sail, { y: 13 - i * 2, z: 0.3, r: 0.02 }));
+  return g;
+}
+
+export function campfire({ night = false } = {}) {
+  const g = G();
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    g.add(block(0.7, 0.5, 0.7, '#7d7d7d', { x: Math.cos(a) * 1.4, y: 0.25, z: Math.sin(a) * 1.4, r: 0.15 }));
+  }
+  for (let i = 0; i < 3; i++) {
+    const l = block(0.35, 0.35, 2.2, '#6b4423', { y: 0.4 });
+    l.rotation.y = (i / 3) * Math.PI;
+    g.add(l);
+  }
+  const fire = mat('#ff9f1c', { emissive: '#ff6b00', emissiveIntensity: 2.2 });
+  g.add(block(1.0, 1.3, 1.0, null, { y: 1.0, r: 0.3, material: fire, shadow: false }));
+  g.add(block(0.6, 0.9, 0.6, null, { y: 1.9, r: 0.25, material: mat('#ffd166', { emissive: '#ffb703', emissiveIntensity: 2.5 }), shadow: false }));
+  const l = new THREE.PointLight('#ff9b4a', night ? 60 : 20, 22, 1.4);
+  l.position.y = 2.2;
+  g.add(l);
+  return g;
+}
+
+export function barrel() {
+  const g = G();
+  g.add(cylinder(0.85, 0.85, 2, '#8d5a3b', { y: 1, seg: 14 }));
+  for (const y of [0.4, 1.6]) g.add(cylinder(0.9, 0.9, 0.15, '#3d3d3d', { y, seg: 14 }));
+  return g;
+}
+
+export function haystack() {
+  const g = G();
+  const hay = mat('#e9c46a', { roughness: 1 });
+  g.add(block(3.2, 1.6, 3.2, null, { y: 0.8, r: 0.5, material: hay }));
+  g.add(block(2.2, 1.2, 2.2, null, { y: 2.0, r: 0.5, material: hay }));
+  return g;
+}
+
+/** Getreidefeld als Instanzen – viele Halme, schnell gerendert. */
+export function wheatField({ w = 16, d = 10, seed = 'wheat' } = {}) {
+  const g = G();
+  const r = rng(seed);
+  const n = Math.round(w * d * 2.2);
+  const geo = new THREE.BoxGeometry(0.25, 1.6, 0.25);
+  geo.translate(0, 0.8, 0);
+  const inst = new THREE.InstancedMesh(geo, mat('#e2b84b', { roughness: 0.9 }), n);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+  for (let i = 0; i < n; i++) {
+    e.set(r.range(-0.15, 0.15), r() * 3, r.range(-0.15, 0.15));
+    q.setFromEuler(e);
+    const s = r.range(0.75, 1.25);
+    m4.compose(new THREE.Vector3(r.range(-w / 2, w / 2), 0, r.range(-d / 2, d / 2)), q, new THREE.Vector3(1, s, 1));
+    inst.setMatrixAt(i, m4);
+  }
+  inst.castShadow = true;
+  inst.receiveShadow = true;
+  g.add(inst);
+  const soil = block(w + 1, 0.12, d + 1, '#7a5230', { y: 0.06, r: 0, shadow: false });
+  g.add(soil);
+  return g;
+}
+
+export function feastTable({ length = 10 } = {}) {
+  const g = table({ w: length, d: 3, color: '#8d5a3b' });
+  const r = rng('feast');
+  for (let x = -length / 2 + 1; x < length / 2 - 0.5; x += 1.6) {
+    g.add(cylinder(0.55, 0.45, 0.15, '#d9d9d9', { x, y: 2.45, z: 0.6, seg: 14 }));
+    const food = r.pick([['#c1440e', 0.5], ['#e9c46a', 0.4], ['#8ac926', 0.35], ['#ff595e', 0.3]]);
+    g.add(block(0.7, food[1], 0.6, food[0], { x, y: 2.55 + food[1] / 2, z: 0.6, r: 0.15 }));
+    g.add(cylinder(0.25, 0.22, 0.6, '#8d5a3b', { x: x + 0.6, y: 2.65, z: -0.6, seg: 10 }));
+  }
+  g.add(block(2.2, 0.9, 1.2, '#a0522d', { y: 2.8, z: -0.3, r: 0.4 })); // Braten
+  return g;
+}
+
+export function weaponPile() {
+  const g = G();
+  const steel = mat('#c9d1d9', { metalness: 0.8, roughness: 0.25 });
+  const r = rng('pile');
+  for (let i = 0; i < 9; i++) {
+    const it = new THREE.Group();
+    it.add(block(0.22, 0.22, 2.6, '#6b4423', { z: 0, r: 0.05 }));
+    it.add(block(0.14, 0.8, 0.6, null, { y: 0.3, z: 1.1, r: 0.06, material: steel }));
+    it.position.set(r.range(-1.5, 1.5), 0.15 + i * 0.14, r.range(-1.2, 1.2));
+    it.rotation.set(0, r() * Math.PI * 2, Math.PI / 2 * (i % 2));
+    g.add(it);
+  }
+  return g;
+}
+
 export const PROPS = {
   tree, lamp_post: lampPost, bench, car, sign, money_jar: moneyJar, coins, coin: (o) => coins({ ...o, count: 1 }),
   money_bag: moneyBag, banana, banana_peel: (o) => banana({ ...o, peel: true }), dog, cloud,
   potato_cloud: (o) => cloud({ ...o, shape: 'potato' }), table, desk, chair, podium, sofa, tv, plant, fountain, statue,
   flag, cake, trash_can: trashCan, books: bookStack, ball, phone, fence, counter, shelf, bed,
+  longship, campfire, barrel, haystack, wheat_field: wheatField, feast_table: feastTable, weapon_pile: weaponPile,
 };

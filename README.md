@@ -31,6 +31,8 @@ Auf dem Mac: `brew install ffmpeg node python`.
 # → episodes/laughing-costs-a-dollar/build/final.mp4
 ```
 
+Episoden: `laughing-costs-a-dollar` (Stadt, Geldglas), `the-warrior-who-never-fights` (Wikinger, eigene Geschichte).
+
 | Befehl | Zweck |
 |---|---|
 | `make <ep>` | alles: prüfen → Stimme → Untertitel → 3D → MP4 (Cloud: ~5 min pro 60-s-Video) |
@@ -64,15 +66,18 @@ Jede Szene hat Erzähltext, Ort, Tageszeit, Kamera, Figuren mit Aktion/Position 
 
 | Bereich | Werte |
 |---|---|
-| Orte (`setting`) | `town_square`, `street`, `park`, `town_hall`, `house_interior`, `school`, `shop` |
+| Orte (`setting`) | `town_square`, `street`, `park`, `town_hall`, `house_interior`, `school`, `shop`, `viking_village`, `shore`, `farm` |
 | Tageszeit | `morning`, `day`, `evening`, `night` (Licht, Himmel, beleuchtete Fenster) |
 | Kamera | `wide`, `medium`, `close_up`, `dolly_in`, `dolly_out`, `orbit`, `pan`, `top_down`, `low_angle`, `tracking`, `over_shoulder` |
-| Aktionen | `idle`, `walk`, `run`, `wave`, `point`, `jump`, `cheer`, `shocked`, `talk`, `laugh`, `angry`, `sad`, `sit`, `dance` |
+| Aktionen | `idle`, `walk`, `run`, `wave`, `point`, `jump`, `cheer`, `shocked`, `talk`, `laugh`, `angry`, `sad`, `sit`, `dance`, `fight`, `kneel` |
+| In der Hand (`holding`) | `sword`, `wooden_sword`, `axe`, `shield`, `sword_and_shield`, `torch` |
 | Positionen | `center`, `left`, `right`, `front(_left/_right)`, `back(_left/_right)`, `far_left`, `far_right` |
-| Requisiten | `money_jar`, `coins`, `money_bag`, `sign` (mit `text`), `podium`, `dog` (mit `sweater`), `banana`, `banana_peel`, `potato_cloud`, `cloud`, `car`, `tree`, `bench`, `lamp_post`, `table`, `desk`, `chair`, `sofa`, `tv`, `bed`, `plant`, `fountain`, `statue`, `flag`, `cake`, `ball`, `phone`, `books`, `fence`, `counter`, `shelf`, `trash_can` |
+| Requisiten | `money_jar`, `coins`, `money_bag`, `sign` (mit `text`), `podium`, `dog` (mit `sweater`), `banana`, `banana_peel`, `potato_cloud`, `cloud`, `car`, `tree`, `bench`, `lamp_post`, `table`, `desk`, `chair`, `sofa`, `tv`, `bed`, `plant`, `fountain`, `statue`, `flag`, `cake`, `ball`, `phone`, `books`, `fence`, `counter`, `shelf`, `trash_can`, `longship`, `campfire`, `barrel`, `haystack`, `wheat_field`, `feast_table`, `weapon_pile` |
 
-Figuren werden in `cast` definiert (`look`: `skin`, `shirt`, `pants`, `hair`, `hair_style`, `face`, `accessory`).
-Fehlende Werte werden aus der `id` reproduzierbar gewählt. Die Figur-ID `townsfolk` (oder `crowd`) erzeugt eine Menschenmenge.
+Figuren werden in `cast` definiert (`look`: `skin`, `shirt`, `pants`, `hair`, `hair_style`, `face`, `accessory`, `beard`).
+Accessoires: `glasses`, `cap`, `top_hat`, `crown`, `bow`, `viking_helmet`, `hood`.
+Fehlende Werte werden aus der `id` reproduzierbar gewählt. Die Figur-IDs `townsfolk`, `crowd`, `villagers`, `kids`, `raiders`, `warriors` usw. erzeugen eine Menge;
+sie übernimmt Helm/Bart/Frisur aus ihrem `cast`-Eintrag und `holding` aus der Szene.
 
 ## Aufbau
 

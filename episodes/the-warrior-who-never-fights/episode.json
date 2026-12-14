@@ -1,0 +1,324 @@
+{
+  "id": "the-warrior-who-never-fights",
+  "title": "In This Town, The Strongest Warrior Never Fights",
+  "premise": "In a Viking village, the greatest warrior is the one who never fights.",
+  "duration": {
+    "min": 45,
+    "max": 60
+  },
+  "voice": {
+    "name": "bm_george",
+    "speed": 1.0,
+    "lang": "en-gb"
+  },
+  "music": {
+    "track": null,
+    "volume": 0.25
+  },
+  "cast": [
+    {
+      "id": "erik",
+      "name": "Erik",
+      "role": "young warrior",
+      "look": {
+        "shirt": "#2a6f97",
+        "pants": "#6b5b45",
+        "hair": "#e8c07d",
+        "hair_style": "long",
+        "face": "neutral"
+      }
+    },
+    {
+      "id": "ragna",
+      "name": "Ragna",
+      "role": "village elder, old woman",
+      "look": {
+        "skin": "#eac086",
+        "shirt": "#6b3e26",
+        "pants": "#4a3b2a",
+        "hair": "#d9d9d9",
+        "hair_style": "long",
+        "accessory": "hood",
+        "face": "neutral"
+      }
+    },
+    {
+      "id": "sven",
+      "name": "Sven",
+      "role": "kid",
+      "look": {
+        "shirt": "#e9c46a",
+        "pants": "#6b5b45",
+        "hair": "#a33b20",
+        "hair_style": "spiky"
+      }
+    },
+    {
+      "id": "chief",
+      "name": "Raider Chief",
+      "role": "raider chief",
+      "look": {
+        "shirt": "#3d405b",
+        "pants": "#22223b",
+        "hair": "#a33b20",
+        "hair_style": "short",
+        "beard": "#a33b20",
+        "accessory": "viking_helmet",
+        "face": "grumpy"
+      }
+    },
+    {
+      "id": "raiders",
+      "name": "Raiders",
+      "role": "raider",
+      "look": {
+        "accessory": "viking_helmet",
+        "beard": "yes",
+        "face": "grumpy"
+      }
+    },
+    {
+      "id": "kids",
+      "name": "Village kids",
+      "role": "kid"
+    },
+    {
+      "id": "villagers",
+      "name": "Villagers",
+      "role": "villager"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "In this town, the strongest warrior is the one who never fights.",
+      "setting": "viking_village",
+      "time_of_day": "day",
+      "camera": "dolly_in",
+      "characters": [
+        {
+          "id": "ragna",
+          "action": "idle",
+          "position": "center"
+        },
+        {
+          "id": "villagers",
+          "action": "walk"
+        }
+      ]
+    },
+    {
+      "id": "wooden-swords",
+      "narration": "Every kid gets a wooden sword on their fifth birthday. And every kid has to give it back on their sixth.",
+      "setting": "viking_village",
+      "camera": "dolly_in",
+      "characters": [
+        {
+          "id": "sven",
+          "action": "cheer",
+          "holding": "wooden_sword",
+          "position": "center"
+        },
+        {
+          "id": "kids",
+          "action": "jump",
+          "holding": "wooden_sword"
+        }
+      ],
+      "props": [
+        {
+          "type": "cake",
+          "position": "front_right",
+          "offset": [
+            0.5,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "erik-trains",
+      "narration": "Erik never gave his back. He trained every single day, hitting trees, rocks, and once, by accident, his own uncle.",
+      "setting": "viking_village",
+      "camera": "medium",
+      "characters": [
+        {
+          "id": "erik",
+          "action": "fight",
+          "holding": "wooden_sword",
+          "position": "left"
+        }
+      ],
+      "props": [
+        {
+          "type": "tree",
+          "position": "right",
+          "offset": [
+            1.5,
+            0,
+            -1
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "wood_hit",
+          "at": 2.5
+        }
+      ]
+    },
+    {
+      "id": "raiders-arrive",
+      "narration": "Then one morning, raiders came from the sea. Twenty ships. Hundreds of angry men with axes.",
+      "setting": "shore",
+      "time_of_day": "morning",
+      "camera": "dolly_out",
+      "characters": [
+        {
+          "id": "chief",
+          "action": "angry",
+          "holding": "axe",
+          "position": "center"
+        },
+        {
+          "id": "raiders",
+          "action": "fight",
+          "holding": "axe"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "war_horn",
+          "at": 0.5
+        }
+      ]
+    },
+    {
+      "id": "ragna-walks",
+      "narration": "Erik grabbed a real sword. But old Ragna, the greatest fighter this town ever had, walked down to the beach. Alone. No weapon.",
+      "setting": "shore",
+      "time_of_day": "morning",
+      "camera": "tracking",
+      "characters": [
+        {
+          "id": "ragna",
+          "action": "walk",
+          "position": "center"
+        },
+        {
+          "id": "erik",
+          "action": "shocked",
+          "holding": "sword_and_shield",
+          "position": "back_left"
+        }
+      ]
+    },
+    {
+      "id": "the-offer",
+      "narration": "The raiders laughed. Then she said: You can take our gold. Or you can stay for dinner.",
+      "setting": "shore",
+      "time_of_day": "morning",
+      "camera": "close_up",
+      "focus": "ragna",
+      "characters": [
+        {
+          "id": "ragna",
+          "action": "talk",
+          "position": "left"
+        },
+        {
+          "id": "chief",
+          "action": "laugh",
+          "holding": "axe",
+          "position": "right"
+        }
+      ]
+    },
+    {
+      "id": "axes-down",
+      "narration": "Nobody had ever invited them to dinner before. One by one, they dropped their axes.",
+      "setting": "shore",
+      "time_of_day": "evening",
+      "camera": "orbit",
+      "characters": [
+        {
+          "id": "chief",
+          "action": "kneel",
+          "position": "center"
+        },
+        {
+          "id": "raiders",
+          "action": "sad"
+        }
+      ],
+      "props": [
+        {
+          "type": "weapon_pile",
+          "position": "front_right"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "metal_drop",
+          "at": 2.0
+        }
+      ]
+    },
+    {
+      "id": "feast",
+      "narration": "That night, the whole town ate together.",
+      "setting": "viking_village",
+      "time_of_day": "night",
+      "camera": "wide",
+      "characters": [
+        {
+          "id": "chief",
+          "action": "laugh",
+          "position": "right"
+        },
+        {
+          "id": "erik",
+          "action": "laugh",
+          "position": "left"
+        },
+        {
+          "id": "raiders",
+          "action": "cheer"
+        }
+      ],
+      "props": [
+        {
+          "type": "feast_table",
+          "position": "center",
+          "offset": [
+            0,
+            0,
+            -2
+          ]
+        }
+      ],
+      "pause_after": 0.5
+    },
+    {
+      "id": "ending",
+      "narration": "Now the raiders farm wheat next to Erik. And Erik finally gave back his sword. Turns out, the hardest battle is the one you never start.",
+      "setting": "farm",
+      "time_of_day": "evening",
+      "camera": "dolly_out",
+      "characters": [
+        {
+          "id": "erik",
+          "action": "wave",
+          "position": "left"
+        },
+        {
+          "id": "chief",
+          "action": "idle",
+          "position": "right"
+        }
+      ],
+      "pause_after": 0.9
+    }
+  ]
+}

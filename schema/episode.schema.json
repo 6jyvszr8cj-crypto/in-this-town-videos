@@ -127,7 +127,12 @@
                 "type": "string"
               },
               "accessory": {
-                "type": "string"
+                "type": "string",
+                "description": "glasses, cap, top_hat, crown, bow, viking_helmet, hood"
+              },
+              "beard": {
+                "type": "string",
+                "description": "Bartfarbe, z. B. #a33b20"
               }
             }
           }
@@ -163,7 +168,11 @@
               "school",
               "classroom",
               "shop",
-              "store"
+              "store",
+              "viking_village",
+              "shore",
+              "beach",
+              "farm"
             ],
             "description": "Umgebung"
           },
@@ -225,7 +234,9 @@
                     "angry",
                     "sad",
                     "sit",
-                    "dance"
+                    "dance",
+                    "fight",
+                    "kneel"
                   ]
                 },
                 "position": {
@@ -244,6 +255,19 @@
                     "far_right"
                   ],
                   "description": "Platz auf der Spielfläche; Standard je nach Anzahl der Figuren"
+                },
+                "holding": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "sword",
+                    "wooden_sword",
+                    "axe",
+                    "shield",
+                    "sword_and_shield",
+                    "torch"
+                  ],
+                  "description": "Gegenstand in der Hand"
                 }
               }
             }
@@ -292,7 +316,14 @@
                     "fence",
                     "counter",
                     "shelf",
-                    "bed"
+                    "bed",
+                    "longship",
+                    "campfire",
+                    "barrel",
+                    "haystack",
+                    "wheat_field",
+                    "feast_table",
+                    "weapon_pile"
                   ]
                 },
                 "position": {
@@ -352,6 +383,10 @@
                   "minimum": 1,
                   "maximum": 200,
                   "description": "für coins"
+                },
+                "sail": {
+                  "type": "string",
+                  "description": "für longship: Segelfarbe"
                 }
               }
             }

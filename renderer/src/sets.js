@@ -5,7 +5,7 @@ import { block, cylinder, mat, rng, textTexture } from './util.js';
 import * as P from './props.js';
 
 const STAGE_ANCHORS = {
-  center: [0, 0, 0], left: [-3.8, 0, 0], right: [3.8, 0, 0],
+  center: [0, 0, 0], left: [-3.1, 0, 0], right: [3.1, 0, 0],
   front: [0, 0, 3.5], front_left: [-3.2, 0, 3.5], front_right: [3.2, 0, 3.5],
   back: [0, 0, -5], back_left: [-6, 0, -5], back_right: [6, 0, -5],
   far_left: [-8, 0, 1], far_right: [8, 0, 1],
@@ -176,6 +176,106 @@ function park({ night }) {
   return { group: g, size: 40 };
 }
 
+// ---------------- Wikinger ----------------
+
+/** Langhaus: Holzwände, steiles Stufendach mit Grassoden, geschnitzte Giebel. */
+function longhouse({ w = 16, d = 9, seed = 'lh', night = false } = {}) {
+  const r = rng(seed);
+  const g = new THREE.Group();
+  const wood = mat(r.pick(['#7a4f2a', '#6b4423', '#8d5a3b']), { roughness: 0.9 });
+  g.add(block(w, 4.5, d, null, { y: 2.25, r: 0.1, material: wood }));
+  for (let x = -w / 2 + 0.6; x < w / 2; x += 1.6) g.add(block(0.35, 4.5, 0.2, '#4a2c17', { x, y: 2.25, z: d / 2 + 0.05, r: 0.03 }));
+  const roof = mat(r.pick(['#5e7d3a', '#6b8f3f', '#7a6a4f']), { roughness: 1 });
+  for (let i = 0; i < 5; i++) g.add(block(w + 1.2, 1.0, d + 1.4 - i * 2.1, null, { y: 5 + i * 1.0, r: 0.15, material: roof }));
+  for (const s of [-1, 1]) {
+    const beam = block(0.4, 3.2, 0.4, '#4a2c17', { x: s * (w / 2 + 0.3), y: 9.2, z: 0, r: 0.08 });
+    beam.rotation.z = s * 0.35;
+    g.add(beam);
+  }
+  g.add(block(2.2, 3.4, 0.3, '#3b2414', { y: 1.7, z: d / 2 + 0.12 }));
+  const win = night ? mat('#ffb35c', { emissive: '#ff9b3d', emissiveIntensity: 1.2 }) : mat('#2b1a0e');
+  for (const x of [-w * 0.3, w * 0.3]) g.add(block(1.2, 0.9, 0.3, null, { x, y: 3.0, z: d / 2 + 0.1, material: win }));
+  return g;
+}
+
+function mountains(group, seed, z = -150) {
+  const r = rng(seed);
+  for (let i = 0; i < 9; i++) {
+    const h = r.range(30, 60);
+    const m = new THREE.Mesh(new THREE.ConeGeometry(r.range(25, 40), h, 5), mat(r.pick(['#6c7a89', '#7d8b99', '#5f6f7f']), { roughness: 1 }));
+    m.position.set(-160 + i * 40 + r.range(-10, 10), h / 2 - 2, z + r.range(-20, 10));
+    group.add(m);
+    const snow = new THREE.Mesh(new THREE.ConeGeometry(m.geometry.parameters.radius * 0.35, h * 0.35, 5), mat('#f4f7fa', { roughness: 1 }));
+    snow.position.set(m.position.x, h - 2 - h * 0.175, m.position.z);
+    group.add(snow);
+  }
+}
+
+function sea(group, z, { night = false } = {}) {
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(800, 400), new THREE.MeshStandardMaterial({ color: night ? '#1b3a5c' : '#2f7fb8', roughness: 0.25, metalness: 0.15 }));
+  water.rotation.x = -Math.PI / 2;
+  water.position.set(0, -0.2, z - 200);
+  water.receiveShadow = true;
+  group.add(water);
+}
+
+function vikingVillage({ night }) {
+  const g = new THREE.Group();
+  g.add(ground(400, 400, '#79a85a'));
+  g.add(ground(40, 34, '#a88a63', { z: -4, y: 0.02 })); // Dorfplatz aus Erde
+  place(g, longhouse({ seed: 'vv1', night }), -2, 0, -22);
+  place(g, longhouse({ seed: 'vv2', night, w: 12 }), -22, 0, -6, Math.PI / 2);
+  place(g, longhouse({ seed: 'vv3', night, w: 12 }), 22, 0, -8, -Math.PI / 2);
+  place(g, longhouse({ seed: 'vv4', night, w: 14 }), 24, 0, -32, -0.4);
+  // Palisade
+  for (let x = -40; x <= 40; x += 1.3) {
+    const h = 5 + (Math.abs(x * 7) % 3) * 0.5;
+    g.add(block(1.1, h, 1.1, '#6b4423', { x, y: h / 2, z: -40, r: 0.2 }));
+  }
+  place(g, P.campfire({ night }), 0, 0, -9);
+  for (const [x, z] of [[-11, -14], [12, -15]]) place(g, P.barrel(), x, 0, z);
+  place(g, P.haystack(), -14, 0, 6);
+  for (const x of [-30, 30]) for (const z of [-30, 4]) place(g, P.tree({ seed: `vvT${x}${z}`, scale: 1.2 }), x, 0, z);
+  mountains(g, 'vv');
+  addClouds(g, 'vv');
+  return { group: g, size: 42 };
+}
+
+function shore({ night }) {
+  const g = new THREE.Group();
+  g.add(ground(400, 60, '#e6d3a3', { z: 10 })); // Sand
+  g.add(ground(400, 3, '#d8c08a', { z: -19, y: 0.01 }));
+  sea(g, -20, { night });
+  // Langschiffe auf dem Wasser
+  place(g, P.longship({ sail: '#b23a48' }), -8, -0.6, -34, 0.15);
+  place(g, P.longship({ sail: '#2a6f97' }), 22, -0.6, -48, -0.2);
+  place(g, P.longship({ sail: '#3d405b' }), -38, -0.6, -60, 0.3);
+  const r = rng('shore');
+  for (let i = 0; i < 14; i++) {
+    const x = r.range(-40, 40), z = r.range(-16, 12);
+    if (Math.abs(x) < 12) continue;
+    g.add(block(r.range(1, 2.5), r.range(0.6, 1.4), r.range(1, 2), '#8e8e8e', { x, y: 0.4, z, r: 0.3 }));
+  }
+  mountains(g, 'shore', -220);
+  addClouds(g, 'shore');
+  return { group: g, size: 40 };
+}
+
+function farm({ night }) {
+  const g = new THREE.Group();
+  g.add(ground(400, 400, '#7fb35a'));
+  place(g, P.wheatField({ w: 30, d: 14, seed: 'f1' }), -2, 0, -16);
+  place(g, P.wheatField({ w: 14, d: 10, seed: 'f2' }), -24, 0, 2);
+  place(g, P.wheatField({ w: 14, d: 10, seed: 'f3' }), 24, 0, 2);
+  place(g, longhouse({ seed: 'farm', night, w: 13 }), 10, 0, -36);
+  for (const [x, z] of [[-12, -4], [14, -6]]) place(g, P.haystack(), x, 0, z);
+  place(g, P.fence({ length: 24 }), 0, 0, -7.5);
+  for (let i = 0; i < 6; i++) place(g, P.tree({ seed: `fT${i}`, scale: 1.1 }), -40 + i * 16, 0, -48);
+  mountains(g, 'farm');
+  addClouds(g, 'farm');
+  return { group: g, size: 40 };
+}
+
 // ---------------- Innen ----------------
 
 function room(g, { w = 30, d = 24, h = 22, floorTex, wall = '#f3e9d2', trim = '#ffffff' }) {
@@ -266,6 +366,7 @@ function shop({ night }) {
 const SETS = {
   town_square: townSquare, street, park,
   town_hall: townHall, house_interior: houseInterior, school, classroom: school, shop, store: shop,
+  viking_village: vikingVillage, shore, beach: shore, farm,
 };
 
 export const SET_NAMES = Object.keys(SETS);

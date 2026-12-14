@@ -13,7 +13,7 @@ export function cameraShot(type, c) {
   const { u, focus, head, spread } = c;
   const e = easeInOut(u);
   // Abstand so wählen, dass alle Figuren ins schmale Hochformat passen
-  const fit = Math.max(0, spread - 4) * 1.6 * (c.interior ? 0.85 : 1);
+  const fit = Math.max(0, spread - 4) * 1.8 * (c.interior ? 0.85 : 1);
   const f = focus;
   let pos, look, fov = 50;
 
@@ -30,13 +30,13 @@ export function cameraShot(type, c) {
       look = V(f.x, 2.6, f.z);
       break;
     case 'dolly_in': {
-      const d = lerp(28 + fit, 10 + fit * 0.5, easeOut(u));
+      const d = lerp(28 + fit, 11 + fit * 0.8, easeOut(u));
       pos = V(f.x, lerp(9, 4.8, easeOut(u)), f.z + d);
       look = V(f.x, lerp(3.4, 2.9, e), f.z);
       break;
     }
     case 'dolly_out': {
-      const d = lerp(9 + fit * 0.5, 26 + fit, e);
+      const d = lerp(13 + fit * 0.85, 26 + fit, e);
       pos = V(f.x, lerp(4.5, 9, e), f.z + d);
       look = V(f.x, 3.0, f.z);
       break;

@@ -117,6 +117,7 @@ export function resolveLook(id, role = '', look = {}) {
     hair_style: look.hair_style || (/mayor|grandpa|old/i.test(role) ? 'bald' : r.pick(HAIR_STYLES)),
     face: look.face || (/mayor/i.test(role) ? 'grumpy' : 'neutral'),
     accessory: look.accessory || (r.chance(0.15) ? r.pick(['glasses', 'cap']) : null),
+    beard: look.beard || null,
     scale: kid ? 0.82 : 1.0,
   };
 }
@@ -153,6 +154,52 @@ function addHair(head, style, color) {
   }
 }
 
+function addBeard(head, color) {
+  if (!color) return;
+  const m = mat(color, { roughness: 0.95 });
+  head.add(block(1.3, 0.62, 0.32, null, { y: -0.62, z: 0.58, r: 0.12, material: m }));
+  head.add(block(0.7, 0.45, 0.3, null, { y: -1.0, z: 0.56, r: 0.12, material: m }));
+  for (const s of [-1, 1]) head.add(block(0.2, 0.7, 0.9, null, { x: s * 0.66, y: -0.3, z: 0.2, r: 0.06, material: m }));
+  head.add(block(0.9, 0.16, 0.12, null, { y: -0.18, z: 0.69, r: 0.05, material: m })); // Schnurrbart
+}
+
+// Gegenstände in der Hand. Die Hand sitzt am Ende des Arms (y = -1.9 im Arm-Drehpunkt);
+// Klingen zeigen in +z: bei hängendem Arm nach vorne, bei erhobenem Arm nach hinten (Ausholen).
+function handItem(type) {
+  const g = new THREE.Group();
+  const steel = mat('#c9d1d9', { metalness: 0.8, roughness: 0.25 });
+  const wood = mat('#8d5a3b');
+  if (type === 'sword' || type === 'wooden_sword') {
+    const blade = type === 'sword' ? steel : mat('#c49a6c');
+    g.add(block(0.22, 0.22, 0.7, null, { z: 0, r: 0.04, material: mat('#4a2c17') }));          // Griff
+    g.add(block(0.9, 0.18, 0.2, null, { z: 0.42, r: 0.04, material: type === 'sword' ? mat('#b8860b', { metalness: 0.6, roughness: 0.4 }) : wood })); // Parierstange
+    g.add(block(0.3, 0.1, 2.6, null, { z: 1.85, r: 0.04, material: blade }));                // Klinge
+  } else if (type === 'axe') {
+    g.add(block(0.2, 0.2, 2.6, null, { z: 0.8, r: 0.05, material: wood }));
+    g.add(block(0.14, 0.9, 0.7, null, { y: 0.35, z: 1.9, r: 0.06, material: steel }));
+  } else if (type === 'torch') {
+    g.add(block(0.2, 0.2, 1.6, null, { z: 0.4, r: 0.05, material: wood }));
+    g.add(block(0.4, 0.4, 0.5, null, { z: 1.3, r: 0.12, material: mat('#ff9f1c', { emissive: '#ff7b00', emissiveIntensity: 2 }) }));
+  }
+  g.position.y = -1.9;
+  return g;
+}
+
+function shield(color) {
+  const g = new THREE.Group();
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.05, 0.16, 24), mat(color));
+  disc.rotation.x = Math.PI / 2;
+  disc.castShadow = true;
+  g.add(disc);
+  const boss = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 8), mat('#9aa3ab', { metalness: 0.7, roughness: 0.3 }));
+  boss.position.z = 0.1;
+  g.add(boss);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.07, 6, 24), mat('#6b4423'));
+  g.add(rim);
+  g.position.set(0.1, -1.25, 0.62);
+  return g;
+}
+
 function addAccessory(head, acc) {
   if (!acc) return;
   if (acc === 'top_hat') {
@@ -167,6 +214,24 @@ function addAccessory(head, acc) {
     head.add(cylinder(0.65, 0.65, 0.35, '#facc15', { y: 0.9, seg: 8, material: mat('#facc15', { metalness: 0.6, roughness: 0.3 }) }));
   } else if (acc === 'cap') {
     addHair(head, 'cap', '#333');
+  } else if (acc === 'viking_helmet') {
+    const steel = mat('#9aa3ab', { metalness: 0.7, roughness: 0.35 });
+    head.add(block(1.5, 0.75, 1.5, null, { y: 0.52, r: 0.3, material: steel }));
+    head.add(block(1.54, 0.18, 1.54, null, { y: 0.25, r: 0.05, material: mat('#6b4423') }));
+    head.add(block(0.16, 0.55, 0.1, null, { y: 0.05, z: 0.74, r: 0.03, material: steel })); // Nasenschutz
+    const horn = mat('#efe6d2', { roughness: 0.5 });
+    for (const s of [-1, 1]) {
+      const h1 = block(0.3, 0.6, 0.3, null, { x: s * 0.85, y: 0.7, r: 0.1, material: horn });
+      h1.rotation.z = -s * 0.9;
+      const h2 = block(0.22, 0.45, 0.22, null, { x: s * 1.08, y: 1.05, r: 0.08, material: horn });
+      h2.rotation.z = -s * 0.25;
+      head.add(h1, h2);
+    }
+  } else if (acc === 'hood') {
+    const cloth = mat('#6b5b45', { roughness: 0.95 });
+    head.add(block(1.6, 0.4, 1.6, null, { y: 0.72, r: 0.15, material: cloth }));
+    head.add(block(1.6, 1.5, 0.3, null, { y: 0.05, z: -0.72, r: 0.1, material: cloth }));
+    for (const s of [-1, 1]) head.add(block(0.2, 1.3, 1.4, null, { x: s * 0.78, y: 0.1, z: -0.05, r: 0.08, material: cloth }));
   } else if (acc === 'bow') {
     head.add(block(0.6, 0.3, 0.2, '#f15bb5', { x: 0.45, y: 0.75, z: 0.1, r: 0.08 }));
   }
@@ -174,7 +239,7 @@ function addAccessory(head, acc) {
 
 // ---------------- Figur ----------------
 export class Character {
-  constructor(id, { role = '', look = {} } = {}) {
+  constructor(id, { role = '', look = {}, holding = null } = {}) {
     this.id = id;
     this.look = resolveLook(id, role, look);
     this.seed = rng(`anim:${id}`)() * 100;
@@ -226,6 +291,15 @@ export class Character {
     this.head.add(this.face);
     addHair(this.head, L.hair_style, L.hair);
     addAccessory(this.head, L.accessory);
+    addBeard(this.head, L.beard);
+
+    // Waffen / Gegenstände
+    this.holding = holding;
+    if (holding && holding !== 'none') {
+      const [armL, armR] = this.arms;
+      if (holding !== 'shield') armR.add(handItem(holding === 'sword_and_shield' ? 'sword' : holding));
+      if (holding === 'shield' || holding === 'sword_and_shield') armL.add(shield(rng(`shield:${id}`).pick(['#b23a48', '#2a6f97', '#e9c46a', '#3d405b', '#f4f1de'])));
+    }
 
     this.root.traverse((o) => { if (o.isMesh && o !== this.face) o.castShadow = true; });
   }
@@ -336,6 +410,10 @@ export class Character {
         armL.rotation.x = armR.rotation.x = -1.3;
         armL.rotation.z = -0.9;
         armR.rotation.z = 0.9;
+        if (this.holding && this.holding !== 'none') { // mit Waffe: drohend zur Seite statt Arme verschränken
+          armR.rotation.set(-0.7 + Math.sin(T * 2.5) * 0.12, 0, -0.35);
+          armL.rotation.z = -0.5;
+        }
         this.neck.rotation.y = Math.sin(T * 1.3) * 0.1;
         this.body.position.y = Math.abs(Math.sin(T * 6)) * 0.03;
         face = 'grumpy';
@@ -354,6 +432,36 @@ export class Character {
         this.body.position.y = -1.0;
         armL.rotation.x = armR.rotation.x = -0.5;
         this.neck.rotation.y = Math.sin(T * 0.7) * 0.12;
+        break;
+      }
+      case 'fight': {
+        // Ausholen – Schlag – zurück, etwa 1,1 Schläge pro Sekunde
+        const p = (T * 1.1) % 1;
+        let rx;
+        if (p < 0.55) rx = -0.4 - 2.4 * (p / 0.55) ** 1.5;           // ausholen
+        else if (p < 0.72) rx = -2.8 + 2.5 * ((p - 0.55) / 0.17);     // zuschlagen
+        else rx = -0.3 - 0.1 * ((p - 0.72) / 0.28);                    // zurück
+        armR.rotation.x = rx;
+        armR.rotation.z = -0.15;
+        armL.rotation.x = -0.9;
+        armL.rotation.z = 0.35;
+        const strike = p > 0.55 && p < 0.8 ? 1 : 0;
+        this.body.rotation.y = p < 0.55 ? 0.25 * (p / 0.55) : 0.25 - 0.5 * Math.min(1, (p - 0.55) / 0.2);
+        this.body.rotation.x = strike * 0.12;
+        legL.rotation.x = -0.35;
+        legR.rotation.x = 0.25;
+        this.body.position.y = -0.1;
+        face = face === 'happy' ? 'happy' : 'grumpy';
+        break;
+      }
+      case 'kneel': {
+        legL.rotation.x = -1.55;
+        legR.rotation.x = 0.25;
+        this.body.position.y = -0.95;
+        this.body.rotation.x = 0.1;
+        this.neck.rotation.x = 0.3 + Math.sin(T * 1.2) * 0.03;
+        armL.rotation.x = armR.rotation.x = -0.35;
+        face = face === 'grumpy' ? 'sad' : face;
         break;
       }
       case 'dance': {

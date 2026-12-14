@@ -8,7 +8,7 @@ import { PROPS } from './props.js';
 import { cameraShot } from './camera.js';
 import { rng, hashString } from './util.js';
 
-const CROWD_IDS = /^(townsfolk|crowd|people|villagers|kids|students)$/i;
+const CROWD_IDS = /^(townsfolk|crowd|people|villagers|kids|students|raiders|warriors|vikings|soldiers|guests)$/i;
 const DEFAULT_LAYOUT = {
   1: ['center'],
   2: ['left', 'right'],
@@ -85,7 +85,7 @@ export class Director {
     const layout = DEFAULT_LAYOUT[Math.min(main.length, 4)] || [];
     main.forEach((ch, i) => {
       const cast = this.cast[ch.id] || {};
-      const character = new Character(ch.id, { role: cast.role, look: cast.look });
+      const character = new Character(ch.id, { role: cast.role, look: cast.look, holding: ch.holding });
       const anchorName = ch.position || layout[i] || 'back';
       const anchor = set.anchors[anchorName] || set.anchors.center;
       const a = new Actor(character, anchor, ch.action, { seed: `${spec.id}:${ch.id}` });
@@ -101,7 +101,11 @@ export class Director {
       for (let k = 0; k < n; k++) {
         const x = r.range(-13, 13);
         const z = r.range(-11, -3.5);
-        const character = new Character(`${ch.id}-${hashString(spec.id) % 97}-${k}`, { role: k % 3 === 0 ? 'kid' : 'adult' });
+        // Menge: Aussehen aus cast (z. B. alle mit Helm), Farben pro Person zufällig
+        const cl = (this.cast[ch.id] || {}).look || {};
+        const look = { accessory: cl.accessory, hair_style: cl.hair_style, face: cl.face, beard: cl.beard && r.chance(0.7) ? r.pick(['#4a2c17', '#a33b20', '#e8c07d', '#6b6b6b']) : undefined };
+        const role = (this.cast[ch.id] || {}).role || (k % 3 === 0 ? 'kid' : 'adult');
+        const character = new Character(`${ch.id}-${hashString(spec.id) % 97}-${k}`, { role, look, holding: ch.holding });
         const action = ch.action === 'walk' && r.chance(0.3) ? 'idle' : (ch.action || 'idle');
         const a = new Actor(character, new THREE.Vector3(x, 0, z), action, { crowd: true, seed: `${spec.id}:c${k}`, facing: r.range(-0.6, 0.6) });
         crowd.push(a);
