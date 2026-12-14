@@ -101,7 +101,7 @@ def render(episode: dict, episode_dir: Path) -> Path:
         vf = "[0:v]" + _placeholder_filter(episode, timings, out, font_rel)
 
     vf += f",ass=subtitles.ass:fontsdir={fonts_rel},format=yuv420p[v]"
-    af = f"[1:a]{VOICE_CHAIN},aresample=48000,{_loudnorm_filter(out, 'voice.wav')},aresample=48000[a]"
+    af = f"[1:a]{VOICE_CHAIN},aresample=48000,{_loudnorm_filter(out, 'voice.wav')},aresample=48000,aformat=channel_layouts=stereo[a]"
     (out / "filter.txt").write_text(vf + ";\n" + af, encoding="utf-8")
 
     final = out / "final.mp4"

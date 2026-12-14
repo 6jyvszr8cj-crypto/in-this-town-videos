@@ -142,7 +142,7 @@ def synthesize_fit(episode: dict, episode_dir: Path, rounds: int = 3) -> dict:
         if lo <= dur <= hi:
             break
         # knapp innerhalb der Grenze zielen, damit Rundungen nicht wieder herausfallen
-        target = hi - 1.0 if dur > hi else lo + 1.0
+        target = hi - 2.0 if dur > hi else lo + 2.0
         new_speed = speed * (dur - pauses) / max(1.0, target - pauses)
         new_speed = min(1.25, max(0.85, new_speed))
         if abs(new_speed - speed) < 0.005:
