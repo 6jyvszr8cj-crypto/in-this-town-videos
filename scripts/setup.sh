@@ -24,6 +24,13 @@ done
 # 3) Node-Pakete (Three.js)
 npm install --silent
 
+# 3b) Headless-Browser für den 3D-Renderer.
+#     In der Cloud-Umgebung ist Playwright + Chromium vorinstalliert; auf dem Mac wird es hier geladen.
+if ! node -e "require.resolve('playwright')" 2>/dev/null && [ ! -d /opt/node-tools/node_modules/playwright ]; then
+  npm install --no-save --silent playwright
+  npx --yes playwright install chromium
+fi
+
 # 4) Alles prüfen
 ./.venv/bin/python -m pipeline doctor
 echo "Test-Video: ./.venv/bin/python -m pipeline make episodes/laughing-costs-a-dollar"

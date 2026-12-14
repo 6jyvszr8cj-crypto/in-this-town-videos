@@ -3,60 +3,132 @@
   "$id": "episode.schema.json",
   "title": "In This Town – Episode",
   "type": "object",
-  "required": ["id", "title", "scenes"],
+  "required": [
+    "id",
+    "title",
+    "scenes"
+  ],
   "additionalProperties": false,
   "properties": {
-    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
-    "title": { "type": "string", "minLength": 3 },
-    "premise": { "type": "string", "description": "Die seltsame Regel der Stadt in einem Satz." },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "premise": {
+      "type": "string",
+      "description": "Die seltsame Regel der Stadt in einem Satz."
+    },
     "duration": {
       "type": "object",
       "description": "Erlaubte Videolänge in Sekunden. Das Sprechtempo wird automatisch angepasst, bis die Länge passt.",
       "additionalProperties": false,
       "properties": {
-        "min": { "type": "number", "minimum": 10, "maximum": 180, "default": 45 },
-        "max": { "type": "number", "minimum": 10, "maximum": 180, "default": 60 }
+        "min": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 180,
+          "default": 45
+        },
+        "max": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 180,
+          "default": 60
+        }
       }
     },
     "voice": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "name": { "type": "string", "default": "am_michael", "description": "Kokoro-Stimme, z. B. am_michael, am_adam, bm_george, af_heart" },
-        "speed": { "type": "number", "minimum": 0.6, "maximum": 1.6, "default": 1.0 },
-        "lang": { "type": "string", "enum": ["en-us", "en-gb"], "default": "en-us" }
+        "name": {
+          "type": "string",
+          "default": "am_michael",
+          "description": "Kokoro-Stimme, z. B. am_michael, am_adam, bm_george, af_heart"
+        },
+        "speed": {
+          "type": "number",
+          "minimum": 0.6,
+          "maximum": 1.6,
+          "default": 1.0
+        },
+        "lang": {
+          "type": "string",
+          "enum": [
+            "en-us",
+            "en-gb"
+          ],
+          "default": "en-us"
+        }
       }
     },
     "music": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "track": { "type": ["string", "null"], "description": "Pfad relativ zu assets/music (Phase 3)" },
-        "volume": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.25 }
+        "track": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Pfad relativ zu assets/music (Phase 3)"
+        },
+        "volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.25
+        }
       }
     },
     "cast": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id"],
+        "required": [
+          "id"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": { "type": "string" },
-          "name": { "type": "string" },
-          "role": { "type": "string" },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
           "look": {
             "type": "object",
             "description": "Aussehen der Klötzchenfigur (Phase 2). Fehlende Werte werden aus der id zufällig, aber reproduzierbar gewählt.",
             "additionalProperties": false,
             "properties": {
-              "skin": { "type": "string" },
-              "shirt": { "type": "string" },
-              "pants": { "type": "string" },
-              "hair": { "type": "string" },
-              "hair_style": { "type": "string" },
-              "face": { "type": "string" },
-              "accessory": { "type": "string" }
+              "skin": {
+                "type": "string"
+              },
+              "shirt": {
+                "type": "string"
+              },
+              "pants": {
+                "type": "string"
+              },
+              "hair": {
+                "type": "string"
+              },
+              "hair_style": {
+                "type": "string"
+              },
+              "face": {
+                "type": "string"
+              },
+              "accessory": {
+                "type": "string"
+              }
             }
           }
         }
@@ -67,24 +139,220 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["id", "narration"],
+        "required": [
+          "id",
+          "narration"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": { "type": "string" },
-          "narration": { "type": "string", "minLength": 1 },
-          "setting": { "type": "string", "description": "z. B. street, house_interior, school, park, shop, town_square" },
-          "time_of_day": { "type": "string", "enum": ["morning", "day", "evening", "night"] },
-          "camera": { "type": "string", "description": "z. B. wide, close_up, dolly_in, orbit, pan, top_down" },
+          "id": {
+            "type": "string"
+          },
+          "narration": {
+            "type": "string",
+            "minLength": 1
+          },
+          "setting": {
+            "type": "string",
+            "enum": [
+              "town_square",
+              "street",
+              "park",
+              "town_hall",
+              "house_interior",
+              "school",
+              "classroom",
+              "shop",
+              "store"
+            ],
+            "description": "Umgebung"
+          },
+          "time_of_day": {
+            "type": "string",
+            "enum": [
+              "morning",
+              "day",
+              "evening",
+              "night"
+            ]
+          },
+          "camera": {
+            "type": "string",
+            "enum": [
+              "wide",
+              "medium",
+              "close_up",
+              "dolly_in",
+              "dolly_out",
+              "orbit",
+              "pan",
+              "top_down",
+              "low_angle",
+              "tracking",
+              "over_shoulder"
+            ],
+            "description": "Kameraeinstellung"
+          },
+          "focus": {
+            "type": "string",
+            "description": "Figur (id), auf die close_up/over_shoulder zielen; Standard: erste Figur"
+          },
           "characters": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["id"],
+              "required": [
+                "id"
+              ],
               "additionalProperties": false,
               "properties": {
-                "id": { "type": "string" },
-                "action": { "type": "string", "description": "z. B. idle, walk, run, wave, jump, point, shocked, talk, sit" },
-                "position": { "type": "string" }
+                "id": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "idle",
+                    "walk",
+                    "run",
+                    "wave",
+                    "point",
+                    "jump",
+                    "cheer",
+                    "shocked",
+                    "talk",
+                    "laugh",
+                    "angry",
+                    "sad",
+                    "sit",
+                    "dance"
+                  ]
+                },
+                "position": {
+                  "type": "string",
+                  "enum": [
+                    "center",
+                    "left",
+                    "right",
+                    "front",
+                    "front_left",
+                    "front_right",
+                    "back",
+                    "back_left",
+                    "back_right",
+                    "far_left",
+                    "far_right"
+                  ],
+                  "description": "Platz auf der Spielfläche; Standard je nach Anzahl der Figuren"
+                }
+              }
+            }
+          },
+          "props": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "type"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "tree",
+                    "lamp_post",
+                    "bench",
+                    "car",
+                    "sign",
+                    "money_jar",
+                    "coins",
+                    "coin",
+                    "money_bag",
+                    "banana",
+                    "banana_peel",
+                    "dog",
+                    "cloud",
+                    "potato_cloud",
+                    "table",
+                    "desk",
+                    "chair",
+                    "podium",
+                    "sofa",
+                    "tv",
+                    "plant",
+                    "fountain",
+                    "statue",
+                    "flag",
+                    "cake",
+                    "trash_can",
+                    "books",
+                    "ball",
+                    "phone",
+                    "fence",
+                    "counter",
+                    "shelf",
+                    "bed"
+                  ]
+                },
+                "position": {
+                  "type": "string",
+                  "enum": [
+                    "center",
+                    "left",
+                    "right",
+                    "front",
+                    "front_left",
+                    "front_right",
+                    "back",
+                    "back_left",
+                    "back_right",
+                    "far_left",
+                    "far_right"
+                  ],
+                  "default": "back"
+                },
+                "offset": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "description": "Verschiebung [x, y, z] in Einheiten (Figur ≈ 5 hoch)"
+                },
+                "scale": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10
+                },
+                "rotation": {
+                  "type": "number",
+                  "description": "Drehung um die Hochachse in Grad"
+                },
+                "text": {
+                  "type": "string",
+                  "description": "für sign/podium"
+                },
+                "color": {
+                  "type": "string"
+                },
+                "sweater": {
+                  "type": "string",
+                  "description": "für dog"
+                },
+                "fill": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "für money_jar"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 200,
+                  "description": "für coins"
+                }
               }
             }
           },
@@ -92,16 +360,33 @@
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["name"],
+              "required": [
+                "name"
+              ],
               "additionalProperties": false,
               "properties": {
-                "name": { "type": "string" },
-                "at": { "type": "number", "minimum": 0, "description": "Sekunden ab Szenenbeginn" },
-                "volume": { "type": "number", "minimum": 0, "maximum": 2 }
+                "name": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Sekunden ab Szenenbeginn"
+                },
+                "volume": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                }
               }
             }
           },
-          "pause_after": { "type": "number", "minimum": 0, "maximum": 3, "default": 0.35 }
+          "pause_after": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 3,
+            "default": 0.35
+          }
         }
       }
     }

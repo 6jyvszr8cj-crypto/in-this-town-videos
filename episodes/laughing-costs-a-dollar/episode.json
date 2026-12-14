@@ -63,6 +63,20 @@
           "name": "coin",
           "at": 1.2
         }
+      ],
+      "props": [
+        {
+          "type": "sign",
+          "position": "front_right",
+          "offset": [
+            1.5,
+            0,
+            -1
+          ],
+          "rotation": -20,
+          "text": "NO LAUGHING\n$1 PER LAUGH",
+          "color": "#fff3b0"
+        }
       ]
     },
     {
@@ -73,7 +87,20 @@
       "characters": [
         {
           "id": "mayor",
-          "action": "idle"
+          "action": "idle",
+          "position": "right"
+        }
+      ],
+      "props": [
+        {
+          "type": "money_jar",
+          "position": "left",
+          "offset": [
+            -1,
+            0,
+            -4
+          ],
+          "scale": 1.2
         }
       ]
     },
@@ -86,6 +113,17 @@
         {
           "id": "mayor",
           "action": "point"
+        }
+      ],
+      "props": [
+        {
+          "type": "money_jar",
+          "position": "back_left",
+          "offset": [
+            -3,
+            0,
+            -3
+          ]
         }
       ]
     },
@@ -114,7 +152,8 @@
       "characters": [
         {
           "id": "max",
-          "action": "shocked"
+          "action": "shocked",
+          "position": "center"
         }
       ],
       "sfx": [
@@ -130,6 +169,32 @@
           "name": "slip",
           "at": 4.0
         }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "position": "left",
+          "offset": [
+            -1,
+            0,
+            1
+          ],
+          "sweater": "#e63946"
+        },
+        {
+          "type": "banana_peel",
+          "position": "front_right"
+        },
+        {
+          "type": "potato_cloud",
+          "position": "back",
+          "offset": [
+            2,
+            13,
+            -12
+          ],
+          "scale": 1.4
+        }
       ]
     },
     {
@@ -142,6 +207,19 @@
           "id": "max",
           "action": "walk"
         }
+      ],
+      "props": [
+        {
+          "type": "sign",
+          "position": "back_right",
+          "offset": [
+            3,
+            0,
+            1
+          ],
+          "text": "TOWN HALL →",
+          "color": "#ffffff"
+        }
       ]
     },
     {
@@ -152,17 +230,36 @@
       "characters": [
         {
           "id": "max",
-          "action": "jump"
+          "action": "laugh",
+          "position": "left"
         },
         {
           "id": "mayor",
-          "action": "shocked"
+          "action": "shocked",
+          "position": "right"
         }
       ],
       "sfx": [
         {
           "name": "coin_pile",
           "at": 0.3
+        }
+      ],
+      "focus": "max",
+      "props": [
+        {
+          "type": "money_jar",
+          "position": "back",
+          "offset": [
+            0,
+            0,
+            -2
+          ]
+        },
+        {
+          "type": "coins",
+          "position": "front",
+          "count": 40
         }
       ]
     },
@@ -175,15 +272,17 @@
       "characters": [
         {
           "id": "mayor",
-          "action": "wave"
+          "action": "laugh",
+          "position": "right"
         },
         {
           "id": "max",
-          "action": "wave"
+          "action": "laugh",
+          "position": "left"
         },
         {
           "id": "townsfolk",
-          "action": "jump"
+          "action": "cheer"
         }
       ],
       "sfx": [
@@ -192,7 +291,19 @@
           "at": 3.0
         }
       ],
-      "pause_after": 0.8
+      "pause_after": 0.8,
+      "props": [
+        {
+          "type": "money_jar",
+          "position": "back",
+          "offset": [
+            0,
+            0,
+            -4
+          ],
+          "scale": 0.9
+        }
+      ]
     }
   ]
 }

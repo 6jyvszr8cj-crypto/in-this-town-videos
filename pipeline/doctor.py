@@ -83,6 +83,28 @@ def check_node_three():
     return f"Node {node}, Three.js r{info['r']} (Testszene ok)"
 
 
+def check_renderer():
+    """Startet headless Chromium, baut eine Testszene mit WebGL und rendert ein Bild."""
+    js = (
+        "import { openPage } from './renderer/browser.mjs';"
+        "const { browser, page } = await openPage({ width: 270, height: 480 });"
+        "const r = await page.evaluate(() => { const u = window.__itt.lab('characters', 0.4);"
+        "  const gl = document.querySelector('canvas').getContext('webgl2');"
+        "  const ext = gl.getExtension('WEBGL_debug_renderer_info');"
+        "  return { bytes: u.length, gpu: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : '?' }; });"
+        "await browser.close(); console.log(JSON.stringify(r));"
+    )
+    res = subprocess.run(["node", "--input-type=module", "-e", js], capture_output=True, text=True, cwd=ROOT, timeout=180)
+    if res.returncode != 0 or not res.stdout.strip():
+        raise RuntimeError((res.stderr or res.stdout).strip().splitlines()[-1] if (res.stderr or res.stdout).strip() else "kein Ergebnis")
+    info = json.loads(res.stdout.strip().splitlines()[-1])
+    if info["bytes"] < 50_000:
+        raise RuntimeError("Testbild ist leer")
+    gpu = info["gpu"]
+    kind = "Software (SwiftShader)" if "SwiftShader" in gpu else "GPU"
+    return f"Chromium + WebGL ok, Testbild gerendert – {kind}"
+
+
 def check_fonts():
     font = FONTS / "Inter-ExtraBold.otf"
     if not font.exists():
@@ -96,6 +118,7 @@ CHECKS = [
     ("Kokoro-Modelle", check_models),
     ("Kokoro-Stimme", check_kokoro),
     ("Node + Three.js", check_node_three),
+    ("3D-Renderer", check_renderer),
     ("Schrift", check_fonts),
 ]
 

@@ -1,8 +1,9 @@
 """Bild, Ton und Untertitel mit ffmpeg zum fertigen 9:16-MP4 zusammenfügen.
 
 Bildquelle:
-- build/frames/00000.png … (vom 3D-Renderer, ab Phase 2), oder
-- ein Platzhalter: farbige Fläche pro Szene mit Ort/Kamera als Beschriftung.
+- build/video.mp4 vom 3D-Renderer (renderer/render.mjs), oder
+- ein Platzhalter: farbige Fläche pro Szene mit Ort/Kamera als Beschriftung
+  (wenn noch nicht gerendert wurde oder das Rendering älter als die Stimme ist).
 
 Ton (Phase 1): Sprecherstimme, normalisiert auf -14 LUFS.
 Musik und Soundeffekte kommen in Phase 3 hinzu.
@@ -92,10 +93,13 @@ def render(episode: dict, episode_dir: Path) -> Path:
     fonts_rel = os.path.relpath(FONTS, out)
     font_rel = os.path.relpath(FONT_FILE, out)
 
-    frames = out / "frames"
-    if frames.exists() and any(frames.glob("*.png")):
-        video_in = ["-framerate", str(FPS), "-i", "frames/%05d.png"]
-        vf = f"[0:v]scale={WIDTH}:{HEIGHT}:flags=lanczos,setsar=1"
+    rendered = out / "video.mp4"
+    fresh = rendered.exists() and rendered.stat().st_mtime >= (out / "timings.json").stat().st_mtime
+    if rendered.exists() and not fresh:
+        print("⚠️  build/video.mp4 ist älter als die Stimme – Platzhalter wird verwendet. Bitte neu rendern.")
+    if fresh:
+        video_in = ["-i", "video.mp4"]
+        vf = f"[0:v]scale={WIDTH}:{HEIGHT}:flags=lanczos,setsar=1,fps={FPS}"
     else:
         video_in = ["-f", "lavfi", "-i", f"color=c={FALLBACK_COLOR}:s={WIDTH}x{HEIGHT}:r={FPS}:d={duration:.3f}"]
         vf = "[0:v]" + _placeholder_filter(episode, timings, out, font_rel)
@@ -111,7 +115,7 @@ def render(episode: dict, episode_dir: Path) -> Path:
         "-filter_complex_script", "filter.txt",
         "-map", "[v]", "-map", "[a]",
         "-t", f"{duration:.3f}",
-        "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-r", str(FPS),
+        "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-r", str(FPS),
         "-c:a", "aac", "-b:a", "192k",
         "-movflags", "+faststart",
         "final.mp4",

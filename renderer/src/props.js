@@ -1,0 +1,357 @@
+// Requisiten im Klötzchen-Stil. Jede Funktion gibt eine THREE.Group zurück (Boden bei y=0, Vorderseite +z).
+import * as THREE from 'three';
+import { block, cylinder, mat, rng, textTexture } from './util.js';
+
+const G = () => new THREE.Group();
+const lit = (color, on) => (on ? mat(color, { emissive: color, emissiveIntensity: 1.4 }) : mat(color));
+
+export function tree({ seed = 'tree', scale = 1 } = {}) {
+  const r = rng(seed);
+  const g = G();
+  const h = r.range(3, 4.5);
+  g.add(block(0.9, h, 0.9, '#7a4f2a', { y: h / 2, r: 0.05 }));
+  const leaf = r.pick(['#3f9b3a', '#4caf50', '#2e8b57', '#5cb85c', '#6aa84f']);
+  g.add(block(4.2, 2.6, 4.2, leaf, { y: h + 1.0, r: 0.3 }));
+  g.add(block(3.0, 1.8, 3.0, leaf, { y: h + 2.8, r: 0.3 }));
+  if (r.chance(0.5)) g.add(block(2.2, 1.6, 2.2, leaf, { x: 1.2, y: h + 0.2, z: 0.8, r: 0.3 }));
+  g.scale.setScalar(scale);
+  return g;
+}
+
+export function lampPost({ night = false } = {}) {
+  const g = G();
+  g.add(cylinder(0.18, 0.22, 7, '#2f3640', { y: 3.5 }));
+  g.add(block(0.9, 0.5, 0.9, '#2f3640', { y: 7.1 }));
+  g.add(block(0.7, 0.6, 0.7, null, { y: 6.6, material: lit('#ffe9a8', night) }));
+  if (night) {
+    const l = new THREE.PointLight('#ffd27a', 25, 16, 1.6);
+    l.position.y = 6.2;
+    g.add(l);
+  }
+  return g;
+}
+
+export function bench() {
+  const g = G();
+  const wood = '#a0652c';
+  g.add(block(4, 0.25, 1.2, wood, { y: 1.1 }));
+  g.add(block(4, 1.0, 0.2, wood, { y: 1.8, z: -0.55 }));
+  for (const x of [-1.7, 1.7]) g.add(block(0.25, 1.1, 1.0, '#333', { x, y: 0.55 }));
+  return g;
+}
+
+export function car({ color = '#e63946', seed = 'car' } = {}) {
+  const r = rng(seed);
+  const c = color === 'random' ? r.pick(['#e63946', '#457b9d', '#ffbe0b', '#2a9d8f', '#f4f1de', '#3a86ff']) : color;
+  const g = G();
+  g.add(block(7, 1.6, 3.2, c, { y: 1.3, r: 0.3 }));
+  g.add(block(4, 1.4, 3.0, c, { x: -0.4, y: 2.7, r: 0.3 }));
+  g.add(block(3.6, 1.0, 3.06, '#9ad1f5', { x: -0.4, y: 2.75, r: 0.1, material: mat('#9ad1f5', { roughness: 0.15, metalness: 0.2 }) }));
+  for (const x of [-2.3, 2.3]) for (const z of [-1.5, 1.5]) {
+    const w = cylinder(0.75, 0.75, 0.5, '#1d1d1d', { x, y: 0.75, z, seg: 14 });
+    w.rotation.x = Math.PI / 2;
+    g.add(w);
+  }
+  g.add(block(0.2, 0.4, 0.8, '#fff6b0', { x: 3.5, y: 1.5, z: 0.9 }));
+  g.add(block(0.2, 0.4, 0.8, '#fff6b0', { x: 3.5, y: 1.5, z: -0.9 }));
+  return g;
+}
+
+export function sign({ text = 'SIGN', color = '#ffffff', textColor = '#222222', width = 5, height = 2.5 } = {}) {
+  const g = G();
+  g.add(block(0.3, 3, 0.3, '#6b4423', { x: -width / 2 + 0.4, y: 1.5 }));
+  g.add(block(0.3, 3, 0.3, '#6b4423', { x: width / 2 - 0.4, y: 1.5 }));
+  g.add(block(width, height, 0.25, '#6b4423', { y: 3 + height / 2 - 0.3 }));
+  const tex = textTexture(text, { w: 1024, h: Math.round(1024 * height / width), bg: color, fg: textColor, font: 'bold 110px sans-serif' });
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(width - 0.3, height - 0.3), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8 }));
+  face.position.set(0, 3 + height / 2 - 0.3, 0.14);
+  g.add(face);
+  return g;
+}
+
+/** Riesiges Glas voller Geldscheine und Münzen. fill: 0..1 */
+export function moneyJar({ fill = 0.8, scale = 1 } = {}) {
+  const g = G();
+  const H = 9, R = 3;
+  // Inhalt als Instanzen (schnell)
+  const r = rng('jar');
+  const billGeo = new THREE.BoxGeometry(1.1, 0.08, 0.55);
+  const coinGeo = new THREE.CylinderGeometry(0.32, 0.32, 0.1, 12);
+  const n = Math.round(700 * fill);
+  const bills = new THREE.InstancedMesh(billGeo, mat('#4caf50', { roughness: 0.8 }), n);
+  const coins = new THREE.InstancedMesh(coinGeo, mat('#f5c518', { metalness: 0.7, roughness: 0.3 }), Math.round(n / 2));
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), s = new THREE.Vector3(1, 1, 1), p = new THREE.Vector3();
+  const place = (inst, i) => {
+    const a = r() * Math.PI * 2, rr = Math.sqrt(r()) * (R - 0.6);
+    p.set(Math.cos(a) * rr, 0.7 + r() * (H - 1.5) * fill, Math.sin(a) * rr);
+    e.set(r() * 6, r() * 6, r() * 6);
+    q.setFromEuler(e);
+    m4.compose(p, q, s);
+    inst.setMatrixAt(i, m4);
+  };
+  for (let i = 0; i < n; i++) place(bills, i);
+  for (let i = 0; i < coins.count; i++) place(coins, i);
+  g.add(bills, coins);
+  // Glas
+  const glass = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H, 40, 1, true),
+    new THREE.MeshStandardMaterial({ color: '#cfefff', transparent: true, opacity: 0.22, roughness: 0.05, metalness: 0.1, side: THREE.DoubleSide, depthWrite: false }));
+  glass.position.y = H / 2 + 0.3;
+  g.add(glass);
+  g.add(cylinder(R + 0.1, R + 0.1, 0.4, '#b8d8e8', { y: 0.2, seg: 40, material: mat('#b8d8e8', { roughness: 0.2 }) }));
+  g.add(cylinder(R * 0.75, R * 0.75, 0.6, '#d4a017', { y: H + 0.6, seg: 40, material: mat('#d4a017', { metalness: 0.6, roughness: 0.35 }) }));
+  // Rand-Reflex
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(R, 0.12, 8, 40), mat('#e8f7ff', { roughness: 0.1 }));
+  rim.rotation.x = Math.PI / 2;
+  rim.position.y = H + 0.3;
+  g.add(rim);
+  g.scale.setScalar(scale);
+  return g;
+}
+
+export function coins({ count = 30, seed = 'coins' } = {}) {
+  const g = G();
+  const r = rng(seed);
+  const m = mat('#f5c518', { metalness: 0.7, roughness: 0.3 });
+  for (let i = 0; i < count; i++) {
+    const c = cylinder(0.35, 0.35, 0.1, null, { x: r.range(-1.2, 1.2), y: 0.05 + i * 0.03, z: r.range(-1.2, 1.2), seg: 12, material: m });
+    c.rotation.set(r.range(-0.3, 0.3), 0, r.range(-0.3, 0.3));
+    g.add(c);
+  }
+  return g;
+}
+
+export function moneyBag() {
+  const g = G();
+  g.add(block(2, 2, 2, '#c8a46a', { y: 1, r: 0.6 }));
+  g.add(block(0.9, 0.6, 0.9, '#b08d57', { y: 2.2, r: 0.2 }));
+  const t = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.2), new THREE.MeshBasicMaterial({ map: textTexture('$', { w: 128, h: 128, bg: '#c8a46a', fg: '#2e7d32', font: 'bold 110px sans-serif' }) }));
+  t.position.set(0, 1, 1.01);
+  g.add(t);
+  return g;
+}
+
+export function banana({ peel = false } = {}) {
+  const g = G();
+  const y = mat('#ffd60a');
+  if (peel) {
+    for (let i = 0; i < 3; i++) {
+      const b = block(0.3, 0.12, 1.1, null, { y: 0.06, material: y, r: 0.05 });
+      b.rotation.y = (i / 3) * Math.PI * 2;
+      b.position.set(Math.sin(b.rotation.y) * 0.5, 0.06, Math.cos(b.rotation.y) * 0.5);
+      g.add(b);
+    }
+    g.add(block(0.4, 0.3, 0.4, null, { y: 0.15, material: y }));
+  } else {
+    [-0.6, 0, 0.6].forEach((x, i) => {
+      const b = block(0.6, 0.45, 0.45, null, { x, y: 0.25 + Math.abs(x) * 0.4, material: y, r: 0.15 });
+      b.rotation.z = -x * 0.6;
+      g.add(b);
+      if (i === 2) g.add(block(0.2, 0.2, 0.2, '#5c3d1e', { x: 0.95, y: 0.7 }));
+    });
+  }
+  return g;
+}
+
+export function dog({ color = '#c68642', sweater = null } = {}) {
+  const g = G();
+  g.add(block(2.4, 1.1, 1.1, color, { y: 1.3, r: 0.2 }));
+  if (sweater) g.add(block(1.8, 1.2, 1.2, sweater, { x: 0.1, y: 1.3, r: 0.2 }));
+  g.add(block(1.1, 1.1, 1.1, color, { x: 1.4, y: 2.1, r: 0.25 }));
+  g.add(block(0.5, 0.4, 0.6, '#e8c9a0', { x: 2.05, y: 1.9, r: 0.12 }));
+  g.add(block(0.2, 0.2, 0.2, '#111', { x: 2.32, y: 2.0, r: 0.06 }));
+  for (const z of [-0.3, 0.3]) {
+    g.add(block(0.15, 0.15, 0.05, '#111', { x: 1.96, y: 2.3, z, r: 0 }));
+    g.add(block(0.3, 0.6, 0.15, '#5c3d1e', { x: 1.3, y: 2.6, z: z * 1.6, r: 0.06 }));
+  }
+  for (const x of [-0.85, 0.85]) for (const z of [-0.35, 0.35]) g.add(block(0.35, 0.9, 0.35, color, { x, y: 0.45, z }));
+  const tail = block(0.25, 0.8, 0.25, color, { x: -1.3, y: 1.9 });
+  tail.rotation.z = 0.6;
+  g.add(tail);
+  g.rotation.y = -Math.PI / 2 + 0.5; // schaut leicht zur Kamera
+  return g;
+}
+
+export function cloud({ shape = 'normal' } = {}) {
+  const g = G();
+  const m = mat('#ffffff', { roughness: 1, emissive: '#ffffff', emissiveIntensity: 0.15 });
+  const parts = shape === 'potato'
+    ? [[0, 0, 0, 6, 3.4, 3.4], [2.4, 0.6, 0, 3, 3, 3], [-2.6, -0.3, 0, 2.6, 2.4, 2.8], [3.8, -0.5, 0.4, 1.8, 1.6, 1.6]]
+    : [[0, 0, 0, 5, 2.2, 3], [1.8, 0.9, 0, 3, 2.4, 2.6], [-1.6, 0.6, 0, 2.6, 2, 2.6]];
+  for (const [x, y, z, w, h, d] of parts) g.add(block(w, h, d, null, { x, y, z, r: 0.6, material: m, shadow: false }));
+  return g;
+}
+
+export function table({ w = 4, d = 2.5, color = '#a0652c' } = {}) {
+  const g = G();
+  g.add(block(w, 0.3, d, color, { y: 2.2 }));
+  for (const x of [-w / 2 + 0.3, w / 2 - 0.3]) for (const z of [-d / 2 + 0.3, d / 2 - 0.3]) g.add(block(0.3, 2.1, 0.3, color, { x, y: 1.05, z }));
+  return g;
+}
+
+export function desk() {
+  const g = table({ w: 3.2, d: 2, color: '#c49a6c' });
+  g.add(block(3.1, 1.2, 0.2, '#b0875a', { y: 1.5, z: -0.85 }));
+  return g;
+}
+
+export function chair({ color = '#8d5a3b' } = {}) {
+  const g = G();
+  g.add(block(1.8, 0.25, 1.8, color, { y: 1.5 }));
+  g.add(block(1.8, 1.8, 0.25, color, { y: 2.5, z: -0.8 }));
+  for (const x of [-0.75, 0.75]) for (const z of [-0.75, 0.75]) g.add(block(0.2, 1.4, 0.2, color, { x, y: 0.7, z }));
+  return g;
+}
+
+export function podium({ text = '' } = {}) {
+  const g = G();
+  g.add(block(2.6, 3.4, 1.6, '#6b3e26', { y: 1.7 }));
+  g.add(block(2.9, 0.25, 1.9, '#5a321e', { y: 3.5 }));
+  if (text) {
+    const t = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.1), new THREE.MeshStandardMaterial({ map: textTexture(text, { w: 512, h: 256, bg: '#f2d16b', fg: '#4a2a12', font: 'bold 80px sans-serif' }) }));
+    t.position.set(0, 2.3, 0.81);
+    g.add(t);
+  }
+  return g;
+}
+
+export function sofa({ color = '#4f6d7a' } = {}) {
+  const g = G();
+  g.add(block(6, 1.2, 2.4, color, { y: 0.9, r: 0.2 }));
+  g.add(block(6, 2.2, 0.7, color, { y: 1.8, z: -0.9, r: 0.2 }));
+  for (const x of [-2.8, 2.8]) g.add(block(0.7, 1.8, 2.4, color, { x, y: 1.2, r: 0.2 }));
+  for (const x of [-1.4, 1.4]) g.add(block(2.6, 0.35, 1.8, '#e9e3d5', { x, y: 1.65, z: 0.15, r: 0.15 }));
+  return g;
+}
+
+export function tv({ night = false } = {}) {
+  const g = G();
+  g.add(block(3.2, 1.6, 1.4, '#5a3d2b', { y: 0.8 }));
+  g.add(block(4.4, 2.6, 0.25, '#111', { y: 3.1 }));
+  g.add(block(4.1, 2.3, 0.05, null, { y: 3.1, z: 0.14, material: mat('#3fa7f5', { emissive: '#3fa7f5', emissiveIntensity: night ? 1.2 : 0.5 }) }));
+  return g;
+}
+
+export function plant() {
+  const g = G();
+  g.add(block(1.2, 1.2, 1.2, '#c2703d', { y: 0.6, r: 0.1 }));
+  g.add(block(1.6, 1.2, 1.6, '#3f9b3a', { y: 1.8, r: 0.35 }));
+  g.add(block(1.0, 1.0, 1.0, '#4caf50', { x: 0.3, y: 2.6, r: 0.3 }));
+  return g;
+}
+
+export function fountain() {
+  const g = G();
+  g.add(cylinder(5, 5.3, 1.2, '#b8b8b8', { y: 0.6, seg: 24 }));
+  g.add(cylinder(4.5, 4.5, 0.1, '#5ab4e8', { y: 1.15, seg: 24, material: mat('#5ab4e8', { roughness: 0.1, metalness: 0.2 }) }));
+  g.add(cylinder(0.8, 1.0, 3.2, '#a8a8a8', { y: 2.2, seg: 16 }));
+  g.add(cylinder(2.0, 1.6, 0.5, '#b8b8b8', { y: 3.9, seg: 20 }));
+  g.add(cylinder(1.7, 1.7, 0.1, '#5ab4e8', { y: 4.15, seg: 20, material: mat('#7cc8f0', { roughness: 0.1 }) }));
+  return g;
+}
+
+export function statue() {
+  const g = G();
+  g.add(block(3, 3, 3, '#9e9e9e', { y: 1.5 }));
+  const s = mat('#c9a227', { metalness: 0.6, roughness: 0.4 });
+  g.add(block(1.2, 1.6, 0.8, null, { y: 3.8, material: s }));
+  g.add(block(1.4, 1.2, 0.7, null, { y: 5.2, material: s }));
+  g.add(block(0.8, 0.8, 0.8, null, { y: 6.2, material: s }));
+  g.add(block(0.4, 1.6, 0.4, null, { x: 0.8, y: 6.0, material: s }));
+  return g;
+}
+
+export function flag({ color = '#d62828' } = {}) {
+  const g = G();
+  g.add(cylinder(0.1, 0.1, 7, '#ddd', { y: 3.5 }));
+  g.add(block(2.4, 1.5, 0.08, color, { x: 1.2, y: 6.1, r: 0.02 }));
+  return g;
+}
+
+export function cake() {
+  const g = G();
+  g.add(cylinder(1.4, 1.4, 0.9, '#f7c6d9', { y: 0.45, seg: 20 }));
+  g.add(cylinder(1.0, 1.0, 0.7, '#ffffff', { y: 1.25, seg: 20 }));
+  g.add(block(0.15, 0.6, 0.15, '#4cc9f0', { y: 1.9 }));
+  g.add(block(0.15, 0.2, 0.15, null, { y: 2.3, material: mat('#ffb703', { emissive: '#ffb703', emissiveIntensity: 2 }) }));
+  return g;
+}
+
+export function trashCan() {
+  const g = G();
+  g.add(cylinder(0.8, 0.7, 2, '#5f6b73', { y: 1, seg: 14 }));
+  g.add(cylinder(0.85, 0.85, 0.2, '#4a545b', { y: 2.1, seg: 14 }));
+  return g;
+}
+
+export function bookStack() {
+  const g = G();
+  ['#e63946', '#457b9d', '#2a9d8f', '#f4a261'].forEach((c, i) => {
+    const b = block(1.8, 0.4, 1.3, c, { y: 0.2 + i * 0.42, r: 0.04 });
+    b.rotation.y = (i % 2 ? 0.15 : -0.1);
+    g.add(b);
+  });
+  return g;
+}
+
+export function ball({ color = '#e63946' } = {}) {
+  const g = G();
+  const b = new THREE.Mesh(new THREE.SphereGeometry(0.7, 20, 14), mat(color, { roughness: 0.5 }));
+  b.position.y = 0.7;
+  b.castShadow = true;
+  g.add(b);
+  return g;
+}
+
+export function phone() {
+  const g = G();
+  g.add(block(0.7, 1.3, 0.12, '#111', { y: 0.65, r: 0.05 }));
+  g.add(block(0.6, 1.15, 0.02, null, { y: 0.65, z: 0.07, r: 0, material: mat('#5ab4e8', { emissive: '#5ab4e8', emissiveIntensity: 0.8 }) }));
+  return g;
+}
+
+export function fence({ length = 10 } = {}) {
+  const g = G();
+  for (let x = -length / 2; x <= length / 2; x += 1.2) g.add(block(0.3, 1.6, 0.3, '#f4f1de', { x, y: 0.8 }));
+  for (const y of [0.6, 1.2]) g.add(block(length + 0.3, 0.2, 0.15, '#f4f1de', { y }));
+  return g;
+}
+
+export function counter({ w = 8 } = {}) {
+  const g = G();
+  g.add(block(w, 2.6, 2, '#8d6748', { y: 1.3 }));
+  g.add(block(w + 0.2, 0.25, 2.2, '#e9e3d5', { y: 2.7 }));
+  g.add(block(1.6, 1.2, 1.2, '#444', { x: w / 2 - 1.5, y: 3.4 }));
+  g.add(block(1.2, 0.6, 0.1, null, { x: w / 2 - 1.5, y: 3.6, z: 0.62, material: mat('#9be564', { emissive: '#9be564', emissiveIntensity: 0.6 }) }));
+  return g;
+}
+
+export function shelf({ seed = 'shelf' } = {}) {
+  const r = rng(seed);
+  const g = G();
+  g.add(block(6, 7, 0.3, '#8d6748', { y: 3.5, z: -0.9 }));
+  for (const y of [0.3, 2.2, 4.1, 6.0]) {
+    g.add(block(6, 0.2, 2, '#a07a58', { y }));
+    for (let x = -2.5; x <= 2.5; x += r.range(0.7, 1.0)) {
+      const h = r.range(0.8, 1.5);
+      g.add(block(0.6, h, 0.9, r.pick(['#e63946', '#ffbe0b', '#3a86ff', '#2a9d8f', '#f15bb5', '#fb5607', '#ffffff']), { x, y: y + 0.1 + h / 2, z: r.range(-0.3, 0.3), r: 0.05 }));
+    }
+  }
+  return g;
+}
+
+export function bed({ color = '#3a86ff' } = {}) {
+  const g = G();
+  g.add(block(4, 1.2, 7, '#8d6748', { y: 0.6 }));
+  g.add(block(3.8, 0.6, 6.8, '#ffffff', { y: 1.5 }));
+  g.add(block(3.9, 0.4, 4.5, color, { y: 1.85, z: 1.1 }));
+  g.add(block(2.4, 0.5, 1.2, '#f1f1f1', { y: 2.0, z: -2.6, r: 0.2 }));
+  g.add(block(4, 3, 0.4, '#8d6748', { y: 1.5, z: -3.5 }));
+  return g;
+}
+
+export const PROPS = {
+  tree, lamp_post: lampPost, bench, car, sign, money_jar: moneyJar, coins, coin: (o) => coins({ ...o, count: 1 }),
+  money_bag: moneyBag, banana, banana_peel: (o) => banana({ ...o, peel: true }), dog, cloud,
+  potato_cloud: (o) => cloud({ ...o, shape: 'potato' }), table, desk, chair, podium, sofa, tv, plant, fountain, statue,
+  flag, cake, trash_can: trashCan, books: bookStack, ball, phone, fence, counter, shelf, bed,
+};

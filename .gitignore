@@ -11,3 +11,6 @@ models/
 
 # Erzeugte Dateien pro Episode (Audio, Untertitel, MP4)
 episodes/*/build/
+
+# Testbild des Renderers
+renderer/lab.png

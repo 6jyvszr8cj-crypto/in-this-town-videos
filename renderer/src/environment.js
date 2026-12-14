@@ -1,0 +1,60 @@
+// Himmel, Licht und Nebel je nach Tageszeit; Innenräume bekommen weicheres Licht.
+import * as THREE from 'three';
+
+const PRESETS = {
+  morning: { top: '#7cc6fe', bottom: '#ffe8c2', sun: '#fff1d6', sunI: 2.4, hemiSky: '#cfe8ff', hemiGround: '#a7c18a', hemiI: 1.15, sunPos: [-30, 28, 22], fog: '#dff0ff' },
+  day:     { top: '#3d9bff', bottom: '#cfeaff', sun: '#ffffff', sunI: 2.8, hemiSky: '#d6ecff', hemiGround: '#9cc27a', hemiI: 1.25, sunPos: [24, 40, 26], fog: '#cfe7ff' },
+  evening: { top: '#3b3b8f', bottom: '#ff9a62', sun: '#ffb070', sunI: 2.2, hemiSky: '#ffc9a3', hemiGround: '#6b5a7a', hemiI: 0.95, sunPos: [36, 14, 10], fog: '#f2a77e' },
+  night:   { top: '#05081c', bottom: '#1d2b5a', sun: '#9fb6ff', sunI: 0.75, hemiSky: '#3b4f8f', hemiGround: '#1a1a2e', hemiI: 0.55, sunPos: [-20, 30, 15], fog: '#141c3a' },
+};
+
+function skyDome(top, bottom) {
+  const geo = new THREE.SphereGeometry(400, 32, 16);
+  const m = new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    depthWrite: false,
+    fog: false,
+    uniforms: { top: { value: new THREE.Color(top) }, bottom: { value: new THREE.Color(bottom) } },
+    vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+    fragmentShader: 'uniform vec3 top; uniform vec3 bottom; varying vec3 vP; void main(){ float h = clamp(normalize(vP).y*1.6+0.15,0.0,1.0); gl_FragColor = vec4(mix(bottom, top, h),1.0); }',
+  });
+  return new THREE.Mesh(geo, m);
+}
+
+/**
+ * Fügt Himmel + Licht zur Szene hinzu.
+ * @param {number} size  halbe Ausdehnung des Sets – bestimmt den Schattenbereich
+ */
+export function addEnvironment(scene, { timeOfDay = 'day', interior = false, size = 40 } = {}) {
+  const p = PRESETS[timeOfDay] || PRESETS.day;
+  if (interior) {
+    scene.background = new THREE.Color('#f3ede2');
+  } else {
+    scene.add(skyDome(p.top, p.bottom));
+    scene.fog = new THREE.Fog(p.fog, size * 2.2, size * 6);
+  }
+
+  const hemi = new THREE.HemisphereLight(interior ? '#fff6e8' : p.hemiSky, interior ? '#8a7a6a' : p.hemiGround, interior ? 1.5 : p.hemiI);
+  scene.add(hemi);
+
+  const sun = new THREE.DirectionalLight(p.sun, interior ? 1.8 : p.sunI);
+  sun.position.set(...(interior ? [12, 30, 24] : p.sunPos));
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  const s = sun.shadow.camera;
+  s.left = s.bottom = -size;
+  s.right = s.top = size;
+  s.near = 1;
+  s.far = 160;
+  sun.shadow.bias = -0.0006;
+  sun.shadow.normalBias = 0.04;
+  scene.add(sun);
+  scene.add(sun.target);
+
+  // Aufhellung von vorne, damit Gesichter nie im Schatten absaufen
+  const fill = new THREE.DirectionalLight('#ffffff', interior ? 0.55 : (timeOfDay === 'night' ? 0.35 : 0.45));
+  fill.position.set(0, 10, 40);
+  scene.add(fill);
+
+  return { preset: p, sun, hemi, night: timeOfDay === 'night' };
+}
