@@ -57,6 +57,7 @@ export class ComicText {
       ctx.camera.add(this.sprite);
       this.sprite.userData.screenFx = true;
       this.sprite.renderOrder = 110;
+      this.screenFx = true;
     } else if (a) {
       this.sprite.position.set(0, a.c.headHeight / a.c.look.scale + 1.6, 0.5);
       if (e.offset) this.sprite.position.add(new THREE.Vector3(...e.offset));

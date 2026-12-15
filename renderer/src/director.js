@@ -306,7 +306,8 @@ export class Director {
     shots.forEach((sh, i) => { sh.end = i + 1 < shots.length ? shots[i + 1].start : end; });
 
     const focusActor = actors.find((a) => a.c.id === spec.focus) || actors[0] || null;
-    return { spec, scene, set, env, timeOfDay, actors, crowd, framing, effects, shakes, glitches, shots, byId, start, end, focusActor, seed: (hashString(spec.id) % 1000) / 10 };
+    const hasHud = !!hud;
+    return { spec, scene, set, env, hasHud, timeOfDay, actors, crowd, framing, effects, shakes, glitches, shots, byId, start, end, focusActor, seed: (hashString(spec.id) % 1000) / 10 };
   }
 
   sceneAt(t) {
@@ -365,7 +366,11 @@ export class Director {
     if (GROUP_SHOTS.has(shot.camera) && !(shot.focus && target && target.c.look.scale <= 1.2)) spread = Math.max(spread, tallest * 0.8);
     const cam = cameraShot(shot.camera, { u: su, t: st, dur: shot.end - shot.start, focus, head, spread, interior: s.set.interior, seed: s.seed, path: shot.path, size: target ? target.c.look.scale : 1 });
 
-    if (GROUP_SHOTS.has(shot.camera) && tallest > 8) { cam.look.y += (tallest - 6) * 0.4; cam.pos.y += (tallest - 6) * 0.3; }
+    if (s.hasHud && shot.camera !== 'path') { // Anzeige oben: Motiv etwas tiefer ins Bild setzen
+      const d = cam.pos.distanceTo(cam.look);
+      cam.look.y += d * Math.tan((cam.fov * Math.PI) / 360) * 0.2;
+    }
+        if (GROUP_SHOTS.has(shot.camera) && tallest > 8) { cam.look.y += (tallest - 6) * 0.4; cam.pos.y += (tallest - 6) * 0.3; }
     // Kamerawackeln bei Einschlägen
     let shake = 0;
     for (const t0 of s.shakes) if (t >= t0 && t < t0 + 0.7) shake = Math.max(shake, Math.exp(-(t - t0) / 0.16));
@@ -392,6 +397,8 @@ export class Director {
     if (glitch > 0 && gr.chance(0.5)) this.camera.rotateZ(gr.range(-0.08, 0.08));
     this.camera.fov = cam.fov;
     this.camera.updateProjectionMatrix();
+    // Bild-Overlays (Anzeige, Benachrichtigungen, Texte) mit der endgültigen Brennweite neu ausrichten
+    for (const fx of s.effects) if (fx.screenFx) fx.update(t);
     return { scene: s.scene, camera: this.camera, current: s };
   }
 

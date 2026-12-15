@@ -81,6 +81,7 @@ export class SocialHud {
     this.canvas.width = 1024; this.canvas.height = 300;
     Object.assign(this, screenPlane(camera, this.canvas, 112));
     this.shown = null;
+    this.screenFx = true;
   }
 
   set(t, ev) { this.events.push({ t, ...ev }); this.events.sort((a, b) => a.t - b.t); }
@@ -147,7 +148,7 @@ function notifTexture(title, text, kind, accent) {
   c.width = 1024; c.height = 240;
   const g = c.getContext('2d');
   g.save(); g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 22; g.shadowOffsetY = 8;
-  g.fillStyle = '#ffffff'; rr(g, 14, 14, 996, 206, 40); g.fill(); g.restore();
+  g.fillStyle = '#f2f2f5'; rr(g, 14, 14, 996, 206, 40); g.fill(); g.restore();
   icon(g, kind, 40, 46, 142, accent);
   g.textAlign = 'left'; g.textBaseline = 'alphabetic';
   let s = 64; g.font = FONT(900, s);
@@ -176,9 +177,10 @@ export class Notify {
   constructor(e, ctx) {
     this.t0 = e.t; this.dur = e.duration || 1.6;
     this.camera = ctx.camera;
-    this.y = e.y ?? 0.42;
+    this.y = e.y ?? 0.5;
     const n = Math.max(1, e.count || 1);
     this.interval = e.interval || 0.18;
+    this.screenFx = true;
     const r = rng(`notif${e.t}`);
     const kind = e.icon || 'follow';
     const accent = e.color || { follow: '#fe2c55', unfollow: '#e0002a', money: '#25c26e', heart: '#ff2d55', comment: '#3a86ff', upload: '#7b2cbf', fire: '#ff7b00' }[kind] || '#fe2c55';
@@ -186,6 +188,7 @@ export class Notify {
     this.cards = Array.from({ length: n }, (_, i) => {
       const m = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false, fog: false });
       m.toneMapped = false;
+      m.color.setScalar(0.9); // unter der Bloom-Schwelle bleiben → keine Überstrahlung
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m);
       mesh.renderOrder = 116 + i;
       mesh.frustumCulled = false;
@@ -240,6 +243,7 @@ export class ProfileFrame {
     g.fillStyle = '#fe2c55'; rr(g, cx - 210, cy + R + 255, 420, 96, 22); g.fill();
     g.fillStyle = '#ffffff'; g.font = FONT(900, 48); g.fillText(e.button || 'Follows you', cx, cy + R + 320);
     Object.assign(this, screenPlane(ctx.camera, c, 111));
+    this.screenFx = true;
     this.tex.needsUpdate = true;
   }
 

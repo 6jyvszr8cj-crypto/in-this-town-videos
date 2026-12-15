@@ -7,7 +7,7 @@
     "max": 72.5
   },
   "voice": {
-    "name": "am_michael",
+    "name": "af_heart",
     "speed": 1.1,
     "lang": "en-us",
     "pace": "fast",
@@ -54,7 +54,7 @@
   ],
   "end_card": {
     "text": "THANKS, MOM.",
-    "duration": 1.3,
+    "duration": 1.0,
     "mode": "freeze"
   },
   "cast": [
@@ -153,7 +153,7 @@
           "text": "$0",
           "screen": [
             0,
-            0.35
+            0.0
           ],
           "color": "#ff3b3b",
           "size": 7,
@@ -220,7 +220,7 @@
           "title": "+$100!",
           "text": "Deposit received",
           "icon": "money",
-          "y": 0.1,
+          "y": 0.26,
           "on_word": "follower"
         }
       ],
@@ -271,7 +271,7 @@
           "text": "+$100",
           "screen": [
             0,
-            0.35
+            0.0
           ],
           "color": "#3dff7a",
           "size": 6,
@@ -328,7 +328,7 @@
           "text": "1 FOLLOWER = $100",
           "screen": [
             0,
-            0.3
+            0.0
           ],
           "color": "#ffd60a",
           "size": 8,
@@ -441,7 +441,7 @@
           "text": "SHOPPING TIME",
           "screen": [
             0,
-            0.32
+            0.0
           ],
           "color": "#ff006e",
           "size": 7,
@@ -515,7 +515,7 @@
           "text": "DRIP",
           "screen": [
             0,
-            0.35
+            0.0
           ],
           "color": "#4cc9f0",
           "size": 6,
@@ -528,7 +528,7 @@
           "text": "GOLD",
           "screen": [
             0,
-            0.35
+            0.0
           ],
           "color": "#ffd60a",
           "size": 6,
@@ -541,7 +541,7 @@
           "text": "SHADES",
           "screen": [
             0,
-            0.35
+            0.0
           ],
           "color": "#ff006e",
           "size": 6,
@@ -603,7 +603,7 @@
           "text": "HIM.",
           "screen": [
             0,
-            0.35
+            0.0
           ],
           "color": "#ffd60a",
           "size": 7,
@@ -667,7 +667,7 @@
           "text": "#RIDICULOUS",
           "screen": [
             0,
-            0.35
+            0.0
           ],
           "color": "#4cc9f0",
           "size": 7,
@@ -845,7 +845,7 @@
           "text": "$1,000,000",
           "screen": [
             0,
-            0.3
+            0.0
           ],
           "color": "#3dff7a",
           "size": 8,
@@ -900,7 +900,7 @@
           "text": "SOLD!",
           "screen": [
             0,
-            0.35
+            0.0
           ],
           "color": "#ff3b3b",
           "size": 7,
@@ -965,7 +965,7 @@
           "text": "SOLD!",
           "screen": [
             0,
-            0.35
+            0.0
           ],
           "color": "#ff3b3b",
           "size": 7,
@@ -1019,7 +1019,7 @@
           "text": "BLING",
           "screen": [
             0,
-            0.35
+            0.0
           ],
           "color": "#ffd60a",
           "size": 6,
@@ -1089,7 +1089,7 @@
           "text": "SPLASH!",
           "screen": [
             0,
-            0.35
+            0.0
           ],
           "color": "#4cc9f0",
           "size": 6,
@@ -1142,7 +1142,7 @@
           "text": "$500,000 SOFA",
           "screen": [
             0,
-            0.32
+            0.14
           ],
           "color": "#ffd60a",
           "size": 7,
@@ -1154,7 +1154,7 @@
           "text": "DON'T SIT!",
           "screen": [
             0,
-            0.12
+            -0.08
           ],
           "color": "#ff3b3b",
           "size": 5,
@@ -1208,7 +1208,7 @@
           "text": "IT'S MAX!!",
           "screen": [
             0,
-            0.32
+            0.0
           ],
           "color": "#ff006e",
           "size": 7,
@@ -1381,7 +1381,7 @@
           "text": "SELFIE PLS!!",
           "screen": [
             0,
-            0.32
+            0.0
           ],
           "color": "#4cc9f0",
           "size": 6,
@@ -1413,7 +1413,7 @@
     },
     {
       "id": "notif",
-      "narration": "Then: one hundred thousand new followers!",
+      "narration": "One hundred thousand new followers!",
       "setting": "main_street",
       "time_of_day": "day",
       "characters": [
@@ -1524,7 +1524,7 @@
           "text": "$10,000,000",
           "screen": [
             0,
-            0.32
+            0.0
           ],
           "color": "#3dff7a",
           "size": 8,
@@ -1715,7 +1715,7 @@
           "text": "$0",
           "screen": [
             0,
-            0.3
+            0.0
           ],
           "color": "#ff3b3b",
           "size": 8,
@@ -1783,7 +1783,7 @@
           "text": "POOF!",
           "screen": [
             0,
-            0.32
+            0.0
           ],
           "color": "#ffffff",
           "size": 6,
@@ -2058,7 +2058,7 @@
           "text": "1",
           "screen": [
             0,
-            0.3
+            0.0
           ],
           "color": "#ffd60a",
           "size": 8,
@@ -2192,12 +2192,12 @@
       ],
       "shots": [
         {
-          "camera": "medium",
+          "camera": "close_up",
           "focus": "mom"
         }
       ],
       "voice": {
-        "name": "af_heart",
+        "name": "af_bella",
         "speed_factor": 0.95
       },
       "effects": [
@@ -2262,7 +2262,7 @@
           "text": "WAAAH",
           "screen": [
             0,
-            0.32
+            0.0
           ],
           "color": "#4cc9f0",
           "size": 6,
@@ -2396,7 +2396,7 @@
           "text": "VIRAL",
           "screen": [
             0,
-            0.32
+            0.0
           ],
           "color": "#ff006e",
           "size": 8,
@@ -2484,7 +2484,7 @@
     },
     {
       "id": "bank",
-      "narration": "His bank account: one hundred million dollars.",
+      "narration": "Bank account: one hundred million dollars.",
       "setting": "main_street",
       "time_of_day": "day",
       "characters": [
@@ -2512,7 +2512,7 @@
           "text": "$100,000,000",
           "screen": [
             0,
-            0.3
+            0.0
           ],
           "color": "#3dff7a",
           "size": 8,

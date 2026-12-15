@@ -346,6 +346,30 @@ function addAccessory(head, acc) {
 }
 
 // ---------------- Figur ----------------
+// ---------------- Gesten beim Sprechen ----------------
+// Schlüsselposen: [armL.x, armL.z, armR.x, armR.z, Körperdrehung, Kopfneigung]
+const GESTURES = [
+  [-0.9, 0.65, -0.9, -0.65, 0, -0.05],     // offene Hände nach vorne
+  [-0.25, 0.12, -1.55, -0.08, -0.12, 0],   // zeigt nach vorne (rechts)
+  [-0.3, 0.12, -0.35, -2.5, 0.05, -0.08],  // rechte Hand hoch
+  [-0.35, 0.2, -1.35, 0.75, 0.1, 0.06],    // Hand auf die Brust ("ich")
+  [-0.55, 1.0, -0.55, -1.0, 0, 0.12],      // Schulterzucken
+  [-1.25, 0.35, -0.35, -0.15, 0.14, 0],    // erklärt mit links
+  [-0.2, 2.2, -0.2, -2.2, 0, -0.1],        // beide Arme hoch (aufgeregt)
+  [-1.3, 0.15, -1.3, -0.15, 0, 0.04],      // beide Hände vorne, "hör zu"
+];
+const smooth = (k) => k * k * (3 - 2 * k);
+/** Gestenfolge: alle `beat` Sekunden eine neue Pose, weich überblendet, mit kleinen Betonungen. */
+function gesture(T, seed, amp = 1, beat = 0.75) {
+  const i = Math.floor(T / beat), f = (T / beat) - i;
+  const pick = (n) => GESTURES[Math.abs(Math.floor(Math.sin((n + seed * 13.7) * 12.9898) * 43758.5453)) % GESTURES.length];
+  const a = pick(i), b = pick(i + 1);
+  const k = smooth(clamp((f - 0.55) / 0.45)); // erst halten, dann zur nächsten Pose
+  const g = a.map((v, j) => v + (b[j] - v) * k);
+  const accent = Math.sin(T * 7.5) * 0.12; // Betonung auf den Silben
+  return { lx: g[0] * amp + accent * amp, lz: 0.06 + (g[1] - 0.06) * amp, rx: g[2] * amp - accent * amp * 0.8, rz: -0.06 + (g[3] + 0.06) * amp, rot: g[4] * amp, nod: g[5] * amp };
+}
+
 export class Character {
   constructor(id, { role = '', look = {}, holding = null } = {}) {
     this.id = id;
@@ -551,13 +575,16 @@ export class Character {
         face = 'shocked';
         break;
       }
-      case 'talk': {
-        armL.rotation.x = -0.5 + Math.sin(T * 3.1) * 0.3;
-        armL.rotation.z = 0.25;
-        armR.rotation.x = -0.4 + Math.sin(T * 2.3 + 1) * 0.35;
-        armR.rotation.z = -0.25;
-        this.neck.rotation.x = Math.sin(T * 5) * 0.06;
-        this.neck.rotation.y = Math.sin(T * 0.9) * 0.15;
+      case 'talk': { // lebhafte, wechselnde Gesten statt gleichförmigem Armwedeln
+        const gs = gesture(T, this.seed);
+        armL.rotation.x = gs.lx; armL.rotation.z = gs.lz;
+        armR.rotation.x = gs.rx; armR.rotation.z = gs.rz;
+        this.body.rotation.y = gs.rot;
+        this.body.rotation.x = 0.04 + Math.sin(T * 3.7) * 0.02;
+        this.body.position.y = Math.abs(Math.sin(T * 3.75)) * 0.05;
+        this.neck.rotation.x = gs.nod + Math.sin(T * 7.5) * 0.06;
+        this.neck.rotation.y = Math.sin(T * 0.9) * 0.15 - gs.rot * 0.5;
+        this.neck.rotation.z = Math.sin(T * 1.3) * 0.05;
         face = Math.sin(T * 14) > 0 ? 'talk' : (face === 'grumpy' ? 'grumpy' : 'neutral');
         break;
       }
@@ -634,8 +661,9 @@ export class Character {
       case 'phone': { // aufs Handy schauen
         armR.rotation.x = -1.25;
         armR.rotation.z = 0.35;
-        armL.rotation.x = -0.15 + Math.sin(T * 1.3) * 0.05;
-        this.neck.rotation.x = 0.28;
+        { const gs = gesture(T, this.seed + 7, 0.7, 0.9); armL.rotation.x = gs.lx; armL.rotation.z = gs.lz; }
+        this.neck.rotation.x = 0.28 + Math.sin(T * 2.1) * 0.04;
+        this.body.rotation.y = Math.sin(T * 0.8) * 0.08;
         this.body.position.y = Math.sin(T * 2) * 0.02;
         break;
       }
@@ -800,11 +828,16 @@ export class Character {
         face = 'evil';
         break;
       }
-      default: { // idle: atmen, leicht schwanken, umschauen
+      default: { // idle: atmen, Gewicht verlagern, gelegentliche kleine Gesten, umschauen
+        const gs = gesture(T * 0.6, this.seed + 3, 0.3, 1.1);
         this.body.position.y = Math.sin(T * 2.2) * 0.03;
-        armL.rotation.z = 0.06 + Math.sin(T * 1.7) * 0.03;
-        armR.rotation.z = -0.06 - Math.sin(T * 1.9) * 0.03;
+        this.body.rotation.z = Math.sin(T * 0.7) * 0.03;
+        this.body.rotation.y = gs.rot;
+        armL.rotation.x = gs.lx; armL.rotation.z = gs.lz + Math.sin(T * 1.7) * 0.03;
+        armR.rotation.x = gs.rx; armR.rotation.z = gs.rz - Math.sin(T * 1.9) * 0.03;
+        legL.rotation.x = Math.sin(T * 0.7) * 0.04; legR.rotation.x = -Math.sin(T * 0.7) * 0.04;
         this.neck.rotation.y = Math.sin(T * 0.6) * 0.18;
+        this.neck.rotation.x = gs.nod;
       }
     }
     if (this.look.face === 'admin') face = 'admin'; // der Admin verzieht nie eine Miene
