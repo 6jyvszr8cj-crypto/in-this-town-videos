@@ -1,0 +1,10 @@
+{
+  "name": "in-this-town-videos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "3D-Renderer (Three.js) für die In-This-Town-Video-Pipeline",
+  "type": "module",
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}

@@ -1,0 +1,1521 @@
+{
+  "id": "every-time-i-say-six-seven-i-get-rich",
+  "title": "In This Town, Every Time I Say Six Seven, I Get Rich",
+  "premise": "Standalone: Max discovers that saying 'six seven' makes his money explode. He gets rich, the whole town copies him, and his biggest shout reveals the money was a loan all along.",
+  "duration": {
+    "min": 55.5,
+    "max": 57.5
+  },
+  "voice": {
+    "name": "am_adam",
+    "speed": 1.1,
+    "lang": "en-us",
+    "pace": "fast"
+  },
+  "music": {
+    "track": "synth:fun",
+    "volume": 0.45
+  },
+  "caption_keywords": [
+    "six",
+    "seven",
+    "money",
+    "doubles",
+    "dollar",
+    "hundred",
+    "thousand",
+    "rich",
+    "mansion",
+    "sports",
+    "cars",
+    "gold",
+    "chain",
+    "designer",
+    "gary",
+    "town",
+    "flying",
+    "crashed",
+    "counting",
+    "loudest",
+    "minus",
+    "infinity",
+    "loan",
+    "what"
+  ],
+  "end_card": {
+    "text": "WHAT?!",
+    "duration": 2.4,
+    "mode": "freeze"
+  },
+  "cast": [
+    {
+      "id": "max",
+      "name": "Max",
+      "role": "hero",
+      "look": {
+        "skin": "#eac086",
+        "shirt": "#3a86ff",
+        "pants": "#22223b",
+        "hair": "#111111",
+        "hair_style": "cap",
+        "face": "neutral"
+      }
+    },
+    {
+      "id": "kid",
+      "name": "Kid",
+      "role": "kid",
+      "look": {
+        "shirt": "#ffbe0b",
+        "pants": "#3d405b",
+        "hair_style": "spiky",
+        "hair": "#7b4b2a",
+        "face": "happy"
+      }
+    },
+    {
+      "id": "gary",
+      "name": "Gary",
+      "role": "neighbor",
+      "look": {
+        "skin": "#c68642",
+        "shirt": "#2a9d8f",
+        "pants": "#6c584c",
+        "hair_style": "curly",
+        "hair": "#2b1b10",
+        "accessory": "glasses",
+        "beard": "#2b1b10"
+      }
+    },
+    {
+      "id": "grandma",
+      "name": "Grandma",
+      "role": "grandma",
+      "look": {
+        "skin": "#f1c27d",
+        "shirt": "#ff8fab",
+        "pants": "#5e548e",
+        "hair_style": "curly",
+        "hair": "#e9ecef",
+        "accessory": "glasses",
+        "face": "happy"
+      }
+    },
+    {
+      "id": "townsfolk",
+      "role": "crowd",
+      "look": {}
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "In this town, every time I say six seven, my money doubles.",
+      "setting": "main_street",
+      "time_of_day": "day",
+      "characters": [
+        {
+          "id": "max",
+          "action": "talk",
+          "facing": "camera",
+          "money": 1
+        }
+      ],
+      "shots": [
+        {
+          "camera": "medium",
+          "focus": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "money_set",
+          "target": "max",
+          "value": 1,
+          "low_below": 1000,
+          "at": 0
+        },
+        {
+          "type": "comic_text",
+          "text": "SIX SEVEN",
+          "screen": [
+            0,
+            0.62
+          ],
+          "on_word": "seven",
+          "color": "#ffd60a",
+          "size": 8,
+          "duration": 1.2
+        },
+        {
+          "type": "shake",
+          "on_word": "doubles"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "at": 0
+        },
+        {
+          "name": "pop",
+          "on_word": "six"
+        },
+        {
+          "name": "pop",
+          "on_word": "seven"
+        },
+        {
+          "name": "vine_boom",
+          "on_word": "doubles"
+        }
+      ],
+      "music": "drop"
+    },
+    {
+      "id": "broke",
+      "narration": "Problem is, I only had one dollar.",
+      "setting": "main_street",
+      "time_of_day": "day",
+      "characters": [
+        {
+          "id": "max",
+          "action": "sad",
+          "facing": "camera",
+          "money": 1
+        }
+      ],
+      "shots": [
+        {
+          "camera": "close_up",
+          "focus": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "money_set",
+          "target": "max",
+          "value": 1,
+          "low_below": 1000,
+          "at": 0
+        },
+        {
+          "type": "comic_text",
+          "text": "$1",
+          "screen": [
+            0,
+            0.55
+          ],
+          "on_word": "dollar",
+          "color": "#ff3b3b",
+          "size": 5,
+          "duration": 1.2
+        }
+      ],
+      "sfx": [
+        {
+          "name": "sad_trombone",
+          "on_word": "dollar",
+          "volume": 0.7
+        }
+      ],
+      "music": "break"
+    },
+    {
+      "id": "ask",
+      "narration": "Then a kid asked how many push-ups I can do.",
+      "setting": "main_street",
+      "time_of_day": "day",
+      "characters": [
+        {
+          "id": "kid",
+          "action": "talk",
+          "position": "right",
+          "facing": "max"
+        },
+        {
+          "id": "max",
+          "action": "idle",
+          "position": "left",
+          "facing": "kid",
+          "money": 1
+        }
+      ],
+      "shots": [
+        {
+          "camera": "medium"
+        }
+      ],
+      "effects": [
+        {
+          "type": "money_set",
+          "target": "max",
+          "value": 1,
+          "low_below": 1000,
+          "at": 0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "blip",
+          "on_word": "kid"
+        }
+      ],
+      "music": "build"
+    },
+    {
+      "id": "say",
+      "narration": "Uh... six seven?",
+      "setting": "main_street",
+      "time_of_day": "day",
+      "characters": [
+        {
+          "id": "kid",
+          "action": "idle",
+          "position": "right",
+          "facing": "max"
+        },
+        {
+          "id": "max",
+          "action": "talk",
+          "position": "left",
+          "facing": "kid",
+          "money": 1
+        }
+      ],
+      "shots": [
+        {
+          "camera": "medium"
+        }
+      ],
+      "effects": [
+        {
+          "type": "money_set",
+          "target": "max",
+          "value": 1,
+          "low_below": 1000,
+          "at": 0
+        },
+        {
+          "type": "money_set",
+          "target": "max",
+          "value_to": 100000,
+          "duration": 1.0,
+          "on_word": "seven"
+        },
+        {
+          "type": "flash",
+          "on_word": "seven",
+          "color": "#fff3b0",
+          "duration": 0.3
+        },
+        {
+          "type": "money_rain",
+          "on_word": "seven",
+          "duration": 3
+        }
+      ],
+      "sfx": [
+        {
+          "name": "cha_ching",
+          "on_word": "seven"
+        },
+        {
+          "name": "coin_pile",
+          "on_word": "seven",
+          "offset_s": 0.3,
+          "volume": 0.7
+        }
+      ]
+    },
+    {
+      "id": "scream",
+      "narration": "One hundred thousand dollars?!",
+      "setting": "main_street",
+      "time_of_day": "day",
+      "characters": [
+        {
+          "id": "max",
+          "action": "jump",
+          "facing": "camera",
+          "money": 100000
+        }
+      ],
+      "shots": [
+        {
+          "camera": "punch_in",
+          "focus": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "money_set",
+          "target": "max",
+          "value": 100000,
+          "low_below": 1000,
+          "at": 0
+        },
+        {
+          "type": "action",
+          "target": "max",
+          "action": "shocked",
+          "at": 0
+        },
+        {
+          "type": "action",
+          "target": "max",
+          "action": "cheer",
+          "on_word": "thousand"
+        },
+        {
+          "type": "shake",
+          "on_word": "hundred"
+        },
+        {
+          "type": "money_rain",
+          "at": 0,
+          "duration": 4
+        }
+      ],
+      "sfx": [
+        {
+          "name": "airhorn",
+          "on_word": "hundred"
+        }
+      ],
+      "music": "drop"
+    },
+    {
+      "id": "notdouble",
+      "narration": "That's not doubling. I wasn't complaining.",
+      "setting": "main_street",
+      "time_of_day": "day",
+      "characters": [
+        {
+          "id": "max",
+          "action": "laugh",
+          "facing": "camera",
+          "money": 100000
+        },
+        {
+          "id": "kid",
+          "action": "shocked",
+          "position": "right",
+          "facing": "max"
+        }
+      ],
+      "shots": [
+        {
+          "camera": "low_angle",
+          "focus": "max"
+        },
+        {
+          "camera": "close_up",
+          "focus": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "money_set",
+          "target": "max",
+          "value": 100000,
+          "low_below": 1000,
+          "at": 0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "record_scratch",
+          "on_word": "doubling",
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "id": "mansion",
+      "narration": "So I bought a mansion.",
+      "setting": "mansion",
+      "time_of_day": "day",
+      "characters": [
+        {
+          "id": "max",
+          "action": "cheer",
+          "facing": "camera",
+          "money": 100000,
+          "look": {
+            "accessory": "sunglasses"
+          }
+        }
+      ],
+      "shots": [
+        {
+          "camera": "dolly_out",
+          "focus": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "money_set",
+          "target": "max",
+          "value": 100000,
+          "at": 0
+        },
+        {
+          "type": "money_set",
+          "target": "max",
+          "value": 40000,
+          "on_word": "mansion"
+        },
+        {
+          "type": "comic_text",
+          "text": "SOLD!",
+          "pos": [
+            0,
+            14,
+            -16
+          ],
+          "on_word": "mansion",
+          "star": true,
+          "size": 12,
+          "color": "#ff3b3b",
+          "duration": 1.4
+        }
+      ],
+      "sfx": [
+        {
+          "name": "cha_ching",
+          "on_word": "mansion"
+        },
+        {
+          "name": "vine_boom",
+          "on_word": "mansion",
+          "volume": 0.6
+        }
+      ],
+      "music": "drop"
+    },
+    {
+      "id": "cars",
+      "narration": "Two sports cars.",
+      "setting": "boutique",
+      "time_of_day": "day",
+      "characters": [
+        {
+          "id": "max",
+          "action": "point",
+          "position": "left",
+          "facing": "camera",
+          "money": 40000,
+          "look": {
+            "accessory": "sunglasses"
+          }
+        }
+      ],
+      "shots": [
+        {
+          "camera": "orbit"
+        }
+      ],
+      "effects": [
+        {
+          "type": "money_set",
+          "target": "max",
+          "value": 40000,
+          "at": 0
+        },
+        {
+          "type": "money_set",
+          "target": "max",
+          "value": 15000,
+          "on_word": "cars"
+        },
+        {
+          "type": "comic_text",
+          "text": "SOLD!",
+          "pos": [
+            11,
+            6,
+            1
+          ],
+          "on_word": "cars",
+          "star": true,
+          "size": 7,
+          "color": "#ff3b3b",
+          "duration": 1.2
+        }
+      ],
+      "sfx": [
+        {
+          "name": "car_horn",
+          "on_word": "sports"
+        },
+        {
+          "name": "cha_ching",
+          "on_word": "cars"
+        }
+      ],
+      "props": [
+        {
+          "type": "sports_car",
+          "position": "car_stage",
+          "color": "#e63946",
+          "rotation": 25
+        }
+      ]
+    },
+    {
+      "id": "chain",
+      "narration": "A gold chain so heavy I could barely stand.",
+      "setting": "boutique",
+      "time_of_day": "day",
+      "characters": [
+        {
+          "id": "max",
+          "action": "kneel",
+          "facing": "camera",
+          "money": 15000,
+          "look": {
+            "accessory": "sunglasses",
+            "chain": "gold"
+          }
+        }
+      ],
+      "shots": [
+        {
+          "camera": "close_up",
+          "focus": "max"
+        },
+        {
+          "camera": "wide"
+        }
+      ],
+      "effects": [
+        {
+          "type": "money_set",
+          "target": "max",
+          "value": 15000,
+          "at": 0
+        },
+        {
+          "type": "money_set",
+          "target": "max",
+          "value": 3000,
+          "on_word": "chain"
+        },
+        {
+          "type": "comic_text",
+          "text": "BLING",
+          "screen": [
+            0,
+            0.55
+          ],
+          "on_word": "gold",
+          "color": "#ffd60a",
+          "size": 6,
+          "duration": 1.1
+        }
+      ],
+      "sfx": [
+        {
+          "name": "bling",
+          "on_word": "gold"
+        },
+        {
+          "name": "boing",
+          "on_word": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "outfit",
+      "narration": "And a designer outfit.",
+      "setting": "boutique",
+      "time_of_day": "day",
+      "characters": [
+        {
+          "id": "max",
+          "action": "flex",
+          "facing": "camera",
+          "money": 3000,
+          "look": {
+            "shirt": "#7b2cbf",
+            "pants": "#111111",
+            "chain": "gold",
+            "accessory": "sunglasses"
+          }
+        }
+      ],
+      "shots": [
+        {
+          "camera": "low_angle",
+          "focus": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "money_set",
+          "target": "max",
+          "value": 3000,
+          "at": 0
+        },
+        {
+          "type": "money_set",
+          "target": "max",
+          "value": 12,
+          "on_word": "outfit"
+        },
+        {
+          "type": "comic_text",
+          "text": "DRIP",
+          "target": "max",
+          "on_word": "designer",
+          "color": "#4cc9f0",
+          "size": 4,
+          "duration": 1.2
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "at": 0.05
+        },
+        {
+          "name": "cha_ching",
+          "on_word": "outfit"
+        }
+      ]
+    },
+    {
+      "id": "refill",
+      "narration": "Running low? I just said six seven.",
+      "setting": "mansion_interior",
+      "time_of_day": "day",
+      "characters": [
+        {
+          "id": "max",
+          "action": "idle",
+          "facing": "camera",
+          "money": 12,
+          "look": {
+            "shirt": "#7b2cbf",
+            "pants": "#111111",
+            "chain": "gold",
+            "accessory": "sunglasses"
+          }
+        }
+      ],
+      "shots": [
+        {
+          "camera": "medium",
+          "focus": "max"
+        },
+        {
+          "camera": "punch_in",
+          "focus": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "money_set",
+          "target": "max",
+          "value": 12,
+          "low_below": 1000,
+          "at": 0
+        },
+        {
+          "type": "action",
+          "target": "max",
+          "action": "cheer",
+          "on_word": "seven"
+        },
+        {
+          "type": "money_set",
+          "target": "max",
+          "value_to": 9000000,
+          "duration": 1.0,
+          "on_word": "seven"
+        },
+        {
+          "type": "money_rain",
+          "on_word": "seven",
+          "duration": 3
+        },
+        {
+          "type": "flash",
+          "on_word": "seven",
+          "color": "#fff3b0",
+          "duration": 0.25
+        }
+      ],
+      "sfx": [
+        {
+          "name": "cha_ching",
+          "on_word": "seven"
+        },
+        {
+          "name": "coin_pile",
+          "on_word": "seven",
+          "offset_s": 0.25,
+          "volume": 0.7
+        }
+      ]
+    },
+    {
+      "id": "gary",
+      "narration": "But my neighbor Gary heard everything.",
+      "setting": "main_street",
+      "time_of_day": "day",
+      "characters": [
+        {
+          "id": "gary",
+          "action": "shocked",
+          "position": "sidewalk_right",
+          "facing": "camera"
+        }
+      ],
+      "shots": [
+        {
+          "camera": "close_up",
+          "focus": "gary"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "vine_boom",
+          "on_word": "gary"
+        }
+      ],
+      "music": "build"
+    },
+    {
+      "id": "garysays",
+      "narration": "Six seven!",
+      "setting": "main_street",
+      "time_of_day": "day",
+      "characters": [
+        {
+          "id": "gary",
+          "action": "cheer",
+          "position": "center",
+          "facing": "camera"
+        }
+      ],
+      "shots": [
+        {
+          "camera": "low_angle",
+          "focus": "gary"
+        }
+      ],
+      "voice": {
+        "name": "am_michael",
+        "speed_factor": 1.0
+      },
+      "effects": [
+        {
+          "type": "money_rain",
+          "on_word": "seven",
+          "duration": 3
+        },
+        {
+          "type": "flash",
+          "on_word": "seven",
+          "color": "#fff3b0",
+          "duration": 0.25
+        },
+        {
+          "type": "comic_text",
+          "text": "$$$",
+          "target": "gary",
+          "on_word": "seven",
+          "color": "#7CFF4F",
+          "size": 4,
+          "duration": 1.0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "cha_ching",
+          "on_word": "seven"
+        }
+      ]
+    },
+    {
+      "id": "whole",
+      "narration": "By lunch, the whole town was screaming it.",
+      "setting": "main_street",
+      "time_of_day": "day",
+      "characters": [
+        {
+          "id": "townsfolk",
+          "action": "six_seven",
+          "count": 18
+        },
+        {
+          "id": "gary",
+          "action": "six_seven",
+          "position": "right",
+          "facing": "camera"
+        },
+        {
+          "id": "max",
+          "action": "shocked",
+          "position": "front",
+          "facing": "camera",
+          "look": {
+            "shirt": "#7b2cbf",
+            "pants": "#111111",
+            "chain": "gold",
+            "accessory": "sunglasses"
+          }
+        }
+      ],
+      "shots": [
+        {
+          "camera": "drone"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "airhorn",
+          "on_word": "town"
+        }
+      ],
+      "music": "drop"
+    },
+    {
+      "id": "chant",
+      "narration": "Six seven! Six seven! Six seven!",
+      "setting": "main_street",
+      "time_of_day": "day",
+      "characters": [
+        {
+          "id": "townsfolk",
+          "action": "six_seven",
+          "count": 18
+        },
+        {
+          "id": "gary",
+          "action": "six_seven",
+          "position": "center",
+          "facing": "camera"
+        }
+      ],
+      "shots": [
+        {
+          "camera": "dutch"
+        }
+      ],
+      "voice": {
+        "name": "am_puck",
+        "speed_factor": 1.15
+      },
+      "effects": [
+        {
+          "type": "money_rain",
+          "at": 0,
+          "duration": 4,
+          "wind": 3,
+          "count": 220
+        }
+      ],
+      "sfx": [
+        {
+          "name": "pop",
+          "on_word": "six"
+        },
+        {
+          "name": "pop",
+          "on_word": "six",
+          "nth": 2
+        },
+        {
+          "name": "pop",
+          "on_word": "six",
+          "nth": 3
+        }
+      ]
+    },
+    {
+      "id": "flying",
+      "narration": "Money was flying through the streets.",
+      "setting": "main_street",
+      "time_of_day": "day",
+      "characters": [
+        {
+          "id": "townsfolk",
+          "action": "cheer",
+          "count": 16
+        },
+        {
+          "id": "max",
+          "action": "shocked",
+          "facing": "camera",
+          "look": {
+            "shirt": "#7b2cbf",
+            "pants": "#111111",
+            "chain": "gold",
+            "accessory": "sunglasses"
+          }
+        }
+      ],
+      "shots": [
+        {
+          "camera": "tracking",
+          "focus": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "money_rain",
+          "at": 0,
+          "duration": 4,
+          "wind": 5,
+          "count": 260
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "at": 0.1
+        },
+        {
+          "name": "coin_pile",
+          "on_word": "flying",
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "id": "grandma",
+      "narration": "Grandma bought a helicopter.",
+      "setting": "main_street",
+      "time_of_day": "day",
+      "characters": [
+        {
+          "id": "grandma",
+          "action": "cheer",
+          "position": "left",
+          "facing": "camera"
+        },
+        {
+          "id": "townsfolk",
+          "action": "six_seven",
+          "count": 12
+        }
+      ],
+      "shots": [
+        {
+          "camera": "low_angle",
+          "focus": "grandma"
+        }
+      ],
+      "effects": [
+        {
+          "type": "land",
+          "target": "heli",
+          "at": 0,
+          "duration": 2.2,
+          "height": 22
+        },
+        {
+          "type": "comic_text",
+          "text": "YOLO",
+          "target": "grandma",
+          "on_word": "helicopter",
+          "color": "#ff006e",
+          "size": 4,
+          "duration": 1.1
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "on_word": "grandma"
+        },
+        {
+          "name": "airhorn",
+          "on_word": "helicopter",
+          "volume": 0.7
+        }
+      ],
+      "props": [
+        {
+          "type": "helicopter",
+          "id": "heli",
+          "position": "back",
+          "offset": [
+            4,
+            0,
+            -6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crash",
+      "narration": "Two drivers crashed because they were busy counting.",
+      "setting": "main_street",
+      "time_of_day": "day",
+      "characters": [
+        {
+          "id": "max",
+          "action": "shocked",
+          "position": "front_left",
+          "facing": "camera",
+          "look": {
+            "shirt": "#7b2cbf",
+            "pants": "#111111",
+            "chain": "gold",
+            "accessory": "sunglasses"
+          }
+        }
+      ],
+      "shots": [
+        {
+          "camera": "wide"
+        }
+      ],
+      "effects": [
+        {
+          "type": "car_crash",
+          "pos": [
+            0,
+            0,
+            -14
+          ],
+          "on_word": "crashed",
+          "offset_s": -1.3,
+          "duration": 1.3,
+          "colors": [
+            "#ffbe0b",
+            "#3a86ff"
+          ]
+        },
+        {
+          "type": "comic_text",
+          "text": "CRASH!",
+          "pos": [
+            0,
+            9,
+            -14
+          ],
+          "on_word": "crashed",
+          "star": true,
+          "size": 12,
+          "color": "#ff3b3b",
+          "duration": 1.6
+        },
+        {
+          "type": "shake",
+          "on_word": "crashed"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "car_horn",
+          "at": 0.3
+        },
+        {
+          "name": "crash",
+          "on_word": "crashed"
+        },
+        {
+          "name": "boing",
+          "on_word": "crashed",
+          "offset_s": 0.35
+        }
+      ]
+    },
+    {
+      "id": "chaos",
+      "narration": "The whole town lost its mind.",
+      "setting": "main_street",
+      "time_of_day": "day",
+      "characters": [
+        {
+          "id": "townsfolk",
+          "action": "run",
+          "count": 14
+        },
+        {
+          "id": "max",
+          "action": "shocked",
+          "facing": "camera",
+          "look": {
+            "shirt": "#7b2cbf",
+            "pants": "#111111",
+            "chain": "gold",
+            "accessory": "sunglasses"
+          }
+        }
+      ],
+      "shots": [
+        {
+          "camera": "dolly_out",
+          "focus": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "money_rain",
+          "at": 0,
+          "duration": 3,
+          "wind": 4,
+          "count": 200
+        },
+        {
+          "type": "shake",
+          "on_word": "mind"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "honk",
+          "at": 0.2
+        },
+        {
+          "name": "alarm",
+          "on_word": "mind",
+          "volume": 0.5
+        }
+      ]
+    },
+    {
+      "id": "roof",
+      "narration": "So I climbed onto my mansion and said it louder than ever.",
+      "setting": "mansion_roof",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "max",
+          "action": "idle",
+          "facing": "camera",
+          "look": {
+            "shirt": "#7b2cbf",
+            "pants": "#111111",
+            "chain": "gold",
+            "accessory": "sunglasses"
+          },
+          "money": 9000000
+        }
+      ],
+      "shots": [
+        {
+          "camera": "drone"
+        },
+        {
+          "camera": "low_angle",
+          "focus": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "money_set",
+          "target": "max",
+          "value": 9000000,
+          "at": 0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "riser",
+          "on_word": "louder"
+        }
+      ],
+      "music": "tension"
+    },
+    {
+      "id": "shout",
+      "narration": "Siiiix... seveeeen!",
+      "setting": "mansion_roof",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "max",
+          "action": "cheer",
+          "facing": "camera",
+          "look": {
+            "shirt": "#7b2cbf",
+            "pants": "#111111",
+            "chain": "gold",
+            "accessory": "sunglasses"
+          }
+        }
+      ],
+      "shots": [
+        {
+          "camera": "low_angle",
+          "focus": "max"
+        },
+        {
+          "camera": "wide"
+        }
+      ],
+      "voice": {
+        "speed_factor": 0.8,
+        "phonemes": "sˈɪɪɪɪks... sˈɛɛɛɛvən!"
+      },
+      "effects": [
+        {
+          "type": "explosion",
+          "pos": [
+            0,
+            30,
+            -70
+          ],
+          "scale": 5,
+          "color": "#ffcc33",
+          "on_word": "seveeeen"
+        },
+        {
+          "type": "flash",
+          "on_word": "seveeeen",
+          "color": "#ffe08a",
+          "duration": 0.6
+        },
+        {
+          "type": "shake",
+          "on_word": "seveeeen"
+        },
+        {
+          "type": "money_rain",
+          "on_word": "seveeeen",
+          "duration": 3,
+          "count": 200
+        }
+      ],
+      "sfx": [
+        {
+          "name": "explosion",
+          "on_word": "seveeeen"
+        },
+        {
+          "name": "bass_drop",
+          "on_word": "seveeeen",
+          "volume": 0.8
+        }
+      ],
+      "music": "drop"
+    },
+    {
+      "id": "check",
+      "narration": "Then I checked my bank account.",
+      "setting": "mansion_roof",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "max",
+          "action": "idle",
+          "facing": "camera",
+          "look": {
+            "shirt": "#7b2cbf",
+            "pants": "#111111",
+            "chain": "gold",
+            "accessory": "sunglasses"
+          },
+          "money": 9000000
+        }
+      ],
+      "shots": [
+        {
+          "camera": "rank_shot",
+          "focus": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "money_set",
+          "target": "max",
+          "value": 9000000,
+          "at": 0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "blip",
+          "on_word": "checked"
+        }
+      ],
+      "music": "break"
+    },
+    {
+      "id": "minus",
+      "narration": "Minus infinity dollars.",
+      "setting": "mansion_roof",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "max",
+          "action": "shocked",
+          "facing": "camera",
+          "look": {
+            "shirt": "#7b2cbf",
+            "pants": "#111111",
+            "chain": "gold",
+            "accessory": "sunglasses"
+          },
+          "money": 9000000
+        }
+      ],
+      "shots": [
+        {
+          "camera": "rank_shot",
+          "focus": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "money_set",
+          "target": "max",
+          "value": 9000000,
+          "at": 0
+        },
+        {
+          "type": "money_set",
+          "target": "max",
+          "mode": "minus_infinite",
+          "on_word": "minus"
+        },
+        {
+          "type": "glitch",
+          "on_word": "minus",
+          "duration": 0.4
+        },
+        {
+          "type": "shake",
+          "on_word": "infinity"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "alarm",
+          "on_word": "minus"
+        },
+        {
+          "name": "vine_boom",
+          "on_word": "infinity"
+        }
+      ],
+      "music": "reveal"
+    },
+    {
+      "id": "loan",
+      "narration": "Turns out it was never free money. It was a loan.",
+      "setting": "mansion_roof",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "max",
+          "action": "sad",
+          "facing": "camera",
+          "look": {
+            "shirt": "#7b2cbf",
+            "pants": "#111111",
+            "chain": "gold",
+            "accessory": "sunglasses"
+          },
+          "money": 9000000
+        }
+      ],
+      "shots": [
+        {
+          "camera": "medium",
+          "focus": "max"
+        },
+        {
+          "camera": "close_up",
+          "focus": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "money_set",
+          "target": "max",
+          "mode": "minus_infinite",
+          "at": 0
+        },
+        {
+          "type": "comic_text",
+          "text": "LOAN",
+          "screen": [
+            0,
+            0.5
+          ],
+          "on_word": "loan",
+          "star": true,
+          "color": "#ff3b3b",
+          "size": 8,
+          "duration": 1.3
+        }
+      ],
+      "sfx": [
+        {
+          "name": "sad_trombone",
+          "on_word": "loan"
+        }
+      ],
+      "music": "break"
+    },
+    {
+      "id": "what",
+      "narration": "Wait... WHAT?!",
+      "setting": "mansion_roof",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "max",
+          "action": "shocked",
+          "facing": "camera",
+          "look": {
+            "shirt": "#7b2cbf",
+            "pants": "#111111",
+            "chain": "gold",
+            "accessory": "sunglasses"
+          },
+          "money": 9000000
+        }
+      ],
+      "shots": [
+        {
+          "camera": "close_up",
+          "focus": "max"
+        }
+      ],
+      "voice": {
+        "speed_factor": 1.0
+      },
+      "effects": [
+        {
+          "type": "money_set",
+          "target": "max",
+          "mode": "minus_infinite",
+          "at": 0
+        },
+        {
+          "type": "freeze",
+          "on_word": "what",
+          "offset_s": 0.15
+        },
+        {
+          "type": "flash",
+          "on_word": "what",
+          "offset_s": 0.15,
+          "duration": 0.3
+        }
+      ],
+      "sfx": [
+        {
+          "name": "record_scratch",
+          "on_word": "what",
+          "offset_s": 0.15
+        },
+        {
+          "name": "vine_boom",
+          "on_word": "what",
+          "offset_s": 0.2
+        }
+      ],
+      "music": "silence"
+    }
+  ]
+}

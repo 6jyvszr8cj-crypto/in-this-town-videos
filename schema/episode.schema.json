@@ -1,0 +1,1274 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "episode.schema.json",
+  "title": "In This Town – Episode",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "scenes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "premise": {
+      "type": "string",
+      "description": "Die seltsame Regel der Stadt in einem Satz."
+    },
+    "duration": {
+      "type": "object",
+      "description": "Erlaubte Videolänge in Sekunden. Das Sprechtempo wird automatisch angepasst, bis die Länge passt.",
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 180,
+          "default": 45
+        },
+        "max": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 180,
+          "default": 60
+        }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "default": "am_michael",
+          "description": "Kokoro-Stimme, z. B. am_michael, am_adam, bm_george, af_heart"
+        },
+        "speed": {
+          "type": "number",
+          "minimum": 0.6,
+          "maximum": 1.6,
+          "default": 1.0
+        },
+        "lang": {
+          "type": "string",
+          "enum": [
+            "en-us",
+            "en-gb"
+          ],
+          "default": "en-us"
+        },
+        "pace": {
+          "type": "string",
+          "enum": [
+            "normal",
+            "fast"
+          ],
+          "default": "normal",
+          "description": "fast = kürzere Pausen zwischen Sätzen und Szenen (TikTok-Tempo)"
+        },
+        "max_speed": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 1.4,
+          "description": "Obergrenze für die automatische Tempo-Anpassung (Standard 1.25)"
+        }
+      }
+    },
+    "music": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "track": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "'synth:dramatic' = lizenzfreie, prozedural erzeugte Musik; null = keine Musik"
+        },
+        "volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.25
+        }
+      }
+    },
+    "cast": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "look": {
+            "type": "object",
+            "description": "Aussehen der Klötzchenfigur (Phase 2). Fehlende Werte werden aus der id zufällig, aber reproduzierbar gewählt.",
+            "additionalProperties": false,
+            "properties": {
+              "skin": {
+                "type": "string"
+              },
+              "shirt": {
+                "type": "string"
+              },
+              "pants": {
+                "type": "string"
+              },
+              "hair": {
+                "type": "string"
+              },
+              "hair_style": {
+                "type": "string"
+              },
+              "face": {
+                "type": "string",
+                "description": "neutral, happy, laugh, talk, shocked, grumpy, sad, smug, mog, evil, admin, derp, shadow"
+              },
+              "accessory": {
+                "type": "string",
+                "description": "glasses, sunglasses, cap, top_hat, crown, bow, viking_helmet, hood"
+              },
+              "beard": {
+                "type": "string",
+                "description": "Bartfarbe, z. B. #a33b20"
+              },
+              "chain": {
+                "type": "string",
+                "description": "Goldkette um den Hals (Farbe/beliebiger Wert)"
+              },
+              "tie": {
+                "type": "string",
+                "description": "Krawattenfarbe, z. B. #d62828"
+              },
+              "cape": {
+                "type": "string",
+                "description": "Umhangfarbe, z. B. #ffcc33"
+              },
+              "size": {
+                "type": "number",
+                "minimum": 0.3,
+                "maximum": 8,
+                "description": "Größenfaktor (Riesen-Boss z. B. 2.6)"
+              },
+              "palette": {
+                "type": "string",
+                "enum": [
+                  "neon"
+                ],
+                "description": "Mengen: knallbunte Brainrot-Bürger"
+              },
+              "backpack": {
+                "type": "string"
+              },
+              "hoodie": {
+                "type": "boolean"
+              },
+              "shoes": {
+                "type": "string",
+                "description": "Farbe oder 'gold'"
+              }
+            }
+          }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "narration"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "narration": {
+            "type": "string",
+            "minLength": 1
+          },
+          "setting": {
+            "type": "string",
+            "enum": [
+              "town_square",
+              "street",
+              "park",
+              "town_hall",
+              "house_interior",
+              "school",
+              "classroom",
+              "shop",
+              "store",
+              "viking_village",
+              "shore",
+              "beach",
+              "farm",
+              "mansion",
+              "penthouse",
+              "neo_city",
+              "neo_plaza",
+              "system_void",
+              "main_street",
+              "town",
+              "downtown",
+              "mansion_interior",
+              "boutique",
+              "jewelry_store",
+              "mansion_roof",
+              "rooftop",
+              "monster_head",
+              "under_town"
+            ],
+            "description": "Umgebung"
+          },
+          "time_of_day": {
+            "type": "string",
+            "enum": [
+              "morning",
+              "day",
+              "evening",
+              "night",
+              "black_sky"
+            ]
+          },
+          "camera": {
+            "type": "string",
+            "enum": [
+              "wide",
+              "medium",
+              "close_up",
+              "dolly_in",
+              "dolly_out",
+              "orbit",
+              "pan",
+              "top_down",
+              "low_angle",
+              "tracking",
+              "over_shoulder",
+              "punch_in",
+              "dutch",
+              "drone",
+              "rank_shot",
+              "path"
+            ],
+            "description": "Kameraeinstellung"
+          },
+          "focus": {
+            "type": "string",
+            "description": "Figur (id), auf die close_up/over_shoulder zielen; Standard: erste Figur"
+          },
+          "characters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "idle",
+                    "walk",
+                    "run",
+                    "wave",
+                    "point",
+                    "jump",
+                    "cheer",
+                    "shocked",
+                    "talk",
+                    "laugh",
+                    "angry",
+                    "sad",
+                    "sit",
+                    "dance",
+                    "fight",
+                    "kneel",
+                    "mog",
+                    "mogged",
+                    "flex",
+                    "evil",
+                    "touch",
+                    "six_seven",
+                    "rizz",
+                    "stare",
+                    "blink",
+                    "resist",
+                    "glasses_on",
+                    "float",
+                    "whisper",
+                    "phone",
+                    "cry"
+                  ]
+                },
+                "position": {
+                  "type": "string",
+                  "enum": [
+                    "center",
+                    "left",
+                    "right",
+                    "front",
+                    "front_left",
+                    "front_right",
+                    "back",
+                    "back_left",
+                    "back_right",
+                    "far_left",
+                    "far_right",
+                    "near_left",
+                    "near_right",
+                    "sidewalk_left",
+                    "sidewalk_right",
+                    "shop_left",
+                    "shop_right",
+                    "crossing",
+                    "car_stage",
+                    "pizza",
+                    "face"
+                  ],
+                  "description": "Platz auf der Spielfläche; Standard je nach Anzahl der Figuren"
+                },
+                "holding": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "sword",
+                    "wooden_sword",
+                    "axe",
+                    "shield",
+                    "sword_and_shield",
+                    "torch",
+                    "phone"
+                  ],
+                  "description": "Gegenstand in der Hand"
+                },
+                "facing": {
+                  "type": [
+                    "string",
+                    "number"
+                  ],
+                  "description": "'camera', eine Figuren-ID oder Grad (0 = zur Kamera)"
+                },
+                "look": {
+                  "type": "object",
+                  "description": "Aussehen nur für diese Szene überschreiben",
+                  "additionalProperties": false,
+                  "properties": {
+                    "skin": {
+                      "type": "string"
+                    },
+                    "shirt": {
+                      "type": "string"
+                    },
+                    "pants": {
+                      "type": "string"
+                    },
+                    "hair": {
+                      "type": "string"
+                    },
+                    "hair_style": {
+                      "type": "string"
+                    },
+                    "face": {
+                      "type": "string",
+                      "description": "neutral, happy, laugh, talk, shocked, grumpy, sad, smug, mog, evil, admin, derp, shadow"
+                    },
+                    "accessory": {
+                      "type": "string",
+                      "description": "glasses, sunglasses, cap, top_hat, crown, bow, viking_helmet, hood"
+                    },
+                    "beard": {
+                      "type": "string",
+                      "description": "Bartfarbe, z. B. #a33b20"
+                    },
+                    "chain": {
+                      "type": "string",
+                      "description": "Goldkette um den Hals (Farbe/beliebiger Wert)"
+                    },
+                    "tie": {
+                      "type": "string",
+                      "description": "Krawattenfarbe, z. B. #d62828"
+                    },
+                    "cape": {
+                      "type": "string",
+                      "description": "Umhangfarbe, z. B. #ffcc33"
+                    },
+                    "size": {
+                      "type": "number",
+                      "minimum": 0.3,
+                      "maximum": 8,
+                      "description": "Größenfaktor (Riesen-Boss z. B. 2.6)"
+                    },
+                    "palette": {
+                      "type": "string",
+                      "enum": [
+                        "neon"
+                      ],
+                      "description": "Mengen: knallbunte Brainrot-Bürger"
+                    },
+                    "backpack": {
+                      "type": "string"
+                    },
+                    "hoodie": {
+                      "type": "boolean"
+                    },
+                    "shoes": {
+                      "type": "string",
+                      "description": "Farbe oder 'gold'"
+                    }
+                  }
+                },
+                "rank": {
+                  "type": "string",
+                  "enum": [
+                    "unranked",
+                    "bronze",
+                    "silver",
+                    "gold",
+                    "diamond",
+                    "admin",
+                    "system_owner",
+                    "unknown",
+                    "random",
+                    "level67",
+                    "infinite_rizz",
+                    "brainrot"
+                  ],
+                  "description": "Rang-Hologramm über dem Kopf ('random' nur für Mengen)"
+                },
+                "money": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Geldzähler über dem Kopf (Startwert in Dollar)"
+                },
+                "offset": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "description": "Verschiebung zur Position"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 30,
+                  "description": "nur Menge (townsfolk, crowd …): Anzahl Figuren"
+                },
+                "toward": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          },
+          "props": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "type"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "tree",
+                    "lamp_post",
+                    "bench",
+                    "car",
+                    "sign",
+                    "money_jar",
+                    "coins",
+                    "coin",
+                    "money_bag",
+                    "banana",
+                    "banana_peel",
+                    "dog",
+                    "cloud",
+                    "potato_cloud",
+                    "table",
+                    "desk",
+                    "chair",
+                    "podium",
+                    "sofa",
+                    "tv",
+                    "plant",
+                    "fountain",
+                    "statue",
+                    "flag",
+                    "cake",
+                    "trash_can",
+                    "books",
+                    "ball",
+                    "phone",
+                    "fence",
+                    "counter",
+                    "shelf",
+                    "bed",
+                    "longship",
+                    "campfire",
+                    "barrel",
+                    "haystack",
+                    "wheat_field",
+                    "feast_table",
+                    "weapon_pile",
+                    "sports_car",
+                    "money_stack",
+                    "gold_bars",
+                    "palm",
+                    "throne",
+                    "helicopter",
+                    "cat",
+                    "pizza",
+                    "moving_truck",
+                    "boxes"
+                  ]
+                },
+                "position": {
+                  "type": "string",
+                  "enum": [
+                    "center",
+                    "left",
+                    "right",
+                    "front",
+                    "front_left",
+                    "front_right",
+                    "back",
+                    "back_left",
+                    "back_right",
+                    "far_left",
+                    "far_right",
+                    "near_left",
+                    "near_right",
+                    "sidewalk_left",
+                    "sidewalk_right",
+                    "shop_left",
+                    "shop_right",
+                    "crossing",
+                    "car_stage",
+                    "pizza",
+                    "face"
+                  ],
+                  "default": "back"
+                },
+                "offset": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "description": "Verschiebung [x, y, z] in Einheiten (Figur ≈ 5 hoch)"
+                },
+                "scale": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10
+                },
+                "rotation": {
+                  "type": "number",
+                  "description": "Drehung um die Hochachse in Grad"
+                },
+                "text": {
+                  "type": "string",
+                  "description": "für sign/podium"
+                },
+                "color": {
+                  "type": "string"
+                },
+                "sweater": {
+                  "type": "string",
+                  "description": "für dog"
+                },
+                "fill": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "für money_jar"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 200,
+                  "description": "für coins"
+                },
+                "sail": {
+                  "type": "string",
+                  "description": "für longship: Segelfarbe"
+                },
+                "textColor": {
+                  "type": "string",
+                  "description": "für sign"
+                },
+                "id": {
+                  "type": "string",
+                  "description": "Name, mit dem Effekte (z. B. land) das Requisit ansprechen"
+                },
+                "stripes": {
+                  "type": "string"
+                },
+                "convertible": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "sfx": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Sekunden ab Szenenbeginn"
+                },
+                "volume": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                "on_word": {
+                  "type": "string",
+                  "description": "Zeitpunkt = wenn der Sprecher dieses Wort sagt"
+                },
+                "nth": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "bei mehrfach vorkommendem Wort: das n-te"
+                },
+                "offset_s": {
+                  "type": "number",
+                  "description": "Verschiebung zu on_word in Sekunden"
+                }
+              }
+            }
+          },
+          "pause_after": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 3,
+            "default": 0.35
+          },
+          "shots": {
+            "type": "array",
+            "description": "Eine Einstellung pro Satz (schneller Schnitt). Ohne Angabe gilt camera/focus für die ganze Szene.",
+            "items": {
+              "type": "object",
+              "required": [
+                "camera"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "camera": {
+                  "type": "string",
+                  "enum": [
+                    "wide",
+                    "medium",
+                    "close_up",
+                    "dolly_in",
+                    "dolly_out",
+                    "orbit",
+                    "pan",
+                    "top_down",
+                    "low_angle",
+                    "tracking",
+                    "over_shoulder",
+                    "punch_in",
+                    "dutch",
+                    "drone",
+                    "rank_shot",
+                    "path"
+                  ]
+                },
+                "focus": {
+                  "type": "string"
+                },
+                "from": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "to": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "look": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "look_to": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "fov": {
+                  "type": "number"
+                },
+                "fov_to": {
+                  "type": "number"
+                },
+                "roll": {
+                  "type": "number"
+                },
+                "roll_to": {
+                  "type": "number"
+                },
+                "ease": {
+                  "type": "string",
+                  "enum": [
+                    "inout",
+                    "out",
+                    "linear"
+                  ]
+                }
+              }
+            }
+          },
+          "music": {
+            "type": "string",
+            "enum": [
+              "intro",
+              "build",
+              "drop",
+              "tension",
+              "break",
+              "reveal",
+              "silence"
+            ],
+            "description": "Musikabschnitt ab Beginn dieser Szene"
+          },
+          "effects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "type"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "gold_aura",
+                    "money_stream",
+                    "money_rain",
+                    "shake",
+                    "rank_steal",
+                    "rank_set",
+                    "appear",
+                    "glitch",
+                    "action",
+                    "money_set",
+                    "sky_black",
+                    "land",
+                    "explosion",
+                    "energy_clash",
+                    "disintegrate",
+                    "swap",
+                    "throw",
+                    "projectiles",
+                    "hearts",
+                    "portal",
+                    "comic_text",
+                    "car_crash",
+                    "flash",
+                    "freeze",
+                    "monster",
+                    "world_flip",
+                    "antigravity",
+                    "fly",
+                    "blow_away",
+                    "hud",
+                    "notify",
+                    "profile",
+                    "tears",
+                    "vanish",
+                    "drive",
+                    "fall_in"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "description": "Figur für gold_aura"
+                },
+                "from": {},
+                "to": {},
+                "duration": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 30
+                },
+                "scale": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 5
+                },
+                "on_word": {
+                  "type": "string",
+                  "description": "Zeitpunkt = wenn der Sprecher dieses Wort sagt"
+                },
+                "nth": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "bei mehrfach vorkommendem Wort: das n-te"
+                },
+                "offset_s": {
+                  "type": "number",
+                  "description": "Verschiebung zu on_word in Sekunden"
+                },
+                "at": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Sekunden ab Szenenbeginn (wenn kein on_word)"
+                },
+                "rank": {
+                  "type": "string",
+                  "enum": [
+                    "unranked",
+                    "bronze",
+                    "silver",
+                    "gold",
+                    "diamond",
+                    "admin",
+                    "system_owner",
+                    "unknown",
+                    "level67",
+                    "infinite_rizz",
+                    "brainrot"
+                  ]
+                },
+                "leave": {
+                  "type": "string",
+                  "enum": [
+                    "unranked",
+                    "bronze",
+                    "silver",
+                    "gold",
+                    "diamond",
+                    "admin",
+                    "system_owner",
+                    "unknown"
+                  ],
+                  "description": "rank_steal: Rang, der beim Bestohlenen bleibt (Standard unranked)"
+                },
+                "color": {
+                  "type": "string",
+                  "description": "gold_aura: Farbe"
+                },
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "idle",
+                    "walk",
+                    "run",
+                    "wave",
+                    "point",
+                    "jump",
+                    "cheer",
+                    "shocked",
+                    "talk",
+                    "laugh",
+                    "angry",
+                    "sad",
+                    "sit",
+                    "dance",
+                    "fight",
+                    "kneel",
+                    "mog",
+                    "mogged",
+                    "flex",
+                    "evil",
+                    "touch",
+                    "six_seven",
+                    "rizz",
+                    "stare",
+                    "blink",
+                    "resist",
+                    "glasses_on",
+                    "float",
+                    "whisper",
+                    "phone",
+                    "cry"
+                  ],
+                  "description": "action: neue Aktion für target ab diesem Zeitpunkt"
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "money_set: neuer Kontostand"
+                },
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "normal",
+                    "infinite",
+                    "hidden",
+                    "minus_infinite"
+                  ]
+                },
+                "height": {
+                  "type": "number",
+                  "description": "land: Starthöhe"
+                },
+                "pos": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "description": "explosion: Ort, wenn kein target"
+                },
+                "offset": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "bias": {
+                  "type": "number",
+                  "minimum": -0.4,
+                  "maximum": 0.4,
+                  "description": "energy_clash: >0 Gold gewinnt, <0 Schwarz gewinnt"
+                },
+                "keep": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "disintegrate: Figuren, die nicht verschwinden"
+                },
+                "rate": {
+                  "type": "number",
+                  "description": "money_set: Dollar pro Sekunde, die abfließen"
+                },
+                "land_at": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "description": "throw: Landepunkt relativ zur Position"
+                },
+                "radius": {
+                  "type": "number",
+                  "description": "portal: Radius"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 400,
+                  "description": " / money_rain: Anzahl Scheine"
+                },
+                "start_progress": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "disintegrate: so weit ist der Zerfall bei Szenenbeginn schon"
+                },
+                "value_to": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "money_set: Kontostand zählt in 'duration' Sekunden hoch/runter auf diesen Wert"
+                },
+                "low_below": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "money_set: unter diesem Betrag wird der Kontostand rot"
+                },
+                "text": {
+                  "type": "string",
+                  "description": "comic_text: Text (z. B. SOLD!)"
+                },
+                "star": {
+                  "type": "boolean",
+                  "description": "comic_text: Comic-Explosionsstern hinter dem Text"
+                },
+                "tilt": {
+                  "type": "number",
+                  "description": "comic_text: Neigung in Grad"
+                },
+                "size": {
+                  "type": "number",
+                  "description": "comic_text: Breite in Welteinheiten"
+                },
+                "axis": {
+                  "type": "string",
+                  "enum": [
+                    "x",
+                    "z"
+                  ],
+                  "description": "car_crash: Fahrtrichtung der Autos"
+                },
+                "colors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "car_crash: Farben der beiden Autos"
+                },
+                "distance": {
+                  "type": "number",
+                  "description": "car_crash: Anlauf-Strecke"
+                },
+                "sports": {
+                  "type": "boolean",
+                  "description": "car_crash: erstes Auto ist ein Sportwagen"
+                },
+                "wind": {
+                  "type": "number",
+                  "description": "money_rain: Windstärke – Scheine wirbeln endlos seitlich durchs Bild"
+                },
+                "screen": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "comic_text: fest im Bild statt in der Welt, [x, y] von -1 bis 1 (size 10 = Bildbreite)"
+                },
+                "eye": {},
+                "eye_to": {},
+                "blink_at": {
+                  "type": "number"
+                },
+                "look": {
+                  "type": "string"
+                },
+                "shake": {
+                  "type": "number"
+                },
+                "inhale": {
+                  "type": "boolean"
+                },
+                "inhale_dur": {
+                  "type": "number"
+                },
+                "sneeze_at": {
+                  "type": "number"
+                },
+                "from_deg": {
+                  "type": "number"
+                },
+                "to_deg": {
+                  "type": "number"
+                },
+                "pivot": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "ease": {
+                  "type": "string"
+                },
+                "cars": {
+                  "type": "integer"
+                },
+                "people": {
+                  "type": "boolean"
+                },
+                "prop": {
+                  "type": "string"
+                },
+                "dir": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "spin": {
+                  "type": "number"
+                },
+                "followers": {
+                  "type": "number"
+                },
+                "followers_to": {
+                  "type": "number"
+                },
+                "money": {
+                  "type": "number"
+                },
+                "money_to": {
+                  "type": "number"
+                },
+                "hidden": {
+                  "type": "boolean"
+                },
+                "per": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "icon": {
+                  "type": "string"
+                },
+                "interval": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "button": {
+                  "type": "string"
+                },
+                "rider": {
+                  "type": "string"
+                },
+                "seat": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "bounce": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "voice": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "andere Stimme für diese Szene (Dialog)",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "lang": {
+                "type": "string",
+                "enum": [
+                  "en-us",
+                  "en-gb"
+                ]
+              },
+              "speed_factor": {
+                "type": "number",
+                "minimum": 0.6,
+                "maximum": 1.4
+              },
+              "phonemes": {
+                "type": "string",
+                "description": "Lautschrift (IPA, Kokoro) statt Text – für langgezogene Schreie; nur bei Szenen mit einem Satz"
+              }
+            }
+          },
+          "grade": {
+            "type": "string",
+            "enum": [
+              "neutral",
+              "warm",
+              "gold",
+              "cool",
+              "night",
+              "drama",
+              "freeze"
+            ],
+            "description": "Farbstimmung der Szene (sonst automatisch nach Tageszeit/Ort)"
+          }
+        }
+      }
+    },
+    "caption_keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Wörter, die in den Untertiteln immer gelb hervorgehoben werden"
+    },
+    "end_card": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "Text am Ende; \\n = neue Zeile (bei mode \"freeze\": groß über dem Standbild)"
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 8,
+          "default": 3
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "black",
+            "freeze",
+            "loop"
+          ],
+          "default": "black",
+          "description": "black = Text auf Schwarz, freeze = letztes Bild bleibt stehen"
+        }
+      }
+    },
+    "caption_keywords_red": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Wörter, die in den Untertiteln rot erscheinen"
+    }
+  }
+}

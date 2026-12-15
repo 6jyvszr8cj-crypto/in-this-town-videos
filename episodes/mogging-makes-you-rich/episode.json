@@ -1,0 +1,885 @@
+{
+  "id": "mogging-makes-you-rich",
+  "title": "In This Town, Mogging Makes You Rich",
+  "premise": "Money is your social status, and a broke kid discovers that every mog steals the other person's money.",
+  "duration": {
+    "min": 54.5,
+    "max": 57
+  },
+  "voice": {
+    "name": "am_adam",
+    "speed": 1.15,
+    "lang": "en-us",
+    "pace": "fast"
+  },
+  "music": {
+    "track": "synth:dramatic",
+    "volume": 0.5
+  },
+  "caption_keywords": [
+    "zero",
+    "broke",
+    "money",
+    "rich",
+    "richer",
+    "mog",
+    "mogged",
+    "mogging",
+    "dollars",
+    "million",
+    "car",
+    "chain",
+    "gold",
+    "mansion",
+    "midas",
+    "nothing",
+    "laughed",
+    "power",
+    "built",
+    "back"
+  ],
+  "end_card": {
+    "text": "FINAL BOSS\nUNLOCKED.",
+    "duration": 3.2
+  },
+  "cast": [
+    {
+      "id": "max",
+      "name": "Max",
+      "role": "hero",
+      "look": {
+        "skin": "#eac086",
+        "shirt": "#3a86ff",
+        "pants": "#22223b",
+        "hair": "#111111",
+        "hair_style": "cap",
+        "face": "neutral"
+      }
+    },
+    {
+      "id": "chad",
+      "name": "Chad",
+      "role": "rich guy",
+      "look": {
+        "shirt": "#f4f1de",
+        "pants": "#c9a227",
+        "hair": "#e8c07d",
+        "hair_style": "spiky",
+        "accessory": "sunglasses",
+        "chain": "gold",
+        "face": "smug"
+      }
+    },
+    {
+      "id": "banker",
+      "name": "Banker",
+      "role": "banker",
+      "look": {
+        "shirt": "#22223b",
+        "pants": "#22223b",
+        "tie": "#d62828",
+        "hair": "#6b6b6b",
+        "hair_style": "short",
+        "accessory": "glasses",
+        "face": "smug"
+      }
+    },
+    {
+      "id": "millionaire",
+      "name": "Millionaire",
+      "role": "millionaire",
+      "look": {
+        "shirt": "#6a4c93",
+        "pants": "#22223b",
+        "tie": "#f5c518",
+        "accessory": "top_hat",
+        "hair_style": "bald",
+        "face": "smug"
+      }
+    },
+    {
+      "id": "carguy",
+      "name": "Car Guy",
+      "role": "rich guy",
+      "look": {
+        "shirt": "#fb5607",
+        "pants": "#3d405b",
+        "hair": "#4a2c17",
+        "hair_style": "short",
+        "accessory": "sunglasses",
+        "chain": "gold",
+        "face": "smug"
+      }
+    },
+    {
+      "id": "midas",
+      "name": "Mister Midas",
+      "role": "richest man",
+      "look": {
+        "skin": "#f1c27d",
+        "shirt": "#d4a017",
+        "pants": "#d4a017",
+        "tie": "#111111",
+        "hair": "#f1f1f1",
+        "hair_style": "short",
+        "beard": "#e5e5e5",
+        "accessory": "crown",
+        "chain": "gold",
+        "face": "smug"
+      }
+    },
+    {
+      "id": "townsfolk",
+      "name": "Rich townsfolk",
+      "role": "rich person",
+      "look": {
+        "chain": "gold",
+        "face": "smug"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "In this town, your bank account is your face. And Max had zero dollars.",
+      "setting": "street",
+      "time_of_day": "evening",
+      "camera": "close_up",
+      "shots": [
+        {
+          "camera": "close_up"
+        },
+        {
+          "camera": "dolly_out"
+        }
+      ],
+      "music": "intro",
+      "characters": [
+        {
+          "id": "max",
+          "action": "sad",
+          "position": "center"
+        }
+      ],
+      "props": [
+        {
+          "type": "trash_can",
+          "position": "left",
+          "offset": [
+            -0.5,
+            0,
+            -1
+          ]
+        },
+        {
+          "type": "sign",
+          "position": "back_right",
+          "offset": [
+            1,
+            0,
+            0
+          ],
+          "text": "BANK BALANCE:\n$0",
+          "color": "#ffffff",
+          "textColor": "#d62828"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "at": 0.0,
+          "volume": 0.6
+        },
+        {
+          "name": "sad_trombone",
+          "on_word": "zero",
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "id": "mocked",
+      "narration": "Everyone laughed at him. Even the pigeons had more money than Max. His own mom charged him rent.",
+      "setting": "street",
+      "time_of_day": "evening",
+      "shots": [
+        {
+          "camera": "wide"
+        },
+        {
+          "camera": "close_up",
+          "focus": "max"
+        },
+        {
+          "camera": "punch_in",
+          "focus": "max"
+        }
+      ],
+      "music": "build",
+      "characters": [
+        {
+          "id": "max",
+          "action": "sad",
+          "position": "center"
+        },
+        {
+          "id": "townsfolk",
+          "action": "laugh"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "honk",
+          "on_word": "laughed",
+          "volume": 0.7
+        },
+        {
+          "name": "vine_boom",
+          "on_word": "rent",
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "id": "chad",
+      "narration": "Then a rich guy named Chad called him broke. Max just stared at him. Jawline sharp. Eyebrows down.",
+      "setting": "street",
+      "time_of_day": "evening",
+      "shots": [
+        {
+          "camera": "medium"
+        },
+        {
+          "camera": "punch_in",
+          "focus": "max"
+        },
+        {
+          "camera": "dutch",
+          "focus": "max"
+        },
+        {
+          "camera": "punch_in",
+          "focus": "max"
+        }
+      ],
+      "music": "tension",
+      "characters": [
+        {
+          "id": "max",
+          "action": "mog",
+          "position": "left",
+          "facing": "chad"
+        },
+        {
+          "id": "chad",
+          "action": "laugh",
+          "position": "right",
+          "facing": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "gold_aura",
+          "target": "max",
+          "on_word": "stared"
+        },
+        {
+          "type": "shake",
+          "on_word": "jawline"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "vine_boom",
+          "on_word": "stared"
+        },
+        {
+          "name": "bling",
+          "on_word": "jawline"
+        },
+        {
+          "name": "bling",
+          "on_word": "eyebrows"
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "narration": "Then something crazy happened. Chad's money flew straight out of his pocket and into Max's hand. Max had mogged him. And in this town, mogging made you rich.",
+      "setting": "street",
+      "time_of_day": "evening",
+      "shots": [
+        {
+          "camera": "punch_in",
+          "focus": "max"
+        },
+        {
+          "camera": "orbit"
+        },
+        {
+          "camera": "close_up",
+          "focus": "chad"
+        },
+        {
+          "camera": "low_angle",
+          "focus": "max"
+        }
+      ],
+      "music": "drop",
+      "characters": [
+        {
+          "id": "max",
+          "action": "flex",
+          "position": "left",
+          "facing": "chad"
+        },
+        {
+          "id": "chad",
+          "action": "mogged",
+          "position": "right",
+          "facing": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "gold_aura",
+          "target": "max",
+          "at": 0
+        },
+        {
+          "type": "money_stream",
+          "from": "chad",
+          "to": "max",
+          "on_word": "flew",
+          "duration": 3.0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "cha_ching",
+          "on_word": "flew"
+        },
+        {
+          "name": "coin",
+          "on_word": "hand"
+        },
+        {
+          "name": "impact",
+          "on_word": "mogged"
+        },
+        {
+          "name": "cha_ching",
+          "on_word": "rich"
+        }
+      ]
+    },
+    {
+      "id": "montage-bank",
+      "narration": "So Max mogged everyone. A banker? Ten thousand dollars. A millionaire? One million dollars, gone in one stare.",
+      "setting": "town_square",
+      "time_of_day": "day",
+      "shots": [
+        {
+          "camera": "tracking",
+          "focus": "max"
+        },
+        {
+          "camera": "punch_in",
+          "focus": "banker"
+        },
+        {
+          "camera": "close_up",
+          "focus": "banker"
+        },
+        {
+          "camera": "punch_in",
+          "focus": "millionaire"
+        },
+        {
+          "camera": "close_up",
+          "focus": "millionaire"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "mog",
+          "position": "center",
+          "look": {
+            "chain": "gold"
+          }
+        },
+        {
+          "id": "banker",
+          "action": "mogged",
+          "position": "left",
+          "facing": "max"
+        },
+        {
+          "id": "millionaire",
+          "action": "mogged",
+          "position": "right",
+          "facing": "max"
+        }
+      ],
+      "effects": [
+        {
+          "type": "gold_aura",
+          "target": "max",
+          "at": 0
+        },
+        {
+          "type": "money_stream",
+          "from": "banker",
+          "to": "max",
+          "on_word": "banker",
+          "duration": 2.2
+        },
+        {
+          "type": "money_stream",
+          "from": "millionaire",
+          "to": "max",
+          "on_word": "millionaire",
+          "duration": 2.2
+        },
+        {
+          "type": "money_rain",
+          "on_word": "million",
+          "duration": 3
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "on_word": "banker"
+        },
+        {
+          "name": "cha_ching",
+          "on_word": "thousand"
+        },
+        {
+          "name": "whoosh",
+          "on_word": "millionaire"
+        },
+        {
+          "name": "cha_ching",
+          "on_word": "million"
+        },
+        {
+          "name": "vine_boom",
+          "on_word": "million",
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "id": "montage-car",
+      "narration": "He mogged a guy so hard, the guy gave him his car. Then his gold chain. Then his shoes.",
+      "setting": "street",
+      "time_of_day": "day",
+      "shots": [
+        {
+          "camera": "wide"
+        },
+        {
+          "camera": "punch_in",
+          "focus": "carguy"
+        },
+        {
+          "camera": "close_up",
+          "focus": "max"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "mog",
+          "position": "left",
+          "facing": "carguy",
+          "look": {
+            "chain": "gold",
+            "accessory": "sunglasses"
+          }
+        },
+        {
+          "id": "carguy",
+          "action": "mogged",
+          "position": "right",
+          "facing": "max"
+        }
+      ],
+      "props": [
+        {
+          "type": "sports_car",
+          "position": "back",
+          "offset": [
+            0,
+            0,
+            -1
+          ],
+          "color": "#d62828"
+        }
+      ],
+      "effects": [
+        {
+          "type": "gold_aura",
+          "target": "max",
+          "at": 0
+        },
+        {
+          "type": "money_stream",
+          "from": "carguy",
+          "to": "max",
+          "on_word": "car",
+          "duration": 2.5
+        }
+      ],
+      "sfx": [
+        {
+          "name": "vine_boom",
+          "on_word": "hard"
+        },
+        {
+          "name": "car_horn",
+          "on_word": "car"
+        },
+        {
+          "name": "bling",
+          "on_word": "chain"
+        },
+        {
+          "name": "honk",
+          "on_word": "shoes",
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "id": "mansion",
+      "narration": "Max built the biggest mansion in town. Gold pool. Gold gate. Gold everything. Even the toilet was gold.",
+      "setting": "mansion",
+      "time_of_day": "day",
+      "shots": [
+        {
+          "camera": "drone"
+        },
+        {
+          "camera": "low_angle",
+          "focus": "max"
+        },
+        {
+          "camera": "orbit",
+          "focus": "max"
+        },
+        {
+          "camera": "punch_in",
+          "focus": "max"
+        }
+      ],
+      "characters": [
+        {
+          "id": "max",
+          "action": "flex",
+          "position": "front",
+          "look": {
+            "chain": "gold",
+            "accessory": "sunglasses"
+          }
+        }
+      ],
+      "props": [
+        {
+          "type": "sports_car",
+          "position": "left",
+          "offset": [
+            -2,
+            0,
+            -1
+          ],
+          "color": "#d4a017",
+          "rotation": 30
+        },
+        {
+          "type": "money_stack",
+          "position": "right",
+          "offset": [
+            0.5,
+            0,
+            0
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "type": "money_rain",
+          "on_word": "gold",
+          "duration": 6
+        }
+      ],
+      "sfx": [
+        {
+          "name": "riser",
+          "at": 0.0,
+          "volume": 0.6
+        },
+        {
+          "name": "bling",
+          "on_word": "pool"
+        },
+        {
+          "name": "bling",
+          "on_word": "gate"
+        },
+        {
+          "name": "cha_ching",
+          "on_word": "everything"
+        },
+        {
+          "name": "bling",
+          "on_word": "toilet"
+        }
+      ]
+    },
+    {
+      "id": "last-man",
+      "narration": "But there was still one man left. The richest man in town. Mister Midas. Nobody had ever seen him lose.",
+      "setting": "penthouse",
+      "time_of_day": "night",
+      "shots": [
+        {
+          "camera": "dolly_in"
+        },
+        {
+          "camera": "low_angle",
+          "focus": "midas"
+        },
+        {
+          "camera": "punch_in",
+          "focus": "midas"
+        },
+        {
+          "camera": "medium",
+          "focus": "midas"
+        }
+      ],
+      "music": "break",
+      "characters": [
+        {
+          "id": "max",
+          "action": "walk",
+          "position": "front_left",
+          "look": {
+            "chain": "gold",
+            "accessory": "sunglasses"
+          }
+        },
+        {
+          "id": "midas",
+          "action": "sit",
+          "position": "back",
+          "facing": "max"
+        }
+      ],
+      "props": [
+        {
+          "type": "throne",
+          "position": "back"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "heartbeat",
+          "at": 0.2
+        },
+        {
+          "name": "impact",
+          "on_word": "midas",
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "id": "fail",
+      "narration": "Max gave him his hardest mog ever. Nothing happened. Mister Midas just laughed.",
+      "setting": "penthouse",
+      "time_of_day": "night",
+      "shots": [
+        {
+          "camera": "punch_in",
+          "focus": "max"
+        },
+        {
+          "camera": "close_up",
+          "focus": "midas"
+        },
+        {
+          "camera": "medium",
+          "focus": "midas"
+        }
+      ],
+      "music": "tension",
+      "characters": [
+        {
+          "id": "max",
+          "action": "mog",
+          "position": "left",
+          "facing": "midas",
+          "look": {
+            "chain": "gold",
+            "accessory": "sunglasses"
+          }
+        },
+        {
+          "id": "midas",
+          "action": "laugh",
+          "position": "right",
+          "facing": "max"
+        }
+      ],
+      "props": [
+        {
+          "type": "throne",
+          "position": "back_right",
+          "offset": [
+            1,
+            0,
+            -1
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "type": "gold_aura",
+          "target": "max",
+          "on_word": "hardest"
+        },
+        {
+          "type": "shake",
+          "on_word": "hardest"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "vine_boom",
+          "on_word": "hardest"
+        },
+        {
+          "name": "record_scratch",
+          "on_word": "nothing"
+        },
+        {
+          "name": "glitch",
+          "on_word": "laughed",
+          "volume": 0.5
+        }
+      ]
+    },
+    {
+      "id": "reveal",
+      "narration": "\"I built this town,\" he said. \"I gave you that power. Every dollar you took, you were collecting for me.\"",
+      "setting": "penthouse",
+      "time_of_day": "night",
+      "shots": [
+        {
+          "camera": "low_angle",
+          "focus": "midas"
+        },
+        {
+          "camera": "close_up",
+          "focus": "max"
+        },
+        {
+          "camera": "punch_in",
+          "focus": "midas"
+        }
+      ],
+      "music": "reveal",
+      "characters": [
+        {
+          "id": "midas",
+          "action": "evil",
+          "position": "right",
+          "facing": "max"
+        },
+        {
+          "id": "max",
+          "action": "shocked",
+          "position": "left",
+          "facing": "midas",
+          "look": {
+            "chain": "gold"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "type": "gold_aura",
+          "target": "midas",
+          "on_word": "built",
+          "scale": 1.8
+        },
+        {
+          "type": "money_stream",
+          "from": "max",
+          "to": "midas",
+          "on_word": "collecting",
+          "duration": 3
+        },
+        {
+          "type": "shake",
+          "on_word": "built"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "impact",
+          "on_word": "built"
+        },
+        {
+          "name": "vine_boom",
+          "on_word": "power"
+        },
+        {
+          "name": "riser",
+          "on_word": "every",
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ending",
+      "narration": "\"Now give it back.\"",
+      "setting": "penthouse",
+      "time_of_day": "night",
+      "shots": [
+        {
+          "camera": "punch_in",
+          "focus": "midas"
+        }
+      ],
+      "characters": [
+        {
+          "id": "midas",
+          "action": "evil",
+          "position": "center",
+          "facing": "camera"
+        }
+      ],
+      "effects": [
+        {
+          "type": "gold_aura",
+          "target": "midas",
+          "at": 0,
+          "scale": 2.2
+        }
+      ],
+      "sfx": [
+        {
+          "name": "bass_drop",
+          "on_word": "back"
+        }
+      ],
+      "pause_after": 0.4
+    }
+  ]
+}
