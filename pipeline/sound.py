@@ -567,7 +567,72 @@ def sfx_slide_whistle(up=True):
     return np.sin(ph) * np.minimum(1, np.minimum(t / 0.03, (dur - t) / 0.08)) * 0.35
 
 
+def sfx_buzz(dur=1.6):
+    """Fliegensummen: schwankende Sägezahn-Frequenz, bandbegrenzt, lauter/leiser wie beim Vorbeifliegen."""
+    t = t_axis(dur)
+    f = 210 + 25 * np.sin(2 * np.pi * 7 * t) + 15 * np.sin(2 * np.pi * 2.3 * t)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    x = ((ph / (2 * np.pi)) % 1.0) * 2 - 1
+    x = bandpass(x, 300, 4000)
+    e = (0.55 + 0.45 * np.sin(2 * np.pi * 1.1 * t)) * np.minimum(1, t / 0.08) * np.minimum(1, (dur - t) / 0.15)
+    return norm(x * e, 0.45)
+
+
+def sfx_tick(n=2, gap=0.5):
+    out = np.zeros(int((n * gap + 0.2) * SR))
+    for i in range(n):
+        f = 2600 if i % 2 == 0 else 2100
+        tt = t_axis(0.05)
+        click = (np.sin(2 * np.pi * f * tt) + 0.5 * bandpass(RNG.standard_normal(len(tt)), 2000, 8000)) * env_exp(len(tt), 0.008)
+        place(out, click * 0.7, i * gap)
+    return reverb(out, 0.5, 0.2)
+
+
+def sfx_lock():
+    out = np.zeros(int(0.6 * SR))
+    for at, f, d in ((0.0, 1500, 0.03), (0.09, 900, 0.06)):
+        tt = t_axis(d)
+        x = (np.sin(2 * np.pi * f * tt) * 0.6 + bandpass(RNG.standard_normal(len(tt)), 1000, 6000)) * env_exp(len(tt), d * 0.4)
+        place(out, x * 0.8, at)
+    return norm(reverb(out, 0.4, 0.2), 0.8)
+
+
+def sfx_inhale(dur=2.2):
+    n = int(dur * SR)
+    t = t_axis(dur)
+    x = bandpass(RNG.standard_normal(n), 500, 3500)
+    sw = bandpass(RNG.standard_normal(n), 1500, 6000) * (t / dur)
+    e = (t / dur) ** 1.5 * np.minimum(1, (dur - t) / 0.05)
+    return norm((x + sw) * e, 0.6)
+
+
+def sfx_rumble(dur=2.5):
+    n = int(dur * SR)
+    t = t_axis(dur)
+    x = lowpass(RNG.standard_normal(n), 120) * 4 + np.sin(2 * np.pi * 38 * t) * 0.5
+    e = np.minimum(1, t / 0.6) * np.minimum(1, (dur - t) / 0.8)
+    return norm(np.tanh(x * e * 1.5), 0.8)
+
+
+def sfx_bloop():
+    """Cartoon-Blinzeln: kurzes, tiefes "Blupp"."""
+    ph, _ = sweep_phase(520, 180, 0.18)
+    x = np.sin(ph) * env_exp(len(ph), 0.09)
+    return norm(x, 0.7)
+
+
+def sfx_sneeze_blast(dur=2.0):
+    n = int(dur * SR)
+    t = t_axis(dur)
+    x = lowpass(RNG.standard_normal(n), 2500) * env_exp(n, 0.7, 0.01)
+    boom = sfx_vine_boom()[:n] * 0.7
+    x[: len(boom)] += boom
+    return norm(reverb(x, 1.4, 0.3), 0.95)
+
+
 SFX = {
+    "buzz": sfx_buzz, "fly": sfx_buzz, "tick": sfx_tick, "clock_tick": sfx_tick, "lock": sfx_lock,
+    "inhale": sfx_inhale, "rumble": sfx_rumble, "bloop": sfx_bloop, "blink": sfx_bloop, "sneeze_blast": sfx_sneeze_blast,
     "boing": sfx_boing, "crash": sfx_crash, "car_crash": sfx_crash, "airhorn": sfx_airhorn, "pop": sfx_pop,
     "slide_up": sfx_slide_whistle, "slide_down": lambda: sfx_slide_whistle(False),
     "explosion": sfx_explosion,

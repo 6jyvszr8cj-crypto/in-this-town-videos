@@ -19,6 +19,7 @@ HOLD_GAP = 0.35  # kurze Lücken überbrücken, damit Untertitel nicht flackern
 
 WHITE = "&H00FFFFFF"
 HIGHLIGHT = "&H0000E5FF"  # Gelb (#FFE500) im BGR-Format von ASS
+RED = "&H003B3BFF"  # Rot (#FF3B3B)
 
 HEADER = f"""[Script Info]
 ScriptType: v4.00+
@@ -79,6 +80,8 @@ def build(episode_dir: Path, episode: dict | None = None) -> Path:
         f = episode_dir / "episode.json"
         episode = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
     keywords = {_key(k) for k in episode.get("caption_keywords", [])}
+    red = {_key(k) for k in episode.get("caption_keywords_red", [])}
+    keywords |= red
 
     chunks = []
     for scene in timings["scenes"]:
@@ -98,7 +101,7 @@ def build(episode_dir: Path, episode: dict | None = None) -> Path:
             for j, w in enumerate(chunk):
                 t = _clean(w["text"])
                 yellow = _key(w["text"]) in keywords if keywords else j == wi
-                col = HIGHLIGHT if yellow else WHITE
+                col = (RED if _key(w["text"]) in red else HIGHLIGHT) if yellow else WHITE
                 if j == wi:  # gesprochenes Wort: kurzer Pop
                     t = f"{{\\c{col}\\fscx118\\fscy118\\t(0,120,\\fscx106\\fscy106)}}{t}{{\\c{WHITE}\\fscx100\\fscy100}}"
                 elif yellow:

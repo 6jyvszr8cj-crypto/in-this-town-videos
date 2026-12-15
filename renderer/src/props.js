@@ -466,15 +466,25 @@ export function weaponPile() {
 const GOLD = () => mat('#ffcc33', { metalness: 0.9, roughness: 0.22, emissive: '#5a3c00', emissiveIntensity: 0.25 });
 
 /** Flacher Sportwagen mit Spoiler und goldenen Felgen; Front zeigt nach +x. */
-export function sportsCar({ color = '#e63946', night = false } = {}) {
+export function sportsCar({ color = '#e63946', night = false, convertible = false } = {}) {
   const g = G();
   const paint = mat(color, { metalness: 0.55, roughness: 0.22 });
   const glass = mat('#0e1a2b', { metalness: 0.5, roughness: 0.08 });
   g.add(block(8, 1.1, 3.6, null, { y: 1.0, r: 0.35, material: paint }));            // Wanne
   g.add(block(2.6, 0.5, 3.4, null, { x: 2.6, y: 1.65, r: 0.25, material: paint }));  // Motorhaube
-  const cab = block(3.4, 1.0, 3.0, null, { x: -0.5, y: 2.0, r: 0.4, material: glass });
-  g.add(cab);
-  g.add(block(3.6, 0.18, 3.1, null, { x: -0.5, y: 2.5, r: 0.08, material: paint }));
+  if (convertible) { // offen: Windschutzscheibe, zwei Sitze
+    const ws = block(0.15, 0.9, 3.0, null, { x: 1.2, y: 2.0, r: 0.05, material: glass });
+    ws.rotation.z = 0.5;
+    g.add(ws);
+    for (const z of [-0.8, 0.8]) {
+      g.add(block(1.3, 0.4, 1.2, null, { x: -0.9, y: 1.6, z, r: 0.15, material: mat('#1b1b1b') }));
+      g.add(block(0.35, 1.3, 1.2, null, { x: -1.6, y: 2.1, z, r: 0.15, material: mat('#1b1b1b') }));
+    }
+  } else {
+    const cab = block(3.4, 1.0, 3.0, null, { x: -0.5, y: 2.0, r: 0.4, material: glass });
+    g.add(cab);
+    g.add(block(3.6, 0.18, 3.1, null, { x: -0.5, y: 2.5, r: 0.08, material: paint }));
+  }
   g.add(block(0.5, 0.9, 3.4, null, { x: -3.8, y: 2.0, r: 0.08, material: mat('#111') })); // Spoilerstützen
   g.add(block(1.2, 0.14, 3.8, null, { x: -3.9, y: 2.5, r: 0.05, material: paint }));
   for (const x of [-2.6, 2.6]) for (const z of [-1.75, 1.75]) {
@@ -605,7 +615,106 @@ export function helicopter({ night = false } = {}) {
   return g;
 }
 
+/** Sitzende Klötzchen-Katze, riesige starre Augen (blinzelt nie). Schaut in +z. */
+export function cat({ color = '#f4a261', stripes = '#c76d2a' } = {}) {
+  const g = G();
+  const fur = mat(color, { roughness: 0.8 });
+  g.add(block(1.3, 1.4, 1.6, null, { y: 0.75, z: -0.2, r: 0.3, material: fur }));        // Körper (sitzend)
+  for (const x of [-0.35, 0.35]) g.add(block(0.32, 0.6, 0.35, null, { x, y: 0.3, z: 0.5, r: 0.1, material: fur })); // Vorderpfoten
+  const head = G();
+  head.position.set(0, 1.85, 0.25);
+  head.add(block(1.5, 1.2, 1.2, null, { r: 0.3, material: fur }));
+  for (const x of [-0.48, 0.48]) {
+    const ear = block(0.4, 0.5, 0.25, null, { x, y: 0.7, r: 0.05, material: fur });
+    ear.rotation.z = x > 0 ? -0.35 : 0.35;
+    head.add(ear);
+    head.add(block(0.16, 0.24, 0.05, '#ffb4c1', { x: x * 0.95, y: 0.66, z: 0.13, r: 0.02 }));
+  }
+  for (let i = 0; i < 3; i++) head.add(block(0.14, 0.32, 0.05, null, { x: -0.2 + i * 0.2, y: 0.45, z: 0.6, r: 0.02, material: mat(stripes) }));
+  // Gesicht: grüne, weit aufgerissene Augen mit schmalen Pupillen
+  const c = document.createElement('canvas'); c.width = 256; c.height = 160;
+  const q = c.getContext('2d');
+  for (const x of [70, 186]) {
+    q.fillStyle = '#9be35a'; q.strokeStyle = '#1b1b1b'; q.lineWidth = 6;
+    q.beginPath(); q.arc(x, 62, 40, 0, Math.PI * 2); q.fill(); q.stroke();
+    q.fillStyle = '#111'; q.beginPath(); q.ellipse(x, 62, 9, 32, 0, 0, Math.PI * 2); q.fill();
+    q.fillStyle = '#fff'; q.beginPath(); q.arc(x + 14, 46, 8, 0, Math.PI * 2); q.fill();
+  }
+  q.fillStyle = '#ff8fab'; q.beginPath(); q.moveTo(116, 112); q.lineTo(140, 112); q.lineTo(128, 126); q.closePath(); q.fill();
+  q.strokeStyle = '#1b1b1b'; q.lineWidth = 4;
+  q.beginPath(); q.moveTo(128, 126); q.quadraticCurveTo(116, 142, 104, 134); q.moveTo(128, 126); q.quadraticCurveTo(140, 142, 152, 134); q.stroke();
+  q.lineWidth = 3; for (const d of [-1, 1]) for (const k of [0, 1]) { q.beginPath(); q.moveTo(128 + d * 34, 120 + k * 10); q.lineTo(128 + d * 120, 112 + k * 22); q.stroke(); }
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.875), new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.5 }));
+  face.position.set(0, -0.05, 0.61);
+  head.add(face);
+  g.add(head);
+  const tail = G(); tail.position.set(0, 0.4, -1.0);
+  tail.add(block(0.25, 1.4, 0.25, null, { y: 0.7, r: 0.1, material: fur }));
+  g.add(tail);
+  g.userData.update = (t) => { tail.rotation.z = Math.sin(t * 2.2) * 0.4; tail.rotation.x = -0.4; head.rotation.z = Math.sin(t * 0.9) * 0.04; };
+  return g;
+}
+
+/** Riesige schwebende Pizza (Durchmesser ≈ 12). */
+export function pizza({ seed = 'pizza' } = {}) {
+  const g = G();
+  const r = rng(seed);
+  const crust = new THREE.Mesh(new THREE.CylinderGeometry(6.2, 6.0, 0.7, 40), mat('#d99a4e', { roughness: 0.8 }));
+  crust.position.y = 0.35; g.add(crust);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(6.0, 0.45, 10, 48), mat('#c98235', { roughness: 0.8 }));
+  rim.rotation.x = Math.PI / 2; rim.position.y = 0.72; g.add(rim);
+  const cheese = new THREE.Mesh(new THREE.CylinderGeometry(5.7, 5.7, 0.12, 40), mat('#ffd166', { roughness: 0.6 }));
+  cheese.position.y = 0.76; g.add(cheese);
+  for (let i = 0; i < 16; i++) {
+    const a = r.range(0, Math.PI * 2), d = Math.sqrt(r.range(0.02, 1)) * 4.8;
+    const pep = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.14, 16), mat('#c0392b', { roughness: 0.6 }));
+    pep.position.set(Math.cos(a) * d, 0.86, Math.sin(a) * d); g.add(pep);
+  }
+  for (let i = 0; i < 10; i++) {
+    const a = r.range(0, Math.PI * 2), d = r.range(1, 5);
+    g.add(block(0.5, 0.18, 0.3, '#2d6a4f', { x: Math.cos(a) * d, y: 0.88, z: Math.sin(a) * d, r: 0.05 }));
+  }
+  // tropfender Käse an der Seite
+  for (let i = 0; i < 7; i++) { const a = (i / 7) * Math.PI * 2 + 0.3; g.add(block(0.5, 0.9, 0.2, '#ffd166', { x: Math.cos(a) * 6.1, y: 0.2, z: Math.sin(a) * 6.1, r: 0.15 })); }
+  g.userData.update = (t) => { g.rotation.z = Math.sin(t * 0.9) * 0.05; g.rotation.x = Math.sin(t * 0.7 + 1) * 0.04; };
+  return g;
+}
+
+/** Umzugswagen mit Aufschrift. Fahrtrichtung +x. */
+export function movingTruck({ color = '#f4f1de', text = 'MOVING CO.' } = {}) {
+  const g = G();
+  g.add(block(9, 5, 4, null, { x: -1.5, y: 3.6, r: 0.2, material: mat(color) }));
+  g.add(block(3.2, 3.4, 3.8, null, { x: 4.6, y: 2.8, r: 0.3, material: mat('#3a86ff') }));
+  g.add(block(0.2, 1.4, 3.2, null, { x: 6.2, y: 3.4, r: 0.05, material: mat('#0e1a2b', { roughness: 0.1, metalness: 0.4 }) }));
+  for (const z of [-2.03, 2.03]) {
+    const s = new THREE.Mesh(new THREE.PlaneGeometry(7.5, 2.2), new THREE.MeshStandardMaterial({ map: textTexture(text, { w: 1024, h: 300, bg: color, fg: '#e63946', font: '900 150px sans-serif' }) }));
+    s.position.set(-1.5, 3.8, z); if (z < 0) s.rotation.y = Math.PI; g.add(s);
+  }
+  for (const x of [-4.5, -2.5, 4.6]) for (const z of [-1.8, 1.8]) {
+    const w = cylinder(0.85, 0.85, 0.6, '#111', { x, y: 0.85, z, seg: 16 }); w.rotation.x = Math.PI / 2; g.add(w);
+  }
+  return g;
+}
+
+/** Umzugskarton(s). */
+export function boxes({ seed = 'boxes', count = 4 } = {}) {
+  const g = G();
+  const r = rng(seed);
+  let y = 0;
+  for (let i = 0; i < count; i++) {
+    const w = r.range(1.4, 2), h = r.range(1, 1.5);
+    const b = block(w, h, w * 0.8, '#c8a165', { x: r.range(-0.3, 0.3) + (i % 2 ? 2.2 : 0), y: (i % 2 ? 0 : y) + h / 2, r: 0.04 });
+    b.rotation.y = r.range(-0.3, 0.3);
+    g.add(b);
+    g.add(block(w * 0.15, 0.02, w * 0.82, '#a07b45', { x: b.position.x, y: (i % 2 ? 0 : y) + h + 0.01, r: 0 }));
+    if (!(i % 2)) y += h;
+  }
+  return g;
+}
+
 export const PROPS = {
+  cat, pizza, moving_truck: movingTruck, boxes,
   helicopter,
   sports_car: sportsCar, money_stack: moneyStack, gold_bars: goldBars, palm, throne,
   tree, lamp_post: lampPost, bench, car, sign, money_jar: moneyJar, coins, coin: (o) => coins({ ...o, count: 1 }),

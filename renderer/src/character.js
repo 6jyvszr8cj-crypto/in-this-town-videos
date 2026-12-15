@@ -31,6 +31,21 @@ function drawFace(expr, blink) {
       g.moveTo(ex - 16, eyeY + 4);
       g.lineTo(ex + 16, eyeY + 4);
       g.stroke();
+    } else if (expr === 'closed') { // fest zugekniffen
+      g.strokeStyle = ink; g.lineWidth = 11;
+      g.beginPath(); g.moveTo(ex - 20, eyeY + 2); g.lineTo(ex + 20, eyeY + 6); g.stroke();
+      g.lineWidth = 6;
+      for (const d of [-14, 0, 14]) { g.beginPath(); g.moveTo(ex + d, eyeY + 6); g.lineTo(ex + d * 1.3, eyeY + 18); g.stroke(); }
+    } else if (expr === 'stare' || expr === 'strain') { // weit aufgerissen, Weiß um die Pupille
+      const twitch = expr === 'strain' && ex > 128;
+      const R = twitch ? 20 : 27;
+      g.fillStyle = '#ffffff'; g.strokeStyle = ink; g.lineWidth = 6;
+      g.beginPath(); g.ellipse(ex, eyeY - 2, R, twitch ? 14 : R, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+      g.fillStyle = ink; g.beginPath(); g.arc(ex, eyeY - 2, 8, 0, Math.PI * 2); g.fill();
+      if (expr === 'strain') { g.strokeStyle = '#e63946'; g.lineWidth = 2.5; for (const a of [0.3, 1.2, 2.4, 3.6]) { g.beginPath(); g.moveTo(ex + Math.cos(a) * R * 0.95, eyeY - 2 + Math.sin(a) * R * 0.6); g.lineTo(ex + Math.cos(a) * R * 0.5, eyeY - 2 + Math.sin(a) * R * 0.35); g.stroke(); } }
+    } else if (expr === 'cry') { // zugekniffene, nach unten gebogene Augen
+      g.strokeStyle = ink; g.lineWidth = 10;
+      g.beginPath(); g.moveTo(ex - 20, eyeY - 4); g.quadraticCurveTo(ex, eyeY + 14, ex + 20, eyeY - 4); g.stroke();
     } else if (expr === 'laugh') {
       g.strokeStyle = ink; // zugekniffene ^ ^ Augen
       g.lineWidth = 10;
@@ -94,7 +109,9 @@ function drawFace(expr, blink) {
   const brow = (x1, y1, x2, y2) => { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
   if (expr === 'grumpy') { brow(64, 66, 104, 82); brow(192, 66, 152, 82); }
   else if (expr === 'shocked') { brow(66, 56, 104, 50); brow(152, 50, 190, 56); }
-  else if (expr === 'sad') { brow(66, 80, 104, 68); brow(152, 68, 190, 80); }
+  else if (expr === 'stare') { brow(62, 60, 106, 62); brow(150, 62, 194, 60); }
+  else if (expr === 'strain' || expr === 'closed') { brow(62, 66, 106, 80); brow(194, 66, 150, 80); }
+  else if (expr === 'sad' || expr === 'cry') { brow(66, 80, 104, 64); brow(152, 64, 190, 80); }
   else if (expr === 'smug') { brow(66, 72, 104, 72); brow(152, 62, 190, 54); }
   else if (expr === 'admin' || expr === 'shadow') { /* keine Brauen */ }
   else if (expr === 'derp') { brow(56, 52, 100, 62); brow(158, 86, 192, 80); }
@@ -127,6 +144,21 @@ function drawFace(expr, blink) {
     case 'grumpy':
     case 'sad':
       g.beginPath(); g.arc(128, 205, 30, 1.2 * Math.PI, 1.8 * Math.PI); g.stroke(); break;
+    case 'stare':
+      g.beginPath(); g.moveTo(108, 178); g.lineTo(148, 178); g.stroke(); break;
+    case 'strain': // zusammengebissene Zähne
+      g.fillStyle = '#ffffff'; g.fillRect(92, 160, 72, 30); g.strokeRect(92, 160, 72, 30);
+      g.beginPath(); g.moveTo(92, 175); g.lineTo(164, 175); g.stroke(); break;
+    case 'closed':
+      g.beginPath(); g.arc(128, 200, 24, 1.15 * Math.PI, 1.85 * Math.PI); g.stroke(); break;
+    case 'cry': { // heulender, offener Mund + Tränenbäche
+      g.beginPath(); g.moveTo(84, 200); g.quadraticCurveTo(128, 136, 172, 200); g.closePath(); g.fill();
+      g.fillStyle = '#4cc9f0';
+      for (const ex of [86, 170]) {
+        g.beginPath(); g.moveTo(ex - 9, 120); g.lineTo(ex + 9, 120); g.lineTo(ex + 12, 250); g.lineTo(ex - 12, 250); g.closePath(); g.fill();
+      }
+      break;
+    }
     case 'admin': case 'shadow': break; // kein Mund
     case 'derp': { // breites Grinsen mit Zunge
       g.beginPath(); g.moveTo(72, 160); g.quadraticCurveTo(128, 232, 190, 150); g.closePath(); g.fill();
@@ -176,6 +208,8 @@ export function resolveLook(id, role = '', look = {}) {
     chain: look.chain || null,
     cape: look.cape || null,
     tie: look.tie || null,
+    backpack: look.backpack || null,
+    hoodie: !!look.hoodie,
     scale: (kid ? 0.82 : 1.0) * (look.size || 1),
   };
 }
@@ -199,6 +233,14 @@ function addHair(head, style, color) {
       add(1.42, 0.3, 1.42, 0, 0.72, 0);
       add(0.4, 0.9, 0.35, 0, 0.2, -0.85);
       break;
+    case 'messy': { // verwuschelt: unregelmäßige Strähnen, Pony nach vorne
+      add(1.44, 0.3, 1.44, 0, 0.72, 0);
+      add(1.44, 0.55, 0.25, 0, 0.42, -0.62);
+      const tufts = [[-0.45, 0.95, 0.3, 0.3], [0.05, 1.0, 0.25, -0.2], [0.45, 0.92, 0.2, 0.5], [-0.2, 0.98, -0.35, -0.4], [0.35, 0.95, -0.3, 0.3], [-0.55, 0.88, -0.1, 0.6]];
+      for (const [x, y, z, rz] of tufts) { const b = block(0.42, 0.42, 0.42, null, { x, y, z, r: 0.1, material: hm }); b.rotation.set(rz * 0.5, rz, rz); head.add(b); }
+      for (let i = 0; i < 3; i++) { const b = block(0.36, 0.3, 0.2, null, { x: -0.35 + i * 0.36, y: 0.55, z: 0.66, r: 0.08, material: hm }); b.rotation.z = (i - 1) * 0.35; head.add(b); }
+      break;
+    }
     case 'curly':
       for (let i = 0; i < 9; i++) add(0.5, 0.45, 0.5, -0.5 + (i % 3) * 0.5, 0.78, -0.5 + Math.floor(i / 3) * 0.5);
       break;
@@ -235,6 +277,9 @@ function handItem(type) {
   } else if (type === 'axe') {
     g.add(block(0.2, 0.2, 2.6, null, { z: 0.8, r: 0.05, material: wood }));
     g.add(block(0.14, 0.9, 0.7, null, { y: 0.35, z: 1.9, r: 0.06, material: steel }));
+  } else if (type === 'phone') { // Handy, Bildschirm zeigt zum Gesicht, wenn der Arm angehoben ist
+    g.add(block(0.62, 0.12, 1.15, null, { y: 0.05, z: 0.1, r: 0.05, material: mat('#111111') }));
+    g.add(block(0.52, 0.02, 1.0, null, { y: 0.12, z: 0.1, r: 0, material: mat('#7fd3ff', { emissive: '#5ab4e8', emissiveIntensity: 0.9 }) }));
   } else if (type === 'torch') {
     g.add(block(0.2, 0.2, 1.6, null, { z: 0.4, r: 0.05, material: wood }));
     g.add(block(0.4, 0.4, 0.5, null, { z: 1.3, r: 0.12, material: mat('#ff9f1c', { emissive: '#ff7b00', emissiveIntensity: 2 }) }));
@@ -357,6 +402,18 @@ export class Character {
       this.body.add(pend);
     }
 
+    if (L.hoodie) { // Kapuze im Nacken, Kordeln, Bauchtasche
+      this.body.add(block(1.7, 0.7, 0.7, null, { y: 4.05, z: -0.55, r: 0.25, material: shirt }));
+      for (const x of [-0.3, 0.3]) this.body.add(block(0.08, 0.6, 0.06, null, { x, y: 3.55, z: 0.53, r: 0.02, material: mat('#ffffff') }));
+      this.body.add(block(1.2, 0.5, 0.08, null, { y: 2.55, z: 0.52, r: 0.04, material: mat(L.shirt, { roughness: 0.95 }) }));
+    }
+    if (L.backpack) { // Rucksack mit Trägern
+      const bm = mat(L.backpack, { roughness: 0.7 });
+      this.body.add(block(1.6, 1.7, 0.7, null, { y: 3.0, z: -0.85, r: 0.18, material: bm }));
+      this.body.add(block(1.2, 0.7, 0.25, null, { y: 2.55, z: -1.25, r: 0.1, material: mat('#1e5fb8') }));
+      for (const x of [-0.55, 0.55]) this.body.add(block(0.22, 1.9, 0.08, null, { x, y: 3.1, z: 0.52, r: 0.03, material: mat('#1e3a8a') }));
+    }
+
     // Arme (Drehpunkt an der Schulter); Index 0 = linker Arm (+x), 1 = rechter Arm (-x)
     this.arms = [1.5, -1.5].map((x) => {
       const pivot = new THREE.Group();
@@ -412,7 +469,7 @@ export class Character {
   get headHeight() { return 4.72 * this.look.scale; }
 
   setFace(expr, t) {
-    const blink = (t + this.seed) % 3.7 < 0.13 && expr !== 'laugh';
+    const blink = (t + this.seed) % 3.7 < 0.13 && !/laugh|stare|strain|closed|cry/.test(expr) && !this.noBlink;
     this.face.material = faceMaterial(expr, blink);
   }
 
@@ -525,6 +582,70 @@ export class Character {
         this.neck.rotation.y = Math.sin(T * 1.3) * 0.1;
         this.body.position.y = Math.abs(Math.sin(T * 6)) * 0.03;
         face = 'grumpy';
+        break;
+      }
+      case 'stare': { // stocksteif, starrt geradeaus, nur der Atem bewegt sich
+        this.body.position.y = Math.sin(T * 1.6) * 0.015;
+        armL.rotation.z = 0.02; armR.rotation.z = -0.02;
+        face = 'stare';
+        break;
+      }
+      case 'blink': { // Augen zu, kleines Zusammenzucken
+        this.body.position.y = -Math.sin(clamp(t * 5) * Math.PI) * 0.12;
+        this.neck.rotation.x = 0.08;
+        face = 'closed';
+        break;
+      }
+      case 'resist': { // zitternd, Fäuste geballt, Augen aufgerissen
+        const sh = Math.sin(T * 45) * 0.025;
+        armL.rotation.x = armR.rotation.x = -0.35;
+        armL.rotation.z = 0.35 + sh; armR.rotation.z = -0.35 - sh;
+        this.body.rotation.z = sh;
+        this.body.position.y = -0.08 + Math.abs(sh) * 2;
+        this.neck.rotation.x = -0.05;
+        face = 'strain';
+        break;
+      }
+      case 'glasses_on': { // Brille aufsetzen: Hände hoch an die Augen, dann runter
+        const k = clamp(t / 0.8);
+        const up = Math.sin(k * Math.PI);
+        armL.rotation.x = armR.rotation.x = -2.2 * up;
+        armL.rotation.z = -0.45 * up + 0.06; armR.rotation.z = 0.45 * up - 0.06;
+        face = k < 1 ? 'neutral' : 'stare';
+        break;
+      }
+      case 'float': { // schwebt, rudert mit Armen und Beinen
+        armL.rotation.z = 1.6 + Math.sin(T * 7) * 0.5;
+        armR.rotation.z = -1.6 - Math.sin(T * 7 + 1) * 0.5;
+        legL.rotation.x = Math.sin(T * 6) * 0.6;
+        legR.rotation.x = -Math.sin(T * 6) * 0.6;
+        this.body.rotation.z = Math.sin(T * 1.7) * 0.25;
+        face = 'shocked';
+        break;
+      }
+      case 'whisper': { // vorgebeugt, Hand am Mund
+        armR.rotation.x = -2.0; armR.rotation.z = 0.5;
+        this.body.rotation.x = 0.1;
+        this.neck.rotation.x = 0.05;
+        face = 'talk';
+        break;
+      }
+      case 'phone': { // aufs Handy schauen
+        armR.rotation.x = -1.25;
+        armR.rotation.z = 0.35;
+        armL.rotation.x = -0.15 + Math.sin(T * 1.3) * 0.05;
+        this.neck.rotation.x = 0.28;
+        this.body.position.y = Math.sin(T * 2) * 0.02;
+        break;
+      }
+      case 'cry': { // Hände an die Augen, schluchzen
+        const sob = Math.abs(Math.sin(T * 9));
+        armL.rotation.x = armR.rotation.x = -2.35;
+        armL.rotation.z = -0.55; armR.rotation.z = 0.55;
+        this.body.position.y = sob * 0.12;
+        this.body.rotation.x = 0.1 + sob * 0.05;
+        this.neck.rotation.x = -0.15 + Math.sin(T * 9) * 0.05;
+        face = 'cry';
         break;
       }
       case 'sad': {

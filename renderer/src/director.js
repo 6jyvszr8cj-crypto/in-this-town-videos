@@ -11,6 +11,8 @@ import { RankBadge, RankBeam, Appear } from './ranks.js';
 import { MoneyBadge, SkyDarken, Land, Explosion, EnergyClash, Disintegrate } from './battle.js';
 import { Swap, Throw, SixSevenStream, Hearts, Portal } from './brainrot.js';
 import { ComicText, CarCrash } from './comedy.js';
+import { Monster, WorldFlip, Antigravity, Fly, BlowAway, FallIn } from './blink.js';
+import { SocialHud, Notify, ProfileFrame, Tears, Vanish, Drive } from './social.js';
 import { rng, hashString } from './util.js';
 
 const CROWD_IDS = /^(townsfolk|crowd|people|villagers|kids|students|raiders|warriors|vikings|soldiers|guests|brainrots)$/i;
@@ -155,6 +157,7 @@ export class Director {
     for (const a of actors) {
       const f = a.spec.facing;
       if (f === 'camera') a.facing = 0;
+      else if (typeof f === 'number') a.facing = (f * Math.PI) / 180;
       else if (f && byId[f]) a.facing = (a.action === 'touch' ? 1 : 0.75) * yawTo(a.anchor, byId[f].anchor);
       else if (actors.length > 1) {
         const others = actors.filter((o) => o !== a);
@@ -190,8 +193,14 @@ export class Director {
         const character = new Character(`${ch.id}-${hashString(spec.id) % 97}-${k}`, { role, look, holding: ch.holding });
         const action = ch.action === 'walk' && r.chance(0.3) ? 'idle' : (ch.action || 'idle');
         const pos = new THREE.Vector3(x, 0, z);
-        const facing = mainCenter ? 0.8 * yawTo(pos, mainCenter) + r.range(-0.2, 0.2) : r.range(-0.6, 0.6);
+        const facing = ch.facing === 'camera' ? r.range(-0.1, 0.1) : mainCenter ? 0.8 * yawTo(pos, mainCenter) + r.range(-0.2, 0.2) : r.range(-0.6, 0.6);
         const a = new Actor(character, pos, action, { crowd: true, seed: `${spec.id}:c${k}`, facing });
+        if (ch.toward) { // ganze Menge läuft in eine Richtung (z. B. einem Auto hinterher)
+          const v = new THREE.Vector3(ch.toward[0], 0, ch.toward[1]).normalize();
+          const len = (action === 'run' ? 9 : 5) * r.range(0.8, 1.2);
+          a.from = pos.clone().addScaledVector(v, -len);
+          a.to = pos.clone().addScaledVector(v, len);
+        }
         if (ch.rank) {
           const rk = ch.rank === 'random' ? r.pick(['bronze', 'bronze', 'bronze', 'silver', 'silver', 'gold']) : ch.rank;
           crowdBadges.push(new RankBadge(a, rk, { scale: 0.85, seed: `${spec.id}:cb${k}` }));
@@ -228,7 +237,6 @@ export class Director {
 
     // Effekte (Zeiten kommen aufgelöst aus cues.json)
     const effects = [...crowdBadges, ...propUpdaters];
-    if (set.update) effects.push({ update: set.update }); // Passanten, Verkehr, Vögel der Kulisse
     const shakes = [];
     const glitches = [];
     // Rang-Hologramme der Hauptfiguren
@@ -245,6 +253,7 @@ export class Director {
       return money[id];
     };
     for (const a of actors) if (a.spec.money != null) moneyOf(a.c.id);
+    let hud = null;
     const fxCtx = { scene, camera: this.camera, env, set, mainCenter, actor: (id) => byId[id], prop: (id) => propsById[id], extra: propObjs, others: [...actors, ...crowd] };
     for (const e of this.cues.effects.filter((x) => x.scene === spec.id)) {
       if (e.type === 'shake') { shakes.push(e.t); continue; }
@@ -259,12 +268,20 @@ export class Director {
         effects.push(new RankBeam({ ...e, duration: d }, { scene, actor: (id) => byId[id] }));
         continue;
       }
+      if (e.type === 'hud') {
+        hud ??= new SocialHud(this.camera, { per: e.per || 100, y: e.y ?? 0.74 });
+        if (!effects.includes(hud)) effects.push(hud);
+        hud.set(e.t, { followers: e.followers, followers_to: e.followers_to, money: e.money, money_to: e.money_to, duration: e.duration, hidden: e.hidden });
+        continue;
+      }
       if (e.type === 'money_set') {
         moneyOf(e.target)?.set(e.t, { value: e.value, rate: e.rate, mode: e.mode, value_to: e.value_to, duration: e.duration, low_below: e.low_below });
         continue;
       }
       const BATTLE = { sky_black: SkyDarken, land: Land, explosion: Explosion, energy_clash: EnergyClash, disintegrate: Disintegrate,
-        swap: Swap, throw: Throw, projectiles: SixSevenStream, hearts: Hearts, portal: Portal, comic_text: ComicText, car_crash: CarCrash };
+        swap: Swap, throw: Throw, projectiles: SixSevenStream, hearts: Hearts, portal: Portal, comic_text: ComicText, car_crash: CarCrash,
+        notify: Notify, profile: ProfileFrame, tears: Tears, vanish: Vanish, drive: Drive,
+        monster: Monster, world_flip: WorldFlip, antigravity: Antigravity, fly: Fly, blow_away: BlowAway, fall_in: FallIn };
       if (BATTLE[e.type]) { effects.push(new BATTLE[e.type](e, fxCtx)); continue; }
       if (e.type === 'action') {
         const targets = byId[e.target] ? [byId[e.target]] : (CROWD_IDS.test(e.target) ? crowd : []);
@@ -276,12 +293,14 @@ export class Director {
       if (fx) effects.push(fx);
     }
 
+    if (set.update) effects.push({ update: set.update }); // Passanten, Verkehr, Vögel – nach den Effekten (Monster-Zustand gilt sofort)
     // Einstellungen: eine pro Satz (spec.shots), sonst eine für die ganze Szene
     const shotSpecs = spec.shots && spec.shots.length ? spec.shots : [{ camera: spec.camera || 'wide', focus: spec.focus }];
     const sentenceStarts = (ts.sentences || []).map((s) => s.start);
     const shots = shotSpecs.slice(0, Math.max(1, sentenceStarts.length)).map((sh, i) => ({
       camera: sh.camera || spec.camera || 'wide',
       focus: sh.focus || spec.focus,
+      path: sh.camera === 'path' ? sh : null,
       start: i === 0 ? start : Math.max(start, sentenceStarts[i] - 0.04),
     }));
     shots.forEach((sh, i) => { sh.end = i + 1 < shots.length ? shots[i + 1].start : end; });
@@ -315,6 +334,7 @@ export class Director {
   update(tReal) {
     const cur = this.sceneAt(this.freezeAt != null && tReal >= this.freezeAt ? this.freezeAt : tReal);
     if (cur.set.group.parent !== cur.scene) cur.scene.add(cur.set.group); // geteilte Kulisse umhängen
+    cur.set.group.position.set(0, 0, 0); cur.set.group.quaternion.identity(); // evtl. von "world_flip" einer anderen Szene gedreht
     // Standbild: ab "freeze" bleibt alles stehen (Blitz läuft in Echtzeit weiter)
     const frozen = this.freezeAt != null && tReal >= this.freezeAt;
     const t = frozen ? this.freezeAt : tReal;
@@ -343,7 +363,7 @@ export class Director {
     // Riesen im Bild: Gruppeneinstellungen weiter weg und höher
     const tallest = Math.max(0, ...s.actors.map((a) => a.c.headHeight));
     if (GROUP_SHOTS.has(shot.camera) && !(shot.focus && target && target.c.look.scale <= 1.2)) spread = Math.max(spread, tallest * 0.8);
-    const cam = cameraShot(shot.camera, { u: su, t: st, dur: shot.end - shot.start, focus, head, spread, interior: s.set.interior, seed: s.seed, size: target ? target.c.look.scale : 1 });
+    const cam = cameraShot(shot.camera, { u: su, t: st, dur: shot.end - shot.start, focus, head, spread, interior: s.set.interior, seed: s.seed, path: shot.path, size: target ? target.c.look.scale : 1 });
 
     if (GROUP_SHOTS.has(shot.camera) && tallest > 8) { cam.look.y += (tallest - 6) * 0.4; cam.pos.y += (tallest - 6) * 0.3; }
     // Kamerawackeln bei Einschlägen

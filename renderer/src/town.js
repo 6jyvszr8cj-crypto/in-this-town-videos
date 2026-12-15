@@ -394,13 +394,14 @@ function skyline(g, { seed, night, zFrom = -60, zTo = -320, xMin = 34, xMax = 15
  * Hauptstraße: Straße entlang z, Läden/Wohnhäuser links und rechts, Querstraße bei z=-31.
  * Spielfläche um (0,0,0) auf der Fahrbahn (Fußgängerzone), Kamera blickt die Straße hinunter.
  */
-export function mainStreet({ night = false, seed = 'main' } = {}) {
+export function mainStreet({ night = false, seed = 'main', island = false } = {}) {
   const g = new THREE.Group();
   const live = new THREE.Group();
   const r = rng(seed);
   const L0 = 70, L1 = -340; // Straßenlänge
   const len = L0 - L1, mid = (L0 + L1) / 2;
-  g.add(floorPlane(900, 900, patternMat('grass', '#6dbb5a', [90, 90])));
+  if (island) g.add(floorPlane(400, 560, patternMat('grass', '#6dbb5a', [40, 56]), { z: -135 })); // nur so groß wie die Stadt
+  else g.add(floorPlane(900, 900, patternMat('grass', '#6dbb5a', [90, 90])));
   // Fahrbahn + Markierungen
   g.add(floorPlane(CURB * 2, len, patternMat('asphalt', '#4a4d55', [2, len / 6], { roughness: 0.92, bumpScale: 0.8 }), { z: mid, y: 0.02 }));
   const paint = mat('#f5f5f5', { roughness: 0.6 });
@@ -485,7 +486,7 @@ export function mainStreet({ night = false, seed = 'main' } = {}) {
     c.position.set(x, 0, z); c.rotation.y = x < 0 ? Math.PI / 2 : -Math.PI / 2;
     g.add(c);
   }
-  skyline(g, { seed: `${seed}sky`, night });
+  if (!island) skyline(g, { seed: `${seed}sky`, night });
   const clouds = new THREE.Group();
   for (let i = 0; i < 9; i++) { const c = P.cloud(); c.position.set(r.range(-120, 120), r.range(48, 70), r.range(-260, -80)); c.scale.setScalar(r.range(3, 5)); clouds.add(c); }
   g.add(clouds);

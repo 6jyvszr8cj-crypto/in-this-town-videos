@@ -72,6 +72,12 @@
           ],
           "default": "normal",
           "description": "fast = kürzere Pausen zwischen Sätzen und Szenen (TikTok-Tempo)"
+        },
+        "max_speed": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 1.4,
+          "description": "Obergrenze für die automatische Tempo-Anpassung (Standard 1.25)"
         }
       }
     },
@@ -168,6 +174,12 @@
                   "neon"
                 ],
                 "description": "Mengen: knallbunte Brainrot-Bürger"
+              },
+              "backpack": {
+                "type": "string"
+              },
+              "hoodie": {
+                "type": "boolean"
               }
             }
           }
@@ -220,7 +232,9 @@
               "boutique",
               "jewelry_store",
               "mansion_roof",
-              "rooftop"
+              "rooftop",
+              "monster_head",
+              "under_town"
             ],
             "description": "Umgebung"
           },
@@ -251,7 +265,8 @@
               "punch_in",
               "dutch",
               "drone",
-              "rank_shot"
+              "rank_shot",
+              "path"
             ],
             "description": "Kameraeinstellung"
           },
@@ -296,7 +311,15 @@
                     "evil",
                     "touch",
                     "six_seven",
-                    "rizz"
+                    "rizz",
+                    "stare",
+                    "blink",
+                    "resist",
+                    "glasses_on",
+                    "float",
+                    "whisper",
+                    "phone",
+                    "cry"
                   ]
                 },
                 "position": {
@@ -320,7 +343,9 @@
                     "shop_left",
                     "shop_right",
                     "crossing",
-                    "car_stage"
+                    "car_stage",
+                    "pizza",
+                    "face"
                   ],
                   "description": "Platz auf der Spielfläche; Standard je nach Anzahl der Figuren"
                 },
@@ -333,13 +358,17 @@
                     "axe",
                     "shield",
                     "sword_and_shield",
-                    "torch"
+                    "torch",
+                    "phone"
                   ],
                   "description": "Gegenstand in der Hand"
                 },
                 "facing": {
-                  "type": "string",
-                  "description": "'camera' oder id einer anderen Figur"
+                  "type": [
+                    "string",
+                    "number"
+                  ],
+                  "description": "'camera', eine Figuren-ID oder Grad (0 = zur Kamera)"
                 },
                 "look": {
                   "type": "object",
@@ -397,6 +426,12 @@
                         "neon"
                       ],
                       "description": "Mengen: knallbunte Brainrot-Bürger"
+                    },
+                    "backpack": {
+                      "type": "string"
+                    },
+                    "hoodie": {
+                      "type": "boolean"
                     }
                   }
                 },
@@ -437,6 +472,12 @@
                   "minimum": 1,
                   "maximum": 30,
                   "description": "nur Menge (townsfolk, crowd …): Anzahl Figuren"
+                },
+                "toward": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
                 }
               }
             }
@@ -498,7 +539,11 @@
                     "gold_bars",
                     "palm",
                     "throne",
-                    "helicopter"
+                    "helicopter",
+                    "cat",
+                    "pizza",
+                    "moving_truck",
+                    "boxes"
                   ]
                 },
                 "position": {
@@ -522,7 +567,9 @@
                     "shop_left",
                     "shop_right",
                     "crossing",
-                    "car_stage"
+                    "car_stage",
+                    "pizza",
+                    "face"
                   ],
                   "default": "back"
                 },
@@ -578,6 +625,9 @@
                 "id": {
                   "type": "string",
                   "description": "Name, mit dem Effekte (z. B. land) das Requisit ansprechen"
+                },
+                "stripes": {
+                  "type": "string"
                 }
               }
             }
@@ -653,11 +703,64 @@
                     "punch_in",
                     "dutch",
                     "drone",
-                    "rank_shot"
+                    "rank_shot",
+                    "path"
                   ]
                 },
                 "focus": {
                   "type": "string"
+                },
+                "from": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "to": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "look": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "look_to": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "fov": {
+                  "type": "number"
+                },
+                "fov_to": {
+                  "type": "number"
+                },
+                "roll": {
+                  "type": "number"
+                },
+                "roll_to": {
+                  "type": "number"
+                },
+                "ease": {
+                  "type": "string",
+                  "enum": [
+                    "inout",
+                    "out",
+                    "linear"
+                  ]
                 }
               }
             }
@@ -710,19 +813,27 @@
                     "comic_text",
                     "car_crash",
                     "flash",
-                    "freeze"
+                    "freeze",
+                    "monster",
+                    "world_flip",
+                    "antigravity",
+                    "fly",
+                    "blow_away",
+                    "hud",
+                    "notify",
+                    "profile",
+                    "tears",
+                    "vanish",
+                    "drive",
+                    "fall_in"
                   ]
                 },
                 "target": {
                   "type": "string",
                   "description": "Figur für gold_aura"
                 },
-                "from": {
-                  "type": "string"
-                },
-                "to": {
-                  "type": "string"
-                },
+                "from": {},
+                "to": {},
                 "duration": {
                   "type": "number",
                   "minimum": 0.1,
@@ -810,7 +921,15 @@
                     "evil",
                     "touch",
                     "six_seven",
-                    "rizz"
+                    "rizz",
+                    "stare",
+                    "blink",
+                    "resist",
+                    "glasses_on",
+                    "float",
+                    "whisper",
+                    "phone",
+                    "cry"
                   ],
                   "description": "action: neue Aktion für target ab diesem Zeitpunkt"
                 },
@@ -952,6 +1071,107 @@
                   "minItems": 2,
                   "maxItems": 2,
                   "description": "comic_text: fest im Bild statt in der Welt, [x, y] von -1 bis 1 (size 10 = Bildbreite)"
+                },
+                "eye": {},
+                "eye_to": {},
+                "blink_at": {
+                  "type": "number"
+                },
+                "look": {
+                  "type": "string"
+                },
+                "shake": {
+                  "type": "number"
+                },
+                "inhale": {
+                  "type": "boolean"
+                },
+                "inhale_dur": {
+                  "type": "number"
+                },
+                "sneeze_at": {
+                  "type": "number"
+                },
+                "from_deg": {
+                  "type": "number"
+                },
+                "to_deg": {
+                  "type": "number"
+                },
+                "pivot": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "ease": {
+                  "type": "string"
+                },
+                "cars": {
+                  "type": "integer"
+                },
+                "people": {
+                  "type": "boolean"
+                },
+                "prop": {
+                  "type": "string"
+                },
+                "dir": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "spin": {
+                  "type": "number"
+                },
+                "followers": {
+                  "type": "number"
+                },
+                "followers_to": {
+                  "type": "number"
+                },
+                "money": {
+                  "type": "number"
+                },
+                "money_to": {
+                  "type": "number"
+                },
+                "hidden": {
+                  "type": "boolean"
+                },
+                "per": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "icon": {
+                  "type": "string"
+                },
+                "interval": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "button": {
+                  "type": "string"
+                },
+                "rider": {
+                  "type": "string"
+                },
+                "seat": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "bounce": {
+                  "type": "number"
                 }
               }
             }
@@ -1024,12 +1244,20 @@
           "type": "string",
           "enum": [
             "black",
-            "freeze"
+            "freeze",
+            "loop"
           ],
           "default": "black",
           "description": "black = Text auf Schwarz, freeze = letztes Bild bleibt stehen"
         }
       }
+    },
+    "caption_keywords_red": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Wörter, die in den Untertiteln rot erscheinen"
     }
   }
 }

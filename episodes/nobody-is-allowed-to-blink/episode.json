@@ -1,0 +1,2114 @@
+{
+  "id": "nobody-is-allowed-to-blink",
+  "title": "In This Town, Nobody Is Allowed to Blink",
+  "premise": "Standalone loop: a town where nobody may blink after 6 PM. New kid Leo blinks, gravity reverses, and he discovers the town sits on the head of a sleeping monster - who is about to sneeze.",
+  "duration": {
+    "min": 52,
+    "max": 59
+  },
+  "voice": {
+    "name": "am_michael",
+    "speed": 1.1,
+    "lang": "en-us",
+    "pace": "fast",
+    "max_speed": 1.32
+  },
+  "music": {
+    "track": "synth:dramatic",
+    "volume": 0.42
+  },
+  "caption_keywords": [
+    "town",
+    "blink",
+    "6",
+    "pm",
+    "5:59",
+    "glasses",
+    "teachers",
+    "cats",
+    "leo",
+    "kid",
+    "rules",
+    "silent",
+    "fly",
+    "nose",
+    "resist",
+    "gravity",
+    "cars",
+    "sky",
+    "houses",
+    "pizza",
+    "underneath",
+    "eye",
+    "head",
+    "monster",
+    "deep",
+    "breath",
+    "sneeze"
+  ],
+  "caption_keywords_red": [
+    "terrifying",
+    "three",
+    "two",
+    "one",
+    "blinked",
+    "reversed",
+    "upside",
+    "staring",
+    "gigantic",
+    "woke",
+    "worse",
+    "shaking",
+    "achoooo"
+  ],
+  "cast": [
+    {
+      "id": "leo",
+      "name": "Leo",
+      "role": "kid",
+      "look": {
+        "skin": "#f1c27d",
+        "shirt": "#ffc300",
+        "pants": "#3d5a80",
+        "hair": "#6b3e1f",
+        "hair_style": "messy",
+        "face": "neutral",
+        "hoodie": true,
+        "backpack": "#2f6fdb"
+      }
+    },
+    {
+      "id": "neighbor",
+      "name": "Neighbor",
+      "role": "adult",
+      "look": {
+        "skin": "#c68642",
+        "shirt": "#9b5de5",
+        "pants": "#22223b",
+        "hair_style": "curly",
+        "hair": "#2b1b10",
+        "accessory": "glasses",
+        "face": "stare"
+      }
+    },
+    {
+      "id": "teacher",
+      "name": "Teacher",
+      "role": "teacher",
+      "look": {
+        "skin": "#eac086",
+        "shirt": "#2a9d8f",
+        "pants": "#3d405b",
+        "hair_style": "ponytail",
+        "hair": "#a33b20",
+        "accessory": "glasses",
+        "face": "stare",
+        "tie": "#e63946"
+      }
+    },
+    {
+      "id": "grandpa",
+      "name": "Grandpa",
+      "role": "grandpa",
+      "look": {
+        "skin": "#ffdbac",
+        "shirt": "#e76f51",
+        "pants": "#495057",
+        "hair_style": "bald",
+        "beard": "#e9ecef",
+        "face": "stare"
+      }
+    },
+    {
+      "id": "townsfolk",
+      "role": "crowd",
+      "look": {
+        "accessory": "sunglasses",
+        "face": "stare"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "In this town, nobody is allowed to blink after 6 PM.",
+      "setting": "main_street",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "townsfolk",
+          "action": "stare",
+          "count": 14,
+          "facing": "camera"
+        },
+        {
+          "id": "leo",
+          "action": "float",
+          "position": "front",
+          "look": {}
+        }
+      ],
+      "shots": [
+        {
+          "camera": "path",
+          "from": [
+            0,
+            10,
+            30
+          ],
+          "to": [
+            0,
+            8.5,
+            24
+          ],
+          "look": [
+            0,
+            7,
+            -12
+          ],
+          "fov": 55
+        }
+      ],
+      "effects": [
+        {
+          "type": "world_flip",
+          "at": 0,
+          "from_deg": 60,
+          "to_deg": 360,
+          "duration": 1.5,
+          "pivot": [
+            0,
+            10,
+            -12
+          ],
+          "ease": "out"
+        },
+        {
+          "type": "action",
+          "target": "leo",
+          "action": "shocked",
+          "at": 1.5
+        },
+        {
+          "type": "comic_text",
+          "text": "NO BLINKING AFTER 6 PM",
+          "screen": [
+            0,
+            0.62
+          ],
+          "on_word": "blink",
+          "color": "#ff3b3b",
+          "size": 9,
+          "tilt": -4,
+          "duration": 1.8
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "at": 0
+        },
+        {
+          "name": "rumble",
+          "at": 0,
+          "volume": 0.6
+        },
+        {
+          "name": "vine_boom",
+          "on_word": "blink"
+        }
+      ],
+      "music": "drop",
+      "pause_after": 0.06
+    },
+    {
+      "id": "terror",
+      "narration": "And what happens if you do... is absolutely terrifying.",
+      "setting": "under_town",
+      "time_of_day": "evening",
+      "characters": [],
+      "shots": [
+        {
+          "camera": "path",
+          "from": [
+            -20,
+            -50,
+            200
+          ],
+          "to": [
+            -30,
+            -52,
+            150
+          ],
+          "look": [
+            -34,
+            -52,
+            40
+          ],
+          "fov": 40,
+          "ease": "out"
+        }
+      ],
+      "effects": [
+        {
+          "type": "monster",
+          "at": 0,
+          "eye": [
+            0,
+            0
+          ],
+          "eye_to": [
+            0.3,
+            0
+          ],
+          "duration": 2.5,
+          "look": "camera"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "rumble",
+          "at": 0,
+          "volume": 0.7
+        },
+        {
+          "name": "heartbeat",
+          "on_word": "terrifying"
+        }
+      ],
+      "music": "tension",
+      "grade": "drama",
+      "pause_after": 0.3
+    },
+    {
+      "id": "clock",
+      "narration": "Every evening at exactly 5:59, everyone stops what they're doing.",
+      "setting": "main_street",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "townsfolk",
+          "action": "walk",
+          "count": 14
+        },
+        {
+          "id": "neighbor",
+          "action": "walk",
+          "position": "center"
+        }
+      ],
+      "shots": [
+        {
+          "camera": "wide"
+        }
+      ],
+      "effects": [
+        {
+          "type": "comic_text",
+          "text": "5:59 PM",
+          "screen": [
+            0,
+            0.6
+          ],
+          "on_word": "exactly",
+          "color": "#ffd60a",
+          "size": 6,
+          "tilt": 0,
+          "duration": 2.0
+        },
+        {
+          "type": "action",
+          "target": "townsfolk",
+          "action": "stare",
+          "on_word": "stops"
+        },
+        {
+          "type": "action",
+          "target": "neighbor",
+          "action": "stare",
+          "on_word": "stops"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "tick",
+          "on_word": "exactly"
+        },
+        {
+          "name": "record_scratch",
+          "on_word": "stops",
+          "volume": 0.6
+        }
+      ],
+      "music": "build",
+      "pause_after": 0.06
+    },
+    {
+      "id": "glasses",
+      "narration": "People pull out special glasses.",
+      "setting": "main_street",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "neighbor",
+          "action": "glasses_on",
+          "facing": "camera"
+        },
+        {
+          "id": "townsfolk",
+          "action": "glasses_on",
+          "count": 10,
+          "facing": "camera"
+        }
+      ],
+      "shots": [
+        {
+          "camera": "close_up",
+          "focus": "neighbor"
+        }
+      ],
+      "effects": [
+        {
+          "type": "comic_text",
+          "text": "BLINK-PROOF",
+          "screen": [
+            0,
+            0.55
+          ],
+          "on_word": "glasses",
+          "color": "#4cc9f0",
+          "size": 6,
+          "duration": 1.2
+        }
+      ],
+      "sfx": [
+        {
+          "name": "bling",
+          "on_word": "glasses"
+        }
+      ],
+      "pause_after": 0.06
+    },
+    {
+      "id": "teacher",
+      "narration": "Teachers lock their classrooms.",
+      "setting": "classroom",
+      "time_of_day": "day",
+      "characters": [
+        {
+          "id": "teacher",
+          "action": "point",
+          "facing": "camera"
+        }
+      ],
+      "shots": [
+        {
+          "camera": "medium",
+          "focus": "teacher"
+        }
+      ],
+      "effects": [
+        {
+          "type": "comic_text",
+          "text": "LOCKED!",
+          "screen": [
+            0,
+            0.5
+          ],
+          "on_word": "lock",
+          "star": true,
+          "color": "#ff3b3b",
+          "size": 7,
+          "duration": 1.2
+        }
+      ],
+      "sfx": [
+        {
+          "name": "lock",
+          "on_word": "lock"
+        }
+      ],
+      "pause_after": 0.06
+    },
+    {
+      "id": "cats",
+      "narration": "Even the cats refuse to blink.",
+      "setting": "main_street",
+      "time_of_day": "evening",
+      "characters": [],
+      "shots": [
+        {
+          "camera": "path",
+          "from": [
+            8,
+            3.2,
+            14
+          ],
+          "to": [
+            8,
+            2.9,
+            11
+          ],
+          "look": [
+            8,
+            2.2,
+            2
+          ],
+          "fov": 50
+        }
+      ],
+      "effects": [
+        {
+          "type": "comic_text",
+          "text": "0 BLINKS",
+          "screen": [
+            0,
+            0.55
+          ],
+          "on_word": "refuse",
+          "color": "#ffd60a",
+          "size": 5,
+          "duration": 1.2
+        }
+      ],
+      "sfx": [
+        {
+          "name": "boing",
+          "on_word": "cats",
+          "volume": 0.6
+        }
+      ],
+      "props": [
+        {
+          "type": "cat",
+          "position": "sidewalk_right",
+          "offset": [
+            -2.2,
+            0,
+            0
+          ],
+          "rotation": 12
+        },
+        {
+          "type": "cat",
+          "position": "sidewalk_right",
+          "offset": [
+            0,
+            0,
+            -0.4
+          ],
+          "color": "#555555",
+          "stripes": "#333333"
+        },
+        {
+          "type": "cat",
+          "position": "sidewalk_right",
+          "offset": [
+            2.2,
+            0,
+            0
+          ],
+          "rotation": -12,
+          "color": "#f1f1f1",
+          "stripes": "#d9d9d9"
+        }
+      ],
+      "pause_after": 0.06
+    },
+    {
+      "id": "onekid",
+      "narration": "But there was one kid who didn't know the rules.",
+      "setting": "main_street",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "leo",
+          "action": "walk",
+          "position": "center"
+        },
+        {
+          "id": "townsfolk",
+          "action": "stare",
+          "count": 14,
+          "facing": "camera"
+        }
+      ],
+      "shots": [
+        {
+          "camera": "tracking",
+          "focus": "leo"
+        }
+      ],
+      "effects": [
+        {
+          "type": "comic_text",
+          "text": "???",
+          "target": "leo",
+          "on_word": "rules",
+          "color": "#ffd60a",
+          "size": 3.5,
+          "duration": 1.2
+        }
+      ],
+      "sfx": [
+        {
+          "name": "blip",
+          "on_word": "kid"
+        }
+      ],
+      "pause_after": 0.06
+    },
+    {
+      "id": "name",
+      "narration": "His name was Leo.",
+      "setting": "main_street",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "leo",
+          "action": "wave",
+          "facing": "camera"
+        }
+      ],
+      "shots": [
+        {
+          "camera": "close_up",
+          "focus": "leo"
+        }
+      ],
+      "effects": [
+        {
+          "type": "comic_text",
+          "text": "LEO",
+          "screen": [
+            0,
+            0.58
+          ],
+          "on_word": "leo",
+          "color": "#ffc300",
+          "size": 5,
+          "duration": 1.2
+        }
+      ],
+      "sfx": [
+        {
+          "name": "pop",
+          "on_word": "leo"
+        }
+      ],
+      "pause_after": 0.06
+    },
+    {
+      "id": "moved",
+      "narration": "And he had just moved into town.",
+      "setting": "main_street",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "leo",
+          "action": "cheer",
+          "position": "left",
+          "facing": "camera"
+        }
+      ],
+      "shots": [
+        {
+          "camera": "wide"
+        }
+      ],
+      "effects": [
+        {
+          "type": "comic_text",
+          "text": "NEW KID",
+          "target": "leo",
+          "on_word": "moved",
+          "star": true,
+          "color": "#ffd60a",
+          "size": 4,
+          "duration": 1.3
+        }
+      ],
+      "sfx": [
+        {
+          "name": "car_horn",
+          "at": 0.1,
+          "volume": 0.5
+        },
+        {
+          "name": "pop",
+          "on_word": "moved"
+        }
+      ],
+      "props": [
+        {
+          "type": "moving_truck",
+          "position": "back",
+          "offset": [
+            2,
+            0,
+            2
+          ]
+        },
+        {
+          "type": "boxes",
+          "position": "near_right"
+        }
+      ],
+      "pause_after": 0.06
+    },
+    {
+      "id": "six",
+      "narration": "At exactly 6 PM, everything went silent.",
+      "setting": "main_street",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "leo",
+          "action": "idle",
+          "position": "front",
+          "facing": "camera"
+        },
+        {
+          "id": "townsfolk",
+          "action": "stare",
+          "count": 14,
+          "facing": "camera"
+        }
+      ],
+      "shots": [
+        {
+          "camera": "dolly_in",
+          "focus": "leo"
+        }
+      ],
+      "effects": [
+        {
+          "type": "comic_text",
+          "text": "6:00 PM",
+          "screen": [
+            0,
+            0.6
+          ],
+          "on_word": "6",
+          "color": "#ff3b3b",
+          "size": 6,
+          "tilt": 0,
+          "duration": 1.8
+        },
+        {
+          "type": "action",
+          "target": "leo",
+          "action": "shocked",
+          "on_word": "silent"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "tick",
+          "on_word": "6"
+        }
+      ],
+      "music": "silence",
+      "grade": "cool",
+      "pause_after": 0.06
+    },
+    {
+      "id": "stared",
+      "narration": "Everyone stared straight ahead.",
+      "setting": "main_street",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "townsfolk",
+          "action": "stare",
+          "count": 18,
+          "facing": "camera"
+        },
+        {
+          "id": "grandpa",
+          "action": "stare",
+          "position": "front_right",
+          "facing": "camera"
+        }
+      ],
+      "shots": [
+        {
+          "camera": "path",
+          "from": [
+            -6,
+            4.5,
+            8
+          ],
+          "to": [
+            5,
+            4.5,
+            6
+          ],
+          "look": [
+            2,
+            4,
+            -6
+          ],
+          "fov": 48,
+          "ease": "inout"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "heartbeat",
+          "at": 0.2,
+          "volume": 0.6
+        }
+      ],
+      "grade": "cool",
+      "pause_after": 0.06
+    },
+    {
+      "id": "fly",
+      "narration": "Until a tiny fly landed on Leo's nose.",
+      "setting": "main_street",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "leo",
+          "action": "stare",
+          "facing": "camera"
+        }
+      ],
+      "shots": [
+        {
+          "camera": "close_up",
+          "focus": "leo"
+        }
+      ],
+      "effects": [
+        {
+          "type": "fly",
+          "target": "leo",
+          "at": 0,
+          "duration": 1.9
+        },
+        {
+          "type": "comic_text",
+          "text": "BZZZ",
+          "screen": [
+            0.45,
+            0.55
+          ],
+          "on_word": "tiny",
+          "color": "#ffffff",
+          "size": 3,
+          "duration": 1.0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "buzz",
+          "at": 0
+        }
+      ],
+      "music": "tension",
+      "pause_after": 0.06
+    },
+    {
+      "id": "resist",
+      "narration": "He tried to resist.",
+      "setting": "main_street",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "leo",
+          "action": "resist",
+          "facing": "camera"
+        }
+      ],
+      "shots": [
+        {
+          "camera": "punch_in",
+          "focus": "leo"
+        }
+      ],
+      "effects": [
+        {
+          "type": "fly",
+          "target": "leo",
+          "at": 0,
+          "duration": 0.1
+        }
+      ],
+      "sfx": [
+        {
+          "name": "buzz",
+          "at": 0.1,
+          "volume": 0.5
+        }
+      ],
+      "pause_after": 0.06
+    },
+    {
+      "id": "three",
+      "narration": "Three...",
+      "setting": "main_street",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "leo",
+          "action": "resist",
+          "facing": "camera"
+        }
+      ],
+      "shots": [
+        {
+          "camera": "close_up",
+          "focus": "leo"
+        }
+      ],
+      "effects": [
+        {
+          "type": "fly",
+          "target": "leo",
+          "at": 0,
+          "duration": 0.1
+        },
+        {
+          "type": "comic_text",
+          "text": "3",
+          "screen": [
+            0,
+            0.76
+          ],
+          "at": 0,
+          "color": "#ff3b3b",
+          "size": 9,
+          "tilt": 0,
+          "duration": 1.0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "heartbeat",
+          "at": 0,
+          "volume": 0.8
+        }
+      ],
+      "pause_after": 0.06
+    },
+    {
+      "id": "two",
+      "narration": "Two...",
+      "setting": "main_street",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "leo",
+          "action": "resist",
+          "facing": "camera"
+        }
+      ],
+      "shots": [
+        {
+          "camera": "punch_in",
+          "focus": "leo"
+        }
+      ],
+      "effects": [
+        {
+          "type": "fly",
+          "target": "leo",
+          "at": 0,
+          "duration": 0.1
+        },
+        {
+          "type": "comic_text",
+          "text": "2",
+          "screen": [
+            0,
+            0.76
+          ],
+          "at": 0,
+          "color": "#ff3b3b",
+          "size": 9,
+          "tilt": 0,
+          "duration": 1.0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "heartbeat",
+          "at": 0,
+          "volume": 0.8
+        }
+      ],
+      "pause_after": 0.06
+    },
+    {
+      "id": "one",
+      "narration": "One...",
+      "setting": "main_street",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "leo",
+          "action": "resist",
+          "facing": "camera"
+        }
+      ],
+      "shots": [
+        {
+          "camera": "close_up",
+          "focus": "leo"
+        }
+      ],
+      "effects": [
+        {
+          "type": "fly",
+          "target": "leo",
+          "at": 0,
+          "duration": 0.1
+        },
+        {
+          "type": "comic_text",
+          "text": "1",
+          "screen": [
+            0,
+            0.76
+          ],
+          "at": 0,
+          "color": "#ff3b3b",
+          "size": 9,
+          "tilt": 0,
+          "duration": 1.0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "heartbeat",
+          "at": 0,
+          "volume": 0.8
+        }
+      ],
+      "pause_after": 0.2
+    },
+    {
+      "id": "blinked",
+      "narration": "He blinked.",
+      "setting": "main_street",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "leo",
+          "action": "resist",
+          "facing": "camera"
+        }
+      ],
+      "shots": [
+        {
+          "camera": "close_up",
+          "focus": "leo"
+        }
+      ],
+      "effects": [
+        {
+          "type": "fly",
+          "target": "leo",
+          "at": 0,
+          "duration": 0.1
+        },
+        {
+          "type": "action",
+          "target": "leo",
+          "action": "blink",
+          "on_word": "blinked"
+        },
+        {
+          "type": "comic_text",
+          "text": "*BLINK*",
+          "screen": [
+            0,
+            0.8
+          ],
+          "on_word": "blinked",
+          "star": true,
+          "color": "#ffd60a",
+          "size": 6,
+          "duration": 1.0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "bloop",
+          "on_word": "blinked"
+        },
+        {
+          "name": "bass_drop",
+          "on_word": "blinked",
+          "offset_s": 0.2
+        }
+      ],
+      "music": "silence",
+      "pause_after": 0.3
+    },
+    {
+      "id": "gravity",
+      "narration": "Suddenly, gravity reversed.",
+      "setting": "main_street",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "leo",
+          "action": "float",
+          "position": "front",
+          "facing": "camera"
+        },
+        {
+          "id": "townsfolk",
+          "action": "float",
+          "count": 12
+        }
+      ],
+      "shots": [
+        {
+          "camera": "low_angle",
+          "focus": "leo"
+        }
+      ],
+      "effects": [
+        {
+          "type": "antigravity",
+          "at": 0,
+          "cars": 4
+        }
+      ],
+      "sfx": [
+        {
+          "name": "slide_up",
+          "on_word": "gravity"
+        },
+        {
+          "name": "whoosh",
+          "on_word": "reversed"
+        }
+      ],
+      "music": "drop",
+      "pause_after": 0.06
+    },
+    {
+      "id": "cars",
+      "narration": "Cars flew into the sky.",
+      "setting": "main_street",
+      "time_of_day": "evening",
+      "characters": [],
+      "shots": [
+        {
+          "camera": "path",
+          "from": [
+            0,
+            2.5,
+            16
+          ],
+          "to": [
+            0,
+            3,
+            12
+          ],
+          "look": [
+            0,
+            9,
+            -14
+          ],
+          "look_to": [
+            0,
+            16,
+            -14
+          ],
+          "fov": 58
+        }
+      ],
+      "effects": [
+        {
+          "type": "antigravity",
+          "at": 0,
+          "cars": 9,
+          "people": false
+        }
+      ],
+      "sfx": [
+        {
+          "name": "car_horn",
+          "at": 0.2
+        },
+        {
+          "name": "whoosh",
+          "on_word": "sky"
+        }
+      ],
+      "pause_after": 0.06
+    },
+    {
+      "id": "houses",
+      "narration": "Houses flipped upside down.",
+      "setting": "main_street",
+      "time_of_day": "evening",
+      "characters": [],
+      "shots": [
+        {
+          "camera": "path",
+          "from": [
+            0,
+            12,
+            40
+          ],
+          "to": [
+            0,
+            10,
+            34
+          ],
+          "look": [
+            0,
+            8,
+            -12
+          ],
+          "fov": 55
+        }
+      ],
+      "effects": [
+        {
+          "type": "world_flip",
+          "at": 0.1,
+          "from_deg": 0,
+          "to_deg": 180,
+          "duration": 1.5,
+          "pivot": [
+            0,
+            10,
+            -12
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "rumble",
+          "at": 0
+        },
+        {
+          "name": "whoosh",
+          "on_word": "flipped"
+        }
+      ],
+      "pause_after": 0.06
+    },
+    {
+      "id": "pizza",
+      "narration": "And Leo somehow landed on a giant floating pizza.",
+      "setting": "under_town",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "leo",
+          "action": "shocked",
+          "position": "pizza",
+          "offset": [
+            0,
+            0.9,
+            0
+          ],
+          "facing": "camera"
+        }
+      ],
+      "shots": [
+        {
+          "camera": "path",
+          "from": [
+            -14,
+            -36,
+            132
+          ],
+          "to": [
+            -16,
+            -38,
+            128
+          ],
+          "look": [
+            -22,
+            -43,
+            110
+          ],
+          "fov": 50
+        }
+      ],
+      "effects": [
+        {
+          "type": "fall_in",
+          "target": "leo",
+          "on_word": "landed",
+          "offset_s": -0.6,
+          "duration": 0.6,
+          "height": 16
+        },
+        {
+          "type": "monster",
+          "at": 0,
+          "eye": [
+            0,
+            0
+          ]
+        },
+        {
+          "type": "comic_text",
+          "text": "PIZZA?!",
+          "screen": [
+            0,
+            0.55
+          ],
+          "on_word": "pizza",
+          "star": true,
+          "color": "#ffd60a",
+          "size": 6,
+          "duration": 1.2
+        }
+      ],
+      "sfx": [
+        {
+          "name": "slide_down",
+          "at": 0.2
+        },
+        {
+          "name": "boing",
+          "on_word": "landed"
+        }
+      ],
+      "music": "build",
+      "props": [
+        {
+          "type": "pizza",
+          "position": "pizza"
+        }
+      ],
+      "pause_after": 0.06
+    },
+    {
+      "id": "underneath",
+      "narration": "But then he saw something underneath the town.",
+      "setting": "under_town",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "leo",
+          "action": "shocked",
+          "position": "pizza",
+          "offset": [
+            0,
+            0.9,
+            0
+          ],
+          "facing": 180
+        }
+      ],
+      "shots": [
+        {
+          "camera": "path",
+          "from": [
+            -12,
+            -38,
+            185
+          ],
+          "to": [
+            -14,
+            -40,
+            170
+          ],
+          "look": [
+            -26,
+            -56,
+            40
+          ],
+          "fov": 52
+        }
+      ],
+      "effects": [
+        {
+          "type": "monster",
+          "at": 0,
+          "eye": [
+            0,
+            0
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "riser",
+          "on_word": "underneath"
+        }
+      ],
+      "music": "silence",
+      "props": [
+        {
+          "type": "pizza",
+          "position": "pizza"
+        }
+      ],
+      "grade": "drama",
+      "pause_after": 0.45
+    },
+    {
+      "id": "eye",
+      "narration": "A massive eye.",
+      "setting": "under_town",
+      "time_of_day": "evening",
+      "characters": [],
+      "shots": [
+        {
+          "camera": "path",
+          "from": [
+            -34,
+            -50,
+            115
+          ],
+          "to": [
+            -34,
+            -51,
+            100
+          ],
+          "look": [
+            -34,
+            -52,
+            40
+          ],
+          "fov": 44,
+          "ease": "out"
+        }
+      ],
+      "effects": [
+        {
+          "type": "monster",
+          "on_word": "massive",
+          "eye": [
+            0,
+            0
+          ],
+          "eye_to": [
+            1,
+            0
+          ],
+          "duration": 0.7,
+          "look": "camera"
+        },
+        {
+          "type": "shake",
+          "on_word": "eye"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "vine_boom",
+          "on_word": "eye"
+        }
+      ],
+      "music": "reveal",
+      "grade": "drama",
+      "pause_after": 0.06
+    },
+    {
+      "id": "staring",
+      "narration": "And it was staring directly at him.",
+      "setting": "under_town",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "leo",
+          "action": "shocked",
+          "position": "pizza",
+          "offset": [
+            0,
+            0.9,
+            0
+          ],
+          "facing": "camera"
+        }
+      ],
+      "shots": [
+        {
+          "camera": "close_up",
+          "focus": "leo"
+        }
+      ],
+      "effects": [
+        {
+          "type": "monster",
+          "at": 0,
+          "eye": [
+            1,
+            0
+          ],
+          "look": "leo"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "heartbeat",
+          "at": 0.1
+        }
+      ],
+      "props": [
+        {
+          "type": "pizza",
+          "position": "pizza"
+        }
+      ],
+      "grade": "drama",
+      "pause_after": 0.06
+    },
+    {
+      "id": "realized",
+      "narration": "That's when Leo realized...",
+      "setting": "under_town",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "leo",
+          "action": "sad",
+          "position": "pizza",
+          "offset": [
+            0,
+            0.9,
+            0
+          ],
+          "facing": "camera"
+        }
+      ],
+      "shots": [
+        {
+          "camera": "punch_in",
+          "focus": "leo"
+        }
+      ],
+      "effects": [
+        {
+          "type": "monster",
+          "at": 0,
+          "eye": [
+            1,
+            0
+          ],
+          "eye_to": [
+            0,
+            0
+          ],
+          "duration": 1.2,
+          "look": "leo"
+        }
+      ],
+      "music": "silence",
+      "props": [
+        {
+          "type": "pizza",
+          "position": "pizza"
+        }
+      ],
+      "grade": "drama",
+      "pause_after": 0.35
+    },
+    {
+      "id": "reveal",
+      "narration": "The entire town was built on the head of a gigantic sleeping monster.",
+      "setting": "under_town",
+      "time_of_day": "evening",
+      "characters": [],
+      "shots": [
+        {
+          "camera": "path",
+          "from": [
+            60,
+            -30,
+            260
+          ],
+          "to": [
+            200,
+            30,
+            420
+          ],
+          "look": [
+            0,
+            -50,
+            -40
+          ],
+          "look_to": [
+            0,
+            -55,
+            -50
+          ],
+          "fov": 50,
+          "ease": "inout"
+        }
+      ],
+      "effects": [
+        {
+          "type": "monster",
+          "at": 0,
+          "eye": [
+            0,
+            0
+          ]
+        },
+        {
+          "type": "comic_text",
+          "text": "ZZZ",
+          "pos": [
+            40,
+            20,
+            40
+          ],
+          "on_word": "sleeping",
+          "color": "#ffffff",
+          "size": 40,
+          "duration": 2.0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "riser",
+          "at": 0,
+          "volume": 0.6
+        },
+        {
+          "name": "vine_boom",
+          "on_word": "monster"
+        }
+      ],
+      "music": "drop",
+      "props": [
+        {
+          "type": "pizza",
+          "position": "pizza"
+        }
+      ],
+      "pause_after": 0.06
+    },
+    {
+      "id": "everytime",
+      "narration": "And every time someone blinked...",
+      "setting": "main_street",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "grandpa",
+          "action": "stare",
+          "facing": "camera"
+        }
+      ],
+      "shots": [
+        {
+          "camera": "close_up",
+          "focus": "grandpa"
+        }
+      ],
+      "effects": [
+        {
+          "type": "action",
+          "target": "grandpa",
+          "action": "blink",
+          "on_word": "blinked"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "bloop",
+          "on_word": "blinked"
+        }
+      ],
+      "music": "tension",
+      "pause_after": 0.35
+    },
+    {
+      "id": "wokeup",
+      "narration": "IT WOKE UP.",
+      "setting": "under_town",
+      "time_of_day": "evening",
+      "characters": [],
+      "shots": [
+        {
+          "camera": "path",
+          "from": [
+            0,
+            -50,
+            235
+          ],
+          "to": [
+            0,
+            -52,
+            205
+          ],
+          "look": [
+            0,
+            -62,
+            40
+          ],
+          "fov": 46
+        }
+      ],
+      "voice": {
+        "phonemes": "ˈɪt wˈoʊk ˈʌp!",
+        "speed_factor": 0.9
+      },
+      "effects": [
+        {
+          "type": "monster",
+          "at": 0,
+          "eye": [
+            0,
+            0
+          ],
+          "eye_to": [
+            1,
+            1
+          ],
+          "duration": 0.35,
+          "look": "camera"
+        },
+        {
+          "type": "shake",
+          "at": 0.05
+        }
+      ],
+      "sfx": [
+        {
+          "name": "bass_drop",
+          "at": 0
+        },
+        {
+          "name": "rumble",
+          "at": 0
+        }
+      ],
+      "music": "reveal",
+      "grade": "drama",
+      "pause_after": 0.06
+    },
+    {
+      "id": "worse",
+      "narration": "But there was something even worse.",
+      "setting": "under_town",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "leo",
+          "action": "shocked",
+          "position": "pizza",
+          "offset": [
+            0,
+            0.9,
+            0
+          ],
+          "facing": "camera"
+        }
+      ],
+      "shots": [
+        {
+          "camera": "close_up",
+          "focus": "leo"
+        }
+      ],
+      "effects": [
+        {
+          "type": "monster",
+          "at": 0,
+          "eye": [
+            1,
+            1
+          ],
+          "look": "leo"
+        }
+      ],
+      "music": "silence",
+      "props": [
+        {
+          "type": "pizza",
+          "position": "pizza"
+        }
+      ],
+      "grade": "drama",
+      "pause_after": 0.06
+    },
+    {
+      "id": "breath",
+      "narration": "The monster took a deep breath.",
+      "setting": "under_town",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "leo",
+          "action": "float",
+          "position": "pizza",
+          "offset": [
+            0,
+            0.9,
+            0
+          ],
+          "facing": 180
+        }
+      ],
+      "shots": [
+        {
+          "camera": "path",
+          "from": [
+            10,
+            -50,
+            170
+          ],
+          "to": [
+            6,
+            -54,
+            158
+          ],
+          "look": [
+            -14,
+            -62,
+            40
+          ],
+          "fov": 52
+        }
+      ],
+      "effects": [
+        {
+          "type": "monster",
+          "at": 0,
+          "eye": [
+            1,
+            1
+          ],
+          "look": "leo",
+          "inhale": true,
+          "inhale_dur": 2.0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "inhale",
+          "at": 0.1
+        }
+      ],
+      "music": "tension",
+      "props": [
+        {
+          "type": "pizza",
+          "position": "pizza"
+        }
+      ],
+      "grade": "drama",
+      "pause_after": 0.06
+    },
+    {
+      "id": "nose",
+      "narration": "Its nose started shaking.",
+      "setting": "under_town",
+      "time_of_day": "evening",
+      "characters": [],
+      "shots": [
+        {
+          "camera": "path",
+          "from": [
+            0,
+            -82,
+            112
+          ],
+          "to": [
+            0,
+            -84,
+            96
+          ],
+          "look": [
+            0,
+            -88,
+            44
+          ],
+          "fov": 46
+        }
+      ],
+      "effects": [
+        {
+          "type": "monster",
+          "at": 0,
+          "eye": [
+            1,
+            1
+          ],
+          "look": "camera",
+          "inhale": true,
+          "inhale_dur": 0.01,
+          "shake": 1
+        }
+      ],
+      "sfx": [
+        {
+          "name": "rumble",
+          "at": 0
+        }
+      ],
+      "grade": "drama",
+      "pause_after": 0.06
+    },
+    {
+      "id": "whispered",
+      "narration": "And Leo whispered...",
+      "setting": "under_town",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "leo",
+          "action": "whisper",
+          "position": "pizza",
+          "offset": [
+            0,
+            0.9,
+            0
+          ],
+          "facing": "camera"
+        }
+      ],
+      "shots": [
+        {
+          "camera": "close_up",
+          "focus": "leo"
+        }
+      ],
+      "effects": [
+        {
+          "type": "monster",
+          "at": 0,
+          "eye": [
+            1,
+            1
+          ],
+          "look": "leo",
+          "inhale": true,
+          "inhale_dur": 0.01,
+          "shake": 0.6
+        }
+      ],
+      "music": "silence",
+      "props": [
+        {
+          "type": "pizza",
+          "position": "pizza"
+        }
+      ],
+      "grade": "drama",
+      "pause_after": 0.06
+    },
+    {
+      "id": "please",
+      "narration": "\"Please don't sneeze.\"",
+      "setting": "under_town",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "leo",
+          "action": "whisper",
+          "position": "pizza",
+          "offset": [
+            0,
+            0.9,
+            0
+          ],
+          "facing": "camera"
+        }
+      ],
+      "shots": [
+        {
+          "camera": "punch_in",
+          "focus": "leo"
+        }
+      ],
+      "voice": {
+        "speed_factor": 0.85
+      },
+      "effects": [
+        {
+          "type": "monster",
+          "at": 0,
+          "eye": [
+            1,
+            1
+          ],
+          "look": "leo",
+          "inhale": true,
+          "inhale_dur": 0.01,
+          "shake": 1
+        }
+      ],
+      "props": [
+        {
+          "type": "pizza",
+          "position": "pizza"
+        }
+      ],
+      "grade": "drama",
+      "pause_after": 0.45
+    },
+    {
+      "id": "achoo",
+      "narration": "ACHOOOO!",
+      "setting": "under_town",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "leo",
+          "action": "float",
+          "position": "pizza",
+          "offset": [
+            0,
+            0.9,
+            0
+          ],
+          "facing": "camera"
+        }
+      ],
+      "shots": [
+        {
+          "camera": "path",
+          "from": [
+            -4,
+            -55,
+            230
+          ],
+          "to": [
+            -4,
+            -55,
+            240
+          ],
+          "look": [
+            -8,
+            -65,
+            60
+          ],
+          "fov": 58
+        }
+      ],
+      "voice": {
+        "speed_factor": 0.9
+      },
+      "effects": [
+        {
+          "type": "monster",
+          "at": 0,
+          "eye": [
+            1,
+            1
+          ],
+          "eye_to": [
+            0,
+            0
+          ],
+          "duration": 0.25,
+          "look": "leo",
+          "inhale": true,
+          "inhale_dur": 0.01,
+          "shake": 1,
+          "sneeze_at": 0.25
+        },
+        {
+          "type": "blow_away",
+          "target": "leo",
+          "prop": "pz",
+          "at": 0.35,
+          "dir": [
+            0,
+            10,
+            45
+          ],
+          "spin": 5
+        },
+        {
+          "type": "shake",
+          "at": 0.3
+        }
+      ],
+      "sfx": [
+        {
+          "name": "sneeze_blast",
+          "at": 0.25
+        }
+      ],
+      "music": "drop",
+      "props": [
+        {
+          "type": "pizza",
+          "id": "pz",
+          "position": "pizza"
+        }
+      ],
+      "grade": "drama",
+      "pause_after": 0.06
+    },
+    {
+      "id": "why",
+      "narration": "And that's exactly why...",
+      "setting": "main_street",
+      "time_of_day": "evening",
+      "characters": [
+        {
+          "id": "townsfolk",
+          "action": "stare",
+          "count": 14,
+          "facing": "camera"
+        },
+        {
+          "id": "leo",
+          "action": "float",
+          "position": "front",
+          "look": {}
+        }
+      ],
+      "shots": [
+        {
+          "camera": "path",
+          "from": [
+            0,
+            12,
+            40
+          ],
+          "to": [
+            0,
+            10,
+            30
+          ],
+          "look": [
+            0,
+            7,
+            -12
+          ],
+          "fov": 55,
+          "ease": "linear"
+        }
+      ],
+      "effects": [
+        {
+          "type": "world_flip",
+          "at": 0,
+          "from_deg": 0,
+          "to_deg": 60,
+          "duration": 1.355,
+          "pivot": [
+            0,
+            10,
+            -12
+          ],
+          "ease": "linear"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "at": 0.1
+        },
+        {
+          "name": "riser",
+          "at": 0,
+          "volume": 0.6
+        }
+      ],
+      "pause_after": 0.06
+    }
+  ]
+}

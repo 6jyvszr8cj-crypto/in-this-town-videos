@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { block, cylinder, mat, rng, textTexture } from './util.js';
 import * as P from './props.js';
 import { mainStreet, mansionInterior, boutique, mansionRoof } from './town.js';
+import { monsterHead } from './blink.js';
 
 const STAGE_ANCHORS = {
   center: [0, 0, 0], left: [-3.1, 0, 0], right: [3.1, 0, 0],
@@ -352,7 +353,7 @@ function school({ night }) {
     place(g, P.chair({ color: '#3a86ff' }), s * 9.5, 0, -2.4 + i * 5, Math.PI);
   }
   place(g, P.desk(), -6, 0, -8.5);
-  place(g, P.books(), -6, 2.35, -8.5);
+  place(g, P.bookStack(), -6, 2.35, -8.5);
   return { group: g, size: 26, interior: true };
 }
 
@@ -658,6 +659,7 @@ const SETS = {
   neo_city: neoCity, neo_plaza: neoPlaza, system_void: systemVoid, void: systemVoid,
   mansion, penthouse,
   main_street: mainStreet, town: mainStreet, downtown: mainStreet,
+  monster_head: monsterHead, under_town: monsterHead,
   mansion_interior: mansionInterior, boutique, jewelry_store: boutique, mansion_roof: mansionRoof, rooftop: mansionRoof,
   town_square: townSquare, street, park,
   town_hall: townHall, house_interior: houseInterior, school, classroom: school, shop, store: shop,
@@ -668,7 +670,7 @@ export const SET_NAMES = Object.keys(SETS);
 
 // Große, detaillierte Kulissen werden nur einmal gebaut und zwischen Szenen geteilt
 // (der Regisseur hängt die Gruppe jeweils in die aktuelle Szene) → viel weniger Speicher.
-const SHARED = new Set([mainStreet, mansionInterior, boutique, mansionRoof]);
+const SHARED = new Set([mainStreet, mansionInterior, boutique, mansionRoof, monsterHead]);
 const shared = new Map();
 
 export function buildSet(name, { night = false } = {}) {

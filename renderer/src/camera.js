@@ -107,6 +107,17 @@ export function cameraShot(type, c) {
       fov = 42;
       break;
     }
+    case 'path': { // feste Kamerafahrt: {from, to, look, look_to, fov, fov_to, ease}
+      const P = c.path || {};
+      const k = P.ease === 'linear' ? u : P.ease === 'out' ? easeOut(u) : e;
+      const A = V(...(P.from || [0, 8, 30])), B = V(...(P.to || P.from || [0, 8, 30]));
+      const L0 = V(...(P.look || [0, 3, 0])), L1 = V(...(P.look_to || P.look || [0, 3, 0]));
+      pos = A.lerp(B, k);
+      look = L0.lerp(L1, k);
+      fov = lerp(P.fov || 50, P.fov_to || P.fov || 50, k);
+      roll = lerp(P.roll || 0, P.roll_to ?? P.roll ?? 0, k);
+      break;
+    }
     case 'wide':
     default: {
       const d = (c.interior ? lerp(17, 15, e) : lerp(24, 21.5, e)) + fit;
@@ -117,7 +128,7 @@ export function cameraShot(type, c) {
 
   // Figuren etwas höher ins Bild setzen: die Untertitel (≈ 65 % Bildhöhe) liegen dann auf Fußhöhe
   if (type === 'close_up') look.y -= 0.25;
-  else if (!['top_down', 'low_angle', 'over_shoulder', 'punch_in', 'drone', 'rank_shot'].includes(type)) look.y -= 1.1;
+  else if (!['top_down', 'low_angle', 'over_shoulder', 'punch_in', 'drone', 'rank_shot', 'path'].includes(type)) look.y -= 1.1;
 
   // leichte "Handkamera"-Bewegung für Lebendigkeit
   const t = c.t + c.seed;
@@ -132,4 +143,4 @@ export function cameraShot(type, c) {
   return { pos, look, fov, roll };
 }
 
-export const CAMERA_TYPES = ['wide', 'medium', 'close_up', 'dolly_in', 'dolly_out', 'orbit', 'pan', 'top_down', 'low_angle', 'tracking', 'over_shoulder', 'punch_in', 'dutch', 'drone', 'rank_shot'];
+export const CAMERA_TYPES = ['path', 'wide', 'medium', 'close_up', 'dolly_in', 'dolly_out', 'orbit', 'pan', 'top_down', 'low_angle', 'tracking', 'over_shoulder', 'punch_in', 'dutch', 'drone', 'rank_shot'];
