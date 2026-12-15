@@ -19,7 +19,7 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i++) {
     const x = argv[i];
     if (x === '--draft') a.draft = true;
-    if (x === '--no-post') a.nopost = true;
+    else if (x === '--no-post') a.nopost = true;
     else if (x === '--lab') a.lab = true;
     else if (x === '--stills') a.stills = argv[++i].split(',').map(Number);
     else if (x === '--workers') a.workers = Number(argv[++i]);

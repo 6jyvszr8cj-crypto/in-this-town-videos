@@ -180,6 +180,10 @@
               },
               "hoodie": {
                 "type": "boolean"
+              },
+              "shoes": {
+                "type": "string",
+                "description": "Farbe oder 'gold'"
               }
             }
           }
@@ -432,6 +436,10 @@
                     },
                     "hoodie": {
                       "type": "boolean"
+                    },
+                    "shoes": {
+                      "type": "string",
+                      "description": "Farbe oder 'gold'"
                     }
                   }
                 },
@@ -628,6 +636,9 @@
                 },
                 "stripes": {
                   "type": "string"
+                },
+                "convertible": {
+                  "type": "boolean"
                 }
               }
             }

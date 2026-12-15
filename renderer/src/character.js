@@ -209,6 +209,7 @@ export function resolveLook(id, role = '', look = {}) {
     cape: look.cape || null,
     tie: look.tie || null,
     backpack: look.backpack || null,
+    shoes: look.shoes || null,
     hoodie: !!look.hoodie,
     scale: (kid ? 0.82 : 1.0) * (look.size || 1),
   };
@@ -366,7 +367,7 @@ export class Character {
       const pivot = new THREE.Group();
       pivot.position.set(x, 2.0, 0);
       pivot.add(block(0.96, 1.6, 0.96, null, { y: -0.8, material: pants }));
-      pivot.add(block(0.98, 0.4, 1.06, null, { y: -1.8, z: 0.04, material: mat('#2b2b2b') })); // Schuh
+      pivot.add(block(0.98, 0.4, 1.06, null, { y: -1.8, z: 0.04, material: L.shoes === 'gold' ? mat('#ffcc33', { metalness: 0.9, roughness: 0.2, emissive: '#7a5200', emissiveIntensity: 0.35 }) : mat(L.shoes || '#2b2b2b') })); // Schuh
       this.body.add(pivot);
       return pivot;
     });
