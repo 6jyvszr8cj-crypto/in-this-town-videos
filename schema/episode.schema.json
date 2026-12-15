@@ -184,6 +184,9 @@
               "shoes": {
                 "type": "string",
                 "description": "Farbe oder 'gold'"
+              },
+              "plastic": {
+                "type": "boolean"
               }
             }
           }
@@ -244,7 +247,9 @@
               "clock_tower",
               "mayor_office",
               "secret_lab",
-              "underground_lab"
+              "underground_lab",
+              "flea_market",
+              "bedroom_day"
             ],
             "description": "Umgebung"
           },
@@ -332,7 +337,11 @@
                     "cry",
                     "scared",
                     "pull",
-                    "still"
+                    "still",
+                    "sleep",
+                    "lie_awake",
+                    "bed_scream",
+                    "hands"
                   ]
                 },
                 "position": {
@@ -370,7 +379,9 @@
                     "mayor",
                     "lever",
                     "machine",
-                    "citizen"
+                    "citizen",
+                    "teddy_table",
+                    "aisle"
                   ],
                   "description": "Platz auf der Spielfläche; Standard je nach Anzahl der Figuren"
                 },
@@ -461,6 +472,9 @@
                     "shoes": {
                       "type": "string",
                       "description": "Farbe oder 'gold'"
+                    },
+                    "plastic": {
+                      "type": "boolean"
                     }
                   }
                 },
@@ -507,6 +521,10 @@
                   "items": {
                     "type": "number"
                   }
+                },
+                "move": {
+                  "type": "array",
+                  "description": "Laufweg [[dx,dz],[dx,dz]] relativ zum Anker (walk/run)"
                 }
               }
             }
@@ -573,7 +591,18 @@
                     "pizza",
                     "moving_truck",
                     "boxes",
-                    "ground_phone"
+                    "ground_phone",
+                    "teddy",
+                    "robot",
+                    "robot_car",
+                    "dino",
+                    "toy_soldier",
+                    "meeting_board",
+                    "toy_audience",
+                    "blanket_lump",
+                    "security_cam",
+                    "toy_package",
+                    "toy_box"
                   ]
                 },
                 "position": {
@@ -611,7 +640,9 @@
                     "mayor",
                     "lever",
                     "machine",
-                    "citizen"
+                    "citizen",
+                    "teddy_table",
+                    "aisle"
                   ],
                   "default": "back"
                 },
@@ -673,6 +704,21 @@
                 },
                 "convertible": {
                   "type": "boolean"
+                },
+                "mode": {
+                  "type": "string"
+                },
+                "pose": {
+                  "type": "string"
+                },
+                "look": {
+                  "type": "number"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "subtitle": {
+                  "type": "string"
                 }
               }
             }
@@ -806,6 +852,10 @@
                     "out",
                     "linear"
                   ]
+                },
+                "at": {
+                  "type": "number",
+                  "description": "Schnitt nach so vielen Sekunden ab Szenenbeginn (statt beim nächsten Satz)"
                 }
               }
             }
@@ -882,7 +932,9 @@
                     "alert_banner",
                     "blackout",
                     "secret_door",
-                    "lab"
+                    "lab",
+                    "toy",
+                    "cctv"
                   ]
                 },
                 "target": {
@@ -989,7 +1041,11 @@
                     "cry",
                     "scared",
                     "pull",
-                    "still"
+                    "still",
+                    "sleep",
+                    "lie_awake",
+                    "bed_scream",
+                    "hands"
                   ],
                   "description": "action: neue Aktion für target ab diesem Zeitpunkt"
                 },
@@ -1000,15 +1056,7 @@
                 },
                 "mode": {
                   "type": "string",
-                  "enum": [
-                    "normal",
-                    "infinite",
-                    "hidden",
-                    "minus_infinite",
-                    "message",
-                    "call",
-                    "alert"
-                  ]
+                  "description": "Handy-Overlay: normal|infinite|hidden|minus_infinite|message|call|alert; Spielzeug (toy): still|look|blink|talk|eat|walk|run|creepy|point|dance|roar|speech|march|salute|drive"
                 },
                 "height": {
                   "type": "number",
@@ -1141,7 +1189,10 @@
                   "type": "number"
                 },
                 "look": {
-                  "type": "string"
+                  "type": [
+                    "string",
+                    "number"
+                  ]
                 },
                 "shake": {
                   "type": "number"
@@ -1275,6 +1326,36 @@
                 },
                 "text_y": {
                   "type": "number"
+                },
+                "angle": {
+                  "type": "number"
+                },
+                "red": {
+                  "type": "boolean"
+                },
+                "turn_to": {
+                  "type": "number"
+                },
+                "turn_dur": {
+                  "type": "number"
+                },
+                "hop": {
+                  "type": "number"
+                },
+                "start_time": {
+                  "type": "array"
+                },
+                "cam": {
+                  "type": "string"
+                },
+                "face": {
+                  "type": "string"
+                },
+                "lid": {
+                  "type": "number"
+                },
+                "pose": {
+                  "type": "string"
                 }
               }
             }
@@ -1330,7 +1411,8 @@
               "night",
               "drama",
               "freeze",
-              "horror"
+              "horror",
+              "cctv"
             ],
             "description": "Farbstimmung der Szene (sonst automatisch nach Tageszeit/Ort)"
           }

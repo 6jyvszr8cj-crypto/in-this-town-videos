@@ -13,6 +13,7 @@ import { Swap, Throw, SixSevenStream, Hearts, Portal } from './brainrot.js';
 import { ComicText, CarCrash } from './comedy.js';
 import { Monster, WorldFlip, Antigravity, Fly, BlowAway, FallIn } from './blink.js';
 import { SocialHud, Notify, ProfileFrame, Tears, Vanish, Drive } from './social.js';
+import { ToyFx, Cctv } from './toys.js';
 import { ClockFx, EmptyTown, VanishAll, Flicker, GlowEyes, Turn, WindowFrame, PhoneScreen, AlertBanner, Blackout, SecretDoor, LabFx } from './midnight.js';
 import { rng, hashString } from './util.js';
 
@@ -149,6 +150,10 @@ export class Director {
       const anchor = (set.anchors[anchorName] || set.anchors.center).clone();
       if (ch.offset) anchor.add(new THREE.Vector3(...ch.offset));
       const a = new Actor(character, anchor, ch.action, { seed: `${spec.id}:${ch.id}` });
+      if (ch.move) { // fester Laufweg relativ zum Anker
+        a.from = anchor.clone().add(new THREE.Vector3(ch.move[0][0], 0, ch.move[0][1]));
+        a.to = anchor.clone().add(new THREE.Vector3(ch.move[1][0], 0, ch.move[1][1]));
+      }
       a.spec = ch;
       actors.push(a);
       scene.add(character.root);
@@ -285,7 +290,7 @@ export class Director {
         notify: Notify, profile: ProfileFrame, tears: Tears, vanish: Vanish, drive: Drive,
         monster: Monster, world_flip: WorldFlip, antigravity: Antigravity, fly: Fly, blow_away: BlowAway, fall_in: FallIn,
         clock: ClockFx, empty_town: EmptyTown, vanish_all: VanishAll, flicker: Flicker, glow_eyes: GlowEyes, turn: Turn,
-        window_frame: WindowFrame, phone_screen: PhoneScreen, alert_banner: AlertBanner, blackout: Blackout, secret_door: SecretDoor, lab: LabFx };
+        window_frame: WindowFrame, phone_screen: PhoneScreen, alert_banner: AlertBanner, blackout: Blackout, secret_door: SecretDoor, lab: LabFx, toy: ToyFx, cctv: Cctv };
       if (BATTLE[e.type]) { effects.push(new BATTLE[e.type](e, fxCtx)); continue; }
       if (e.type === 'action') {
         const targets = byId[e.target] ? [byId[e.target]] : (CROWD_IDS.test(e.target) ? crowd : []);
@@ -301,11 +306,12 @@ export class Director {
     // Einstellungen: eine pro Satz (spec.shots), sonst eine für die ganze Szene
     const shotSpecs = spec.shots && spec.shots.length ? spec.shots : [{ camera: spec.camera || 'wide', focus: spec.focus }];
     const sentenceStarts = (ts.sentences || []).map((s) => s.start);
-    const shots = shotSpecs.slice(0, Math.max(1, sentenceStarts.length)).map((sh, i) => ({
+    // Schnitt pro Satz – oder fest per "at" (Sekunden ab Szenenbeginn) für mehrere Schnitte in einem Satz
+    const shots = shotSpecs.filter((sh, i) => i < Math.max(1, sentenceStarts.length) || sh.at != null).map((sh, i) => ({
       camera: sh.camera || spec.camera || 'wide',
       focus: sh.focus || spec.focus,
       path: sh.camera === 'path' ? sh : null,
-      start: i === 0 ? start : Math.max(start, sentenceStarts[i] - 0.04),
+      start: i === 0 ? start : Math.min(end - 0.3, Math.max(start, sh.at != null ? start + sh.at : sentenceStarts[i] - 0.04)),
     }));
     shots.forEach((sh, i) => { sh.end = i + 1 < shots.length ? shots[i + 1].start : end; });
 

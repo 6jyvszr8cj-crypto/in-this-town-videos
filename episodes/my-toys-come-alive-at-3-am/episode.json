@@ -1,0 +1,3091 @@
+{
+ "id": "my-toys-come-alive-at-3-am",
+ "title": "In This Town, My Toys Come Alive at 3 AM",
+ "premise": "Standalone horror-comedy: Max buys an old teddy at a flea market. At 3 AM his toys come alive, throw a party on camera, chase him through the house - and turn him into a limited-edition action figure.",
+ "duration": {
+  "min": 55,
+  "max": 63
+ },
+ "voice": {
+  "name": "af_heart",
+  "speed": 1.05,
+  "lang": "en-us",
+  "pace": "fast",
+  "max_speed": 1.3
+ },
+ "music": {
+  "track": "synth:spooky",
+  "volume": 0.45
+ },
+ "caption_keywords": [
+  "toys",
+  "alive",
+  "five",
+  "dollars",
+  "steal",
+  "security",
+  "camera",
+  "footage",
+  "joyride",
+  "pizza",
+  "danced",
+  "table",
+  "secret",
+  "meeting",
+  "box",
+  "turned",
+  "chased",
+  "house",
+  "blanket",
+  "silent",
+  "plastic",
+  "action",
+  "figure",
+  "limited",
+  "edition"
+ ],
+ "caption_keywords_red": [
+  "three",
+  "idea",
+  "awake",
+  "heck",
+  "way",
+  "why",
+  "ten",
+  "years",
+  "tonight",
+  "us",
+  "nooooo",
+  "nope"
+ ],
+ "cast": [
+  {
+   "id": "max",
+   "name": "Max",
+   "role": "hero",
+   "look": {
+    "skin": "#eac086",
+    "hair": "#2b1b10",
+    "hair_style": "messy",
+    "hoodie": true,
+    "shirt": "#7b2cbf",
+    "pants": "#22223b",
+    "shoes": "#f1f1f1",
+    "chain": "gold",
+    "face": "neutral"
+   }
+  },
+  {
+   "id": "shoppers",
+   "role": "crowd",
+   "look": {}
+  }
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "narration": "In this town, toys come alive at three A.M.",
+   "setting": "flea_market",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "shoppers",
+     "action": "walk",
+     "count": 12
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      2.6,
+      4.2,
+      5.6
+     ],
+     "to": [
+      3.4,
+      4.1,
+      5.0
+     ],
+     "look": [
+      6.2,
+      3.7,
+      3.8
+     ],
+     "fov": 44,
+     "ease": "inout",
+     "fov_to": 34
+    }
+   ],
+   "voice": {
+    "name": "af_heart",
+    "speed_factor": 1.0
+   },
+   "effects": [
+    {
+     "type": "toy",
+     "target": "teddy",
+     "mode": "look",
+     "at": 0.25,
+     "angle": 0,
+     "look": 55
+    }
+   ],
+   "sfx": [
+    {
+     "name": "record_scratch",
+     "at": 0.25,
+     "volume": 0.6
+    },
+    {
+     "name": "stinger",
+     "on_word": "alive",
+     "volume": 0.6
+    }
+   ],
+   "music": "intro",
+   "props": [
+    {
+     "id": "teddy",
+     "type": "teddy",
+     "position": "teddy_table",
+     "offset": [
+      0,
+      0,
+      -0.2
+     ],
+     "rotation": -90,
+     "look": 55,
+     "scale": 0.7
+    }
+   ],
+   "grade": "warm"
+  },
+  {
+   "id": "steal",
+   "narration": "Five dollars? That's actually a steal!",
+   "setting": "flea_market",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "point",
+     "position": "aisle",
+     "offset": [
+      2.4,
+      0,
+      2.2
+     ],
+     "facing": 70,
+     "look": {
+      "face": "happy"
+     }
+    },
+    {
+     "id": "shoppers",
+     "action": "walk",
+     "count": 12
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      3.0,
+      4.8,
+      13.5
+     ],
+     "to": [
+      3.4,
+      4.6,
+      12.5
+     ],
+     "look": [
+      4.1,
+      3.6,
+      4.0
+     ],
+     "fov": 58,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      5.0,
+      5.3,
+      6.6
+     ],
+     "to": [
+      4.8,
+      5.2,
+      6.2
+     ],
+     "look": [
+      2.4,
+      4.9,
+      4.2
+     ],
+     "fov": 40,
+     "ease": "inout",
+     "fov_to": 34
+    }
+   ],
+   "voice": {
+    "name": "am_puck",
+    "speed_factor": 1.0
+   },
+   "effects": [
+    {
+     "type": "toy",
+     "target": "teddy",
+     "mode": "look",
+     "at": 0,
+     "angle": 0,
+     "look": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cha_ching",
+     "on_word": "steal",
+     "volume": 0.6
+    }
+   ],
+   "music": "build",
+   "props": [
+    {
+     "id": "teddy",
+     "type": "teddy",
+     "position": "teddy_table",
+     "offset": [
+      0,
+      0,
+      -0.2
+     ],
+     "rotation": -90,
+     "look": 55,
+     "scale": 0.7
+    }
+   ],
+   "grade": "warm"
+  },
+  {
+   "id": "bought",
+   "narration": "But Max had NO idea what he just bought...",
+   "setting": "flea_market",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "laugh",
+     "position": "aisle",
+     "offset": [
+      2.4,
+      0,
+      2.2
+     ],
+     "facing": 90
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      3.6,
+      4.0,
+      4.6
+     ],
+     "to": [
+      4.1,
+      4.0,
+      4.3
+     ],
+     "look": [
+      6.2,
+      3.8,
+      3.8
+     ],
+     "fov": 38,
+     "ease": "inout",
+     "fov_to": 32
+    }
+   ],
+   "voice": {
+    "name": "af_heart",
+    "speed_factor": 1.0
+   },
+   "effects": [
+    {
+     "type": "toy",
+     "target": "teddy",
+     "mode": "blink",
+     "at": 0.4,
+     "angle": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vine_boom",
+     "on_word": "idea",
+     "volume": 0.7
+    }
+   ],
+   "music": "tension",
+   "props": [
+    {
+     "id": "teddy",
+     "type": "teddy",
+     "position": "teddy_table",
+     "offset": [
+      0,
+      0,
+      -0.2
+     ],
+     "rotation": -90,
+     "look": 55,
+     "scale": 0.7
+    }
+   ],
+   "grade": "warm",
+   "pause_after": 0.2
+  },
+  {
+   "id": "night",
+   "narration": "That night, the clock hit three A.M.",
+   "setting": "bedroom",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "max",
+     "position": "bed",
+     "offset": [
+      0,
+      -0.2,
+      -3.5
+     ],
+     "facing": 0,
+     "action": "sleep"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      2.0,
+      7.5,
+      6.0
+     ],
+     "to": [
+      4.6,
+      6.4,
+      0.5
+     ],
+     "look": [
+      6,
+      2.4,
+      -8.5
+     ],
+     "fov": 48,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      7.2,
+      5.0,
+      -2.2
+     ],
+     "to": [
+      7.9,
+      4.6,
+      -3.5
+     ],
+     "look": [
+      10.6,
+      3.0,
+      -9.4
+     ],
+     "fov": 34,
+     "ease": "inout",
+     "fov_to": 30,
+     "at": 1.0
+    }
+   ],
+   "effects": [
+    {
+     "type": "clock",
+     "at": 0,
+     "seq": [
+      "2:59 AM",
+      "3:00 AM"
+     ],
+     "interval": 1.6
+    }
+   ],
+   "sfx": [
+    {
+     "name": "clock_tick",
+     "at": 0.3,
+     "volume": 0.6
+    },
+    {
+     "name": "clock_tick",
+     "at": 1.3,
+     "volume": 0.6
+    },
+    {
+     "name": "bell",
+     "at": 1.6,
+     "volume": 0.6
+    }
+   ],
+   "music": "silence",
+   "props": [
+    {
+     "id": "teddy",
+     "type": "teddy",
+     "position": "bed",
+     "offset": [
+      -7.5,
+      2.9,
+      0.4
+     ],
+     "rotation": 0,
+     "scale": 0.6
+    }
+   ],
+   "grade": "horror"
+  },
+  {
+   "id": "whisper",
+   "narration": "Max...",
+   "setting": "bedroom",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "max",
+     "position": "bed",
+     "offset": [
+      0,
+      -0.2,
+      -3.5
+     ],
+     "facing": 0,
+     "action": "sleep"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      5.2,
+      6.0,
+      -2.2
+     ],
+     "to": [
+      5.6,
+      5.0,
+      -4.6
+     ],
+     "look": [
+      6,
+      2.4,
+      -9.6
+     ],
+     "fov": 44,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "name": "am_fenrir",
+    "speed_factor": 0.85,
+    "fx": "whisper",
+    "pitch": 0.95
+   },
+   "effects": [
+    {
+     "type": "clock",
+     "at": 0,
+     "text": "3:00 AM"
+    },
+    {
+     "type": "flicker",
+     "at": 0,
+     "duration": 30,
+     "strength": 0.35
+    }
+   ],
+   "sfx": [
+    {
+     "name": "inhale",
+     "at": 0,
+     "volume": 0.4
+    }
+   ],
+   "music": "silence",
+   "props": [
+    {
+     "id": "teddy",
+     "type": "teddy",
+     "position": "bed",
+     "offset": [
+      1.9,
+      1.3,
+      -5.6
+     ],
+     "rotation": -70,
+     "scale": 0.6
+    }
+   ],
+   "grade": "horror",
+   "pause_after": 0.15
+  },
+  {
+   "id": "awake",
+   "narration": "Are you awake?",
+   "setting": "bedroom",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "max",
+     "position": "bed",
+     "offset": [
+      0,
+      -0.2,
+      -3.5
+     ],
+     "facing": 0,
+     "action": "lie_awake"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      2.4,
+      5.6,
+      -5.0
+     ],
+     "to": [
+      2.8,
+      5.4,
+      -5.6
+     ],
+     "look": [
+      6.8,
+      2.8,
+      -9.2
+     ],
+     "fov": 42,
+     "ease": "inout",
+     "fov_to": 34
+    }
+   ],
+   "voice": {
+    "name": "am_fenrir",
+    "speed_factor": 0.85,
+    "fx": "whisper",
+    "pitch": 0.95
+   },
+   "effects": [
+    {
+     "type": "clock",
+     "at": 0,
+     "text": "3:00 AM"
+    },
+    {
+     "type": "flicker",
+     "at": 0,
+     "duration": 30,
+     "strength": 0.35
+    },
+    {
+     "type": "toy",
+     "target": "teddy",
+     "mode": "talk",
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": 0,
+     "volume": 0.6
+    }
+   ],
+   "music": "silence",
+   "props": [
+    {
+     "id": "teddy",
+     "type": "teddy",
+     "position": "bed",
+     "offset": [
+      1.9,
+      1.3,
+      -5.6
+     ],
+     "rotation": -70,
+     "scale": 0.6
+    }
+   ],
+   "grade": "horror",
+   "pause_after": 0.15
+  },
+  {
+   "id": "heck",
+   "narration": "WHAT THE HECK?!",
+   "setting": "bedroom",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "max",
+     "position": "bed",
+     "offset": [
+      0,
+      -0.2,
+      -3.5
+     ],
+     "facing": 0,
+     "action": "bed_scream"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      6.0,
+      7.0,
+      3.0
+     ],
+     "to": [
+      6.0,
+      6.2,
+      0.0
+     ],
+     "look": [
+      5.4,
+      3.6,
+      -8.8
+     ],
+     "fov": 50,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "name": "am_puck",
+    "speed_factor": 1.1
+   },
+   "effects": [
+    {
+     "type": "clock",
+     "at": 0,
+     "text": "3:00 AM"
+    },
+    {
+     "type": "shake",
+     "at": 0
+    },
+    {
+     "type": "toy",
+     "target": "teddy",
+     "mode": "creepy",
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "stinger",
+     "at": 0,
+     "volume": 0.8
+    },
+    {
+     "name": "boing",
+     "on_word": "heck",
+     "volume": 0.5
+    }
+   ],
+   "music": "drop",
+   "props": [
+    {
+     "id": "teddy",
+     "type": "teddy",
+     "position": "bed",
+     "offset": [
+      1.9,
+      1.3,
+      -5.6
+     ],
+     "rotation": -70,
+     "scale": 0.6
+    }
+   ],
+   "grade": "horror",
+   "pause_after": 0.1
+  },
+  {
+   "id": "camera",
+   "narration": "The next morning, Max set up a security camera.",
+   "setting": "bedroom_day",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "flex",
+     "position": "center",
+     "offset": [
+      -6.5,
+      0,
+      -4.0
+     ],
+     "facing": 15,
+     "look": {
+      "face": "smug"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      1.0,
+      5.6,
+      9.0
+     ],
+     "to": [
+      0.0,
+      5.8,
+      7.0
+     ],
+     "look": [
+      -7.5,
+      5.6,
+      -6.0
+     ],
+     "fov": 50,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      -10.2,
+      8.4,
+      -6.2
+     ],
+     "to": [
+      -10.6,
+      8.5,
+      -6.8
+     ],
+     "look": [
+      -13.4,
+      8.8,
+      -10.2
+     ],
+     "fov": 40,
+     "ease": "inout",
+     "fov_to": 32,
+     "at": 1.7
+    }
+   ],
+   "voice": {
+    "name": "af_heart",
+    "speed_factor": 1.0
+   },
+   "effects": [
+    {
+     "type": "clock",
+     "at": 0,
+     "text": "8:00 AM"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "blip",
+     "on_word": "camera",
+     "volume": 0.6
+    }
+   ],
+   "music": "break",
+   "props": [
+    {
+     "id": "cam",
+     "type": "security_cam",
+     "position": "center",
+     "offset": [
+      -13.4,
+      9.0,
+      -10.2
+     ],
+     "rotation": 40
+    }
+   ],
+   "grade": "warm"
+  },
+  {
+   "id": "joyride",
+   "narration": "At three A.M., the robot went on a joyride.",
+   "setting": "bedroom",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "max",
+     "position": "bed",
+     "offset": [
+      0,
+      -0.2,
+      -3.5
+     ],
+     "facing": 0,
+     "action": "sleep"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      -12.5,
+      10.0,
+      -9.0
+     ],
+     "to": [
+      -12.3,
+      9.9,
+      -8.8
+     ],
+     "look": [
+      1.0,
+      1.0,
+      0.0
+     ],
+     "fov": 68,
+     "ease": "linear"
+    }
+   ],
+   "voice": {
+    "name": "af_heart",
+    "speed_factor": 1.0
+   },
+   "effects": [
+    {
+     "type": "clock",
+     "at": 0,
+     "text": "3:00 AM"
+    },
+    {
+     "type": "cctv",
+     "at": 0,
+     "duration": 30,
+     "start_time": [
+      3,
+      0,
+      4
+     ],
+     "cam": "CAM 01 · BEDROOM"
+    },
+    {
+     "type": "drive",
+     "target": "car",
+     "at": 0,
+     "duration": 2.4,
+     "from": [
+      -9,
+      0,
+      4
+     ],
+     "to": [
+      3,
+      0,
+      -1
+     ]
+    },
+    {
+     "type": "drive",
+     "target": "car",
+     "at": 2.4,
+     "duration": 2.4,
+     "from": [
+      3,
+      0,
+      -1
+     ],
+     "to": [
+      -6,
+      0,
+      5
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "honk",
+     "on_word": "joyride",
+     "volume": 0.6
+    },
+    {
+     "name": "static",
+     "at": 0,
+     "volume": 0.35
+    }
+   ],
+   "music": "drop",
+   "props": [
+    {
+     "id": "car",
+     "type": "robot_car",
+     "position": "center",
+     "offset": [
+      -3,
+      0,
+      2
+     ]
+    },
+    {
+     "id": "teddy",
+     "type": "teddy",
+     "position": "bed",
+     "offset": [
+      -1.4,
+      1.3,
+      -2.0
+     ],
+     "rotation": 0,
+     "scale": 0.7,
+     "mode": "eat"
+    },
+    {
+     "id": "table",
+     "type": "table",
+     "position": "center",
+     "offset": [
+      -6.5,
+      0,
+      -2.5
+     ]
+    },
+    {
+     "id": "dino",
+     "type": "dino",
+     "position": "center",
+     "offset": [
+      -6.5,
+      2.43,
+      -2.5
+     ],
+     "scale": 0.8,
+     "mode": "dance"
+    },
+    {
+     "id": "board",
+     "type": "meeting_board",
+     "position": "center",
+     "offset": [
+      4.4,
+      0,
+      1.6
+     ],
+     "rotation": -30
+    },
+    {
+     "id": "soldier",
+     "type": "toy_soldier",
+     "position": "center",
+     "offset": [
+      2.4,
+      0,
+      3.0
+     ],
+     "rotation": -50,
+     "mode": "speech"
+    },
+    {
+     "id": "aud",
+     "type": "toy_audience",
+     "position": "center",
+     "offset": [
+      0.8,
+      0,
+      5.2
+     ],
+     "rotation": 140
+    }
+   ],
+   "grade": "cctv"
+  },
+  {
+   "id": "pizza",
+   "narration": "Teddy ate Max's leftover pizza.",
+   "setting": "bedroom",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "max",
+     "position": "bed",
+     "offset": [
+      0,
+      -0.2,
+      -3.5
+     ],
+     "facing": 0,
+     "action": "sleep"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      4.0,
+      4.6,
+      -1.4
+     ],
+     "to": [
+      4.2,
+      4.3,
+      -2.2
+     ],
+     "look": [
+      4.6,
+      3.0,
+      -5.6
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "name": "af_heart",
+    "speed_factor": 1.0
+   },
+   "effects": [
+    {
+     "type": "clock",
+     "at": 0,
+     "text": "3:00 AM"
+    },
+    {
+     "type": "cctv",
+     "at": 0,
+     "duration": 30,
+     "start_time": [
+      3,
+      0,
+      4
+     ],
+     "cam": "CAM 01 · ZOOM x4"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "bloop",
+     "on_word": "pizza",
+     "volume": 0.6
+    }
+   ],
+   "music": "drop",
+   "props": [
+    {
+     "id": "car",
+     "type": "robot_car",
+     "position": "center",
+     "offset": [
+      -3,
+      0,
+      2
+     ]
+    },
+    {
+     "id": "teddy",
+     "type": "teddy",
+     "position": "bed",
+     "offset": [
+      -1.4,
+      1.3,
+      -2.0
+     ],
+     "rotation": 0,
+     "scale": 0.7,
+     "mode": "eat"
+    },
+    {
+     "id": "table",
+     "type": "table",
+     "position": "center",
+     "offset": [
+      -6.5,
+      0,
+      -2.5
+     ]
+    },
+    {
+     "id": "dino",
+     "type": "dino",
+     "position": "center",
+     "offset": [
+      -6.5,
+      2.43,
+      -2.5
+     ],
+     "scale": 0.8,
+     "mode": "dance"
+    },
+    {
+     "id": "board",
+     "type": "meeting_board",
+     "position": "center",
+     "offset": [
+      4.4,
+      0,
+      1.6
+     ],
+     "rotation": -30
+    },
+    {
+     "id": "soldier",
+     "type": "toy_soldier",
+     "position": "center",
+     "offset": [
+      2.4,
+      0,
+      3.0
+     ],
+     "rotation": -50,
+     "mode": "speech"
+    },
+    {
+     "id": "aud",
+     "type": "toy_audience",
+     "position": "center",
+     "offset": [
+      0.8,
+      0,
+      5.2
+     ],
+     "rotation": 140
+    }
+   ],
+   "grade": "cctv"
+  },
+  {
+   "id": "dance",
+   "narration": "The dinosaur danced on the table.",
+   "setting": "bedroom",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "max",
+     "position": "bed",
+     "offset": [
+      0,
+      -0.2,
+      -3.5
+     ],
+     "facing": 0,
+     "action": "sleep"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      -2.2,
+      6.4,
+      5.0
+     ],
+     "to": [
+      -2.8,
+      6.0,
+      3.6
+     ],
+     "look": [
+      -6.5,
+      3.8,
+      -2.5
+     ],
+     "fov": 50,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "name": "af_heart",
+    "speed_factor": 1.0
+   },
+   "effects": [
+    {
+     "type": "clock",
+     "at": 0,
+     "text": "3:00 AM"
+    },
+    {
+     "type": "cctv",
+     "at": 0,
+     "duration": 30,
+     "start_time": [
+      3,
+      0,
+      4
+     ],
+     "cam": "CAM 01 · ZOOM x4"
+    },
+    {
+     "type": "toy",
+     "target": "dino",
+     "mode": "dance",
+     "at": 0,
+     "hop": 0.25
+    }
+   ],
+   "sfx": [
+    {
+     "name": "airhorn",
+     "on_word": "danced",
+     "volume": 0.45
+    }
+   ],
+   "music": "drop",
+   "props": [
+    {
+     "id": "car",
+     "type": "robot_car",
+     "position": "center",
+     "offset": [
+      -3,
+      0,
+      2
+     ]
+    },
+    {
+     "id": "teddy",
+     "type": "teddy",
+     "position": "bed",
+     "offset": [
+      -1.4,
+      1.3,
+      -2.0
+     ],
+     "rotation": 0,
+     "scale": 0.7,
+     "mode": "eat"
+    },
+    {
+     "id": "table",
+     "type": "table",
+     "position": "center",
+     "offset": [
+      -6.5,
+      0,
+      -2.5
+     ]
+    },
+    {
+     "id": "dino",
+     "type": "dino",
+     "position": "center",
+     "offset": [
+      -6.5,
+      2.43,
+      -2.5
+     ],
+     "scale": 0.8,
+     "mode": "dance"
+    },
+    {
+     "id": "board",
+     "type": "meeting_board",
+     "position": "center",
+     "offset": [
+      4.4,
+      0,
+      1.6
+     ],
+     "rotation": -30
+    },
+    {
+     "id": "soldier",
+     "type": "toy_soldier",
+     "position": "center",
+     "offset": [
+      2.4,
+      0,
+      3.0
+     ],
+     "rotation": -50,
+     "mode": "speech"
+    },
+    {
+     "id": "aud",
+     "type": "toy_audience",
+     "position": "center",
+     "offset": [
+      0.8,
+      0,
+      5.2
+     ],
+     "rotation": 140
+    }
+   ],
+   "grade": "cctv"
+  },
+  {
+   "id": "meeting",
+   "narration": "And the soldier held a secret meeting.",
+   "setting": "bedroom",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "max",
+     "position": "bed",
+     "offset": [
+      0,
+      -0.2,
+      -3.5
+     ],
+     "facing": 0,
+     "action": "sleep"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      -0.5,
+      4.6,
+      10.5
+     ],
+     "to": [
+      -0.2,
+      4.5,
+      9.6
+     ],
+     "look": [
+      3.4,
+      2.8,
+      2.2
+     ],
+     "fov": 54,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "name": "af_heart",
+    "speed_factor": 1.0
+   },
+   "effects": [
+    {
+     "type": "clock",
+     "at": 0,
+     "text": "3:00 AM"
+    },
+    {
+     "type": "cctv",
+     "at": 0,
+     "duration": 30,
+     "start_time": [
+      3,
+      0,
+      4
+     ],
+     "cam": "CAM 01 · ZOOM x4"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "slide_whistle",
+     "on_word": "secret",
+     "volume": 0.45
+    }
+   ],
+   "music": "drop",
+   "props": [
+    {
+     "id": "car",
+     "type": "robot_car",
+     "position": "center",
+     "offset": [
+      -3,
+      0,
+      2
+     ]
+    },
+    {
+     "id": "teddy",
+     "type": "teddy",
+     "position": "bed",
+     "offset": [
+      -1.4,
+      1.3,
+      -2.0
+     ],
+     "rotation": 0,
+     "scale": 0.7,
+     "mode": "eat"
+    },
+    {
+     "id": "table",
+     "type": "table",
+     "position": "center",
+     "offset": [
+      -6.5,
+      0,
+      -2.5
+     ]
+    },
+    {
+     "id": "dino",
+     "type": "dino",
+     "position": "center",
+     "offset": [
+      -6.5,
+      2.43,
+      -2.5
+     ],
+     "scale": 0.8,
+     "mode": "dance"
+    },
+    {
+     "id": "board",
+     "type": "meeting_board",
+     "position": "center",
+     "offset": [
+      4.4,
+      0,
+      1.6
+     ],
+     "rotation": -30
+    },
+    {
+     "id": "soldier",
+     "type": "toy_soldier",
+     "position": "center",
+     "offset": [
+      2.4,
+      0,
+      3.0
+     ],
+     "rotation": -50,
+     "mode": "speech"
+    },
+    {
+     "id": "aud",
+     "type": "toy_audience",
+     "position": "center",
+     "offset": [
+      0.8,
+      0,
+      5.2
+     ],
+     "rotation": 140
+    }
+   ],
+   "grade": "cctv"
+  },
+  {
+   "id": "noway",
+   "narration": "THERE IS NO WAY!",
+   "setting": "bedroom_day",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "shocked",
+     "holding": "phone",
+     "position": "center",
+     "offset": [
+      -1.0,
+      0,
+      -1.0
+     ],
+     "facing": 20
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      1.6,
+      5.6,
+      6.0
+     ],
+     "to": [
+      0.4,
+      5.4,
+      3.8
+     ],
+     "look": [
+      -1.0,
+      5.0,
+      -1.0
+     ],
+     "fov": 44,
+     "ease": "inout",
+     "fov_to": 34
+    }
+   ],
+   "voice": {
+    "name": "am_puck",
+    "speed_factor": 1.05
+   },
+   "effects": [
+    {
+     "type": "clock",
+     "at": 0,
+     "text": "8:00 AM"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vine_boom",
+     "at": 0,
+     "volume": 0.7
+    }
+   ],
+   "music": "break",
+   "grade": "warm"
+  },
+  {
+   "id": "why",
+   "narration": "Why are you guys alive?!",
+   "setting": "bedroom_day",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "angry",
+     "position": "center",
+     "offset": [
+      -2.2,
+      0,
+      0.2
+     ],
+     "facing": 140
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      5.5,
+      5.0,
+      9.0
+     ],
+     "to": [
+      5.1,
+      4.8,
+      8.2
+     ],
+     "look": [
+      -1.2,
+      3.2,
+      -1.2
+     ],
+     "fov": 52,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "name": "am_puck",
+    "speed_factor": 1.05
+   },
+   "effects": [
+    {
+     "type": "clock",
+     "at": 0,
+     "text": "8:00 AM"
+    },
+    {
+     "type": "toy",
+     "target": "teddy",
+     "mode": "still",
+     "at": 0,
+     "pose": "stand"
+    }
+   ],
+   "music": "break",
+   "props": [
+    {
+     "id": "teddy",
+     "type": "teddy",
+     "position": "center",
+     "offset": [
+      1.6,
+      0,
+      -3.4
+     ],
+     "rotation": -40,
+     "scale": 0.9
+    }
+   ],
+   "grade": "warm"
+  },
+  {
+   "id": "tenyears",
+   "narration": "WE'VE BEEN ALIVE FOR TEN YEARS!",
+   "setting": "bedroom_day",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "shocked",
+     "position": "center",
+     "offset": [
+      -2.2,
+      0,
+      0.2
+     ],
+     "facing": 140
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      1.4,
+      2.4,
+      0.6
+     ],
+     "to": [
+      1.2,
+      2.6,
+      -0.4
+     ],
+     "look": [
+      1.6,
+      2.2,
+      -3.4
+     ],
+     "fov": 44,
+     "ease": "inout",
+     "fov_to": 34
+    }
+   ],
+   "voice": {
+    "name": "am_fenrir",
+    "speed_factor": 0.92,
+    "fx": "deep",
+    "pitch": 0.9
+   },
+   "effects": [
+    {
+     "type": "clock",
+     "at": 0,
+     "text": "8:00 AM"
+    },
+    {
+     "type": "toy",
+     "target": "teddy",
+     "mode": "talk",
+     "at": 0,
+     "pose": "stand",
+     "red": false
+    },
+    {
+     "type": "shake",
+     "on_word": "ten"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "bass_drop",
+     "on_word": "ten",
+     "volume": 0.6
+    }
+   ],
+   "music": "tension",
+   "props": [
+    {
+     "id": "teddy",
+     "type": "teddy",
+     "position": "center",
+     "offset": [
+      1.6,
+      0,
+      -3.4
+     ],
+     "rotation": -40,
+     "scale": 0.9
+    }
+   ],
+   "grade": "warm"
+  },
+  {
+   "id": "box",
+   "narration": "You left us in a box for TEN YEARS, Max.",
+   "setting": "bedroom",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "max",
+     "action": "scared",
+     "position": "center",
+     "offset": [
+      -2.6,
+      0,
+      1.2
+     ],
+     "facing": 120
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      -0.6,
+      3.0,
+      -0.2
+     ],
+     "to": [
+      -0.2,
+      2.8,
+      -0.8
+     ],
+     "look": [
+      1.6,
+      2.0,
+      -3.4
+     ],
+     "fov": 50,
+     "ease": "inout",
+     "fov_to": 42
+    },
+    {
+     "camera": "path",
+     "from": [
+      2.0,
+      6.0,
+      14.0
+     ],
+     "to": [
+      1.8,
+      5.6,
+      12.8
+     ],
+     "look": [
+      -0.1,
+      2.5,
+      -0.9
+     ],
+     "fov": 58,
+     "ease": "inout",
+     "at": 1.6
+    }
+   ],
+   "voice": {
+    "name": "am_fenrir",
+    "speed_factor": 0.92,
+    "fx": "deep",
+    "pitch": 0.9
+   },
+   "effects": [
+    {
+     "type": "clock",
+     "at": 0,
+     "text": "3:00 AM"
+    },
+    {
+     "type": "toy",
+     "target": "teddy",
+     "mode": "talk",
+     "at": 0,
+     "pose": "stand",
+     "red": true
+    },
+    {
+     "type": "toy",
+     "target": "robot",
+     "mode": "still",
+     "at": 0
+    },
+    {
+     "type": "toy",
+     "target": "dino",
+     "mode": "still",
+     "at": 0
+    },
+    {
+     "type": "toy",
+     "target": "soldier",
+     "mode": "still",
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "rumble",
+     "at": 0,
+     "volume": 0.5
+    }
+   ],
+   "music": "tension",
+   "props": [
+    {
+     "id": "teddy",
+     "type": "teddy",
+     "position": "center",
+     "offset": [
+      1.6,
+      0,
+      -3.4
+     ],
+     "rotation": -40,
+     "scale": 0.9,
+     "pose": "stand"
+    },
+    {
+     "id": "robot",
+     "type": "robot",
+     "position": "center",
+     "offset": [
+      3.4,
+      0,
+      -1.6
+     ],
+     "rotation": -70
+    },
+    {
+     "id": "dino",
+     "type": "dino",
+     "position": "center",
+     "offset": [
+      0.0,
+      0,
+      -5.4
+     ],
+     "rotation": -20,
+     "scale": 0.9
+    },
+    {
+     "id": "soldier",
+     "type": "toy_soldier",
+     "position": "center",
+     "offset": [
+      3.8,
+      0,
+      -4.6
+     ],
+     "rotation": -60
+    },
+    {
+     "id": "box",
+     "type": "toy_box",
+     "position": "center",
+     "offset": [
+      5.6,
+      0,
+      -7.6
+     ],
+     "rotation": -30
+    }
+   ],
+   "grade": "horror"
+  },
+  {
+   "id": "turn",
+   "narration": "Then every toy turned toward Max.",
+   "setting": "bedroom",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "max",
+     "action": "scared",
+     "position": "center",
+     "offset": [
+      -2.6,
+      0,
+      1.2
+     ],
+     "facing": 120
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      -0.5,
+      4.6,
+      4.6
+     ],
+     "to": [
+      -0.9,
+      4.8,
+      5.6
+     ],
+     "look": [
+      2.2,
+      1.8,
+      -4.0
+     ],
+     "fov": 52,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "name": "af_heart",
+    "speed_factor": 1.0
+   },
+   "effects": [
+    {
+     "type": "clock",
+     "at": 0,
+     "text": "3:00 AM"
+    },
+    {
+     "type": "toy",
+     "target": "teddy",
+     "mode": "still",
+     "at": 0,
+     "pose": "stand",
+     "turn_to": -40,
+     "turn_dur": 0.25
+    },
+    {
+     "type": "toy",
+     "target": "robot",
+     "mode": "still",
+     "at": 0.5,
+     "turn_to": -70,
+     "turn_dur": 0.25
+    },
+    {
+     "type": "toy",
+     "target": "dino",
+     "mode": "still",
+     "at": 0.9,
+     "turn_to": -20,
+     "turn_dur": 0.25
+    },
+    {
+     "type": "toy",
+     "target": "soldier",
+     "mode": "still",
+     "at": 1.3,
+     "turn_to": -60,
+     "turn_dur": 0.25
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0.1,
+     "volume": 0.5
+    },
+    {
+     "name": "whoosh",
+     "at": 0.6,
+     "volume": 0.5
+    },
+    {
+     "name": "whoosh",
+     "at": 1.0,
+     "volume": 0.5
+    },
+    {
+     "name": "drone_hit",
+     "at": 1.4,
+     "volume": 0.6
+    }
+   ],
+   "music": "silence",
+   "props": [
+    {
+     "id": "teddy",
+     "type": "teddy",
+     "position": "center",
+     "offset": [
+      1.6,
+      0,
+      -3.4
+     ],
+     "rotation": 80,
+     "scale": 0.9,
+     "pose": "stand"
+    },
+    {
+     "id": "robot",
+     "type": "robot",
+     "position": "center",
+     "offset": [
+      3.4,
+      0,
+      -1.6
+     ],
+     "rotation": 50
+    },
+    {
+     "id": "dino",
+     "type": "dino",
+     "position": "center",
+     "offset": [
+      0.0,
+      0,
+      -5.4
+     ],
+     "rotation": 100,
+     "scale": 0.9
+    },
+    {
+     "id": "soldier",
+     "type": "toy_soldier",
+     "position": "center",
+     "offset": [
+      3.8,
+      0,
+      -4.6
+     ],
+     "rotation": 60
+    },
+    {
+     "id": "box",
+     "type": "toy_box",
+     "position": "center",
+     "offset": [
+      5.6,
+      0,
+      -7.6
+     ],
+     "rotation": 90
+    }
+   ],
+   "grade": "horror"
+  },
+  {
+   "id": "oneofus",
+   "narration": "Tonight... you're one of us.",
+   "setting": "bedroom",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "max",
+     "action": "scared",
+     "position": "center",
+     "offset": [
+      -2.6,
+      0,
+      1.2
+     ],
+     "facing": 120
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      -0.6,
+      3.0,
+      0.6
+     ],
+     "to": [
+      -0.2,
+      2.9,
+      0.2
+     ],
+     "look": [
+      3.4,
+      1.8,
+      -1.6
+     ],
+     "fov": 50,
+     "ease": "inout",
+     "fov_to": 40
+    },
+    {
+     "camera": "path",
+     "from": [
+      0.6,
+      2.8,
+      1.6
+     ],
+     "to": [
+      0.8,
+      2.7,
+      0.8
+     ],
+     "look": [
+      1.6,
+      2.1,
+      -3.4
+     ],
+     "fov": 44,
+     "ease": "inout",
+     "fov_to": 34
+    }
+   ],
+   "voice": {
+    "name": "am_fenrir",
+    "speed_factor": 0.92,
+    "fx": "deep",
+    "pitch": 0.9
+   },
+   "effects": [
+    {
+     "type": "clock",
+     "at": 0,
+     "text": "3:00 AM"
+    },
+    {
+     "type": "toy",
+     "target": "robot",
+     "mode": "point",
+     "at": 0,
+     "red": true
+    },
+    {
+     "type": "toy",
+     "target": "teddy",
+     "mode": "creepy",
+     "at": 0,
+     "pose": "stand"
+    },
+    {
+     "type": "toy",
+     "target": "dino",
+     "mode": "roar",
+     "at": 0
+    },
+    {
+     "type": "toy",
+     "target": "soldier",
+     "mode": "point",
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "stinger",
+     "on_word": "us",
+     "volume": 0.8
+    }
+   ],
+   "music": "tension",
+   "props": [
+    {
+     "id": "teddy",
+     "type": "teddy",
+     "position": "center",
+     "offset": [
+      1.6,
+      0,
+      -3.4
+     ],
+     "rotation": -40,
+     "scale": 0.9,
+     "pose": "stand"
+    },
+    {
+     "id": "robot",
+     "type": "robot",
+     "position": "center",
+     "offset": [
+      3.4,
+      0,
+      -1.6
+     ],
+     "rotation": -70
+    },
+    {
+     "id": "dino",
+     "type": "dino",
+     "position": "center",
+     "offset": [
+      0.0,
+      0,
+      -5.4
+     ],
+     "rotation": -20,
+     "scale": 0.9
+    },
+    {
+     "id": "soldier",
+     "type": "toy_soldier",
+     "position": "center",
+     "offset": [
+      3.8,
+      0,
+      -4.6
+     ],
+     "rotation": -60
+    },
+    {
+     "id": "box",
+     "type": "toy_box",
+     "position": "center",
+     "offset": [
+      5.6,
+      0,
+      -7.6
+     ],
+     "rotation": -30
+    }
+   ],
+   "grade": "horror"
+  },
+  {
+   "id": "nope",
+   "narration": "Nope! Nope! Nope!",
+   "setting": "house_interior",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "max",
+     "action": "run",
+     "position": "center",
+     "move": [
+      [
+       0,
+       -2
+      ],
+      [
+       0,
+       12
+      ]
+     ],
+     "look": {
+      "face": "shocked"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      1.6,
+      4.2,
+      16.0
+     ],
+     "to": [
+      1.4,
+      4.0,
+      17.0
+     ],
+     "look": [
+      0,
+      3.0,
+      3.0
+     ],
+     "fov": 56,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      -7.0,
+      3.2,
+      3.0
+     ],
+     "to": [
+      -7.0,
+      3.2,
+      8.0
+     ],
+     "look": [
+      0,
+      2.4,
+      3.0
+     ],
+     "fov": 62,
+     "ease": "linear",
+     "look_to": [
+      0,
+      2.4,
+      8.0
+     ]
+    },
+    {
+     "camera": "path",
+     "from": [
+      0.8,
+      5.0,
+      16.0
+     ],
+     "to": [
+      0.8,
+      5.0,
+      16.5
+     ],
+     "look": [
+      0,
+      4.6,
+      9.5
+     ],
+     "fov": 30,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "name": "am_puck",
+    "speed_factor": 1.15
+   },
+   "effects": [
+    {
+     "type": "drive",
+     "target": "teddy",
+     "at": 0,
+     "duration": 1.9,
+     "face": "z",
+     "bounce": 0.12,
+     "from": [
+      -1.6,
+      0,
+      -6.0
+     ],
+     "to": [
+      -1.6,
+      0,
+      9.0
+     ]
+    },
+    {
+     "type": "drive",
+     "target": "robot",
+     "at": 0,
+     "duration": 1.9,
+     "face": "z",
+     "bounce": 0.12,
+     "from": [
+      1.6,
+      0,
+      -7.8
+     ],
+     "to": [
+      1.6,
+      0,
+      7.2
+     ]
+    },
+    {
+     "type": "drive",
+     "target": "dino",
+     "at": 0,
+     "duration": 1.9,
+     "face": "z",
+     "bounce": 0.12,
+     "from": [
+      -0.4,
+      0,
+      -9.6
+     ],
+     "to": [
+      -0.4,
+      0,
+      5.4
+     ]
+    },
+    {
+     "type": "drive",
+     "target": "soldier",
+     "at": 0,
+     "duration": 1.9,
+     "face": "z",
+     "bounce": 0.12,
+     "from": [
+      0.9,
+      0,
+      -11.4
+     ],
+     "to": [
+      0.9,
+      0,
+      3.5999999999999996
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "slide_whistle",
+     "at": 0,
+     "volume": 0.5
+    },
+    {
+     "name": "boing",
+     "at": 0.9,
+     "volume": 0.5
+    },
+    {
+     "name": "boing",
+     "at": 1.7,
+     "volume": 0.5
+    }
+   ],
+   "music": "drop",
+   "props": [
+    {
+     "id": "teddy",
+     "type": "teddy",
+     "position": "center",
+     "pose": "stand",
+     "mode": "run",
+     "scale": 0.9
+    },
+    {
+     "id": "robot",
+     "type": "robot",
+     "position": "center",
+     "mode": "run"
+    },
+    {
+     "id": "dino",
+     "type": "dino",
+     "position": "center",
+     "mode": "run",
+     "scale": 0.9
+    },
+    {
+     "id": "soldier",
+     "type": "toy_soldier",
+     "position": "center",
+     "mode": "run"
+    }
+   ],
+   "grade": "horror",
+   "pause_after": 0.1
+  },
+  {
+   "id": "chase",
+   "narration": "The toys chased him through the whole house.",
+   "setting": "house_interior",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "max",
+     "action": "run",
+     "position": "center",
+     "move": [
+      [
+       2,
+       -8
+      ],
+      [
+       -2,
+       10
+      ]
+     ],
+     "look": {
+      "face": "shocked"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      14.0,
+      16.0
+     ],
+     "to": [
+      0,
+      12.0,
+      18.0
+     ],
+     "look": [
+      0,
+      0,
+      -1.0
+     ],
+     "fov": 56,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      0.5,
+      1.4,
+      12.0
+     ],
+     "to": [
+      0.5,
+      1.6,
+      13.0
+     ],
+     "look": [
+      0,
+      2.0,
+      4.0
+     ],
+     "fov": 58,
+     "ease": "inout",
+     "at": 1.3
+    }
+   ],
+   "voice": {
+    "name": "af_heart",
+    "speed_factor": 1.0
+   },
+   "effects": [
+    {
+     "type": "drive",
+     "target": "teddy",
+     "at": 0,
+     "duration": 2.6,
+     "face": "z",
+     "bounce": 0.12,
+     "from": [
+      -2.0,
+      0,
+      -9.0
+     ],
+     "to": [
+      -2.0,
+      0,
+      7.0
+     ]
+    },
+    {
+     "type": "drive",
+     "target": "robot",
+     "at": 0,
+     "duration": 2.6,
+     "face": "z",
+     "bounce": 0.12,
+     "from": [
+      2.0,
+      0,
+      -11.0
+     ],
+     "to": [
+      2.0,
+      0,
+      5.0
+     ]
+    },
+    {
+     "type": "drive",
+     "target": "dino",
+     "at": 0,
+     "duration": 2.6,
+     "face": "z",
+     "bounce": 0.12,
+     "from": [
+      -0.6,
+      0,
+      -13.0
+     ],
+     "to": [
+      -0.6,
+      0,
+      3.0
+     ]
+    },
+    {
+     "type": "drive",
+     "target": "soldier",
+     "at": 0,
+     "duration": 2.6,
+     "face": "z",
+     "bounce": 0.12,
+     "from": [
+      1.0,
+      0,
+      -15.0
+     ],
+     "to": [
+      1.0,
+      0,
+      1.0
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "honk",
+     "at": 0.6,
+     "volume": 0.4
+    },
+    {
+     "name": "crash",
+     "at": 2.2,
+     "volume": 0.5
+    }
+   ],
+   "music": "drop",
+   "props": [
+    {
+     "id": "teddy",
+     "type": "teddy",
+     "position": "center",
+     "pose": "stand",
+     "mode": "run",
+     "scale": 0.9
+    },
+    {
+     "id": "robot",
+     "type": "robot",
+     "position": "center",
+     "mode": "run"
+    },
+    {
+     "id": "dino",
+     "type": "dino",
+     "position": "center",
+     "mode": "run",
+     "scale": 0.9
+    },
+    {
+     "id": "soldier",
+     "type": "toy_soldier",
+     "position": "center",
+     "mode": "run"
+    }
+   ],
+   "grade": "horror"
+  },
+  {
+   "id": "hide",
+   "narration": "Max hid under his blanket...",
+   "setting": "bedroom",
+   "time_of_day": "night",
+   "characters": [],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0.5,
+      6.5,
+      3.5
+     ],
+     "to": [
+      1.2,
+      6.2,
+      2.4
+     ],
+     "look": [
+      6,
+      2.4,
+      -7.5
+     ],
+     "fov": 44,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "name": "af_heart",
+    "speed_factor": 1.0
+   },
+   "effects": [
+    {
+     "type": "clock",
+     "at": 0,
+     "text": "3:00 AM"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": 0,
+     "volume": 0.7
+    }
+   ],
+   "music": "tension",
+   "props": [
+    {
+     "id": "lump",
+     "type": "blanket_lump",
+     "position": "bed",
+     "offset": [
+      0,
+      1.3,
+      -3.6
+     ]
+    }
+   ],
+   "grade": "horror",
+   "pause_after": 0.2
+  },
+  {
+   "id": "silent",
+   "narration": "and everything went silent.",
+   "setting": "bedroom",
+   "time_of_day": "night",
+   "characters": [],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      6.0,
+      7.5,
+      6.0
+     ],
+     "to": [
+      6.0,
+      5.5,
+      0.0
+     ],
+     "look": [
+      6,
+      2.6,
+      -7.5
+     ],
+     "fov": 46,
+     "ease": "inout",
+     "fov_to": 36
+    }
+   ],
+   "voice": {
+    "name": "af_heart",
+    "speed_factor": 1.0
+   },
+   "effects": [
+    {
+     "type": "clock",
+     "at": 0,
+     "text": "3:00 AM"
+    },
+    {
+     "type": "blackout",
+     "at": 2.2,
+     "duration": 0.6
+    }
+   ],
+   "music": "silence",
+   "props": [
+    {
+     "id": "lump",
+     "type": "blanket_lump",
+     "position": "bed",
+     "offset": [
+      0,
+      1.3,
+      -3.6
+     ],
+     "mode": "still"
+    }
+   ],
+   "grade": "horror",
+   "pause_after": 0.4
+  },
+  {
+   "id": "hands",
+   "narration": "The next morning, Max looked down. His hands were PLASTIC.",
+   "setting": "bedroom_day",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "hands",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -2.0
+     ],
+     "facing": 0,
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "hair_style": "messy",
+      "hoodie": true,
+      "shirt": "#7b2cbf",
+      "pants": "#22223b",
+      "shoes": "#f1f1f1",
+      "chain": "gold",
+      "face": "neutral",
+      "plastic": true
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0.5,
+      3.0,
+      2.8
+     ],
+     "to": [
+      0.4,
+      3.1,
+      2.2
+     ],
+     "look": [
+      0,
+      4.0,
+      -1.0
+     ],
+     "fov": 52,
+     "ease": "inout",
+     "fov_to": 44
+    },
+    {
+     "camera": "path",
+     "from": [
+      0.8,
+      4.3,
+      3.0
+     ],
+     "to": [
+      0.6,
+      4.3,
+      2.4
+     ],
+     "look": [
+      0,
+      4.9,
+      -2.0
+     ],
+     "fov": 38,
+     "ease": "inout",
+     "fov_to": 30
+    }
+   ],
+   "voice": {
+    "name": "af_heart",
+    "speed_factor": 1.0
+   },
+   "effects": [
+    {
+     "type": "clock",
+     "at": 0,
+     "text": "8:00 AM"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "record_scratch",
+     "on_word": "plastic",
+     "volume": 0.6
+    }
+   ],
+   "music": "reveal",
+   "grade": "warm"
+  },
+  {
+   "id": "figure",
+   "narration": "He was now a tiny action figure. Limited edition.",
+   "setting": "bedroom_day",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "shocked",
+     "position": "center",
+     "offset": [
+      0,
+      0.6,
+      -2.0
+     ],
+     "facing": 0,
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "hair_style": "messy",
+      "hoodie": true,
+      "shirt": "#7b2cbf",
+      "pants": "#22223b",
+      "shoes": "#f1f1f1",
+      "chain": "gold",
+      "face": "neutral",
+      "plastic": true
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0.6,
+      7.0,
+      14.0
+     ],
+     "to": [
+      0.6,
+      6.4,
+      11.0
+     ],
+     "look": [
+      0.8,
+      6.0,
+      -2.0
+     ],
+     "fov": 58,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      -6.0,
+      1.2,
+      9.0
+     ],
+     "to": [
+      -5.0,
+      1.6,
+      7.0
+     ],
+     "look": [
+      2.4,
+      7.0,
+      -3.0
+     ],
+     "fov": 56,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "name": "af_heart",
+    "speed_factor": 1.0
+   },
+   "effects": [
+    {
+     "type": "clock",
+     "at": 0,
+     "text": "8:00 AM"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "bling",
+     "on_word": "limited",
+     "volume": 0.6
+    }
+   ],
+   "music": "reveal",
+   "props": [
+    {
+     "id": "pack",
+     "type": "toy_package",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -2.0
+     ],
+     "title": "MAX",
+     "subtitle": "LIMITED EDITION"
+    },
+    {
+     "id": "giant",
+     "type": "teddy",
+     "position": "center",
+     "offset": [
+      4.8,
+      0,
+      -5.6
+     ],
+     "rotation": -35,
+     "scale": 2.6,
+     "pose": "stand",
+     "mode": "creepy"
+    }
+   ],
+   "grade": "warm"
+  },
+  {
+   "id": "nooo",
+   "narration": "NOOOOO!",
+   "setting": "bedroom_day",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "shocked",
+     "position": "center",
+     "offset": [
+      0,
+      0.6,
+      -2.0
+     ],
+     "facing": 0,
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "hair_style": "messy",
+      "hoodie": true,
+      "shirt": "#7b2cbf",
+      "pants": "#22223b",
+      "shoes": "#f1f1f1",
+      "chain": "gold",
+      "face": "cry",
+      "plastic": true
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      5.4,
+      5.0
+     ],
+     "to": [
+      0,
+      5.3,
+      3.4
+     ],
+     "look": [
+      0,
+      5.0,
+      -2.0
+     ],
+     "fov": 40,
+     "ease": "out",
+     "fov_to": 26
+    }
+   ],
+   "voice": {
+    "name": "am_puck",
+    "speed_factor": 0.9,
+    "phonemes": "nˈoʊoʊoʊoʊ!"
+   },
+   "effects": [
+    {
+     "type": "clock",
+     "at": 0,
+     "text": "8:00 AM"
+    },
+    {
+     "type": "shake",
+     "at": 0
+    },
+    {
+     "type": "freeze",
+     "at": 1.3
+    },
+    {
+     "type": "flash",
+     "at": 1.3
+    }
+   ],
+   "sfx": [
+    {
+     "name": "final_hit",
+     "at": 0,
+     "volume": 0.8
+    },
+    {
+     "name": "sad_trombone",
+     "at": 1.3,
+     "volume": 0.6
+    }
+   ],
+   "music": "reveal",
+   "props": [
+    {
+     "id": "pack",
+     "type": "toy_package",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -2.0
+     ],
+     "title": "MAX",
+     "subtitle": "LIMITED EDITION"
+    },
+    {
+     "id": "giant",
+     "type": "teddy",
+     "position": "center",
+     "offset": [
+      4.8,
+      0,
+      -5.6
+     ],
+     "rotation": -35,
+     "scale": 2.6,
+     "pose": "stand",
+     "mode": "creepy"
+    }
+   ],
+   "grade": "warm",
+   "pause_after": 1.2
+  }
+ ]
+}

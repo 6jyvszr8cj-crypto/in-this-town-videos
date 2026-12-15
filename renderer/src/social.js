@@ -358,6 +358,7 @@ export class Drive {
     this.to = new THREE.Vector3(...(e.to || [0, 0, 0]));
     this.seat = new THREE.Vector3(...(e.seat || [-0.6, 0.25, 0]));
     this.bounce = e.bounce ?? 0.06;
+    this.faceZ = e.face === 'z';
   }
 
   update(t) {
@@ -367,7 +368,7 @@ export class Drive {
     const pos = this.from.clone().lerp(this.to, k);
     const d = this.to.clone().sub(this.from);
     // Autos schauen in +x (Bug bei x = +4): Drehung so, dass +x in Fahrtrichtung zeigt
-    const yaw = Math.atan2(-d.z, d.x);
+    const yaw = this.faceZ ? Math.atan2(d.x, d.z) : Math.atan2(-d.z, d.x);
     this.car.position.copy(pos);
     this.car.rotation.y = yaw;
     this.car.position.y += Math.abs(Math.sin(t * 17)) * this.bounce * (u > 0 && u < 1 ? 1 : 0);

@@ -168,12 +168,17 @@ export class ClockFx {
 }
 
 // ---------------- Stadtkulisse hinter dem Fenster ----------------
-function cityBackdrop(seed = 'night-city') {
+function cityBackdrop(seed = 'night-city', day = false) {
   const r = rng(seed);
   return canvasTex(2048, 1024, (g, W, H) => {
     const sky = g.createLinearGradient(0, 0, 0, H);
-    sky.addColorStop(0, '#03040c'); sky.addColorStop(0.55, '#0d1740'); sky.addColorStop(1, '#1f2f6b');
+    if (day) { sky.addColorStop(0, '#4aa3ff'); sky.addColorStop(1, '#d8efff'); } else { sky.addColorStop(0, '#03040c'); sky.addColorStop(0.55, '#0d1740'); sky.addColorStop(1, '#1f2f6b'); }
     g.fillStyle = sky; g.fillRect(0, 0, W, H);
+    if (day) {
+      g.fillStyle = '#fff6c9'; g.beginPath(); g.arc(W * 0.8, H * 0.18, 70, 0, Math.PI * 2); g.fill();
+      for (const [base, shade] of [[H * 0.95, '#9fb7d6'], [H, '#7d93b5']]) { let x = -20; while (x < W) { const bw = r.range(90, 200), bh = r.range(0.15, 0.45) * H; g.fillStyle = shade; g.fillRect(x, base - bh, bw, bh); for (let wy = base - bh + 18; wy < base - 20; wy += 34) for (let wx = x + 14; wx < x + bw - 20; wx += 30) { g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(wx, wy, 14, 18); } x += bw + r.range(4, 22); } }
+      return;
+    }
     for (let i = 0; i < 160; i++) { g.fillStyle = `rgba(255,255,255,${r.range(0.2, 0.8)})`; g.fillRect(r.range(0, W), r.range(0, H * 0.5), 2, 2); }
     // Mond
     g.save(); g.shadowColor = '#cfe0ff'; g.shadowBlur = 60; g.fillStyle = '#eef3ff';
@@ -231,7 +236,7 @@ export function bedroom({ night = true } = {}) {
   g.add(block(WX1 - WX0 + 6, 0.25, 0.25, '#222', { x: cx, y: 13.3, z: BACK + 0.6 }));
   // Blick nach draußen: nahe Dächer + gemalte Skyline
   const outside = new THREE.Group();
-  const backdrop = new THREE.Mesh(new THREE.PlaneGeometry(150, 75), new THREE.MeshBasicMaterial({ map: cityBackdrop(), fog: false }));
+  const backdrop = new THREE.Mesh(new THREE.PlaneGeometry(150, 75), new THREE.MeshBasicMaterial({ map: cityBackdrop('night-city', !night), fog: false }));
   backdrop.position.set(-6, 14, -70);
   outside.add(backdrop);
   const r = rng('bedroom-roofs');
@@ -279,13 +284,13 @@ export function bedroom({ night = true } = {}) {
   const shelf = P.shelf({ seed: 'bedroom' }); shelf.position.set(14.3, 0, -1); shelf.rotation.y = -Math.PI / 2; g.add(shelf);
   g.add(floor(9, 6, mat('#3d348b', { roughness: 1 }), { x: 0, y: 0.03, z: -2 }));
   // Mondlicht durchs Fenster
-  const moon = new THREE.DirectionalLight('#8fb0ff', 1.6);
+  const moon = new THREE.DirectionalLight(night ? '#8fb0ff' : '#fff1d6', night ? 1.6 : 2.2);
   moon.position.set(-8, 16, -40);
   moon.target.position.set(0, 0, 0);
   g.add(moon, moon.target);
   mergeStatic(g);
   return {
-    group: g, size: 22, interior: true, mood: 'moon', clocks: [clock.userData.clock],
+    group: g, size: 22, interior: true, mood: night ? 'moon' : null, clocks: [clock.userData.clock],
     anchors: { window: [-6, 0, -6.4], bed: [6, 0.75, -3.6], desk: [-7.5, 0, -4], clock: [10.6, 3, BACK + 1.6] },
   };
 }

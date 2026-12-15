@@ -243,10 +243,10 @@ def gain_curve(total, sections, layer_idx, smooth=0.12):
 def music(total: float, sections: list[tuple[float, float, str]], style: str = "dramatic") -> np.ndarray:
     """sections: Liste (start, ende, abschnitt). Gibt Stereo-Array (n, 2) zurück."""
     n = int(total * SR)
-    prog = {"cyber": CYBER_PROGRESSION, "fun": FUN_PROGRESSION, "horror": HORROR_PROGRESSION}.get(style, PROGRESSION)
+    prog = {"cyber": CYBER_PROGRESSION, "fun": FUN_PROGRESSION, "horror": HORROR_PROGRESSION, "spooky": HORROR_PROGRESSION}.get(style, PROGRESSION)
     horror = style == "horror"
     cyber = style == "cyber"
-    fun = style == "fun"
+    fun = style in ("fun", "spooky")  # spooky: lustiger Beat über Grusel-Akkorden
 
     def chord_for_time(t):
         return prog[int(t // BAR) % len(prog)]

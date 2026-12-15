@@ -46,6 +46,7 @@ export const GRADES = {
   cool: { saturation: 1.1, contrast: 1.08, tint: [0.94, 1.0, 1.08], lift: [0, 0.005, 0.02], vignette: 0.34 },
   night: { saturation: 1.15, contrast: 1.1, tint: [0.92, 0.97, 1.1], lift: [0, 0, 0.02], vignette: 0.42 },
   freeze: { saturation: 0.6, contrast: 1.28, tint: [1.06, 1.0, 0.92], lift: [0.02, 0.01, 0], vignette: 0.65 },
+  cctv: { saturation: 0.15, contrast: 1.08, tint: [1.55, 1.95, 1.5], lift: [0.04, 0.07, 0.04], vignette: 0.6 }, // Nachtsicht: hell und grünlich
   horror: { saturation: 0.92, contrast: 1.16, tint: [0.88, 0.96, 1.14], lift: [0, 0.004, 0.028], vignette: 0.62 },
   drama: { saturation: 0.95, contrast: 1.16, tint: [1.02, 0.98, 0.98], lift: [0, 0, 0], vignette: 0.5 },
 };

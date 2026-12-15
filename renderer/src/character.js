@@ -1,7 +1,7 @@
 // Klötzchenfiguren: Kopf, Rumpf, 2 Arme, 2 Beine – eigener Stil, keine fremden Assets.
 // Die Figur steht mit den Füßen auf y=0 und schaut in +z-Richtung.
 import * as THREE from 'three';
-import { block, cylinder, mat, rng, clamp, easeOut } from './util.js';
+import { block, cylinder, mat, rng, clamp, easeOut, lerp } from './util.js';
 
 const SKIN = ['#f6d7b0', '#eac086', '#d8a26e', '#c68642', '#8d5524', '#5c3a1e', '#ffdbac', '#f1c27d'];
 const SHIRT = ['#e63946', '#457b9d', '#2a9d8f', '#f4a261', '#9b5de5', '#00bbf9', '#f15bb5', '#43aa8b', '#ffbe0b', '#3a86ff', '#fb5607', '#8338ec'];
@@ -222,6 +222,7 @@ export function resolveLook(id, role = '', look = {}) {
     backpack: look.backpack || null,
     shoes: look.shoes || null,
     hoodie: !!look.hoodie,
+    plastic: !!look.plastic,
     scale: (kid ? 0.82 : 1.0) * (look.size || 1),
   };
 }
@@ -393,7 +394,7 @@ export class Character {
     this.root.add(this.body);
     this.root.scale.setScalar(L.scale);
 
-    const skin = mat(L.skin, { roughness: 0.6 });
+    const skin = L.plastic ? mat(L.skin, { roughness: 0.08, metalness: 0.15 }) : mat(L.skin, { roughness: 0.6 }); // Plastik: glänzend
     const shirt = mat(L.shirt);
     const pants = mat(L.pants);
 
@@ -627,6 +628,31 @@ export class Character {
         this.body.position.y = Math.sin(T * 1.6) * 0.015;
         armL.rotation.z = 0.02; armR.rotation.z = -0.02;
         face = 'stare';
+        break;
+      }
+      case 'sleep': case 'lie_awake': case 'bed_scream': { // im Bett liegen (Kopf nach -z), Drehpunkt Hüfte
+        let a = Math.PI / 2;
+        if (action === 'bed_scream') a = lerp(Math.PI / 2, 0.12, easeOut(clamp(t / 0.22)));
+        this.body.rotation.x = -a;
+        this.body.position.set(0, 2.0 * (1 - Math.cos(a)), 2.0 * Math.sin(a));
+        legL.rotation.x = legR.rotation.x = -(Math.PI / 2 - a);
+        if (action === 'sleep') { this.body.position.y += Math.sin(T * 1.6) * 0.03; armL.rotation.z = 0.1; armR.rotation.z = -0.1; face = 'closed'; }
+        else if (action === 'lie_awake') { const sh = Math.sin(T * 40) * 0.015; this.body.position.x = sh; face = 'shocked'; }
+        else { // hochschrecken, Arme in die Luft, schreien
+          const k = easeOut(clamp(t / 0.3));
+          armL.rotation.z = 0.2 + 2.3 * k + Math.sin(T * 30) * 0.12 * k; armR.rotation.z = -0.2 - 2.3 * k - Math.sin(T * 30 + 1) * 0.12 * k;
+          this.neck.rotation.x = -0.25 * k;
+          this.body.position.x = Math.sin(T * 45) * 0.04 * k;
+          face = 'shocked';
+        }
+        break;
+      }
+      case 'hands': { // auf die eigenen Hände starren
+        armL.rotation.x = armR.rotation.x = -1.35 + Math.sin(T * 18) * 0.04;
+        armL.rotation.z = -0.35; armR.rotation.z = 0.35;
+        this.neck.rotation.x = 0.42;
+        this.body.rotation.x = 0.06;
+        face = 'shocked';
         break;
       }
       case 'scared': { // zitternd, Arme vor der Brust, leicht geduckt
