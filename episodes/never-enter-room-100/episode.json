@@ -7,11 +7,12 @@
   "max": 75
  },
  "voice": {
-  "name": "am_michael",
-  "speed": 1.0,
+  "name": "am_fenrir*0.7+am_puck*0.3",
+  "pitch_st": 2.0,
+  "speed": 1.05,
   "lang": "en-us",
-  "pace": "fast",
-  "max_speed": 1.25
+  "pace": "natural",
+  "max_speed": 1.2
  },
  "music": {
   "track": "synth:horror",
@@ -180,7 +181,8 @@
     }
    ],
    "voice": {
-    "name": "am_michael",
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "pitch_st": 2.0,
     "speed_factor": 1.0
    },
    "sfx": [
@@ -196,7 +198,8 @@
     }
    ],
    "music": "intro",
-   "grade": "night"
+   "grade": "night",
+   "emotion": "mysterious"
   },
   {
    "id": "rule",
@@ -249,7 +252,8 @@
     }
    ],
    "voice": {
-    "name": "am_michael",
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "pitch_st": 2.0,
     "speed_factor": 1.0
    },
    "sfx": [
@@ -265,7 +269,8 @@
     }
    ],
    "music": "intro",
-   "grade": "night"
+   "grade": "night",
+   "emotion": "mysterious"
   },
   {
    "id": "welcome",
@@ -384,7 +389,8 @@
     }
    ],
    "music": "build",
-   "grade": "warm"
+   "grade": "warm",
+   "emotion": "warm"
   },
   {
    "id": "why",
@@ -472,11 +478,13 @@
     }
    ],
    "voice": {
-    "name": "am_puck",
-    "speed_factor": 1.0
+    "name": "am_puck*0.6+am_eric*0.4",
+    "pitch_st": 3.0,
+    "speed_factor": 1.03
    },
    "music": "build",
-   "grade": "warm"
+   "grade": "warm",
+   "emotion": "confused"
   },
   {
    "id": "promise",
@@ -544,7 +552,8 @@
    ],
    "music": "tension",
    "grade": "warm",
-   "pause_after": 0.3
+   "pause_after": 0.3,
+   "emotion": "suspense"
   },
   {
    "id": "night",
@@ -596,7 +605,8 @@
     }
    ],
    "voice": {
-    "name": "am_michael",
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "pitch_st": 2.0,
     "speed_factor": 1.0
    },
    "sfx": [
@@ -607,7 +617,8 @@
     }
    ],
    "music": "tension",
-   "grade": "night"
+   "grade": "night",
+   "emotion": "warm"
   },
   {
    "id": "laugh",
@@ -659,7 +670,8 @@
     }
    ],
    "music": "silence",
-   "grade": "night"
+   "grade": "night",
+   "emotion": "mysterious"
   },
   {
    "id": "hello",
@@ -711,11 +723,13 @@
     }
    ],
    "voice": {
-    "name": "am_puck",
-    "speed_factor": 1.0
+    "name": "am_puck*0.6+am_eric*0.4",
+    "pitch_st": 3.0,
+    "speed_factor": 1.03
    },
    "music": "silence",
-   "grade": "night"
+   "grade": "night",
+   "emotion": "scared"
   },
   {
    "id": "open",
@@ -758,7 +772,8 @@
     }
    ],
    "voice": {
-    "name": "am_michael",
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "pitch_st": 2.0,
     "speed_factor": 1.0
    },
    "effects": [
@@ -779,7 +794,8 @@
     }
    ],
    "music": "silence",
-   "grade": "night"
+   "grade": "night",
+   "emotion": "suspense"
   },
   {
    "id": "empty",
@@ -817,7 +833,8 @@
     }
    ],
    "voice": {
-    "name": "am_michael",
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "pitch_st": 2.0,
     "speed_factor": 1.0
    },
    "sfx": [
@@ -828,7 +845,8 @@
     }
    ],
    "music": "silence",
-   "grade": "night"
+   "grade": "night",
+   "emotion": "mysterious"
   },
   {
    "id": "tv",
@@ -871,7 +889,8 @@
     }
    ],
    "voice": {
-    "name": "am_michael",
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "pitch_st": 2.0,
     "speed_factor": 1.0
    },
    "effects": [
@@ -889,7 +908,8 @@
     }
    ],
    "music": "tension",
-   "grade": "night"
+   "grade": "night",
+   "emotion": "surprised"
   },
   {
    "id": "screen",
@@ -975,7 +995,8 @@
     }
    ],
    "voice": {
-    "name": "am_michael",
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "pitch_st": 2.0,
     "speed_factor": 1.0
    },
    "effects": [
@@ -999,7 +1020,8 @@
    ],
    "music": "tension",
    "grade": "night",
-   "pause_after": 0.25
+   "pause_after": 0.25,
+   "emotion": "scared"
   },
   {
    "id": "nope",
@@ -1042,7 +1064,8 @@
     }
    ],
    "voice": {
-    "name": "am_puck",
+    "name": "am_puck*0.6+am_eric*0.4",
+    "pitch_st": 3.0,
     "speed_factor": 1.1
    },
    "effects": [
@@ -1068,7 +1091,8 @@
    ],
    "music": "break",
    "grade": "night",
-   "pause_after": 0.2
+   "pause_after": 0.2,
+   "emotion": "funny"
   },
   {
    "id": "elevator",
@@ -1126,7 +1150,8 @@
     }
    ],
    "voice": {
-    "name": "am_michael",
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "pitch_st": 2.0,
     "speed_factor": 1.0
    },
    "effects": [
@@ -1146,7 +1171,8 @@
     }
    ],
    "music": "tension",
-   "grade": "night"
+   "grade": "night",
+   "emotion": "mysterious"
   },
   {
    "id": "numbers",
@@ -1204,7 +1230,8 @@
     }
    ],
    "voice": {
-    "name": "am_michael",
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "pitch_st": 2.0,
     "speed_factor": 1.0
    },
    "effects": [
@@ -1262,7 +1289,8 @@
    ],
    "music": "tension",
    "grade": "night",
-   "pause_after": 0.3
+   "pause_after": 0.3,
+   "emotion": "suspense"
   },
   {
    "id": "notnormal",
@@ -1334,8 +1362,9 @@
     }
    ],
    "voice": {
-    "name": "am_puck",
-    "speed_factor": 1.0
+    "name": "am_puck*0.6+am_eric*0.4",
+    "pitch_st": 3.0,
+    "speed_factor": 1.03
    },
    "effects": [
     {
@@ -1360,7 +1389,8 @@
     }
    ],
    "music": "tension",
-   "grade": "night"
+   "grade": "night",
+   "emotion": "confused"
   },
   {
    "id": "closeopen",
@@ -1423,7 +1453,8 @@
     }
    ],
    "voice": {
-    "name": "am_michael",
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "pitch_st": 2.0,
     "speed_factor": 1.0
    },
    "effects": [
@@ -1468,7 +1499,8 @@
    ],
    "music": "tension",
    "grade": "night",
-   "pause_after": 0.3
+   "pause_after": 0.3,
+   "emotion": "surprised"
   },
   {
    "id": "walk100",
@@ -1520,7 +1552,8 @@
     }
    ],
    "voice": {
-    "name": "am_michael",
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "pitch_st": 2.0,
     "speed_factor": 1.0
    },
    "effects": [
@@ -1544,7 +1577,8 @@
     }
    ],
    "music": "tension",
-   "grade": "horror"
+   "grade": "horror",
+   "emotion": "suspense"
   },
   {
    "id": "unlock",
@@ -1607,7 +1641,8 @@
     }
    ],
    "voice": {
-    "name": "am_michael",
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "pitch_st": 2.0,
     "speed_factor": 1.0
    },
    "effects": [
@@ -1642,7 +1677,8 @@
    ],
    "music": "tension",
    "grade": "horror",
-   "pause_after": 0.25
+   "pause_after": 0.25,
+   "emotion": "suspense"
   },
   {
    "id": "inside",
@@ -1705,7 +1741,8 @@
     }
    ],
    "voice": {
-    "name": "am_michael",
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "pitch_st": 2.0,
     "speed_factor": 1.0
    },
    "sfx": [
@@ -1721,7 +1758,8 @@
     }
    ],
    "music": "reveal",
-   "grade": "horror"
+   "grade": "horror",
+   "emotion": "surprised"
   },
   {
    "id": "weird",
@@ -1809,7 +1847,8 @@
     }
    ],
    "voice": {
-    "name": "am_michael",
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "pitch_st": 2.0,
     "speed_factor": 1.0
    },
    "sfx": [
@@ -1825,7 +1864,8 @@
     }
    ],
    "music": "reveal",
-   "grade": "horror"
+   "grade": "horror",
+   "emotion": "mysterious"
   },
   {
    "id": "photo1",
@@ -1912,7 +1952,8 @@
     }
    ],
    "voice": {
-    "name": "am_michael",
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "pitch_st": 2.0,
     "speed_factor": 1.0
    },
    "sfx": [
@@ -1924,7 +1965,8 @@
    ],
    "music": "reveal",
    "grade": "horror",
-   "pause_after": 0.3
+   "pause_after": 0.3,
+   "emotion": "suspense"
   },
   {
    "id": "photo2",
@@ -1987,7 +2029,8 @@
     }
    ],
    "voice": {
-    "name": "am_michael",
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "pitch_st": 2.0,
     "speed_factor": 1.0
    },
    "sfx": [
@@ -1999,7 +2042,8 @@
    ],
    "music": "reveal",
    "grade": "horror",
-   "pause_after": 0.25
+   "pause_after": 0.25,
+   "emotion": "surprised"
   },
   {
    "id": "wait",
@@ -2063,12 +2107,14 @@
     }
    ],
    "voice": {
-    "name": "am_puck",
+    "name": "am_puck*0.6+am_eric*0.4",
+    "pitch_st": 3.0,
     "speed_factor": 1.05
    },
    "music": "reveal",
    "grade": "horror",
-   "pause_after": 0.3
+   "pause_after": 0.3,
+   "emotion": "scared"
   },
   {
    "id": "ring",
@@ -2131,7 +2177,8 @@
     }
    ],
    "voice": {
-    "name": "am_michael",
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "pitch_st": 2.0,
     "speed_factor": 1.0
    },
    "effects": [
@@ -2158,7 +2205,8 @@
      "rotation": 30
     }
    ],
-   "grade": "horror"
+   "grade": "horror",
+   "emotion": "surprised"
   },
   {
    "id": "leave",
@@ -2302,8 +2350,9 @@
     }
    ],
    "voice": {
-    "name": "am_puck",
-    "speed_factor": 1.0
+    "name": "am_puck*0.6+am_eric*0.4",
+    "pitch_st": 3.0,
+    "speed_factor": 1.03
    },
    "music": "silence",
    "props": [
@@ -2316,7 +2365,8 @@
     }
    ],
    "grade": "horror",
-   "pause_after": 0.25
+   "pause_after": 0.25,
+   "emotion": "scared"
   },
   {
    "id": "now",
@@ -2453,7 +2503,8 @@
     }
    ],
    "voice": {
-    "name": "am_michael",
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "pitch_st": 2.0,
     "speed_factor": 1.0
    },
    "effects": [
@@ -2505,7 +2556,8 @@
      "mode": "lifted"
     }
    ],
-   "grade": "horror"
+   "grade": "horror",
+   "emotion": "surprised"
   },
   {
    "id": "shadow",
@@ -2580,7 +2632,8 @@
     }
    ],
    "voice": {
-    "name": "am_michael",
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "pitch_st": 2.0,
     "speed_factor": 1.0
    },
    "effects": [
@@ -2622,7 +2675,8 @@
      "mode": "lifted"
     }
    ],
-   "grade": "horror"
+   "grade": "horror",
+   "emotion": "suspense"
   },
   {
    "id": "run",
@@ -2683,7 +2737,8 @@
     }
    ],
    "voice": {
-    "name": "am_puck",
+    "name": "am_puck*0.6+am_eric*0.4",
+    "pitch_st": 3.0,
     "speed_factor": 1.15
    },
    "effects": [
@@ -2707,7 +2762,8 @@
     }
    ],
    "music": "drop",
-   "grade": "horror"
+   "grade": "horror",
+   "emotion": "excited"
   },
   {
    "id": "gone",
@@ -2754,7 +2810,8 @@
     }
    ],
    "voice": {
-    "name": "am_michael",
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "pitch_st": 2.0,
     "speed_factor": 1.0
    },
    "sfx": [
@@ -2765,7 +2822,8 @@
     }
    ],
    "music": "silence",
-   "grade": "night"
+   "grade": "night",
+   "emotion": "surprised"
   },
   {
    "id": "badge",
@@ -2797,7 +2855,8 @@
     }
    ],
    "voice": {
-    "name": "am_michael",
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "pitch_st": 2.0,
     "speed_factor": 1.0
    },
    "sfx": [
@@ -2817,7 +2876,8 @@
     }
    ],
    "grade": "night",
-   "pause_after": 0.6
+   "pause_after": 0.6,
+   "emotion": "mysterious"
   },
   {
    "id": "noway",
@@ -2889,7 +2949,8 @@
     }
    ],
    "voice": {
-    "name": "am_puck",
+    "name": "am_puck*0.6+am_eric*0.4",
+    "pitch_st": 3.0,
     "speed_factor": 0.9
    },
    "music": "silence",
@@ -2906,7 +2967,8 @@
     }
    ],
    "grade": "night",
-   "pause_after": 0.3
+   "pause_after": 0.3,
+   "emotion": "scared"
   },
   {
    "id": "opened",
@@ -2950,7 +3012,8 @@
     }
    ],
    "voice": {
-    "name": "am_michael",
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "pitch_st": 2.0,
     "speed_factor": 1.0
    },
    "effects": [
@@ -2989,7 +3052,8 @@
      ]
     }
    ],
-   "grade": "night"
+   "grade": "night",
+   "emotion": "suspense"
   },
   {
    "id": "shift",
@@ -3148,7 +3212,8 @@
     }
    ],
    "voice": {
-    "name": "am_michael",
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "pitch_st": 2.0,
     "speed_factor": 1.0
    },
    "effects": [
@@ -3206,7 +3271,8 @@
     }
    ],
    "grade": "night",
-   "pause_after": 1.6
+   "pause_after": 1.6,
+   "emotion": "suspense"
   }
  ]
 }

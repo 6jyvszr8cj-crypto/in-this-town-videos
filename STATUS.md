@@ -23,3 +23,13 @@
 ## Follower-Video „My followers buy me everything" – pausiert
 - Bausteine liegen in `renderer/src/social.js` (Follower/Geld-Anzeige `hud`, `notify`, `profile`, `tears`, `vanish`, `drive`),
   Handy in der Hand (`holding: "phone"`), offenes Cabrio (`sports_car` mit `convertible`). Noch **ungetestet**, Episode noch nicht geschrieben.
+
+## Stimmen-Upgrade (natürliche Stimmen)
+- Referenz analysiert: Tonhöhe ~140–300 Hz (Median ~205), sehr bewegte Melodie, fließend, kaum Pausen.
+- Neue eigene Stimmen in `pipeline/voice_presets.py` (Kokoro-Mischungen + Tonhöhe mit erhaltenen Formanten):
+  Erzähler `am_fenrir*0.7+am_puck*0.3` +2 HT, Max `am_puck*0.6+am_eric*0.4` +3 HT.
+- `scene.emotion` (mysterious, suspense, funny, excited, surprised, scared, confused, frustrated, warm),
+  `voice.pace = natural` (leicht unregelmäßige Pausen, kleine Tempo-/Tonhöhen-Schwankungen, Fragen heben an).
+- Mix: Wärme/Präsenz-EQ, Entzischen, sanfte Kompression, kleiner Raum.
+- Room-100-Skript nutzt die neuen Stimmen (noch nicht neu gerendert). Vergleich: output/stimmen-vergleich-room100.m4a
+- Bessere Modelle (z. B. Chatterbox) bräuchten Zugriff auf huggingface.co – vom Nutzer abgelehnt; bezahlte APIs nur mit Zustimmung.

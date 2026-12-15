@@ -48,7 +48,7 @@
         "name": {
           "type": "string",
           "default": "am_michael",
-          "description": "Kokoro-Stimme, z. B. am_michael, am_adam, bm_george, af_heart"
+          "description": "Kokoro-Stimme oder Mischung, z. B. am_michael oder \"am_fenrir*0.7+am_puck*0.3\" (siehe pipeline/voice_presets.py)"
         },
         "speed": {
           "type": "number",
@@ -68,16 +68,38 @@
           "type": "string",
           "enum": [
             "normal",
-            "fast"
+            "fast",
+            "natural"
           ],
           "default": "normal",
-          "description": "fast = kürzere Pausen zwischen Sätzen und Szenen (TikTok-Tempo)"
+          "description": "fast = kürzere Pausen; natural = fließend mit leicht unregelmäßigen Pausen und kleinen Tempo-/Tonhöhen-Schwankungen"
         },
         "max_speed": {
           "type": "number",
           "minimum": 1.0,
           "maximum": 1.4,
           "description": "Obergrenze für die automatische Tempo-Anpassung (Standard 1.25)"
+        },
+        "pitch_st": {
+          "type": "number",
+          "minimum": -6,
+          "maximum": 6,
+          "description": "Tonhöhe in Halbtönen, Formanten bleiben (jünger/älter klingen)"
+        },
+        "emotion": {
+          "type": "string",
+          "enum": [
+            "neutral",
+            "warm",
+            "mysterious",
+            "suspense",
+            "funny",
+            "excited",
+            "surprised",
+            "scared",
+            "confused",
+            "frustrated"
+          ]
         }
       }
     },
@@ -1486,6 +1508,11 @@
                 "type": "number",
                 "minimum": 0.6,
                 "maximum": 1.4
+              },
+              "pitch_st": {
+                "type": "number",
+                "minimum": -6,
+                "maximum": 6
               }
             }
           },
@@ -1503,6 +1530,22 @@
               "cctv"
             ],
             "description": "Farbstimmung der Szene (sonst automatisch nach Tageszeit/Ort)"
+          },
+          "emotion": {
+            "type": "string",
+            "enum": [
+              "neutral",
+              "warm",
+              "mysterious",
+              "suspense",
+              "funny",
+              "excited",
+              "surprised",
+              "scared",
+              "confused",
+              "frustrated"
+            ],
+            "description": "Erzählhaltung: Tempo, Tonhöhe, Lautstärke und Pausen passen sich an"
           }
         }
       }

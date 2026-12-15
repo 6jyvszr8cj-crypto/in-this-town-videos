@@ -21,6 +21,20 @@ DEFAULT_SCENE_PAUSE = 0.35
 PACES = {  # (Vorlauf, Satzpause, Szenenpause)
     "normal": (LEAD_IN, SENTENCE_GAP, DEFAULT_SCENE_PAUSE),
     "fast": (0.15, 0.1, 0.2),
+    "natural": (0.2, 0.15, 0.28),   # wie ein YouTuber: fließend, Pausen leicht unregelmäßig
+}
+# Erzählhaltung je Szene (scene.emotion): (Tempo-Faktor, Tonhöhe in Halbtönen, Lautstärke dB, Pausen-Faktor)
+EMOTIONS = {
+    "neutral":    (1.00, 0.0, 0.0, 1.0),
+    "warm":       (0.96, 0.0, -1.0, 1.1),
+    "mysterious": (0.93, -0.6, -2.0, 1.25),
+    "suspense":   (0.90, -0.8, -3.0, 1.4),
+    "funny":      (1.05, 0.8, 0.0, 0.85),
+    "excited":    (1.07, 1.2, 1.0, 0.75),
+    "surprised":  (1.04, 1.5, 1.5, 0.9),
+    "scared":     (1.05, 1.0, 0.0, 0.8),
+    "confused":   (0.97, 0.6, -0.5, 1.1),
+    "frustrated": (1.04, 0.4, 1.0, 0.9),
 }
 EDGE_PAD = 0.04        # Rand, der beim Stille-Trimmen stehen bleibt
 
@@ -35,6 +49,42 @@ def _engine():
         from kokoro_onnx import Kokoro
         _kokoro = Kokoro(str(KOKORO_MODEL), str(KOKORO_VOICES))
     return _kokoro
+
+
+_styles: dict = {}
+
+
+def _style(name: str):
+    """Kokoro-Stimme oder Mischung, z. B. "am_fenrir*0.7+am_puck*0.3" (eigene, neue Stimme)."""
+    if "+" not in name and "*" not in name:
+        return name
+    if name not in _styles:
+        parts = [p.strip().split("*") for p in name.split("+")]
+        total = sum(float(w) if len(p) > 1 else 1.0 for p in parts for w in [p[-1]])
+        _styles[name] = sum((float(p[1]) if len(p) > 1 else 1.0) / total * _engine().get_voice_style(p[0]) for p in parts)
+    return _styles[name]
+
+
+def _shift(audio: np.ndarray, semitones: float) -> np.ndarray:
+    """Tonhöhe ändern ohne Micky-Maus-Effekt (Formanten bleiben, Länge bleibt) – ffmpeg rubberband."""
+    if abs(semitones) < 0.05 or len(audio) < 256:
+        return audio
+    import subprocess
+    ratio = 2 ** (semitones / 12)
+    res = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-loglevel", "error", "-f", "f32le", "-ar", str(SAMPLE_RATE), "-ac", "1", "-i", "pipe:0",
+         "-af", f"rubberband=pitch={ratio:.5f}:formant=preserved:pitchq=quality", "-f", "f32le", "pipe:1"],
+        input=np.asarray(audio, dtype=np.float32).tobytes(), capture_output=True)
+    if res.returncode:
+        raise SystemExit("ffmpeg rubberband fehlgeschlagen: " + res.stderr.decode()[-300:])
+    out = np.frombuffer(res.stdout, dtype=np.float32)
+    return out if len(out) else audio
+
+
+def _jitter(*key) -> float:
+    """Deterministische Zufallszahl in [-1, 1] (gleiche Episode → gleiche Stimme)."""
+    import zlib
+    return (zlib.crc32("|".join(map(str, key)).encode()) % 20001) / 10000 - 1
 
 
 def split_sentences(text: str) -> list[str]:
@@ -70,7 +120,7 @@ def _word_len(word: str, v: dict) -> float:
     key = (w.lower(), v["name"], v["lang"])
     if key not in _word_cache:
         try:
-            audio, _ = _engine().create(w, voice=v["name"], speed=1.0, lang=v["lang"])
+            audio, _ = _engine().create(w, voice=_style(v["name"]), speed=1.0, lang=v["lang"])
             d = len(_trim(np.asarray(audio, dtype=np.float32), 0.01)) / SAMPLE_RATE
             _word_cache[key] = max(0.06, d - 0.08)  # Ein-/Ausschwingen des Einzelworts abziehen
         except Exception:
@@ -206,6 +256,7 @@ def synthesize(episode: dict, episode_dir: Path, speed: float | None = None) -> 
     out = build_dir(episode_dir)
 
     lead, sgap, spause = PACES[v.get("pace", "normal")]
+    natural = v.get("pace") == "natural"
     chunks = [np.zeros(int(lead * SAMPLE_RATE), dtype=np.float32)]
     t = lead
     scenes = []
@@ -213,16 +264,29 @@ def synthesize(episode: dict, episode_dir: Path, speed: float | None = None) -> 
         s_start = t
         sentences = []
         parts = split_sentences(scene["narration"])
-        # eigene Stimme für Dialog (z. B. eine zweite Figur): scene.voice = {name, lang, speed_factor}
+        # eigene Stimme für Dialog (z. B. eine zweite Figur): scene.voice = {name, lang, speed_factor, pitch_st}
         sv = {**v, **scene.get("voice", {})}
-        sspeed = speed * sv.get("speed_factor", 1.0)
+        e_speed, e_pitch, e_gain, e_gap = EMOTIONS.get(scene.get("emotion") or sv.get("emotion") or "neutral", EMOTIONS["neutral"])
+        if sv.get("fx"):  # Effektstimmen (Telefon, Geist …) bleiben unverändert
+            e_speed, e_pitch, e_gain = 1.0, 0.0, 0.0
         for i, sent in enumerate(parts):
+            # kleine natürliche Schwankungen: kein Satz klingt wie der andere
+            j_speed = 1 + 0.03 * _jitter(scene["id"], i, "s") if natural else 1.0
+            j_pitch = 0.35 * _jitter(scene["id"], i, "p") if natural else 0.0
+            if natural and sent.rstrip().endswith("?"):
+                j_pitch += 0.4
+            sspeed = speed * sv.get("speed_factor", 1.0) * e_speed * j_speed
             if sv.get("phonemes") and len(parts) == 1:  # Lautschrift (z. B. langgezogene Schreie)
-                audio, sr = k.create(sv["phonemes"], voice=sv["name"], speed=sspeed, lang=sv["lang"], is_phonemes=True)
+                audio, sr = k.create(sv["phonemes"], voice=_style(sv["name"]), speed=sspeed, lang=sv["lang"], is_phonemes=True)
             else:
-                audio, sr = k.create(sent, voice=sv["name"], speed=sspeed, lang=sv["lang"])
+                audio, sr = k.create(sent, voice=_style(sv["name"]), speed=sspeed, lang=sv["lang"])
             assert sr == SAMPLE_RATE, sr
             audio = _trim(np.asarray(audio, dtype=np.float32))
+            st = sv.get("pitch_st", 0.0) + e_pitch + j_pitch
+            if st:
+                audio = _shift(audio, st)
+            if e_gain:
+                audio = audio * 10 ** (e_gain / 20)
             if sv.get("fx"):
                 audio = _trim(voice_fx(audio, sv["fx"], sv.get("pitch")), 0.004)
             dur = len(audio) / SAMPLE_RATE
@@ -235,6 +299,8 @@ def synthesize(episode: dict, episode_dir: Path, speed: float | None = None) -> 
             chunks.append(audio)
             t += dur
             gap = sgap if i < len(parts) - 1 else scene.get("pause_after", spause)
+            if natural and (i < len(parts) - 1 or "pause_after" not in scene):
+                gap *= e_gap * (1 + 0.25 * _jitter(scene["id"], i, "g"))
             chunks.append(np.zeros(int(gap * SAMPLE_RATE), dtype=np.float32))
             t += gap
         scenes.append({"id": scene["id"], "start": round(s_start, 3), "end": round(t, 3), "sentences": sentences})

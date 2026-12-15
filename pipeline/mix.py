@@ -9,7 +9,12 @@ import soundfile as sf
 from . import sound
 from .paths import build_dir
 
-VOICE_CHAIN = "highpass=f=70,acompressor=threshold=-22dB:ratio=3:attack=5:release=120:knee=4"
+# Stimme wie im Studio aufgenommen: Wärme (180 Hz), weniger Mulm (420 Hz), Präsenz (3 kHz), Luft,
+# sanftes Entzischen, ruhige Kompression und ein sehr kleiner Raum statt trockenem TTS-Klang
+VOICE_CHAIN = ("highpass=f=75,equalizer=f=180:t=q:w=1:g=1.5,equalizer=f=420:t=q:w=1.4:g=-1.5,"
+               "equalizer=f=3000:t=q:w=1.2:g=2,highshelf=f=7500:g=1.5,deesser=i=0.4,"
+               "acompressor=threshold=-22dB:ratio=2.5:attack=8:release=150:knee=6,"
+               "aecho=1.0:1.0:17|29|41:0.05|0.035|0.02")
 
 
 def _rms_db(x: np.ndarray) -> float:
