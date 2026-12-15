@@ -31,6 +31,15 @@ if ! node -e "require.resolve('playwright')" 2>/dev/null && [ ! -d /opt/node-too
   npx --yes playwright install chromium
 fi
 
+# 3c) Natürliche Stimme: Chatterbox (MIT) + Whisper-Prüfung in eigener Umgebung tools/cbenv (~4 GB inkl. Modelle).
+#     Braucht Zugriff auf huggingface.co (Modelle). Ohne diese Umgebung fällt die Pipeline nicht automatisch zurück –
+#     Episoden mit engine "chatterbox" melden dann einen Fehler (bewusst: keine generische TTS-Stimme).
+if [ "${SKIP_CHATTERBOX:-0}" != "1" ] && [ ! -x tools/cbenv/bin/python ]; then
+  command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
+  uv venv -q -p 3.11 tools/cbenv
+  uv pip install -q -p tools/cbenv/bin/python chatterbox-tts faster-whisper "setuptools<81"
+fi
+
 # 4) Alles prüfen
 ./.venv/bin/python -m pipeline doctor
 echo "Test-Video: ./.venv/bin/python -m pipeline make episodes/laughing-costs-a-dollar"

@@ -2,7 +2,7 @@
 import json, os, sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-from pipeline.voice_presets import EPISODE_VOICE, NARRATOR, MAX as MAX_VOICE
+from pipeline.voice_presets import EPISODE_VOICE, NARRATOR, MAX as MAX_VOICE, MANAGER as MANAGER_VOICE
 
 EP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "episodes", "never-enter-room-100")
 os.makedirs(EP, exist_ok=True)
@@ -27,9 +27,9 @@ EMO = {"hook": "mysterious", "rule": "mysterious", "welcome": "warm", "why": "co
        "inside": "surprised", "weird": "mysterious", "photo1": "suspense", "photo2": "surprised", "wait": "scared",
        "ring": "surprised", "who": "scared", "change": "surprised", "shadow": "suspense", "run": "excited",
        "gone": "surprised", "badge": "mysterious", "noway": "scared", "opened": "suspense", "figure": "suspense"}
-MGR = {"name": "bm_george", "lang": "en-gb", "speed_factor": 0.95}
-PHONE = {"name": "am_onyx", "speed_factor": 0.9, "fx": "radio", "pitch": 0.92}
-GHOST = {"name": "af_nicole", "speed_factor": 0.9, "fx": "ghost", "pitch": 0.94}
+MGR = MANAGER_VOICE
+PHONE = {"engine": "kokoro", "name": "am_onyx", "speed_factor": 0.9, "fx": "radio", "pitch": 0.92}
+GHOST = {"engine": "kokoro", "name": "af_nicole", "speed_factor": 0.9, "fx": "ghost", "pitch": 0.94}
 
 ep = {
   "id": "never-enter-room-100",
@@ -37,6 +37,7 @@ ep = {
   "premise": "Standalone mystery: Max starts as night receptionist in a luxury hotel and is told never to open Room 100. He opens it - and becomes the new manager.",
   "duration": {"min": 66, "max": 75},
   "voice": EPISODE_VOICE,
+  "captions": {"max_words": 2},
   "music": {"track": "synth:horror", "volume": 0.45},
   "caption_keywords": ["rule", "room", "hotel", "promise", "laughter", "door", "empty", "tv", "screen", "elevator", "numbers",
                        "normal", "flickered", "unlocked", "copy", "lobby", "furniture", "clocks", "photos", "older", "pictures",
@@ -165,7 +166,7 @@ sc("tv", "Then the TV turned on.", "hotel_room",
    sfx=[{"name": "static", "on_word": "turned", "volume": 0.6}],
    voice=NARR, music="tension")
 TV_CLOSE = path([1.25, 4.7, -3.6], [2.6, 4.7, -4.1], [7.84, 4.6, -5.94], fov=40, fov_to=36)
-sc("screen", "It showed Max... smiling.", "hotel_room",
+sc("screen", "It showed Max... and he was smiling.", "hotel_room",
    [{**MAX_ROOM, "action": "shocked"}],
    [TV_CLOSE,
     still([2.5, 5.3, 0.9], [0, 5.2, 4.0], fov=36, drift=(-0.3, 0, 0.3)),
@@ -205,7 +206,7 @@ sc("notnormal", "Okay... that's not normal.", "hotel_lobby",
    effects=[ELEV_OPEN, fx("clock", kind="elevator", text="100")],
    sfx=[{"name": "rumble", "at": 0, "volume": 0.4}],
    voice=MAXV, music="tension")
-sc("closeopen", "The doors closed... and opened again.", "hotel_lobby",
+sc("closeopen", "The doors slowly closed... and then they opened again.", "hotel_lobby",
    [M("idle", "elevator", [3.0, 0, 2.0], -150)],
    [still([9.5, 5.5, -2.5], [10, 4.8, -15], fov=46),
     still([9.5, 8.0, -4.0], [10, 8.6, -15], fov=50, drift=(0, 0, -0.8))],

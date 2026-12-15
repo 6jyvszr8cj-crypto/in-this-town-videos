@@ -7,12 +7,19 @@
   "max": 75
  },
  "voice": {
+  "engine": "chatterbox",
+  "model": "standard",
   "name": "am_fenrir*0.7+am_puck*0.3",
   "pitch_st": 2.0,
+  "prompt": "assets/voices/narrator_prompt.wav",
+  "cb_pitch_st": 1.0,
   "speed": 1.05,
   "lang": "en-us",
   "pace": "natural",
   "max_speed": 1.2
+ },
+ "captions": {
+  "max_words": 2
  },
  "music": {
   "track": "synth:horror",
@@ -181,9 +188,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_fenrir*0.7+am_puck*0.3",
     "pitch_st": 2.0,
-    "speed_factor": 1.0
+    "speed_factor": 1.0,
+    "prompt": "assets/voices/narrator_prompt.wav",
+    "cb_pitch_st": 1.0
    },
    "sfx": [
     {
@@ -252,9 +263,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_fenrir*0.7+am_puck*0.3",
     "pitch_st": 2.0,
-    "speed_factor": 1.0
+    "speed_factor": 1.0,
+    "prompt": "assets/voices/narrator_prompt.wav",
+    "cb_pitch_st": 1.0
    },
    "sfx": [
     {
@@ -372,9 +387,14 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "bm_george",
     "lang": "en-gb",
-    "speed_factor": 0.95
+    "pitch_st": 0.0,
+    "speed_factor": 0.95,
+    "prompt": "assets/voices/manager_prompt.wav",
+    "exaggeration_scale": 0.9
    },
    "sfx": [
     {
@@ -478,9 +498,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_puck*0.6+am_eric*0.4",
     "pitch_st": 3.0,
-    "speed_factor": 1.03
+    "speed_factor": 1.03,
+    "prompt": "assets/voices/max_prompt.wav",
+    "exaggeration_scale": 1.1
    },
    "music": "build",
    "grade": "warm",
@@ -539,9 +563,14 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "bm_george",
     "lang": "en-gb",
-    "speed_factor": 0.88
+    "pitch_st": 0.0,
+    "speed_factor": 0.88,
+    "prompt": "assets/voices/manager_prompt.wav",
+    "exaggeration_scale": 0.9
    },
    "sfx": [
     {
@@ -605,9 +634,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_fenrir*0.7+am_puck*0.3",
     "pitch_st": 2.0,
-    "speed_factor": 1.0
+    "speed_factor": 1.0,
+    "prompt": "assets/voices/narrator_prompt.wav",
+    "cb_pitch_st": 1.0
    },
    "sfx": [
     {
@@ -656,6 +689,7 @@
     }
    ],
    "voice": {
+    "engine": "kokoro",
     "name": "af_nicole",
     "speed_factor": 0.9,
     "fx": "ghost",
@@ -723,9 +757,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_puck*0.6+am_eric*0.4",
     "pitch_st": 3.0,
-    "speed_factor": 1.03
+    "speed_factor": 1.03,
+    "prompt": "assets/voices/max_prompt.wav",
+    "exaggeration_scale": 1.1
    },
    "music": "silence",
    "grade": "night",
@@ -772,9 +810,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_fenrir*0.7+am_puck*0.3",
     "pitch_st": 2.0,
-    "speed_factor": 1.0
+    "speed_factor": 1.0,
+    "prompt": "assets/voices/narrator_prompt.wav",
+    "cb_pitch_st": 1.0
    },
    "effects": [
     {
@@ -833,9 +875,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_fenrir*0.7+am_puck*0.3",
     "pitch_st": 2.0,
-    "speed_factor": 1.0
+    "speed_factor": 1.0,
+    "prompt": "assets/voices/narrator_prompt.wav",
+    "cb_pitch_st": 1.0
    },
    "sfx": [
     {
@@ -889,9 +935,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_fenrir*0.7+am_puck*0.3",
     "pitch_st": 2.0,
-    "speed_factor": 1.0
+    "speed_factor": 1.0,
+    "prompt": "assets/voices/narrator_prompt.wav",
+    "cb_pitch_st": 1.0
    },
    "effects": [
     {
@@ -995,9 +1045,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_fenrir*0.7+am_puck*0.3",
     "pitch_st": 2.0,
-    "speed_factor": 1.0
+    "speed_factor": 1.0,
+    "prompt": "assets/voices/narrator_prompt.wav",
+    "cb_pitch_st": 1.0
    },
    "effects": [
     {
@@ -1064,9 +1118,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_puck*0.6+am_eric*0.4",
     "pitch_st": 3.0,
-    "speed_factor": 1.1
+    "speed_factor": 1.1,
+    "prompt": "assets/voices/max_prompt.wav",
+    "exaggeration_scale": 1.1
    },
    "effects": [
     {
@@ -1150,9 +1208,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_fenrir*0.7+am_puck*0.3",
     "pitch_st": 2.0,
-    "speed_factor": 1.0
+    "speed_factor": 1.0,
+    "prompt": "assets/voices/narrator_prompt.wav",
+    "cb_pitch_st": 1.0
    },
    "effects": [
     {
@@ -1230,9 +1292,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_fenrir*0.7+am_puck*0.3",
     "pitch_st": 2.0,
-    "speed_factor": 1.0
+    "speed_factor": 1.0,
+    "prompt": "assets/voices/narrator_prompt.wav",
+    "cb_pitch_st": 1.0
    },
    "effects": [
     {
@@ -1362,9 +1428,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_puck*0.6+am_eric*0.4",
     "pitch_st": 3.0,
-    "speed_factor": 1.03
+    "speed_factor": 1.03,
+    "prompt": "assets/voices/max_prompt.wav",
+    "exaggeration_scale": 1.1
    },
    "effects": [
     {
@@ -1453,9 +1523,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_fenrir*0.7+am_puck*0.3",
     "pitch_st": 2.0,
-    "speed_factor": 1.0
+    "speed_factor": 1.0,
+    "prompt": "assets/voices/narrator_prompt.wav",
+    "cb_pitch_st": 1.0
    },
    "effects": [
     {
@@ -1552,9 +1626,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_fenrir*0.7+am_puck*0.3",
     "pitch_st": 2.0,
-    "speed_factor": 1.0
+    "speed_factor": 1.0,
+    "prompt": "assets/voices/narrator_prompt.wav",
+    "cb_pitch_st": 1.0
    },
    "effects": [
     {
@@ -1641,9 +1719,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_fenrir*0.7+am_puck*0.3",
     "pitch_st": 2.0,
-    "speed_factor": 1.0
+    "speed_factor": 1.0,
+    "prompt": "assets/voices/narrator_prompt.wav",
+    "cb_pitch_st": 1.0
    },
    "effects": [
     {
@@ -1741,9 +1823,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_fenrir*0.7+am_puck*0.3",
     "pitch_st": 2.0,
-    "speed_factor": 1.0
+    "speed_factor": 1.0,
+    "prompt": "assets/voices/narrator_prompt.wav",
+    "cb_pitch_st": 1.0
    },
    "sfx": [
     {
@@ -1847,9 +1933,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_fenrir*0.7+am_puck*0.3",
     "pitch_st": 2.0,
-    "speed_factor": 1.0
+    "speed_factor": 1.0,
+    "prompt": "assets/voices/narrator_prompt.wav",
+    "cb_pitch_st": 1.0
    },
    "sfx": [
     {
@@ -1952,9 +2042,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_fenrir*0.7+am_puck*0.3",
     "pitch_st": 2.0,
-    "speed_factor": 1.0
+    "speed_factor": 1.0,
+    "prompt": "assets/voices/narrator_prompt.wav",
+    "cb_pitch_st": 1.0
    },
    "sfx": [
     {
@@ -2029,9 +2123,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_fenrir*0.7+am_puck*0.3",
     "pitch_st": 2.0,
-    "speed_factor": 1.0
+    "speed_factor": 1.0,
+    "prompt": "assets/voices/narrator_prompt.wav",
+    "cb_pitch_st": 1.0
    },
    "sfx": [
     {
@@ -2107,9 +2205,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_puck*0.6+am_eric*0.4",
     "pitch_st": 3.0,
-    "speed_factor": 1.05
+    "speed_factor": 1.05,
+    "prompt": "assets/voices/max_prompt.wav",
+    "exaggeration_scale": 1.1
    },
    "music": "reveal",
    "grade": "horror",
@@ -2177,9 +2279,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_fenrir*0.7+am_puck*0.3",
     "pitch_st": 2.0,
-    "speed_factor": 1.0
+    "speed_factor": 1.0,
+    "prompt": "assets/voices/narrator_prompt.wav",
+    "cb_pitch_st": 1.0
    },
    "effects": [
     {
@@ -2270,6 +2376,7 @@
     }
    ],
    "voice": {
+    "engine": "kokoro",
     "name": "am_onyx",
     "speed_factor": 0.9,
     "fx": "radio",
@@ -2350,9 +2457,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_puck*0.6+am_eric*0.4",
     "pitch_st": 3.0,
-    "speed_factor": 1.03
+    "speed_factor": 1.03,
+    "prompt": "assets/voices/max_prompt.wav",
+    "exaggeration_scale": 1.1
    },
    "music": "silence",
    "props": [
@@ -2411,6 +2522,7 @@
     }
    ],
    "voice": {
+    "engine": "kokoro",
     "name": "am_onyx",
     "speed_factor": 0.82,
     "fx": "radio",
@@ -2503,9 +2615,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_fenrir*0.7+am_puck*0.3",
     "pitch_st": 2.0,
-    "speed_factor": 1.0
+    "speed_factor": 1.0,
+    "prompt": "assets/voices/narrator_prompt.wav",
+    "cb_pitch_st": 1.0
    },
    "effects": [
     {
@@ -2632,9 +2748,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_fenrir*0.7+am_puck*0.3",
     "pitch_st": 2.0,
-    "speed_factor": 1.0
+    "speed_factor": 1.0,
+    "prompt": "assets/voices/narrator_prompt.wav",
+    "cb_pitch_st": 1.0
    },
    "effects": [
     {
@@ -2737,9 +2857,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_puck*0.6+am_eric*0.4",
     "pitch_st": 3.0,
-    "speed_factor": 1.15
+    "speed_factor": 1.15,
+    "prompt": "assets/voices/max_prompt.wav",
+    "exaggeration_scale": 1.1
    },
    "effects": [
     {
@@ -2810,9 +2934,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_fenrir*0.7+am_puck*0.3",
     "pitch_st": 2.0,
-    "speed_factor": 1.0
+    "speed_factor": 1.0,
+    "prompt": "assets/voices/narrator_prompt.wav",
+    "cb_pitch_st": 1.0
    },
    "sfx": [
     {
@@ -2855,9 +2983,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_fenrir*0.7+am_puck*0.3",
     "pitch_st": 2.0,
-    "speed_factor": 1.0
+    "speed_factor": 1.0,
+    "prompt": "assets/voices/narrator_prompt.wav",
+    "cb_pitch_st": 1.0
    },
    "sfx": [
     {
@@ -2949,9 +3081,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_puck*0.6+am_eric*0.4",
     "pitch_st": 3.0,
-    "speed_factor": 0.9
+    "speed_factor": 0.9,
+    "prompt": "assets/voices/max_prompt.wav",
+    "exaggeration_scale": 1.1
    },
    "music": "silence",
    "props": [
@@ -3012,9 +3148,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_fenrir*0.7+am_puck*0.3",
     "pitch_st": 2.0,
-    "speed_factor": 1.0
+    "speed_factor": 1.0,
+    "prompt": "assets/voices/narrator_prompt.wav",
+    "cb_pitch_st": 1.0
    },
    "effects": [
     {
@@ -3097,6 +3237,7 @@
     }
    ],
    "voice": {
+    "engine": "kokoro",
     "name": "af_nicole",
     "speed_factor": 0.9,
     "fx": "ghost",
@@ -3212,9 +3353,13 @@
     }
    ],
    "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
     "name": "am_fenrir*0.7+am_puck*0.3",
     "pitch_st": 2.0,
-    "speed_factor": 1.0
+    "speed_factor": 1.0,
+    "prompt": "assets/voices/narrator_prompt.wav",
+    "cb_pitch_st": 1.0
    },
    "effects": [
     {

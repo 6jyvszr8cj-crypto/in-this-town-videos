@@ -100,6 +100,51 @@
             "confused",
             "frustrated"
           ]
+        },
+        "engine": {
+          "type": "string",
+          "enum": [
+            "kokoro",
+            "chatterbox"
+          ],
+          "description": "chatterbox = natürlichere Stimme (lokal, tools/cbenv)"
+        },
+        "model": {
+          "type": "string",
+          "enum": [
+            "standard",
+            "turbo"
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "description": "Sprachprobe für die Klangfarbe (Chatterbox), z. B. assets/voices/narrator_prompt.wav"
+        },
+        "cb_pitch_st": {
+          "type": "number",
+          "minimum": -6,
+          "maximum": 6
+        },
+        "exaggeration": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1.5
+        },
+        "exaggeration_scale": {
+          "type": "number",
+          "minimum": 0.3,
+          "maximum": 2
+        },
+        "temperature": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1.5
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "base_speed": {
+          "type": "number"
         }
       }
     },
@@ -1524,6 +1569,66 @@
                 "type": "number",
                 "minimum": -6,
                 "maximum": 6
+              },
+              "engine": {
+                "type": "string",
+                "enum": [
+                  "kokoro",
+                  "chatterbox"
+                ],
+                "description": "chatterbox = natürlichere Stimme (lokal, tools/cbenv)"
+              },
+              "model": {
+                "type": "string",
+                "enum": [
+                  "standard",
+                  "turbo"
+                ]
+              },
+              "prompt": {
+                "type": "string",
+                "description": "Sprachprobe für die Klangfarbe (Chatterbox), z. B. assets/voices/narrator_prompt.wav"
+              },
+              "cb_pitch_st": {
+                "type": "number",
+                "minimum": -6,
+                "maximum": 6
+              },
+              "exaggeration": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1.5
+              },
+              "exaggeration_scale": {
+                "type": "number",
+                "minimum": 0.3,
+                "maximum": 2
+              },
+              "temperature": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 1.5
+              },
+              "seed": {
+                "type": "integer"
+              },
+              "base_speed": {
+                "type": "number"
+              },
+              "emotion": {
+                "type": "string",
+                "enum": [
+                  "neutral",
+                  "warm",
+                  "mysterious",
+                  "suspense",
+                  "funny",
+                  "excited",
+                  "surprised",
+                  "scared",
+                  "confused",
+                  "frustrated"
+                ]
               }
             }
           },

@@ -87,6 +87,72 @@ def _jitter(*key) -> float:
     return (zlib.crc32("|".join(map(str, key)).encode()) % 20001) / 10000 - 1
 
 
+# ---------- Chatterbox (natürlichere Stimme, MIT-Lizenz, läuft lokal in tools/cbenv) ----------
+CB_PY = Path(__file__).resolve().parent.parent / "tools" / "cbenv" / "bin" / "python"
+CB_JOB = Path(__file__).resolve().parent.parent / "tools" / "chatterbox_job.py"
+# Emotion → Ausdrucksstärke (exaggeration) und Führung (cfg_weight: niedriger = lockerer, lebendiger)
+CB_EMOTION = {
+    "neutral": (0.5, 0.5), "warm": (0.45, 0.5), "mysterious": (0.4, 0.5), "suspense": (0.35, 0.55),
+    "funny": (0.7, 0.35), "excited": (0.8, 0.3), "surprised": (0.85, 0.3), "scared": (0.75, 0.35),
+    "confused": (0.55, 0.45), "frustrated": (0.7, 0.35),
+}
+
+
+def _cb_key(text: str, sv: dict, emotion: str) -> dict:
+    import hashlib
+    ex, cfg = CB_EMOTION.get(emotion, CB_EMOTION["neutral"])
+    ex = sv.get("exaggeration", ex) if emotion == "neutral" else ex * sv.get("exaggeration_scale", 1.0)
+    prompt = str((Path(__file__).resolve().parent.parent / sv["prompt"]).resolve()) if sv.get("prompt") else None
+    job = {"text": text, "prompt": prompt, "exaggeration": round(min(1.2, ex), 3), "cfg_weight": cfg,
+           "temperature": sv.get("temperature", 0.8), "seed": sv.get("seed", 7)}
+    job["key"] = hashlib.sha1(json.dumps([job, sv.get("model", "standard")], sort_keys=True).encode()).hexdigest()[:16]
+    return job
+
+
+def _chatterbox_prepare(episode: dict, cache: Path) -> dict:
+    """Alle Chatterbox-Sätze der Episode in einem Lauf erzeugen (Modell nur einmal laden). Ergebnis: key → Pfad."""
+    import subprocess
+    v = episode["voice"]
+    jobs, models = {}, set()
+    for scene in episode["scenes"]:
+        sv = {**v, **scene.get("voice", {})}
+        if sv.get("engine") != "chatterbox":
+            continue
+        emotion = scene.get("emotion") or sv.get("emotion") or "neutral"
+        for sent in split_sentences(scene["narration"]):
+            j = _cb_key(sent, sv, emotion)
+            j["out"] = str(cache / f"{j['key']}.wav")
+            jobs[j["key"]] = j
+            models.add(sv.get("model", "standard"))
+    if not jobs:
+        return {}
+    if not CB_PY.exists():
+        raise SystemExit("Chatterbox fehlt: tools/cbenv einrichten (siehe README, Abschnitt Stimme).")
+    cache.mkdir(parents=True, exist_ok=True)
+    todo = [j for j in jobs.values() if not Path(j["out"]).exists()]
+    if todo:
+        print(f"🗣️  Chatterbox: {len(todo)} Sätze (CPU, kann einige Minuten dauern) …", flush=True)
+        spec = cache / "job.json"
+        spec.write_text(json.dumps({"model": sorted(models)[0], "jobs": todo}), encoding="utf-8")
+        res = subprocess.run([str(CB_PY), str(CB_JOB), str(spec)])
+        if res.returncode:
+            raise SystemExit("Chatterbox fehlgeschlagen.")
+    return {k: j["out"] for k, j in jobs.items()}
+
+
+def _tempo(audio: np.ndarray, factor: float) -> np.ndarray:
+    """Sprechtempo ändern, Tonhöhe bleibt (rubberband)."""
+    if abs(factor - 1) < 0.01:
+        return audio
+    import subprocess
+    res = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-loglevel", "error", "-f", "f32le", "-ar", str(SAMPLE_RATE), "-ac", "1", "-i", "pipe:0",
+         "-af", f"rubberband=tempo={factor:.4f}:pitchq=quality:transients=smooth", "-f", "f32le", "pipe:1"],
+        input=np.asarray(audio, dtype=np.float32).tobytes(), capture_output=True)
+    out = np.frombuffer(res.stdout, dtype=np.float32)
+    return out if res.returncode == 0 and len(out) else audio
+
+
 def split_sentences(text: str) -> list[str]:
     parts = re.split(r"(?<=[.!?])\s+", text.strip())
     return [p for p in parts if p]
@@ -257,6 +323,7 @@ def synthesize(episode: dict, episode_dir: Path, speed: float | None = None) -> 
 
     lead, sgap, spause = PACES[v.get("pace", "normal")]
     natural = v.get("pace") == "natural"
+    cb_files = _chatterbox_prepare(episode, out / "cb_cache")
     chunks = [np.zeros(int(lead * SAMPLE_RATE), dtype=np.float32)]
     t = lead
     scenes = []
@@ -276,13 +343,20 @@ def synthesize(episode: dict, episode_dir: Path, speed: float | None = None) -> 
             if natural and sent.rstrip().endswith("?"):
                 j_pitch += 0.4
             sspeed = speed * sv.get("speed_factor", 1.0) * e_speed * j_speed
-            if sv.get("phonemes") and len(parts) == 1:  # Lautschrift (z. B. langgezogene Schreie)
+            cb = sv.get("engine") == "chatterbox"
+            if cb:  # natürliche Stimme: Emotion steckt schon im Modell → nur Tempo anpassen
+                ckey = _cb_key(sent, sv, scene.get("emotion") or sv.get("emotion") or "neutral")["key"]
+                audio, sr = sf.read(cb_files[ckey], dtype="float32")
+                if sr != SAMPLE_RATE:
+                    audio = _resample(audio, sr / SAMPLE_RATE); sr = SAMPLE_RATE
+                audio = _tempo(_trim(audio, 0.006), sspeed / sv.get("base_speed", 1.0))
+            elif sv.get("phonemes") and len(parts) == 1:  # Lautschrift (z. B. langgezogene Schreie)
                 audio, sr = k.create(sv["phonemes"], voice=_style(sv["name"]), speed=sspeed, lang=sv["lang"], is_phonemes=True)
             else:
                 audio, sr = k.create(sent, voice=_style(sv["name"]), speed=sspeed, lang=sv["lang"])
             assert sr == SAMPLE_RATE, sr
             audio = _trim(np.asarray(audio, dtype=np.float32))
-            st = sv.get("pitch_st", 0.0) + e_pitch + j_pitch
+            st = sv.get("pitch_st", 0.0) + e_pitch + j_pitch if not cb else sv.get("cb_pitch_st", 0.0)
             if st:
                 audio = _shift(audio, st)
             if e_gain:
