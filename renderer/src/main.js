@@ -64,6 +64,7 @@ window.__itt = {
     const { scene, camera, current } = director.update(t);
     if (post) {
       post.setGrade(current.frozen ? 'freeze' : current.grade, t);
+      if (director.dof) post.setFocus(director.dof.focus, director.dof.strength);
       post.render(scene, camera);
     } else renderer.render(scene, camera);
     return snapshot();

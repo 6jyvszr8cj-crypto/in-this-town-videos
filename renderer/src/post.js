@@ -40,15 +40,49 @@ const GradeShader = {
 };
 
 export const GRADES = {
-  neutral: { saturation: 1.08, contrast: 1.06, tint: [1, 1, 1], lift: [0, 0, 0], vignette: 0.3 },
-  warm: { saturation: 1.06, contrast: 1.06, tint: [1.02, 1.0, 0.97], lift: [0.004, 0.002, 0], vignette: 0.32 },
+  // Tag: hell, bunt, weich (Stil-Leitfaden: "high key", Schatten aufgehellt)
+  neutral: { saturation: 1.2, contrast: 1.02, tint: [1.03, 1.01, 0.97], lift: [0.02, 0.018, 0.022], vignette: 0.18 },
+  pop: { saturation: 1.28, contrast: 1.03, tint: [1.04, 1.01, 0.96], lift: [0.025, 0.02, 0.025], vignette: 0.15 },
+  warm: { saturation: 1.15, contrast: 1.03, tint: [1.04, 1.0, 0.95], lift: [0.018, 0.012, 0.008], vignette: 0.22 },
   gold: { saturation: 1.2, contrast: 1.1, tint: [1.08, 1.0, 0.86], lift: [0.02, 0.01, 0], vignette: 0.38 },
   cool: { saturation: 1.1, contrast: 1.08, tint: [0.94, 1.0, 1.08], lift: [0, 0.005, 0.02], vignette: 0.34 },
-  night: { saturation: 1.15, contrast: 1.1, tint: [0.92, 0.97, 1.1], lift: [0, 0, 0.02], vignette: 0.42 },
+  // Nacht: nie schwarz – violett-blau aufgehellt, Lichter glühen
+  night: { saturation: 1.22, contrast: 1.04, tint: [0.98, 0.95, 1.12], lift: [0.03, 0.016, 0.06], vignette: 0.3 },
   freeze: { saturation: 0.6, contrast: 1.28, tint: [1.06, 1.0, 0.92], lift: [0.02, 0.01, 0], vignette: 0.65 },
   cctv: { saturation: 0.15, contrast: 1.08, tint: [1.55, 1.95, 1.5], lift: [0.04, 0.07, 0.04], vignette: 0.6 }, // Nachtsicht: hell und grünlich
   horror: { saturation: 0.92, contrast: 1.16, tint: [0.88, 0.96, 1.14], lift: [0, 0.004, 0.028], vignette: 0.62 },
   drama: { saturation: 0.95, contrast: 1.16, tint: [1.02, 0.98, 0.98], lift: [0, 0, 0], vignette: 0.5 },
+};
+
+// Tiefenschärfe (dünne Linse): Unschärfe-Radius in Pixeln = strength * |1 - focus/z|.
+// Sehr nahe Objekte (< 1.2 Einheiten, z. B. Bild-Overlays an der Kamera) bleiben scharf.
+const DofShader = {
+  uniforms: {
+    tDiffuse: { value: null }, tDepth: { value: null }, focus: { value: 10 }, strength: { value: 0 },
+    near: { value: 0.1 }, far: { value: 1000 }, texel: { value: new THREE.Vector2(1 / 1080, 1 / 1920) },
+  },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+  fragmentShader: `
+    #include <packing>
+    uniform sampler2D tDiffuse, tDepth; uniform float focus, strength, near, far; uniform vec2 texel;
+    varying vec2 vUv;
+    float zAt(vec2 uv){ return -perspectiveDepthToViewZ(texture2D(tDepth, uv).x, near, far); }
+    float coc(float z){ return z < 1.2 ? 0.0 : min(12.0, strength * abs(1.0 - focus / z)); }
+    void main(){
+      vec4 base = texture2D(tDiffuse, vUv);
+      float c0 = coc(zAt(vUv));
+      if (strength <= 0.01 || c0 < 0.6) { gl_FragColor = base; return; }
+      vec3 acc = base.rgb; float wsum = 1.0;
+      for (int i = 1; i < 22; i++) {
+        float r = sqrt(float(i) / 21.0) * c0;
+        float a = float(i) * 2.39996;
+        vec2 uv = vUv + vec2(cos(a), sin(a)) * r * texel;
+        float cs = coc(zAt(uv));
+        float w = clamp(cs / max(r, 0.5), 0.0, 1.0);   // scharfe Kanten nicht in den Hintergrund verschmieren
+        acc += texture2D(tDiffuse, uv).rgb * w; wsum += w;
+      }
+      gl_FragColor = vec4(acc / wsum, base.a);
+    }`,
 };
 
 // Himmelsfarbe für Spiegelungen entsättigen, damit Haut nicht eingefärbt wird
@@ -94,6 +128,14 @@ export class Post {
       this.bloom = new UnrealBloomPass(new THREE.Vector2(width / 2, height / 2), 0.22, 0.4, 0.93);
       this.composer.addPass(this.bloom);
     }
+    // Tiefenpuffer für die Tiefenschärfe (eigener, billiger Durchgang ohne Farbe)
+    this.depthRT = new THREE.WebGLRenderTarget(width, height);
+    this.depthRT.depthTexture = new THREE.DepthTexture(width, height);
+    this.depthMat = new THREE.MeshBasicMaterial({ colorWrite: false });
+    this.dof = new ShaderPass(DofShader);
+    this.dof.uniforms.texel.value.set(1 / width, 1 / height);
+    this.dofScale = width / 1080;
+    this.composer.addPass(this.dof);
     this.grade = new ShaderPass(GradeShader);
     this.composer.addPass(this.grade);
     this.composer.addPass(new SMAAPass(width, height));
@@ -142,7 +184,28 @@ export class Post {
     u.time.value = (t * 7.31) % 100;
   }
 
+  /** Fokus auf Abstand `focus`; strength = maximale Unschärfe in Pixeln (0 = aus). */
+  setFocus(focus, strength) {
+    this.dof.uniforms.focus.value = focus;
+    this.dof.uniforms.strength.value = strength * this.dofScale;
+  }
+
   render(scene, camera) {
+    if (this.dof.uniforms.strength.value > 0.01) {
+      const r = this.renderer;
+      const prevTarget = r.getRenderTarget(), prevOverride = scene.overrideMaterial, prevBg = scene.background;
+      scene.overrideMaterial = this.depthMat;
+      r.setRenderTarget(this.depthRT);
+      r.clear();
+      r.render(scene, camera);
+      r.setRenderTarget(prevTarget);
+      scene.overrideMaterial = prevOverride;
+      scene.background = prevBg;
+      this.dof.uniforms.tDepth.value = this.depthRT.depthTexture;
+      this.dof.uniforms.near.value = camera.near;
+      this.dof.uniforms.far.value = camera.far;
+      this.dof.enabled = true;
+    } else this.dof.enabled = false;
     this.renderPass.scene = scene;
     this.renderPass.camera = camera;
     if (this.ao) { this.ao.scene = scene; this.ao.camera = camera; }

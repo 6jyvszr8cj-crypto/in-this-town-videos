@@ -17,3 +17,6 @@ renderer/lab.png
 
 # fertige Videos (zu groß für Git)
 output/
+
+# lokale Werkzeug-Umgebungen (Chatterbox usw.)
+tools/*env/

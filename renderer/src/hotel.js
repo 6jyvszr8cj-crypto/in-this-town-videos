@@ -380,7 +380,7 @@ export function room100() {
   addFloat(P.plant(), -2, 13.5, -6, -0.05);
   addFloat(P.table({ w: 3, d: 2, color: '#3b2416' }), 4, 14.5, 12, 0.03);
   for (let i = 0; i < 4; i++) { const s = block(1.8, 1.2, 1.0, r.pick(['#3a5a8c', '#8c3a3a', '#c49a6c']), { r: 0.15 }); const w = G(); w.add(s); addFloat(w, r.range(-10, 14), r.range(11, 14), r.range(-4, 14), r.range(-0.2, 0.2)); }
-  for (const [x, z, c, i] of [[0, 4, '#8ffcff', 80], [-12, 1, '#fff1c9', 45], [8, 12, '#b9a2ff', 70]]) { const l = new THREE.PointLight(c, i, 40, 1.3); l.position.set(x, 11, z); g.add(l); }
+  for (const [x, z, c, i] of [[0, 4, '#8ffcff', 45], [-12, 1, '#fff1c9', 45], [8, 12, '#b9a2ff', 70]]) { const l = new THREE.PointLight(c, i, 40, 1.3); l.position.set(x, 11, z); g.add(l); }
   // Hunderte Fotos an den Seitenwänden und der Rückwand
   const photos = [];
   const variants = [0, 1, 2, 3];

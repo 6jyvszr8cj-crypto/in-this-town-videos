@@ -313,6 +313,7 @@ export class Director {
       camera: sh.camera || spec.camera || 'wide',
       focus: sh.focus || spec.focus,
       path: sh.camera === 'path' ? sh : null,
+      dof: sh.dof, handheld: sh.handheld,
       start: i === 0 ? start : Math.min(end - 0.3, Math.max(start, sh.at != null ? start + sh.at : sentenceStarts[i] - 0.04)),
     }));
     shots.forEach((sh, i) => { sh.end = i + 1 < shots.length ? shots[i + 1].start : end; });
@@ -399,6 +400,19 @@ export class Director {
       cam.pos.y += gr.range(-0.4, 0.4) * glitch;
       cam.fov *= 1 + gr.range(-0.12, 0.12) * glitch;
     }
+    // Handkamera: kaum merkliches, weiches Schweben (Stil-Leitfaden) – nie ganz starr
+    const hd = cam.pos.distanceTo(cam.look);
+    if (shot.handheld !== false && !frozen) {
+      const hs = s.seed + shot.start * 3.1;
+      const amp = Math.min(0.12, 0.006 * hd + 0.02);
+      cam.pos.x += (Math.sin(t * 0.9 + hs) * 0.6 + Math.sin(t * 2.3 + hs * 2) * 0.4) * amp;
+      cam.pos.y += (Math.sin(t * 1.1 + hs * 3) * 0.6 + Math.sin(t * 2.9 + hs) * 0.4) * amp * 0.7;
+      cam.roll = (cam.roll || 0) + Math.sin(t * 0.7 + hs * 1.7) * 0.006;
+    }
+    // Tiefenschärfe: Fokus auf das Motiv, Stärke abhängig vom Abstand (nah = Hintergrund weich)
+    const dofFocus = Math.max(1.5, hd);
+    this.dof = shot.dof === false ? { focus: dofFocus, strength: 0 }
+      : { focus: dofFocus, strength: typeof shot.dof === 'number' ? shot.dof : Math.min(11, Math.max(0, 70 / dofFocus - 1.5)) };
     this.updateGlitchOverlay(s, glitch, gr);
     this.updateFlash(s, tReal);
     s.frozen = frozen;

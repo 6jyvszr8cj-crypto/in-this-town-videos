@@ -13,10 +13,11 @@ const HAIR_STYLES = ['short', 'short', 'spiky', 'long', 'cap', 'bald', 'ponytail
 const faceCache = new Map();
 
 export function drawFace(expr, blink) {
-  const S = 256;
+  // 512 px (Zeichnung in 256er-Koordinaten): scharf auch in großen Nahaufnahmen
   const c = document.createElement('canvas');
-  c.width = c.height = S;
+  c.width = c.height = 512;
   const g = c.getContext('2d');
+  g.scale(2, 2);
   g.lineCap = 'round';
   g.lineJoin = 'round';
   const ink = '#1b1b1b';
@@ -96,17 +97,31 @@ export function drawFace(expr, blink) {
       g.fillRect(ex - 4, eyeY + 0, 8, 6);
       g.restore();
     } else {
-      const rx = expr === 'shocked' ? 17 : 13;
-      const ry = expr === 'shocked' ? 22 : 19;
-      g.fillStyle = ink;
+      // glänzende Cartoon-Augen: Iris-Verlauf + großes und kleines Glanzlicht
+      const rx = expr === 'shocked' ? 19 : 16.5;
+      const ry = expr === 'shocked' ? 24 : 22;
+      const iris = g.createRadialGradient(ex, eyeY + 6, 1, ex, eyeY + 2, ry);
+      iris.addColorStop(0, '#6b4528'); iris.addColorStop(0.5, '#2e1d12'); iris.addColorStop(1, ink);
+      g.fillStyle = iris;
       g.beginPath();
       g.ellipse(ex, eyeY, rx, ry, 0, 0, Math.PI * 2);
       g.fill();
       g.fillStyle = '#ffffff';
       g.beginPath();
-      g.arc(ex + 4, eyeY - 7, 5, 0, Math.PI * 2);
+      g.ellipse(ex + 6, eyeY - 9, 7.5, 8.5, 0, 0, Math.PI * 2);
       g.fill();
+      g.globalAlpha = 0.85;
+      g.beginPath();
+      g.arc(ex - 6, eyeY + 10, 3.4, 0, Math.PI * 2);
+      g.fill();
+      g.globalAlpha = 1;
     }
+  }
+
+  // rosige Wangen bei freundlichen Gesichtern
+  if (['neutral', 'happy', 'laugh', 'talk', 'smile', 'cheer', 'shocked', 'worried'].includes(expr) || !expr) {
+    g.fillStyle = 'rgba(255, 110, 120, 0.26)';
+    for (const cx of [58, 198]) { g.beginPath(); g.ellipse(cx, 150, 19, 11, 0, 0, Math.PI * 2); g.fill(); }
   }
 
   // Augenbrauen

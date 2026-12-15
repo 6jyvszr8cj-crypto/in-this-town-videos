@@ -52,11 +52,11 @@ def _clean(word: str) -> str:
     return w.rstrip(".,;:") if not w.endswith(("?", "!")) else w
 
 
-def _chunks(words: list[dict]) -> list[list[dict]]:
+def _chunks(words: list[dict], max_words: int = MAX_WORDS) -> list[list[dict]]:
     out, cur = [], []
     for w in words:
         text = " ".join(x["text"] for x in cur + [w])
-        if cur and (len(cur) >= MAX_WORDS or len(text) > MAX_CHARS):
+        if cur and (len(cur) >= max_words or len(text) > MAX_CHARS):
             out.append(cur)
             cur = []
         cur.append(w)
@@ -86,7 +86,8 @@ def build(episode_dir: Path, episode: dict | None = None) -> Path:
     chunks = []
     for scene in timings["scenes"]:
         for sent in scene["sentences"]:
-            chunks.extend(_chunks(sent["words"]))
+            # Stil-Leitfaden: wenige Wörter gleichzeitig (episode.captions.max_words, Standard 3)
+            chunks.extend(_chunks(sent["words"], (episode.get("captions") or {}).get("max_words", MAX_WORDS)))
 
     lines = []
     for ci, chunk in enumerate(chunks):

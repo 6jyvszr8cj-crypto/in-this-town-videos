@@ -956,6 +956,17 @@
                 "at": {
                   "type": "number",
                   "description": "Schnitt nach so vielen Sekunden ab Szenenbeginn (statt beim nächsten Satz)"
+                },
+                "dof": {
+                  "type": [
+                    "number",
+                    "boolean"
+                  ],
+                  "description": "Tiefenschärfe: false = aus, Zahl = max. Unschärfe in px (sonst automatisch nach Abstand)"
+                },
+                "handheld": {
+                  "type": "boolean",
+                  "description": "false = keine Handkamera-Bewegung"
                 }
               }
             }
@@ -1590,6 +1601,18 @@
         "type": "string"
       },
       "description": "Wörter, die in den Untertiteln rot erscheinen"
+    },
+    "captions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_words": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "description": "Wörter gleichzeitig im Untertitel (Stil-Leitfaden: 1–2)"
+        }
+      }
     }
   }
 }
