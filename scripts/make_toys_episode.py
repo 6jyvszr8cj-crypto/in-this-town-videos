@@ -169,7 +169,7 @@ sc("meeting", "And the soldier held a secret meeting.", "bedroom",
    SLEEPER,
    [path([-0.5, 4.6, 10.5], [-0.2, 4.5, 9.6], [3.4, 2.8, 2.2], fov=54)],
    props=PARTY_PROPS, effects=[CCTV, {**CCTV_, "cam": "CAM 01 · ZOOM x4"}],
-   sfx=[{"name": "slide_whistle", "on_word": "secret", "volume": 0.45}],
+   sfx=[{"name": "slide_up", "on_word": "secret", "volume": 0.45}],
    music="drop", grade="cctv", voice=NARR)
 
 # ======================= 4: Max sieht die Aufnahmen (23–35 s) =======================
@@ -219,7 +219,7 @@ sc("turn", "Then every toy turned toward Max.", "bedroom",
             toy("dino", "still", 0.9, turn_to=-20, turn_dur=0.25),
             toy("soldier", "still", 1.3, turn_to=-60, turn_dur=0.25)],
    sfx=[{"name": "whoosh", "at": 0.1, "volume": 0.5}, {"name": "whoosh", "at": 0.6, "volume": 0.5},
-        {"name": "whoosh", "at": 1.0, "volume": 0.5}, {"name": "drone_hit", "at": 1.4, "volume": 0.6}],
+        {"name": "whoosh", "at": 1.0, "volume": 0.5}, {"name": "impact", "at": 1.4, "volume": 0.6}],
    music="silence", grade="horror", voice=NARR)
 sc("oneofus", "Tonight... you're one of us.", "bedroom",
    [MAX_FACING],
@@ -255,7 +255,7 @@ sc("nope", "Nope! Nope! Nope!", "house_interior",
     path([-7.0, 3.2, 3.0], [-7.0, 3.2, 8.0], [0, 2.4, 3.0], look_to=[0, 2.4, 8.0], fov=62, ease="linear"),
     path([0.8, 5.0, 16.0], [0.8, 5.0, 16.5], [0, 4.6, 9.5], fov=30)],
    props=RUNNERS, effects=chase_fx(1.9),
-   sfx=[{"name": "slide_whistle", "at": 0, "volume": 0.5}, {"name": "boing", "at": 0.9, "volume": 0.5},
+   sfx=[{"name": "slide_up", "at": 0, "volume": 0.5}, {"name": "boing", "at": 0.9, "volume": 0.5},
         {"name": "boing", "at": 1.7, "volume": 0.5}],
    voice={**MAXV, "speed_factor": 1.15}, music="drop", grade="horror", pause=0.1)
 sc("chase", "The toys chased him through the whole house.", "house_interior",

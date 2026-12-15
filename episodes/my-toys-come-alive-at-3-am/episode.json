@@ -1388,7 +1388,7 @@
    ],
    "sfx": [
     {
-     "name": "slide_whistle",
+     "name": "slide_up",
      "on_word": "secret",
      "volume": 0.45
     }
@@ -1977,7 +1977,7 @@
      "volume": 0.5
     },
     {
-     "name": "drone_hit",
+     "name": "impact",
      "at": 1.4,
      "volume": 0.6
     }
@@ -2388,7 +2388,7 @@
    ],
    "sfx": [
     {
-     "name": "slide_whistle",
+     "name": "slide_up",
      "at": 0,
      "volume": 0.5
     },
