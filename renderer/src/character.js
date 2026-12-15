@@ -12,7 +12,7 @@ const HAIR_STYLES = ['short', 'short', 'spiky', 'long', 'cap', 'bald', 'ponytail
 // ---------------- Gesichter (Canvas-Texturen, gecacht) ----------------
 const faceCache = new Map();
 
-function drawFace(expr, blink) {
+export function drawFace(expr, blink) {
   const S = 256;
   const c = document.createElement('canvas');
   c.width = c.height = S;
@@ -118,7 +118,8 @@ function drawFace(expr, blink) {
   else if (expr === 'stare' || expr === 'look_left' || expr === 'look_right') { brow(62, 60, 106, 62); brow(150, 62, 194, 60); }
   else if (expr === 'creepy') { g.lineWidth = 10; brow(60, 76, 106, 86); brow(196, 76, 150, 86); }
   else if (expr === 'strain' || expr === 'closed') { brow(62, 66, 106, 80); brow(194, 66, 150, 80); }
-  else if (expr === 'sad' || expr === 'cry') { brow(66, 80, 104, 64); brow(152, 64, 190, 80); }
+  else if (expr === 'sad' || expr === 'cry' || expr === 'worried') { brow(66, 80, 104, 64); brow(152, 64, 190, 80); }
+  else if (expr === 'grin') { brow(64, 70, 104, 78); brow(192, 70, 152, 78); }
   else if (expr === 'smug') { brow(66, 72, 104, 72); brow(152, 62, 190, 54); }
   else if (expr === 'admin' || expr === 'shadow') { /* keine Brauen */ }
   else if (expr === 'derp') { brow(56, 52, 100, 62); brow(158, 86, 192, 80); }
@@ -170,6 +171,21 @@ function drawFace(expr, blink) {
       }
       break;
     }
+    case 'worried': { // zittriger Mund + Schweißtropfen
+      g.beginPath(); g.moveTo(96, 188);
+      for (let i = 1; i <= 8; i++) g.lineTo(96 + i * 8, 188 + (i % 2 ? -7 : 5));
+      g.stroke();
+      g.fillStyle = '#7fd3ff';
+      g.beginPath(); g.moveTo(214, 40); g.quadraticCurveTo(232, 78, 214, 86); g.quadraticCurveTo(196, 78, 214, 40); g.fill();
+      break;
+    }
+    case 'grin': // breites, unheimlich ruhiges Lächeln
+      g.lineWidth = 9;
+      g.beginPath(); g.moveTo(66, 150); g.quadraticCurveTo(128, 214, 190, 150); g.closePath();
+      g.fillStyle = ink; g.fill();
+      g.fillStyle = '#ffffff'; g.fillRect(84, 156, 88, 16);
+      g.fillStyle = ink; for (let x = 98; x < 172; x += 14) g.fillRect(x, 156, 3, 16);
+      break;
     case 'admin': case 'shadow': break; // kein Mund
     case 'derp': { // breites Grinsen mit Zunge
       g.beginPath(); g.moveTo(72, 160); g.quadraticCurveTo(128, 232, 190, 150); g.closePath(); g.fill();
@@ -223,6 +239,11 @@ export function resolveLook(id, role = '', look = {}) {
     shoes: look.shoes || null,
     hoodie: !!look.hoodie,
     plastic: !!look.plastic,
+    jacket: look.jacket || null,
+    sole: look.sole || null,
+    watch: look.watch || null,
+    earring: look.earring || null,
+    badge: look.badge || null,
     scale: (kid ? 0.82 : 1.0) * (look.size || 1),
   };
 }
@@ -293,6 +314,11 @@ function handItem(type) {
   } else if (type === 'phone') { // Handy, Bildschirm zeigt zum Gesicht, wenn der Arm angehoben ist
     g.add(block(0.62, 0.12, 1.15, null, { y: 0.05, z: 0.1, r: 0.05, material: mat('#111111') }));
     g.add(block(0.52, 0.02, 1.0, null, { y: 0.12, z: 0.1, r: 0, material: mat('#7fd3ff', { emissive: '#5ab4e8', emissiveIntensity: 0.9 }) }));
+  } else if (type === 'handset') { // alter Telefonhörer, Muschel am Ohr wenn der Arm angehoben ist
+    const bk = mat('#151515', { roughness: 0.35 });
+    g.add(block(0.26, 0.24, 1.5, null, { z: 0.2, r: 0.1, material: bk }));
+    g.add(block(0.5, 0.42, 0.42, null, { y: 0.12, z: -0.55, r: 0.16, material: bk }));
+    g.add(block(0.5, 0.42, 0.42, null, { y: 0.12, z: 0.95, r: 0.16, material: bk }));
   } else if (type === 'torch') {
     g.add(block(0.2, 0.2, 1.6, null, { z: 0.4, r: 0.05, material: wood }));
     g.add(block(0.4, 0.4, 0.5, null, { z: 1.3, r: 0.12, material: mat('#ff9f1c', { emissive: '#ff7b00', emissiveIntensity: 2 }) }));
@@ -403,6 +429,10 @@ export class Character {
       const pivot = new THREE.Group();
       pivot.position.set(x, 2.0, 0);
       pivot.add(block(0.96, 1.6, 0.96, null, { y: -0.8, material: pants }));
+      if (L.sole) { // Sneaker: dicke Sohle + Seitenstreifen
+        pivot.add(block(1.02, 0.16, 1.1, null, { y: -1.98, z: 0.05, r: 0.04, material: mat(L.sole, { roughness: 0.5 }) }));
+        pivot.add(block(1.0, 0.1, 0.5, null, { y: -1.72, z: 0.1, r: 0.02, material: mat(L.sole) }));
+      }
       pivot.add(block(0.98, 0.4, 1.06, null, { y: -1.8, z: 0.04, material: L.shoes === 'gold' ? mat('#ffcc33', { metalness: 0.9, roughness: 0.2, emissive: '#7a5200', emissiveIntensity: 0.35 }) : mat(L.shoes || '#2b2b2b') })); // Schuh
       this.body.add(pivot);
       return pivot;
@@ -425,8 +455,21 @@ export class Character {
       this.cape.add(block(2.4, 0.3, 0.3, null, { y: 0, z: 0.05, r: 0.08, material: mat('#ffcc33', { metalness: 0.9, roughness: 0.25 }) }));
       this.body.add(this.cape);
     }
+    if (L.jacket) { // offene Oversize-Jacke: Vorderteile, Kragen, Saum
+      const jm = mat(L.jacket, { roughness: 0.55, metalness: 0.05 });
+      for (const s of [-1, 1]) this.body.add(block(0.62, 2.1, 0.14, null, { x: s * 0.72, y: 2.98, z: 0.53, r: 0.05, material: jm }));
+      this.body.add(block(2.16, 2.1, 1.02, null, { y: 2.98, z: -0.06, r: 0.08, material: jm }));
+      this.body.add(block(2.1, 0.32, 1.12, null, { y: 4.0, z: -0.04, r: 0.12, material: jm })); // Kragen
+      for (const s of [-1, 1]) this.body.add(block(0.06, 1.6, 0.06, null, { x: s * 0.44, y: 3.0, z: 0.61, r: 0, material: mat('#9aa3ab', { metalness: 0.8, roughness: 0.3 }) })); // Reißverschluss
+    }
+    if (L.badge) { // goldenes Namensschild
+      const bm = mat('#ffcc33', { metalness: 0.9, roughness: 0.25, emissive: '#7a5200', emissiveIntensity: 0.3 });
+      this.body.add(block(0.62, 0.26, 0.06, null, { x: 0.55, y: 3.55, z: 0.53, r: 0.03, material: bm }));
+    }
     if (L.chain) {
-      const gold = mat('#ffcc33', { metalness: 0.9, roughness: 0.2, emissive: '#7a5200', emissiveIntensity: 0.35 });
+      const gold = L.chain === 'silver'
+        ? mat('#e3e8ee', { metalness: 0.95, roughness: 0.16, emissive: '#5a6470', emissiveIntensity: 0.25 })
+        : mat('#ffcc33', { metalness: 0.9, roughness: 0.2, emissive: '#7a5200', emissiveIntensity: 0.35 });
       const links = 11;
       for (let i = 0; i < links; i++) {
         const a = (i / (links - 1)) * Math.PI; // Bogen über die Brust
@@ -455,8 +498,10 @@ export class Character {
     this.arms = [1.5, -1.5].map((x) => {
       const pivot = new THREE.Group();
       pivot.position.set(x, 3.8, 0);
-      pivot.add(block(0.96, 0.9, 0.96, null, { y: -0.35, material: shirt }));
+      const sleeve = L.jacket ? mat(L.jacket, { roughness: 0.55 }) : shirt;
+      pivot.add(block(L.jacket ? 1.08 : 0.96, L.jacket ? 1.5 : 0.9, L.jacket ? 1.08 : 0.96, null, { y: L.jacket ? -0.6 : -0.35, material: sleeve }));
       pivot.add(block(0.9, 1.15, 0.9, null, { y: -1.35, material: skin }));
+      if (L.watch && x > 0) pivot.add(block(0.98, 0.24, 0.98, null, { y: -1.45, r: 0.04, material: mat(L.watch === 'silver' ? '#dfe5ec' : L.watch, { metalness: 0.9, roughness: 0.2 }) }));
       this.body.add(pivot);
       return pivot;
     });
@@ -474,6 +519,7 @@ export class Character {
     this.head.add(this.face);
     addHair(this.head, L.hair_style, L.hair);
     addAccessory(this.head, L.accessory);
+    if (L.earring) for (const s of [-1, 1]) this.head.add(block(0.12, 0.12, 0.12, null, { x: s * 0.74, y: -0.15, r: 0.03, material: mat('#e3e8ee', { metalness: 0.95, roughness: 0.15 }) }));
     addBeard(this.head, L.beard);
 
     // Waffen / Gegenstände
@@ -506,7 +552,7 @@ export class Character {
   get headHeight() { return 4.72 * this.look.scale; }
 
   setFace(expr, t) {
-    const blink = (t + this.seed) % 3.7 < 0.13 && !/laugh|stare|strain|closed|cry|look_|creepy/.test(expr) && !this.noBlink;
+    const blink = (t + this.seed) % 3.7 < 0.13 && !/laugh|stare|strain|closed|cry|look_|creepy|grin/.test(expr) && !this.noBlink;
     this.face.material = faceMaterial(expr, blink);
   }
 
@@ -597,7 +643,7 @@ export class Character {
         this.neck.rotation.x = gs.nod + Math.sin(T * 7.5) * 0.06;
         this.neck.rotation.y = Math.sin(T * 0.9) * 0.15 - gs.rot * 0.5;
         this.neck.rotation.z = Math.sin(T * 1.3) * 0.05;
-        face = Math.sin(T * 14) > 0 ? 'talk' : (face === 'grumpy' ? 'grumpy' : 'neutral');
+        face = Math.sin(T * 14) > 0 ? 'talk' : (face === 'happy' || face === 'laugh' ? 'neutral' : face);
         break;
       }
       case 'laugh': {
@@ -723,6 +769,14 @@ export class Character {
         this.body.rotation.x = 0.1;
         this.neck.rotation.x = 0.05;
         face = 'talk';
+        break;
+      }
+      case 'call': { // Hörer am Ohr
+        armR.rotation.x = -2.2; armR.rotation.z = -0.55;
+        { const gs = gesture(T, this.seed + 3, 0.5, 0.6); armL.rotation.x = gs.lx; armL.rotation.z = gs.lz; }
+        this.neck.rotation.z = -0.12; this.neck.rotation.x = 0.08 + Math.sin(T * 1.4) * 0.03;
+        this.body.position.y = Math.sin(T * 2) * 0.02;
+        if (face === 'neutral') face = 'shocked';
         break;
       }
       case 'phone': { // aufs Handy schauen

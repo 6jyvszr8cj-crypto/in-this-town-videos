@@ -14,6 +14,7 @@ import { ComicText, CarCrash } from './comedy.js';
 import { Monster, WorldFlip, Antigravity, Fly, BlowAway, FallIn } from './blink.js';
 import { SocialHud, Notify, ProfileFrame, Tears, Vanish, Drive } from './social.js';
 import { ToyFx, Cctv } from './toys.js';
+import { ElevatorFx, HotelDoorFx, TvFx, PhotosFx } from './hotel.js';
 import { ClockFx, EmptyTown, VanishAll, Flicker, GlowEyes, Turn, WindowFrame, PhoneScreen, AlertBanner, Blackout, SecretDoor, LabFx } from './midnight.js';
 import { rng, hashString } from './util.js';
 
@@ -290,7 +291,8 @@ export class Director {
         notify: Notify, profile: ProfileFrame, tears: Tears, vanish: Vanish, drive: Drive,
         monster: Monster, world_flip: WorldFlip, antigravity: Antigravity, fly: Fly, blow_away: BlowAway, fall_in: FallIn,
         clock: ClockFx, empty_town: EmptyTown, vanish_all: VanishAll, flicker: Flicker, glow_eyes: GlowEyes, turn: Turn,
-        window_frame: WindowFrame, phone_screen: PhoneScreen, alert_banner: AlertBanner, blackout: Blackout, secret_door: SecretDoor, lab: LabFx, toy: ToyFx, cctv: Cctv };
+        window_frame: WindowFrame, phone_screen: PhoneScreen, alert_banner: AlertBanner, blackout: Blackout, secret_door: SecretDoor, lab: LabFx, toy: ToyFx, cctv: Cctv,
+        elevator: ElevatorFx, hotel_door: HotelDoorFx, tv: TvFx, photos: PhotosFx };
       if (BATTLE[e.type]) { effects.push(new BATTLE[e.type](e, fxCtx)); continue; }
       if (e.type === 'action') {
         const targets = byId[e.target] ? [byId[e.target]] : (CROWD_IDS.test(e.target) ? crowd : []);

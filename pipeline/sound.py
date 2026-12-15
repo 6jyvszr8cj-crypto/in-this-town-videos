@@ -713,7 +713,53 @@ def sfx_drone_hit():
     return norm(reverb(np.tanh(x * 0.7), 2.0, 0.3), 0.95)
 
 
+def sfx_old_phone(rings=3):
+    """Altes Telefon: Klöppel schlägt schnell zwischen zwei Glocken, 1 s klingeln, 0.6 s Pause."""
+    out = np.zeros(int((rings * 1.6 + 0.4) * SR))
+    for k in range(rings):
+        for j in range(20):
+            tt = t_axis(0.12)
+            f = 1180 if j % 2 == 0 else 1410
+            x = (np.sin(2 * np.pi * f * tt) + 0.45 * np.sin(2 * np.pi * f * 2.76 * tt) + 0.2 * np.sin(2 * np.pi * f * 5.4 * tt)) * env_exp(len(tt), 0.05)
+            place(out, x * 0.45, k * 1.6 + j * 0.05)
+    return norm(reverb(out, 0.6, 0.2), 0.8)
+
+
+def sfx_ding():
+    """Aufzug-Gong: zwei weiche Glockentöne."""
+    out = np.zeros(int(2.2 * SR))
+    for at, f in ((0.0, 1046.5), (0.32, 830.6)):
+        tt = t_axis(1.6)
+        x = (np.sin(2 * np.pi * f * tt) + 0.25 * np.sin(2 * np.pi * f * 2 * tt) + 0.1 * np.sin(2 * np.pi * f * 3.01 * tt)) * env_exp(len(tt), 0.45)
+        place(out, x * 0.6, at)
+    return norm(reverb(out, 1.2, 0.25), 0.75)
+
+
+def sfx_footsteps(n=6, gap=0.42):
+    """Schritte auf Teppich/Marmor: dumpfer Absatz + kurzes Rascheln."""
+    out = np.zeros(int((n * gap + 0.4) * SR))
+    for i in range(n):
+        tt = t_axis(0.12)
+        thump = np.sin(2 * np.pi * (95 + 10 * (i % 2)) * tt) * env_exp(len(tt), 0.03)
+        click = bandpass(RNG.standard_normal(len(tt)), 900, 4000) * env_exp(len(tt), 0.012) * 0.35
+        place(out, (thump + click) * (0.8 if i % 2 else 0.65), i * gap)
+    return norm(reverb(out, 0.7, 0.25), 0.7)
+
+
+def sfx_creak(dur=1.4):
+    """Knarrende Tür: reibende, langsam steigende Tonhöhe mit Rauigkeit."""
+    t = t_axis(dur)
+    f = 180 + 260 * (t / dur) ** 1.5 + 30 * np.sin(2 * np.pi * 3 * t)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    grain = (np.sin(2 * np.pi * 38 * t) > 0.2).astype(float) * 0.6 + 0.4
+    x = (((ph / (2 * np.pi)) % 1.0) * 2 - 1) * grain
+    x = bandpass(x, 300, 3500)
+    e = np.minimum(1, t / 0.1) * np.minimum(1, (dur - t) / 0.2)
+    return norm(reverb(x * e, 0.6, 0.2), 0.55)
+
+
 SFX = {
+    "old_phone": sfx_old_phone, "ding": sfx_ding, "elevator_ding": sfx_ding, "footsteps": sfx_footsteps, "creak": sfx_creak,
     "ring": sfx_ring, "phone_ring": sfx_ring, "clock_bell": sfx_clock_bell, "bell": sfx_clock_bell, "lever": sfx_lever,
     "static": sfx_static, "power_up": sfx_power_up, "stinger": sfx_drone_hit,
     "buzz": sfx_buzz, "fly": sfx_buzz, "tick": sfx_tick, "clock_tick": sfx_tick, "lock": sfx_lock,

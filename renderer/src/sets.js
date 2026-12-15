@@ -7,6 +7,7 @@ import { mainStreet, mansionInterior, boutique, mansionRoof } from './town.js';
 import { monsterHead } from './blink.js';
 import { bedroom, townHallPlaza, mayorOffice, secretLab } from './midnight.js';
 import { fleaMarket } from './toys.js';
+import { hotelExterior, hotelLobby, room100, hotelHallway, hotelRoom } from './hotel.js';
 
 const STAGE_ANCHORS = {
   center: [0, 0, 0], left: [-3.1, 0, 0], right: [3.1, 0, 0],
@@ -662,6 +663,7 @@ const SETS = {
   mansion, penthouse,
   main_street: mainStreet, town: mainStreet, downtown: mainStreet,
   monster_head: monsterHead, under_town: monsterHead,
+  hotel_exterior: hotelExterior, hotel_lobby: hotelLobby, room_100: room100, hotel_hallway: () => hotelHallway(), hotel_hallway_dark: () => hotelHallway({ dark: true }), hotel_room: hotelRoom,
   bedroom, bedroom_day: () => bedroom({ night: false }), flea_market: fleaMarket, town_hall_plaza: townHallPlaza, clock_tower: townHallPlaza, mayor_office: mayorOffice, secret_lab: secretLab, underground_lab: secretLab,
   mansion_interior: mansionInterior, boutique, jewelry_store: boutique, mansion_roof: mansionRoof, rooftop: mansionRoof,
   town_square: townSquare, street, park,

@@ -187,6 +187,21 @@
               },
               "plastic": {
                 "type": "boolean"
+              },
+              "jacket": {
+                "type": "string"
+              },
+              "sole": {
+                "type": "string"
+              },
+              "watch": {
+                "type": "string"
+              },
+              "earring": {
+                "type": "string"
+              },
+              "badge": {
+                "type": "string"
               }
             }
           }
@@ -249,7 +264,13 @@
               "secret_lab",
               "underground_lab",
               "flea_market",
-              "bedroom_day"
+              "bedroom_day",
+              "hotel_exterior",
+              "hotel_lobby",
+              "room_100",
+              "hotel_hallway",
+              "hotel_hallway_dark",
+              "hotel_room"
             ],
             "description": "Umgebung"
           },
@@ -341,7 +362,8 @@
                     "sleep",
                     "lie_awake",
                     "bed_scream",
-                    "hands"
+                    "hands",
+                    "call"
                   ]
                 },
                 "position": {
@@ -381,7 +403,26 @@
                     "machine",
                     "citizen",
                     "teddy_table",
-                    "aisle"
+                    "aisle",
+                    "entrance",
+                    "carpet",
+                    "street",
+                    "lobby",
+                    "desk_front",
+                    "behind_desk",
+                    "desk_top",
+                    "elevator",
+                    "elevator_inside",
+                    "photo1",
+                    "photo2",
+                    "phone_table",
+                    "hall",
+                    "door23",
+                    "room100",
+                    "hall_far",
+                    "doorway",
+                    "room_center",
+                    "tv"
                   ],
                   "description": "Platz auf der Spielfläche; Standard je nach Anzahl der Figuren"
                 },
@@ -395,7 +436,8 @@
                     "shield",
                     "sword_and_shield",
                     "torch",
-                    "phone"
+                    "phone",
+                    "handset"
                   ],
                   "description": "Gegenstand in der Hand"
                 },
@@ -475,6 +517,21 @@
                     },
                     "plastic": {
                       "type": "boolean"
+                    },
+                    "jacket": {
+                      "type": "string"
+                    },
+                    "sole": {
+                      "type": "string"
+                    },
+                    "watch": {
+                      "type": "string"
+                    },
+                    "earring": {
+                      "type": "string"
+                    },
+                    "badge": {
+                      "type": "string"
                     }
                   }
                 },
@@ -602,7 +659,9 @@
                     "blanket_lump",
                     "security_cam",
                     "toy_package",
-                    "toy_box"
+                    "toy_box",
+                    "telephone",
+                    "name_badge"
                   ]
                 },
                 "position": {
@@ -642,7 +701,26 @@
                     "machine",
                     "citizen",
                     "teddy_table",
-                    "aisle"
+                    "aisle",
+                    "entrance",
+                    "carpet",
+                    "street",
+                    "lobby",
+                    "desk_front",
+                    "behind_desk",
+                    "desk_top",
+                    "elevator",
+                    "elevator_inside",
+                    "photo1",
+                    "photo2",
+                    "phone_table",
+                    "hall",
+                    "door23",
+                    "room100",
+                    "hall_far",
+                    "doorway",
+                    "room_center",
+                    "tv"
                   ],
                   "default": "back"
                 },
@@ -934,7 +1012,11 @@
                     "secret_door",
                     "lab",
                     "toy",
-                    "cctv"
+                    "cctv",
+                    "elevator",
+                    "hotel_door",
+                    "tv",
+                    "photos"
                   ]
                 },
                 "target": {
@@ -1356,6 +1438,12 @@
                 },
                 "pose": {
                   "type": "string"
+                },
+                "door": {
+                  "type": "integer"
+                },
+                "light": {
+                  "type": "number"
                 }
               }
             }
