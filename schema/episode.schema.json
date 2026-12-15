@@ -238,7 +238,13 @@
               "mansion_roof",
               "rooftop",
               "monster_head",
-              "under_town"
+              "under_town",
+              "bedroom",
+              "town_hall_plaza",
+              "clock_tower",
+              "mayor_office",
+              "secret_lab",
+              "underground_lab"
             ],
             "description": "Umgebung"
           },
@@ -323,7 +329,10 @@
                     "float",
                     "whisper",
                     "phone",
-                    "cry"
+                    "cry",
+                    "scared",
+                    "pull",
+                    "still"
                   ]
                 },
                 "position": {
@@ -349,7 +358,19 @@
                     "crossing",
                     "car_stage",
                     "pizza",
-                    "face"
+                    "face",
+                    "window",
+                    "bed",
+                    "desk",
+                    "clock",
+                    "plaza",
+                    "steps",
+                    "door",
+                    "glass",
+                    "mayor",
+                    "lever",
+                    "machine",
+                    "citizen"
                   ],
                   "description": "Platz auf der Spielfläche; Standard je nach Anzahl der Figuren"
                 },
@@ -551,7 +572,8 @@
                     "cat",
                     "pizza",
                     "moving_truck",
-                    "boxes"
+                    "boxes",
+                    "ground_phone"
                   ]
                 },
                 "position": {
@@ -577,7 +599,19 @@
                     "crossing",
                     "car_stage",
                     "pizza",
-                    "face"
+                    "face",
+                    "window",
+                    "bed",
+                    "desk",
+                    "clock",
+                    "plaza",
+                    "steps",
+                    "door",
+                    "glass",
+                    "mayor",
+                    "lever",
+                    "machine",
+                    "citizen"
                   ],
                   "default": "back"
                 },
@@ -836,7 +870,19 @@
                     "tears",
                     "vanish",
                     "drive",
-                    "fall_in"
+                    "fall_in",
+                    "clock",
+                    "empty_town",
+                    "vanish_all",
+                    "flicker",
+                    "glow_eyes",
+                    "turn",
+                    "window_frame",
+                    "phone_screen",
+                    "alert_banner",
+                    "blackout",
+                    "secret_door",
+                    "lab"
                   ]
                 },
                 "target": {
@@ -940,7 +986,10 @@
                     "float",
                     "whisper",
                     "phone",
-                    "cry"
+                    "cry",
+                    "scared",
+                    "pull",
+                    "still"
                   ],
                   "description": "action: neue Aktion für target ab diesem Zeitpunkt"
                 },
@@ -955,7 +1004,10 @@
                     "normal",
                     "infinite",
                     "hidden",
-                    "minus_infinite"
+                    "minus_infinite",
+                    "message",
+                    "call",
+                    "alert"
                   ]
                 },
                 "height": {
@@ -1183,6 +1235,46 @@
                 },
                 "bounce": {
                   "type": "number"
+                },
+                "seq": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "spread": {
+                  "type": "number"
+                },
+                "targets": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "strength": {
+                  "type": "number"
+                },
+                "fade": {
+                  "type": "number"
+                },
+                "dx": {
+                  "type": "number"
+                },
+                "eyes": {},
+                "empty": {
+                  "type": "boolean"
+                },
+                "offline": {
+                  "type": "boolean"
+                },
+                "lever": {
+                  "type": "boolean"
+                },
+                "text_y": {
+                  "type": "number"
                 }
               }
             }
@@ -1210,6 +1302,21 @@
               "phonemes": {
                 "type": "string",
                 "description": "Lautschrift (IPA, Kokoro) statt Text – für langgezogene Schreie; nur bei Szenen mit einem Satz"
+              },
+              "fx": {
+                "type": "string",
+                "enum": [
+                  "radio",
+                  "deep",
+                  "whisper",
+                  "ghost"
+                ],
+                "description": "Klangeffekt auf der Stimme (Durchsage, dämonisch, verzerrtes Flüstern)"
+              },
+              "pitch": {
+                "type": "number",
+                "minimum": 0.6,
+                "maximum": 1.4
               }
             }
           },
@@ -1222,7 +1329,8 @@
               "cool",
               "night",
               "drama",
-              "freeze"
+              "freeze",
+              "horror"
             ],
             "description": "Farbstimmung der Szene (sonst automatisch nach Tageszeit/Ort)"
           }

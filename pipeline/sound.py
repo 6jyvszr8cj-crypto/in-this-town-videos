@@ -207,6 +207,14 @@ def drone(total, freq=55.0):
     return lowpass(x, 500) * 0.5
 
 
+# Horror: A-Moll mit Halbton-Reibung (Bb) und verminderter Dominante
+HORROR_PROGRESSION = [
+    ("A1", ["A3", "C4", "E4"]),
+    ("Bb1", ["Bb3", "D4", "F4"]),
+    ("A1", ["A3", "C4", "E4"]),
+    ("G#1", ["G#3", "B3", "D4"]),
+]
+
 # Lautstärke der Spuren je Abschnitt
 SECTIONS = {
     #          pad  bell  hat  kick clap bass brass drone
@@ -235,7 +243,8 @@ def gain_curve(total, sections, layer_idx, smooth=0.12):
 def music(total: float, sections: list[tuple[float, float, str]], style: str = "dramatic") -> np.ndarray:
     """sections: Liste (start, ende, abschnitt). Gibt Stereo-Array (n, 2) zurück."""
     n = int(total * SR)
-    prog = {"cyber": CYBER_PROGRESSION, "fun": FUN_PROGRESSION}.get(style, PROGRESSION)
+    prog = {"cyber": CYBER_PROGRESSION, "fun": FUN_PROGRESSION, "horror": HORROR_PROGRESSION}.get(style, PROGRESSION)
+    horror = style == "horror"
     cyber = style == "cyber"
     fun = style == "fun"
 
@@ -252,6 +261,16 @@ def music(total: float, sections: list[tuple[float, float, str]], style: str = "
         t = s * STEP
         st = s % 16
         bar = s // 16
+        if horror:                                    # Herzschlag statt Beat, Uhr-Ticken als Hi-Hat, Spieluhr
+            if st in (0, 3):
+                place(layers["kick"], K, t, 0.75 if st == 0 else 0.5)
+            if st % 4 == 0:
+                place(layers["hat"], H, t, 0.9 if st % 8 == 0 else 0.6)
+            if st % 2 == 0:
+                _, chord = chord_for_time(t)
+                pat = [0, 2, 1, 2, 0, 1, 2, 1]
+                place(layers["bell"], bell(note(chord[pat[(st // 2) % 8]]) * 4, 0.9), t, 0.55)
+            continue
         if fun:                                       # Four-on-the-floor, Clap auf 2 und 4
             if st % 4 == 0:
                 place(layers["kick"], K, t)
@@ -630,7 +649,73 @@ def sfx_sneeze_blast(dur=2.0):
     return norm(reverb(x, 1.4, 0.3), 0.95)
 
 
+def sfx_ring(rings=2):
+    """Handy-Klingelton: zwei schnelle Doppeltöne pro Klingeln."""
+    out = np.zeros(int((rings * 1.3 + 0.3) * SR))
+    for k in range(rings):
+        for j in range(8):
+            tt = t_axis(0.07)
+            f = 1320 if j % 2 == 0 else 1760
+            x = (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * f * 2 * tt)) * np.minimum(1, (0.07 - tt) / 0.01)
+            place(out, x * 0.6, k * 1.3 + j * 0.075)
+    return norm(reverb(out, 0.4, 0.15), 0.8)
+
+
+def sfx_clock_bell():
+    """Tiefer Glockenschlag (Mitternacht): Grundton + unharmonische Obertöne, langer Nachhall."""
+    dur = 4.0
+    t = t_axis(dur)
+    f0 = 98
+    x = np.zeros_like(t)
+    for ratio, amp, dec in ((0.5, 0.6, 2.8), (1.0, 1.0, 2.2), (2.0, 0.55, 1.6), (2.4, 0.35, 1.1), (3.0, 0.3, 0.9), (4.2, 0.18, 0.6)):
+        x += amp * np.sin(2 * np.pi * f0 * ratio * t) * np.exp(-t / dec)
+    x[: int(0.01 * SR)] *= np.linspace(0, 1, int(0.01 * SR))
+    hit = bandpass(RNG.standard_normal(len(t)), 800, 5000) * env_exp(len(t), 0.03) * 0.4
+    return norm(reverb(x + hit, 2.5, 0.3), 0.95)
+
+
+def sfx_lever():
+    """Schwerer Metallhebel: Ratschen + dumpfer Schlag."""
+    out = np.zeros(int(1.4 * SR))
+    for i in range(6):
+        tt = t_axis(0.03)
+        click = bandpass(RNG.standard_normal(len(tt)), 1500, 7000) * env_exp(len(tt), 0.006)
+        place(out, click * 0.6, i * 0.06)
+    tt = t_axis(0.9)
+    thud = (np.sin(2 * np.pi * 70 * tt) + 0.5 * np.sin(2 * np.pi * 143 * tt) + 0.3 * np.sin(2 * np.pi * 410 * tt)) * env_exp(len(tt), 0.18)
+    place(out, thud, 0.38)
+    return norm(reverb(out, 1.2, 0.25), 0.9)
+
+
+def sfx_static(dur=1.2):
+    n = int(dur * SR)
+    t = t_axis(dur)
+    x = bandpass(RNG.standard_normal(n), 900, 6000) * (0.6 + 0.4 * (RNG.random(n) > 0.97))
+    e = np.minimum(1, t / 0.03) * np.minimum(1, (dur - t) / 0.1)
+    return norm(x * e, 0.5)
+
+
+def sfx_power_up(dur=1.6):
+    ph, _ = sweep_phase(60, 520, dur)
+    t = t_axis(dur)
+    x = np.sin(ph) + 0.4 * np.sign(np.sin(ph * 2))
+    return norm(lowpass(x, 2500) * np.minimum(1, t / 0.1) * np.minimum(1, (dur - t) / 0.2), 0.7)
+
+
+def sfx_drone_hit():
+    """Tiefer Horror-Stinger: Schlag + dissonanter Cluster, der ausklingt."""
+    dur = 3.0
+    t = t_axis(dur)
+    x = sum(np.sin(2 * np.pi * f * t + i) for i, f in enumerate((55, 58.3, 82.4, 116.5, 123.5)))
+    x = x * np.exp(-t / 1.3) * np.minimum(1, t / 0.005)
+    boom = sfx_impact()[: len(t)]
+    x[: len(boom)] += boom * 2
+    return norm(reverb(np.tanh(x * 0.7), 2.0, 0.3), 0.95)
+
+
 SFX = {
+    "ring": sfx_ring, "phone_ring": sfx_ring, "clock_bell": sfx_clock_bell, "bell": sfx_clock_bell, "lever": sfx_lever,
+    "static": sfx_static, "power_up": sfx_power_up, "stinger": sfx_drone_hit,
     "buzz": sfx_buzz, "fly": sfx_buzz, "tick": sfx_tick, "clock_tick": sfx_tick, "lock": sfx_lock,
     "inhale": sfx_inhale, "rumble": sfx_rumble, "bloop": sfx_bloop, "blink": sfx_bloop, "sneeze_blast": sfx_sneeze_blast,
     "boing": sfx_boing, "crash": sfx_crash, "car_crash": sfx_crash, "airhorn": sfx_airhorn, "pop": sfx_pop,

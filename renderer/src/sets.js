@@ -5,6 +5,7 @@ import { block, cylinder, mat, rng, textTexture } from './util.js';
 import * as P from './props.js';
 import { mainStreet, mansionInterior, boutique, mansionRoof } from './town.js';
 import { monsterHead } from './blink.js';
+import { bedroom, townHallPlaza, mayorOffice, secretLab } from './midnight.js';
 
 const STAGE_ANCHORS = {
   center: [0, 0, 0], left: [-3.1, 0, 0], right: [3.1, 0, 0],
@@ -660,6 +661,7 @@ const SETS = {
   mansion, penthouse,
   main_street: mainStreet, town: mainStreet, downtown: mainStreet,
   monster_head: monsterHead, under_town: monsterHead,
+  bedroom, town_hall_plaza: townHallPlaza, clock_tower: townHallPlaza, mayor_office: mayorOffice, secret_lab: secretLab, underground_lab: secretLab,
   mansion_interior: mansionInterior, boutique, jewelry_store: boutique, mansion_roof: mansionRoof, rooftop: mansionRoof,
   town_square: townSquare, street, park,
   town_hall: townHall, house_interior: houseInterior, school, classroom: school, shop, store: shop,
@@ -670,7 +672,7 @@ export const SET_NAMES = Object.keys(SETS);
 
 // Große, detaillierte Kulissen werden nur einmal gebaut und zwischen Szenen geteilt
 // (der Regisseur hängt die Gruppe jeweils in die aktuelle Szene) → viel weniger Speicher.
-const SHARED = new Set([mainStreet, mansionInterior, boutique, mansionRoof, monsterHead]);
+const SHARED = new Set([mainStreet, mansionInterior, boutique, mansionRoof, monsterHead, secretLab, townHallPlaza]);
 const shared = new Map();
 
 export function buildSet(name, { night = false } = {}) {

@@ -22,12 +22,32 @@ function skyDome(top, bottom) {
   return new THREE.Mesh(geo, m);
 }
 
+/** Innenraum bei Nacht: kaltes Mondlicht, wenig Aufhellung, dunkler Hintergrund. */
+function moonRoom(scene, size) {
+  scene.background = new THREE.Color('#04060f');
+  const hemi = new THREE.HemisphereLight('#4a5fa8', '#151526', 0.8);
+  scene.add(hemi);
+  const sun = new THREE.DirectionalLight('#9fb6ff', 0.9);
+  sun.position.set(-10, 26, 20);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  const s = sun.shadow.camera;
+  s.left = s.bottom = -size; s.right = s.top = size; s.near = 1; s.far = 160;
+  sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.04;
+  scene.add(sun, sun.target);
+  const fill = new THREE.DirectionalLight('#8fa6ff', 0.45);
+  fill.position.set(0, 10, 40);
+  scene.add(fill);
+  return { preset: PRESETS.night, sun, hemi, fill, sky: null, night: true };
+}
+
 /**
  * Fügt Himmel + Licht zur Szene hinzu.
  * @param {number} size  halbe Ausdehnung des Sets – bestimmt den Schattenbereich
  */
 export function addEnvironment(scene, { timeOfDay = 'day', interior = false, size = 40, mood = null, fogSize = null } = {}) {
   const voidMood = mood === 'void';
+  if (mood === 'moon') return moonRoom(scene, size);
   const dark = mood === 'dark' || voidMood;
   const p = PRESETS[timeOfDay] || PRESETS.day;
   let sky = null;

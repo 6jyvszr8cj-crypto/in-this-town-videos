@@ -36,12 +36,13 @@ function drawFace(expr, blink) {
       g.beginPath(); g.moveTo(ex - 20, eyeY + 2); g.lineTo(ex + 20, eyeY + 6); g.stroke();
       g.lineWidth = 6;
       for (const d of [-14, 0, 14]) { g.beginPath(); g.moveTo(ex + d, eyeY + 6); g.lineTo(ex + d * 1.3, eyeY + 18); g.stroke(); }
-    } else if (expr === 'stare' || expr === 'strain') { // weit aufgerissen, Weiß um die Pupille
+    } else if (expr === 'stare' || expr === 'strain' || expr === 'look_left' || expr === 'look_right') { // weit aufgerissen, Weiß um die Pupille
       const twitch = expr === 'strain' && ex > 128;
       const R = twitch ? 20 : 27;
+      const px = expr === 'look_left' ? -15 : expr === 'look_right' ? 15 : 0; // Pupillen wandern zur Seite
       g.fillStyle = '#ffffff'; g.strokeStyle = ink; g.lineWidth = 6;
       g.beginPath(); g.ellipse(ex, eyeY - 2, R, twitch ? 14 : R, 0, 0, Math.PI * 2); g.fill(); g.stroke();
-      g.fillStyle = ink; g.beginPath(); g.arc(ex, eyeY - 2, 8, 0, Math.PI * 2); g.fill();
+      g.fillStyle = ink; g.beginPath(); g.arc(ex + px, eyeY - 2, px ? 10 : 8, 0, Math.PI * 2); g.fill();
       if (expr === 'strain') { g.strokeStyle = '#e63946'; g.lineWidth = 2.5; for (const a of [0.3, 1.2, 2.4, 3.6]) { g.beginPath(); g.moveTo(ex + Math.cos(a) * R * 0.95, eyeY - 2 + Math.sin(a) * R * 0.6); g.lineTo(ex + Math.cos(a) * R * 0.5, eyeY - 2 + Math.sin(a) * R * 0.35); g.stroke(); } }
     } else if (expr === 'cry') { // zugekniffene, nach unten gebogene Augen
       g.strokeStyle = ink; g.lineWidth = 10;
@@ -65,6 +66,11 @@ function drawFace(expr, blink) {
       g.save(); g.shadowColor = '#ff1a1a'; g.shadowBlur = 30; g.fillStyle = '#ff2a2a';
       const dir = ex < 128 ? 1 : -1;
       g.beginPath(); g.moveTo(ex - 26, eyeY - 6 - dir * 6); g.lineTo(ex + 26, eyeY - 6 + dir * 6); g.lineTo(ex + 18, eyeY + 6); g.lineTo(ex - 18, eyeY + 6); g.closePath(); g.fill();
+      g.restore();
+    } else if (expr === 'creepy') { // runde, rot glühende Augen
+      g.save(); g.shadowColor = '#ff1a1a'; g.shadowBlur = 28; g.fillStyle = '#ff2a2a';
+      g.beginPath(); g.ellipse(ex, eyeY - 2, 17, 12, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#ffd0d0'; g.beginPath(); g.arc(ex, eyeY - 2, 4, 0, Math.PI * 2); g.fill();
       g.restore();
     } else if (expr === 'smug') { // halb geschlossene Lider
       g.fillStyle = ink;
@@ -109,7 +115,8 @@ function drawFace(expr, blink) {
   const brow = (x1, y1, x2, y2) => { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
   if (expr === 'grumpy') { brow(64, 66, 104, 82); brow(192, 66, 152, 82); }
   else if (expr === 'shocked') { brow(66, 56, 104, 50); brow(152, 50, 190, 56); }
-  else if (expr === 'stare') { brow(62, 60, 106, 62); brow(150, 62, 194, 60); }
+  else if (expr === 'stare' || expr === 'look_left' || expr === 'look_right') { brow(62, 60, 106, 62); brow(150, 62, 194, 60); }
+  else if (expr === 'creepy') { g.lineWidth = 10; brow(60, 76, 106, 86); brow(196, 76, 150, 86); }
   else if (expr === 'strain' || expr === 'closed') { brow(62, 66, 106, 80); brow(194, 66, 150, 80); }
   else if (expr === 'sad' || expr === 'cry') { brow(66, 80, 104, 64); brow(152, 64, 190, 80); }
   else if (expr === 'smug') { brow(66, 72, 104, 72); brow(152, 62, 190, 54); }
@@ -144,8 +151,12 @@ function drawFace(expr, blink) {
     case 'grumpy':
     case 'sad':
       g.beginPath(); g.arc(128, 205, 30, 1.2 * Math.PI, 1.8 * Math.PI); g.stroke(); break;
-    case 'stare':
+    case 'stare': case 'look_left': case 'look_right':
       g.beginPath(); g.moveTo(108, 178); g.lineTo(148, 178); g.stroke(); break;
+    case 'creepy': // breites, geschlossenes Grinsen
+      g.lineWidth = 8;
+      g.beginPath(); g.moveTo(64, 150); g.quadraticCurveTo(128, 222, 192, 150); g.stroke();
+      g.beginPath(); g.moveTo(64, 150); g.lineTo(58, 140); g.moveTo(192, 150); g.lineTo(198, 140); g.stroke(); break;
     case 'strain': // zusammengebissene Zähne
       g.fillStyle = '#ffffff'; g.fillRect(92, 160, 72, 30); g.strokeRect(92, 160, 72, 30);
       g.beginPath(); g.moveTo(92, 175); g.lineTo(164, 175); g.stroke(); break;
@@ -494,7 +505,7 @@ export class Character {
   get headHeight() { return 4.72 * this.look.scale; }
 
   setFace(expr, t) {
-    const blink = (t + this.seed) % 3.7 < 0.13 && !/laugh|stare|strain|closed|cry/.test(expr) && !this.noBlink;
+    const blink = (t + this.seed) % 3.7 < 0.13 && !/laugh|stare|strain|closed|cry|look_|creepy/.test(expr) && !this.noBlink;
     this.face.material = faceMaterial(expr, blink);
   }
 
@@ -616,6 +627,36 @@ export class Character {
         this.body.position.y = Math.sin(T * 1.6) * 0.015;
         armL.rotation.z = 0.02; armR.rotation.z = -0.02;
         face = 'stare';
+        break;
+      }
+      case 'scared': { // zitternd, Arme vor der Brust, leicht geduckt
+        const sh = Math.sin(T * 38) * 0.02;
+        armL.rotation.x = armR.rotation.x = -1.0;
+        armL.rotation.z = -0.45 + sh; armR.rotation.z = 0.45 - sh;
+        this.body.position.y = -0.12 + Math.abs(sh) * 1.5;
+        this.body.rotation.x = -0.06;
+        this.body.rotation.z = sh * 0.8;
+        this.neck.rotation.x = -0.05 + Math.sin(T * 1.3) * 0.03;
+        this.neck.rotation.y = Math.sin(T * 0.9) * 0.12;
+        face = face === 'neutral' || face === 'grumpy' ? 'shocked' : face;
+        break;
+      }
+      case 'pull': { // Hebel greifen und mit ganzem Körper nach unten ziehen
+        const k = easeOut(clamp((t - 0.25) / 0.55));
+        armL.rotation.x = armR.rotation.x = -2.6 + k * 1.5;
+        armL.rotation.z = -0.15; armR.rotation.z = 0.15;
+        this.body.rotation.x = -0.12 + k * 0.3;
+        this.body.position.y = -k * 0.35;
+        legL.rotation.x = -0.25 * k; legR.rotation.x = 0.3 * k;
+        this.neck.rotation.x = -0.25 + k * 0.2;
+        face = 'strain';
+        break;
+      }
+      case 'still': { // reglos, nur Atem und leichtes Kopfneigen (unheimlich)
+        this.body.position.y = Math.sin(T * 1.4) * 0.012;
+        this.neck.rotation.z = Math.min(1, t / 1.5) * 0.14;
+        this.neck.rotation.x = -0.04;
+        armL.rotation.z = 0.04; armR.rotation.z = -0.04;
         break;
       }
       case 'blink': { // Augen zu, kleines Zusammenzucken

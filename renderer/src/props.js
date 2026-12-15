@@ -713,7 +713,24 @@ export function boxes({ seed = 'boxes', count = 4 } = {}) {
   return g;
 }
 
+/** Handy liegt flach auf dem Boden, Bildschirm leuchtet nach oben. */
+export function groundPhone() {
+  const g = G();
+  g.add(block(0.8, 0.12, 1.5, '#111', { y: 0.06, r: 0.04 }));
+  const scr = new THREE.MeshBasicMaterial({ color: '#7fd3ff', toneMapped: false });
+  scr.color.multiplyScalar(1.6);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.68, 1.34), scr);
+  m.rotation.x = -Math.PI / 2; m.position.y = 0.13;
+  g.add(m);
+  const l = new THREE.PointLight('#7fd3ff', 10, 6, 1.6);
+  l.position.y = 0.8;
+  g.add(l);
+  g.rotation.y = 0.4;
+  return g;
+}
+
 export const PROPS = {
+  ground_phone: groundPhone,
   cat, pizza, moving_truck: movingTruck, boxes,
   helicopter,
   sports_car: sportsCar, money_stack: moneyStack, gold_bars: goldBars, palm, throne,

@@ -150,6 +150,55 @@ def _trim(samples: np.ndarray, thresh: float = 0.008) -> np.ndarray:
     return samples[max(0, idx[0] - pad): min(len(samples), idx[-1] + pad)]
 
 
+def _resample(x: np.ndarray, factor: float) -> np.ndarray:
+    """Tonhöhe und Tempo gemeinsam ändern (factor < 1 → tiefer und langsamer)."""
+    n = int(len(x) / factor)
+    return np.interp(np.arange(n) * factor, np.arange(len(x)), x).astype(np.float32)
+
+
+def _echo(x: np.ndarray, taps: list[tuple[float, float]]) -> np.ndarray:
+    pad = int(max(d for d, _ in taps) * SAMPLE_RATE) + 1
+    out = np.concatenate([x, np.zeros(pad, dtype=np.float32)])
+    for d, g in taps:
+        i = int(d * SAMPLE_RATE)
+        out[i:i + len(x)] += x * g
+    return out
+
+
+def voice_fx(audio: np.ndarray, fx: str | None, pitch: float | None = None) -> np.ndarray:
+    """Klangeffekte für Sprecher: radio (Durchsage), deep (dämonisch tief), whisper/ghost (verzerrtes Flüstern)."""
+    if not fx:
+        return audio
+    from scipy import signal
+    sr = SAMPLE_RATE
+    x = audio.astype(np.float64)
+    if fx == "radio":
+        b, a = signal.butter(4, [380 / (sr / 2), 3300 / (sr / 2)], "band")
+        x = signal.lfilter(b, a, x)
+        x = np.tanh(x * 3.0) / np.tanh(3.0)
+        x += np.random.default_rng(7).standard_normal(len(x)) * 0.004
+        x = _echo(x.astype(np.float32), [(0.13, 0.28), (0.27, 0.12)])
+    elif fx == "deep":
+        x = _resample(x.astype(np.float32), pitch or 0.84).astype(np.float64)
+        b, a = signal.butter(2, 4500 / (sr / 2), "low")
+        x = signal.lfilter(b, a, x)
+        x = _echo(x.astype(np.float32), [(0.09, 0.22), (0.21, 0.12)])
+    elif fx in ("whisper", "ghost"):
+        base = _resample(x.astype(np.float32), pitch or 0.92).astype(np.float64)
+        t = np.arange(len(base)) / sr
+        y = base * (0.75 + 0.25 * np.sin(2 * np.pi * 7.0 * t))
+        y = np.round(y * 48) / 48  # leichte Bit-Zerstörung
+        if fx == "ghost":  # dämonische, tiefere Zweitstimme
+            low = _resample(x.astype(np.float32), (pitch or 0.92) * 0.78).astype(np.float64)[: len(y)]
+            y[: len(low)] += low * 0.45
+        b, a = signal.butter(2, [250 / (sr / 2), 5000 / (sr / 2)], "band")
+        y = signal.lfilter(b, a, y)
+        x = _echo(y.astype(np.float32), [(0.11, 0.38), (0.23, 0.22), (0.37, 0.12)])
+    x = np.asarray(x, dtype=np.float32)
+    peak = float(np.max(np.abs(x))) or 1.0
+    return x * (0.85 / peak)
+
+
 def synthesize(episode: dict, episode_dir: Path, speed: float | None = None) -> dict:
     v = episode["voice"]
     speed = speed if speed is not None else v["speed"]
@@ -174,6 +223,8 @@ def synthesize(episode: dict, episode_dir: Path, speed: float | None = None) -> 
                 audio, sr = k.create(sent, voice=sv["name"], speed=sspeed, lang=sv["lang"])
             assert sr == SAMPLE_RATE, sr
             audio = _trim(np.asarray(audio, dtype=np.float32))
+            if sv.get("fx"):
+                audio = _trim(voice_fx(audio, sv["fx"], sv.get("pitch")), 0.004)
             dur = len(audio) / SAMPLE_RATE
             sentences.append({
                 "text": sent,

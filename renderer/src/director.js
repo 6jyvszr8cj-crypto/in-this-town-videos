@@ -13,6 +13,7 @@ import { Swap, Throw, SixSevenStream, Hearts, Portal } from './brainrot.js';
 import { ComicText, CarCrash } from './comedy.js';
 import { Monster, WorldFlip, Antigravity, Fly, BlowAway, FallIn } from './blink.js';
 import { SocialHud, Notify, ProfileFrame, Tears, Vanish, Drive } from './social.js';
+import { ClockFx, EmptyTown, VanishAll, Flicker, GlowEyes, Turn, WindowFrame, PhoneScreen, AlertBanner, Blackout, SecretDoor, LabFx } from './midnight.js';
 import { rng, hashString } from './util.js';
 
 const CROWD_IDS = /^(townsfolk|crowd|people|villagers|kids|students|raiders|warriors|vikings|soldiers|guests|brainrots)$/i;
@@ -133,6 +134,7 @@ export class Director {
     const timeOfDay = spec.time_of_day || 'day';
     const set = buildSet(spec.setting, { night: timeOfDay === 'night' });
     const env = addEnvironment(scene, { timeOfDay, interior: set.interior, size: set.size, mood: set.mood, fogSize: set.fogSize });
+    if (set.fog) scene.fog = new THREE.Fog(...set.fog);
     scene.add(set.group);
 
     const actors = [];
@@ -254,7 +256,7 @@ export class Director {
     };
     for (const a of actors) if (a.spec.money != null) moneyOf(a.c.id);
     let hud = null;
-    const fxCtx = { scene, camera: this.camera, env, set, mainCenter, actor: (id) => byId[id], prop: (id) => propsById[id], extra: propObjs, others: [...actors, ...crowd] };
+    const fxCtx = { scene, camera: this.camera, env, set, mainCenter, actor: (id) => byId[id], prop: (id) => propsById[id], extra: propObjs, others: [...actors, ...crowd], crowd, env };
     for (const e of this.cues.effects.filter((x) => x.scene === spec.id)) {
       if (e.type === 'shake') { shakes.push(e.t); continue; }
       if (e.type === 'flash') { this.flashes.push({ t: e.t, dur: e.duration || 0.35, color: e.color || '#ffffff' }); continue; }
@@ -281,7 +283,9 @@ export class Director {
       const BATTLE = { sky_black: SkyDarken, land: Land, explosion: Explosion, energy_clash: EnergyClash, disintegrate: Disintegrate,
         swap: Swap, throw: Throw, projectiles: SixSevenStream, hearts: Hearts, portal: Portal, comic_text: ComicText, car_crash: CarCrash,
         notify: Notify, profile: ProfileFrame, tears: Tears, vanish: Vanish, drive: Drive,
-        monster: Monster, world_flip: WorldFlip, antigravity: Antigravity, fly: Fly, blow_away: BlowAway, fall_in: FallIn };
+        monster: Monster, world_flip: WorldFlip, antigravity: Antigravity, fly: Fly, blow_away: BlowAway, fall_in: FallIn,
+        clock: ClockFx, empty_town: EmptyTown, vanish_all: VanishAll, flicker: Flicker, glow_eyes: GlowEyes, turn: Turn,
+        window_frame: WindowFrame, phone_screen: PhoneScreen, alert_banner: AlertBanner, blackout: Blackout, secret_door: SecretDoor, lab: LabFx };
       if (BATTLE[e.type]) { effects.push(new BATTLE[e.type](e, fxCtx)); continue; }
       if (e.type === 'action') {
         const targets = byId[e.target] ? [byId[e.target]] : (CROWD_IDS.test(e.target) ? crowd : []);

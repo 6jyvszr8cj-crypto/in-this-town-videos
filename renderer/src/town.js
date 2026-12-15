@@ -493,14 +493,24 @@ export function mainStreet({ night = false, seed = 'main', island = false } = {}
   mergeStatic(g);
 
   g.add(live);
-  const ups = [
-    pedestrians(live, { seed: `${seed}ped`, count: 18 }),
-    crossTraffic(live, { seed: `${seed}car`, z: CZ, count: 8, night }),
-    birds(live, `${seed}birds`),
-    (t) => { clouds.position.x = t * 0.6; },
-  ];
+  const pedGroup = new THREE.Group();
+  live.add(pedGroup);
+  const peds = pedestrians(pedGroup, { seed: `${seed}ped`, count: 18 });
+  const traffic = crossTraffic(live, { seed: `${seed}car`, z: CZ, count: 8, night });
+  const bird = birds(live, `${seed}birds`);
+  // leere Stadt (Effekt "empty_town"): Passanten weg, Verkehr bleibt stehen; Zustand gilt nur für das laufende Bild
+  const street = { emptyAt: null };
+  const update = (t) => {
+    const e = street.emptyAt;
+    pedGroup.visible = e == null || t < e;
+    if (pedGroup.visible) peds(t);
+    traffic(e == null ? t : Math.min(t, e));
+    bird(t);
+    clouds.position.x = t * 0.6;
+    street.emptyAt = null;
+  };
   return {
-    group: g, size: 46, fogSize: 62, crowdArea: { x: [-9.5, 9.5], z: [-15, -3.5] }, update: (t) => ups.forEach((u) => u(t)),
+    group: g, size: 46, fogSize: 62, crowdArea: { x: [-9.5, 9.5], z: [-15, -3.5] }, update, street,
     anchors: { sidewalk_left: [-8, 0, 2], sidewalk_right: [8, 0, 2], shop_left: [-9.4, 0, -4], shop_right: [9.4, 0, -4], crossing: [0, 0, -24] },
   };
 }
