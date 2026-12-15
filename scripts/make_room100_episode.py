@@ -239,14 +239,14 @@ sc("photo1", "One photo showed Max... older.", "room_100",
    sfx=[{"name": "stinger", "on_word": "older", "volume": 0.55}],
    voice=NARR, music="reveal", grade="horror", pause=0.3)
 sc("photo2", "The next... even older.", "room_100",
-   [M("shocked", "lobby", [-17.2, 0, -3.3], -90)],
+   [M("shocked", "lobby", [-17.2, 0, -3.3], 90)],
    [still([-15.4, 6.0, -4.6], [-21.5, 6.0, -2.6], fov=48, drift=(-0.6, 0, 0.2)),
-    still([-20.6, 5.4, -1.4], [-17.2, 5.2, 0.7], fov=40)],
+    still([-20.6, 5.4, -1.4], [-17.2, 5.0, 0.7], fov=50)],
    sfx=[{"name": "vine_boom", "on_word": "older", "volume": 0.6}],
    voice=NARR, music="reveal", grade="horror", pause=0.25)
 sc("wait", "Wait... why am I in these pictures?!", "room_100",
-   [M("shocked", "lobby", [-17.2, 0, -3.3], -90)],
-   [path([-21.0, 5.4, -1.0], [-20.6, 5.3, -0.6], [-17.2, 5.2, 0.7], fov=42, fov_to=32),
+   [M("shocked", "lobby", [-17.2, 0, -3.3], 90)],
+   [path([-21.0, 5.4, -1.0], [-20.6, 5.3, -0.6], [-17.2, 5.0, 0.7], fov=54, fov_to=42),
     path([-4, 7, 12], [-5, 7, 10.5], [-19, 6, 0], fov=52)],
    voice={**MAXV, "speed_factor": 1.05}, music="reveal", grade="horror", pause=0.3)
 
