@@ -373,7 +373,7 @@ function shield(color) {
   return g;
 }
 
-function addAccessory(head, acc) {
+function addAccessory(head, acc, L = {}) {
   if (!acc) return;
   if (acc === 'top_hat') {
     head.add(cylinder(0.95, 0.95, 0.08, '#111', { y: 0.72, seg: 20 }));
@@ -413,8 +413,9 @@ function addAccessory(head, acc) {
       head.add(h1, h2);
     }
   } else if (acc === 'hood') {
-    const cloth = mat('#6b5b45', { roughness: 0.95 });
+    const cloth = mat(L.hood_color || '#6b5b45', { roughness: 0.95 });
     head.add(block(1.6, 0.4, 1.6, null, { y: 0.72, r: 0.15, material: cloth }));
+    if (L.hood_color) head.add(block(1.5, 0.22, 0.3, null, { y: 0.5, z: 0.66, r: 0.08, material: cloth })); // tiefe Kapuzenkante
     head.add(block(1.6, 1.5, 0.3, null, { y: 0.05, z: -0.72, r: 0.1, material: cloth }));
     for (const s of [-1, 1]) head.add(block(0.2, 1.3, 1.4, null, { x: s * 0.78, y: 0.1, z: -0.05, r: 0.08, material: cloth }));
   } else if (acc === 'bow') {
@@ -597,7 +598,7 @@ export class Character {
     }
     if (L.dirt >= 0.4) for (let i = 0; i < Math.round(L.dirt * 3); i++) stain(this.head, dr.pick([-0.42, 0.4]) + dr.range(-0.08, 0.08), dr.range(-0.5, -0.25), 0.69, dr.range(0.1, 0.17));
     for (const l of this.legs) if (L.dirt) for (let i = 0; i < Math.round(L.dirt * 3); i++) stain(l, dr.range(-0.3, 0.3), dr.range(-1.5, -0.3), 0.49, dr.range(0.16, 0.3));
-    addAccessory(this.head, L.accessory);
+    addAccessory(this.head, L.accessory, L);
     if (L.earring) for (const s of [-1, 1]) this.head.add(block(0.12, 0.12, 0.12, null, { x: s * 0.74, y: -0.15, r: 0.03, material: mat('#e3e8ee', { metalness: 0.95, roughness: 0.15 }) }));
     addBeard(this.head, L.beard);
 
