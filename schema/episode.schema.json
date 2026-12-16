@@ -145,6 +145,22 @@
         },
         "base_speed": {
           "type": "number"
+        },
+        "no_stretch": {
+          "type": "boolean",
+          "description": "Kein künstliches Strecken pro Satz (menschlicher Klang)"
+        },
+        "tag": {
+          "type": "string",
+          "description": "Turbo-Emotionsmarke für die Szene, z. B. [laugh], [crying], [whispering]"
+        },
+        "default_tag": {
+          "type": "string"
+        },
+        "max_gap": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1.5
         }
       }
     },
@@ -1707,6 +1723,22 @@
                   "confused",
                   "frustrated"
                 ]
+              },
+              "no_stretch": {
+                "type": "boolean",
+                "description": "Kein künstliches Strecken pro Satz (menschlicher Klang)"
+              },
+              "tag": {
+                "type": "string",
+                "description": "Turbo-Emotionsmarke für die Szene, z. B. [laugh], [crying], [whispering]"
+              },
+              "default_tag": {
+                "type": "string"
+              },
+              "max_gap": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 1.5
               }
             }
           },

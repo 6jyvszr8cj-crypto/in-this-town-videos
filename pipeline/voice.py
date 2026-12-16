@@ -98,6 +98,13 @@ CB_EMOTION = {
 }
 
 
+# Turbo-Modell: Emotions-Marken (vom Modell gelernt, klingen menschlicher als künstliche Tonhöhen-/Tempoänderung)
+CB_TAG = {
+    "excited": "[happy]", "funny": "[happy]", "warm": "[happy]", "surprised": "[surprised]", "scared": "[fear]",
+    "frustrated": "[angry]", "suspense": "[dramatic]", "mysterious": "[dramatic]", "confused": "[surprised]",
+}
+
+
 def _cb_key(text: str, sv: dict, emotion: str) -> dict:
     import hashlib
     ex, cfg = CB_EMOTION.get(emotion, CB_EMOTION["neutral"])
@@ -105,6 +112,10 @@ def _cb_key(text: str, sv: dict, emotion: str) -> dict:
     prompt = str((Path(__file__).resolve().parent.parent / sv["prompt"]).resolve()) if sv.get("prompt") else None
     job = {"text": text, "prompt": prompt, "exaggeration": round(min(1.2, ex), 3), "cfg_weight": cfg,
            "temperature": sv.get("temperature", 0.8), "seed": sv.get("seed", 7)}
+    if sv.get("model") == "turbo":
+        tag = sv.get("tag", CB_TAG.get(emotion, sv.get("default_tag", "")))
+        if tag:
+            job["tag"] = tag
     job["key"] = hashlib.sha1(json.dumps([job, sv.get("model", "standard")], sort_keys=True).encode()).hexdigest()[:16]
     return job
 
@@ -374,7 +385,14 @@ def synthesize(episode: dict, episode_dir: Path, speed: float | None = None) -> 
                 audio, sr = sf.read(cb_files[ckey], dtype="float32")
                 if sr != SAMPLE_RATE:
                     audio = _resample(audio, sr / SAMPLE_RATE); sr = SAMPLE_RATE
-                audio = _tempo(_squeeze_silence(_trim(audio, 0.006), sv.get("max_gap", 0.32)), sspeed / sv.get("base_speed", 1.0))
+                audio = _squeeze_silence(_trim(audio, 0.006), sv.get("max_gap", 0.32))
+                if sv.get("no_stretch"):
+                    # menschlicher Klang: nur strecken, wenn die Episode sonst zu lang wird (und dann sanft)
+                    fit = speed / v["speed"]
+                    if fit > 1.02:
+                        audio = _tempo(audio, min(fit, 1.15))
+                else:
+                    audio = _tempo(audio, sspeed / sv.get("base_speed", 1.0))
             elif sv.get("phonemes") and len(parts) == 1:  # Lautschrift (z. B. langgezogene Schreie)
                 audio, sr = k.create(sv["phonemes"], voice=_style(sv["name"]), speed=sspeed, lang=sv["lang"], is_phonemes=True)
             else:

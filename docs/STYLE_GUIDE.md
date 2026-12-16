@@ -36,3 +36,15 @@ die *Qualitätsmerkmale*, die ein Video professionell wirken lassen.
 2. Kein Schuss länger als ~3 s ohne Bewegung oder Schnitt.
 3. Hintergrund nie leer oder schwarz (außer bewusst bei Horror-Momenten).
 4. Standbilder prüfen (`--stills`), Kontaktbogen ansehen, dann rendern.
+
+## Stimmen – verbindlicher Standard (ab 16.12.2026)
+Wunsch des Nutzers: Stimmen müssen **menschlich** klingen, nicht nach Text-to-Speech.
+- Immer die `H_*`-Presets aus `pipeline/voice_presets.py` verwenden (`H_EPISODE_VOICE`, `H_NARRATOR`, `H_MAX`, `H_FRIEND`, `H_GIRL`, `H_MOM`, `H_MANAGER`).
+  Modell: Chatterbox Turbo, Sprachproben `assets/voices/h_*.wav` (aus den menschlich aufgenommenen Standardstimmen von Chatterbox abgeleitet).
+- Emotionen über Turbo-Marken (automatisch aus `scene.emotion`; pro Szene überschreibbar mit `voice.tag`): `[happy]`, `[surprised]`, `[fear]`, `[angry]`, `[dramatic]`, `[laugh]`, `[crying]`, `[sigh]`, `[gasp]`, `[whispering]`.
+- Kein Strecken / keine Tonhöhenänderung pro Satz (`no_stretch`). Nur wenn die Episode zu lang ist, höchstens ×1.15 – besser Text kürzen.
+- Keine Kurzsätze („Day five.“, „Wait...“): ganze Sätze mit Kommas schreiben, sonst verspricht sich das Modell.
+- Alte Presets (Kokoro-Proben, `NARRATOR`, `MAX` …) nicht mehr für neue Videos benutzen.
+
+## Villa / Außenorte
+- Orte nie „leer“: die Villa (`mansion`) hat jetzt Nachbarschaft (Hecke, Straße, parkende Autos, Nachbar-Villen, Häuser, Bäume, Skyline, Hügel). Neue Außen-Sets genauso mit Umgebung bauen.

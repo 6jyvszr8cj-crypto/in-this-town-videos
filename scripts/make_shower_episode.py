@@ -5,7 +5,7 @@ QUICK=1 python scripts/make_shower_episode.py  -> nur Kokoro-Stimmen (schnelle T
 import json, os, sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-from pipeline.voice_presets import EPISODE_VOICE, NARRATOR, MAX as MAX_VOICE, FRIEND, GIRL, KOKORO_ONLY
+from pipeline.voice_presets import H_EPISODE_VOICE as EPISODE_VOICE, H_NARRATOR as NARRATOR, H_MAX as MAX_VOICE, H_FRIEND as FRIEND, H_GIRL as GIRL, KOKORO_ONLY
 
 QUICK = os.environ.get("QUICK") == "1"
 V = KOKORO_ONLY if QUICK else (lambda p: p)
@@ -248,7 +248,7 @@ sc("laugh", "Ha ha ha, I'm rich! I'm so rich!", "main_street",
    [A("maxrich", "laugh", "center", facing="camera", look=D15), A("townsfolk", "run", count=8, toward=[0, -1])],
    [cam("low_angle", "maxrich"), cam("close_up", "maxrich", at=1.3)],
    effects=[stink("maxrich", 2), fx("money_rain", at=0, duration=3, count=140, wind=3)],
-   sfx=[snd("cha_ching", word="rich")], voice=MAXV, hud=120000)
+   sfx=[snd("cha_ching", word="rich")], voice={**MAXV, "tag": "[laugh]"}, hud=120000)
 
 # ======================= 5: DAY 30 =======================
 sc("day30", "After thirty days, three hundred thousand dollars, and a legendary smell.", "mansion",
@@ -313,7 +313,7 @@ sc("nooo", "No no no, not my money! My beautiful money!", "modern_bathroom",
    [A("max", "kneel", "middle", facing="camera")],
    [path([0, 5, 6], [0, 13, 18], [0, 2.5, -2], fov=50, ease="out")],
    effects=[{"type": "shake", "at": 0.1}, {"type": "tears", "target": "max", "at": 0, "duration": 9}],
-   sfx=[snd("vine_boom", at=0.05)], voice=MAXV, hud=0, grade="neutral")
+   sfx=[snd("vine_boom", at=0.05)], voice={**MAXV, "tag": "[crying]"}, hud=0, grade="neutral")
 
 # ======================= 7: TWIST =======================
 sc("twist", "Then his phone buzzed one last time.", "modern_bathroom",

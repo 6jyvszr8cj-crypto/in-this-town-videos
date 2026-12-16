@@ -27,8 +27,23 @@ GIRL = {**CB, "name": "af_heart*0.7+af_bella*0.3", "pitch_st": 1.0, "speed_facto
 MOM = {"name": "af_heart", "pitch_st": 0.0, "speed_factor": 0.97}
 OLD_MAN = {"name": "bm_george", "lang": "en-gb", "pitch_st": -0.5, "speed_factor": 0.93}
 
+# ---------- MENSCHLICHE STIMMEN (Standard ab Dezember 2026) ----------
+# Chatterbox Turbo (MIT) mit Emotions-Marken ([happy], [surprised], [laugh], [crying] …).
+# Sprachproben assets/voices/h_*.wav stammen aus den eingebauten, menschlich aufgenommenen Standardstimmen von
+# Chatterbox (keine reale Person aus dem Netz geklont); unterschiedliche Figuren entstehen durch Klangfarben-
+# Verschiebung der Probe – das Modell spricht danach sauber neu, ohne Verfremdungs-Artefakte.
+# Kein künstliches Strecken/Tonhöhe pro Satz (no_stretch) – das klang nach "Text-to-Speech".
+HUMAN = {"engine": "chatterbox", "model": "turbo", "no_stretch": True, "max_gap": 0.4, "temperature": 0.8}
+H_NARRATOR = {**HUMAN, "name": "am_fenrir*0.7+am_puck*0.3", "prompt": "assets/voices/h_narrator.wav", "default_tag": "[narration]"}
+H_MAX = {**HUMAN, "name": "am_puck*0.6+am_eric*0.4", "prompt": "assets/voices/h_max.wav"}
+H_FRIEND = {**HUMAN, "name": "am_eric*0.6+am_liam*0.4", "prompt": "assets/voices/h_friend.wav"}
+H_MANAGER = {**HUMAN, "name": "bm_george", "lang": "en-gb", "prompt": "assets/voices/h_manager.wav"}
+H_GIRL = {**HUMAN, "name": "af_heart*0.7+af_bella*0.3", "prompt": "assets/voices/h_girl.wav"}
+H_MOM = {**HUMAN, "name": "af_heart", "prompt": "assets/voices/h_mom.wav"}
+H_EPISODE_VOICE = {**H_NARRATOR, "speed": 1.0, "lang": "en-us", "pace": "natural", "max_speed": 1.15}
+
 # Nur-Kokoro-Varianten (schnell, ohne Chatterbox)
-KOKORO_ONLY = lambda p: {k: v for k, v in p.items() if k not in ("engine", "model", "prompt", "cb_pitch_st", "exaggeration_scale")}
+KOKORO_ONLY = lambda p: {k: v for k, v in p.items() if k not in ("engine", "model", "prompt", "cb_pitch_st", "exaggeration_scale", "no_stretch", "default_tag", "tag", "max_gap")}
 
 EPISODE_VOICE = {**{k: v for k, v in NARRATOR.items() if k != "speed_factor"},
                  "speed": 1.05, "lang": "en-us", "pace": "natural", "max_speed": 1.2}

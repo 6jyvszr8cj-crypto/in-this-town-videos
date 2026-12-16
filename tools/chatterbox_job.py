@@ -1,6 +1,7 @@
 """Chatterbox-Sprecher (MIT-Lizenz, lokal auf CPU) – wird von pipeline/voice.py in tools/cbenv gestartet.
 
-Eingabe: JSON-Datei mit {"model": "standard"|"turbo", "jobs": [{text, out, prompt, exaggeration, cfg_weight, temperature, seed}]}
+Eingabe: JSON-Datei mit {"model": "standard"|"turbo", "jobs": [{text, out, prompt, tag, exaggeration, cfg_weight, temperature, seed}]}
+(tag nur Turbo: Emotions-/Geräusch-Marke wie "[happy]" oder "[laugh]", wird vor den Text gesetzt, aber nicht geprüft)
 Ausgabe: WAV-Dateien (24 kHz) an den angegebenen Pfaden. Bereits vorhandene Dateien werden übersprungen (Cache).
 
 Qualitätskontrolle: jeder Satz wird mit Whisper (faster-whisper, small.en) zurückgelesen. Weicht der Text zu
@@ -59,7 +60,10 @@ for n, j in enumerate(todo, 1):
     best = None
     for attempt in range(3):
         torch.manual_seed(j.get("seed", 0) + attempt * 101)
-        wav = model.generate(j["text"], audio_prompt_path=j.get("prompt"), **kw)
+        say = (j["tag"] + " " + j["text"]) if j.get("tag") else j["text"]  # Turbo: [happy], [laugh], [crying] …
+        if spec.get("model") == "turbo":
+            kw = {k: v for k, v in kw.items() if k == "temperature"}
+        wav = model.generate(say, audio_prompt_path=j.get("prompt"), **kw)
         tmp = j["out"] + ".tmp.wav"
         ta.save(tmp, wav, model.sr)
         dur = wav.shape[-1] / model.sr
