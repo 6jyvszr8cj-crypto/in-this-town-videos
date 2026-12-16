@@ -82,6 +82,7 @@ export class Fireworks {
     this.geo = new THREE.SphereGeometry(0.16, 6, 4);
     this.mesh = new THREE.InstancedMesh(this.geo, glow('#ffffff', 1), n * (this.parts + 1));
     this.mesh.frustumCulled = false; this.mesh.renderOrder = 5;
+    { const w = new THREE.Color('#ffffff'); for (let i = 0; i < this.mesh.count; i++) this.mesh.setColorAt(i, w); } // Instanzfarben vor dem Kompilieren anlegen
     ctx.scene.add(this.mesh);
     this.flash = new THREE.PointLight('#ffd9a8', 0, 120, 1.2); ctx.scene.add(this.flash);
     this.m4 = new THREE.Matrix4(); this.v = new THREE.Vector3(); this.q = new THREE.Quaternion(); this.s = new THREE.Vector3(); this.col = new THREE.Color();
@@ -117,12 +118,12 @@ export class Fireworks {
         const on = bu >= 0 && bu < 1.8;
         const d = rk.dirs[j];
         const drag = (1 - Math.exp(-bu * 2.2)) / 2.2;
-        this.v.copy(P).setY(2 + rk.h).addScaledVector(d, on ? drag * 1.6 : 0);
+        this.v.copy(P).setY(2 + rk.h).addScaledVector(d, on ? drag * 3.0 : 0);
         this.v.y -= on ? 1.6 * bu * bu : 0;
         const tw = on ? (1 - bu / 1.8) * (0.7 + 0.3 * Math.sin(bu * 40 + j)) : 0;
-        this.s.setScalar(tw * 1.6);
+        this.s.setScalar(tw * 2.6);
         this.m4.compose(this.v, this.q, this.s); this.mesh.setMatrixAt(k, this.m4);
-        this.col.copy(j % 2 ? rk.c : rk.c2).multiplyScalar(1.4); this.mesh.setColorAt(k++, this.col);
+        this.col.copy(j % 2 ? rk.c : rk.c2); this.mesh.setColorAt(k++, this.col);
       }
       if (bu >= 0 && bu < 0.35) fl = Math.max(fl, 1 - bu / 0.35);
     }
@@ -193,12 +194,13 @@ export class Tag {
     this.t0 = e.t; this.dur = e.duration || 999; this.glitch = e.glitch_out || 0;
     const list = /^(townsfolk|crowd|all)$/.test(e.target || '') ? [...(ctx.crowd || []), ...(e.target === 'all' ? (ctx.others || []) : [])] : [ctx.actor(e.target)].filter(Boolean);
     this.items = [...new Set(list)].map((a, i) => {
-      const m = new THREE.SpriteMaterial({ map: labelTexture(e.text || 'NPC', e.color || '#7CFF6B'), transparent: true, depthWrite: false, fog: false });
+      const m = new THREE.SpriteMaterial({ map: labelTexture(e.text || 'NPC', e.color || '#7CFF6B'), transparent: true, depthWrite: false, depthTest: false, fog: false });
       m.toneMapped = false;
       const s = new THREE.Sprite(m); s.center.set(0.5, 0); s.renderOrder = 12; s.visible = false;
       ctx.scene.add(s);
       return { a, s, ph: i * 1.7 };
     });
+    this.v = new THREE.Vector3();
   }
 
   update(t) {
@@ -208,9 +210,10 @@ export class Tag {
       const c = a.c;
       if (on && this.glitch && u > this.dur - this.glitch) on = Math.sin(u * 60 + ph) > 0;
       s.visible = on && c.root.visible; if (!s.visible) continue;
-      const p = c.root.position, sc = c.look.scale;
+      c.root.updateWorldMatrix(true, false);
+      const p = c.root.getWorldPosition(this.v), sc = c.look.scale;
       const pop = easeOut(clamp(u / 0.25));
-      s.position.set(p.x, p.y + c.headHeight + 0.55 * sc + Math.sin(t * 2 + ph) * 0.08, p.z);
+      s.position.set(p.x, p.y + c.headHeight + 1.35 * sc + Math.sin(t * 2 + ph) * 0.08, p.z);
       s.scale.set(2.1 * sc * pop, 0.82 * sc * pop, 1);
     }
   }

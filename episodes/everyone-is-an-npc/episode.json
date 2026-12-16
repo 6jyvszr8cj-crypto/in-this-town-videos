@@ -1,0 +1,2406 @@
+{
+ "id": "everyone-is-an-npc",
+ "title": "In This Town, Everyone Is An NPC... Except Me",
+ "premise": "Standalone meme story, first person: everyone in town is an NPC repeating the same lines. A piece of the sky is missing, Max jumps in, finds the town's control room, gets chased by system guards, smashes the big red button and frees everyone. Twist: an NPC tag appears above his own head.",
+ "duration": {
+  "min": 65,
+  "max": 100
+ },
+ "voice": {
+  "engine": "chatterbox",
+  "model": "turbo",
+  "no_stretch": true,
+  "max_gap": 0.4,
+  "temperature": 0.8,
+  "name": "am_puck*0.6+am_eric*0.4",
+  "prompt": "assets/voices/h_max.wav"
+ },
+ "captions": {
+  "max_words": 1
+ },
+ "music": {
+  "track": "synth:fun",
+  "volume": 0.36
+ },
+ "caption_keywords": [
+  "npc",
+  "npcs",
+  "main",
+  "character",
+  "sky",
+  "jumped",
+  "button",
+  "free",
+  "fireworks",
+  "pizza",
+  "banana",
+  "door",
+  "smashed",
+  "control",
+  "game"
+ ],
+ "caption_keywords_red": [
+  "missing",
+  "red",
+  "delete",
+  "unknown",
+  "ran",
+  "except",
+  "wall",
+  "left",
+  "whole",
+  "time"
+ ],
+ "cast": [
+  {
+   "id": "max",
+   "name": "Max",
+   "role": "hero",
+   "look": {
+    "skin": "#eac086",
+    "hair": "#4a2c17",
+    "hair_style": "messy",
+    "shirt": "#ff7b00",
+    "jacket": "#2b2d42",
+    "pants": "#3d405b",
+    "shoes": "#ffffff",
+    "sole": "#4cc9f0",
+    "accessory": "none",
+    "face": "neutral",
+    "backpack": "#e63946"
+   }
+  },
+  {
+   "id": "lily",
+   "name": "Lily",
+   "role": "npc",
+   "look": {
+    "skin": "#f1c27d",
+    "hair": "#f4d35e",
+    "hair_style": "ponytail",
+    "shirt": "#ff8fab",
+    "pants": "#5e60ce",
+    "shoes": "#ffffff",
+    "accessory": "none",
+    "face": "happy"
+   }
+  },
+  {
+   "id": "wallguy",
+   "name": "Kevin",
+   "role": "npc",
+   "look": {
+    "skin": "#8d5524",
+    "hair": "#1b1b1b",
+    "hair_style": "cap",
+    "shirt": "#2a9d8f",
+    "pants": "#264653",
+    "shoes": "#e9c46a",
+    "accessory": "none",
+    "face": "neutral"
+   }
+  },
+  {
+   "id": "guard1",
+   "name": "Guard",
+   "role": "system",
+   "look": {
+    "skin": "#9aa3b5",
+    "hair": "#0b0c10",
+    "hair_style": "bald",
+    "shirt": "#ff2a3d",
+    "jacket": "#11131a",
+    "pants": "#0b0c10",
+    "shoes": "#0b0c10",
+    "accessory": "sunglasses",
+    "face": "grumpy"
+   }
+  },
+  {
+   "id": "guard2",
+   "name": "Guard",
+   "role": "system",
+   "look": {
+    "skin": "#9aa3b5",
+    "hair": "#0b0c10",
+    "hair_style": "bald",
+    "shirt": "#ff2a3d",
+    "jacket": "#11131a",
+    "pants": "#0b0c10",
+    "shoes": "#0b0c10",
+    "accessory": "sunglasses",
+    "face": "grumpy"
+   }
+  },
+  {
+   "id": "townsfolk",
+   "role": "crowd",
+   "look": {}
+  }
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "narration": "In this town, everyone is an NPC... except me.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      6
+     ],
+     "facing": 0
+    },
+    {
+     "id": "townsfolk",
+     "action": "walk",
+     "count": 10
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      16,
+      34
+     ],
+     "to": [
+      0,
+      6.5,
+      15
+     ],
+     "look": [
+      0,
+      2,
+      -10
+     ],
+     "fov": 52,
+     "ease": "inout",
+     "look_to": [
+      0,
+      4.2,
+      6
+     ],
+     "fov_to": 46
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "leaves",
+     "count": 60,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "tag",
+     "target": "townsfolk",
+     "text": "NPC",
+     "color": "#7CFF6B",
+     "duration": 30,
+     "on_word": "NPC..."
+    },
+    {
+     "type": "comic_text",
+     "text": "EXCEPT ME",
+     "screen": [
+      0,
+      0.55
+     ],
+     "color": "#ffd60a",
+     "size": 6,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "except"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0.1,
+     "volume": 0.4
+    },
+    {
+     "name": "glitch",
+     "on_word": "NPC...",
+     "volume": 0.5
+    },
+    {
+     "name": "vine_boom",
+     "on_word": "me.",
+     "volume": 0.6
+    }
+   ],
+   "music": "intro",
+   "grade": "pop",
+   "emotion": "mysterious",
+   "pause_after": 0.35
+  },
+  {
+   "id": "lily",
+   "narration": "Every single morning, Lily says the exact same thing.",
+   "setting": "park",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "lily",
+     "action": "wave",
+     "position": "center",
+     "offset": [
+      -1.4,
+      0,
+      0.6
+     ],
+     "facing": 30
+    },
+    {
+     "id": "max",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      2.2,
+      0,
+      1.4
+     ],
+     "facing": -60
+    },
+    {
+     "id": "townsfolk",
+     "action": "walk",
+     "count": 5
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      6,
+      5.5,
+      14
+     ],
+     "to": [
+      4.5,
+      5,
+      11.5
+     ],
+     "look": [
+      -0.6,
+      3.8,
+      0.6
+     ],
+     "fov": 46,
+     "ease": "inout"
+    },
+    {
+     "camera": "medium",
+     "focus": "lily",
+     "at": 2.4
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "petals",
+     "count": 70,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "tag",
+     "target": "lily",
+     "text": "NPC",
+     "color": "#7CFF6B",
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "tag",
+     "target": "townsfolk",
+     "text": "NPC",
+     "color": "#7CFF6B",
+     "duration": 30,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "blip",
+     "on_word": "exact",
+     "volume": 0.4
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.1
+  },
+  {
+   "id": "lily1",
+   "narration": "Hi! Nice weather today, isn't it?",
+   "setting": "park",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "lily",
+     "action": "wave",
+     "position": "center",
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0.6,
+      5.4,
+      9.5
+     ],
+     "to": [
+      0.3,
+      5.2,
+      8.2
+     ],
+     "look": [
+      0,
+      4.6,
+      0
+     ],
+     "fov": 44,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "af_heart*0.7+af_bella*0.3",
+    "prompt": "assets/voices/h_girl.wav"
+   },
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "petals",
+     "count": 60,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "tag",
+     "target": "lily",
+     "text": "NPC",
+     "color": "#7CFF6B",
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "speech",
+     "target": "lily",
+     "text": "Nice weather today!",
+     "duration": 2.4,
+     "at": 0.1
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.25
+  },
+  {
+   "id": "test",
+   "narration": "So I tested her. I asked: Lily, what is two plus two?",
+   "setting": "park",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "talk",
+     "position": "center",
+     "offset": [
+      2.2,
+      0,
+      1.4
+     ],
+     "facing": -60
+    },
+    {
+     "id": "lily",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      -1.4,
+      0,
+      0.6
+     ],
+     "facing": 30
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      1.6,
+      5.4,
+      14
+     ],
+     "to": [
+      1.1,
+      5.1,
+      12.2
+     ],
+     "look": [
+      0.4,
+      3.9,
+      1
+     ],
+     "fov": 44,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "petals",
+     "count": 60,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "tag",
+     "target": "lily",
+     "text": "NPC",
+     "color": "#7CFF6B",
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "speech",
+     "target": "max",
+     "text": "2 + 2 = ?",
+     "duration": 2.0,
+     "color": "#cdeffd",
+     "on_word": "two"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "on_word": "two",
+     "volume": 0.4
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.15
+  },
+  {
+   "id": "lily2",
+   "narration": "Hi! Nice weather today, isn't it?",
+   "setting": "park",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "lily",
+     "action": "wave",
+     "position": "center",
+     "facing": "camera"
+    },
+    {
+     "id": "max",
+     "action": "shocked",
+     "position": "center",
+     "offset": [
+      2.6,
+      0,
+      1.8
+     ],
+     "facing": -60
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "lily"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "af_heart*0.7+af_bella*0.3",
+    "prompt": "assets/voices/h_girl.wav"
+   },
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "petals",
+     "count": 60,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "tag",
+     "target": "lily",
+     "text": "NPC",
+     "color": "#7CFF6B",
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "speech",
+     "target": "lily",
+     "text": "Nice weather today!",
+     "duration": 2.4,
+     "at": 0.1
+    },
+    {
+     "type": "comic_text",
+     "text": "SAME LINE x1000",
+     "screen": [
+      0,
+      0.55
+     ],
+     "color": "#ff4d6d",
+     "size": 5,
+     "duration": 1.6,
+     "at": 0.9
+    }
+   ],
+   "sfx": [
+    {
+     "name": "record_scratch",
+     "at": 0.9,
+     "volume": 0.5
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.3
+  },
+  {
+   "id": "wall",
+   "narration": "And this guy? He's been walking into the same wall for three years.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "wallguy",
+     "action": "walk",
+     "position": "shop_left",
+     "move": [
+      [
+       2.6,
+       0
+      ],
+      [
+       0.7,
+       0
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      -1.5,
+      5.2,
+      6
+     ],
+     "to": [
+      -2.6,
+      4.8,
+      4
+     ],
+     "look": [
+      -8.6,
+      3.4,
+      -4
+     ],
+     "fov": 46,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      -4.6,
+      4.6,
+      6
+     ],
+     "to": [
+      -5,
+      4.4,
+      5
+     ],
+     "look": [
+      -9,
+      3.4,
+      -4
+     ],
+     "fov": 44,
+     "ease": "inout",
+     "at": 2.4
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "leaves",
+     "count": 50,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "tag",
+     "target": "wallguy",
+     "text": "NPC",
+     "color": "#7CFF6B",
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "tag",
+     "target": "townsfolk",
+     "text": "NPC",
+     "color": "#7CFF6B",
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "BONK",
+     "screen": [
+      0,
+      0.55
+     ],
+     "color": "#ffd60a",
+     "size": 5,
+     "duration": 0.7,
+     "on_word": "wall"
+    },
+    {
+     "type": "comic_text",
+     "text": "BONK",
+     "screen": [
+      0.15,
+      0.55
+     ],
+     "color": "#ffd60a",
+     "size": 5,
+     "duration": 0.7,
+     "on_word": "three"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "impact",
+     "on_word": "wall",
+     "volume": 0.5
+    },
+    {
+     "name": "impact",
+     "on_word": "three",
+     "volume": 0.45
+    },
+    {
+     "name": "impact",
+     "on_word": "years.",
+     "volume": 0.4,
+     "offset_s": 0.4
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.3
+  },
+  {
+   "id": "main",
+   "narration": "Nobody here has free will. Only me. Main character energy.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "rizz",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      4
+     ],
+     "facing": 0
+    },
+    {
+     "id": "townsfolk",
+     "action": "walk",
+     "count": 8
+    }
+   ],
+   "shots": [
+    {
+     "camera": "low_angle",
+     "focus": "max"
+    },
+    {
+     "camera": "path",
+     "from": [
+      0,
+      6,
+      14
+     ],
+     "to": [
+      0,
+      5,
+      10.5
+     ],
+     "look": [
+      0,
+      4.2,
+      4
+     ],
+     "fov": 44,
+     "ease": "inout",
+     "at": 2.2
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "leaves",
+     "count": 60,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "tag",
+     "target": "townsfolk",
+     "text": "NPC",
+     "color": "#7CFF6B",
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "MAIN CHARACTER",
+     "screen": [
+      0,
+      0.55
+     ],
+     "color": "#ffd60a",
+     "size": 6,
+     "duration": 1.6,
+     "star": true,
+     "on_word": "Main"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "power_up",
+     "on_word": "Main",
+     "volume": 0.5
+    }
+   ],
+   "music": "build",
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.2
+  },
+  {
+   "id": "sky",
+   "narration": "But one evening, I noticed something weird. A piece of the sky... was missing.",
+   "setting": "main_street",
+   "time_of_day": "evening",
+   "characters": [
+    {
+     "id": "max",
+     "action": "shocked",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      4
+     ],
+     "facing": 180
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      4.5,
+      12
+     ],
+     "to": [
+      0,
+      4.2,
+      10
+     ],
+     "look": [
+      0,
+      5,
+      0
+     ],
+     "fov": 50,
+     "ease": "inout",
+     "look_to": [
+      0,
+      20,
+      -30
+     ]
+    },
+    {
+     "camera": "path",
+     "from": [
+      7.5,
+      2.2,
+      13
+     ],
+     "to": [
+      6.8,
+      2.5,
+      12
+     ],
+     "look": [
+      0,
+      20,
+      -40
+     ],
+     "fov": 58,
+     "ease": "inout",
+     "at": 2.8
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "dust",
+     "count": 50,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "portal",
+     "pos": [
+      0,
+      24,
+      -44
+     ],
+     "radius": 7,
+     "duration": 30,
+     "on_word": "piece"
+    },
+    {
+     "type": "glitch",
+     "duration": 0.6,
+     "on_word": "missing."
+    },
+    {
+     "type": "comic_text",
+     "text": "???",
+     "screen": [
+      0,
+      0.55
+     ],
+     "color": "#c18bff",
+     "size": 6,
+     "duration": 1.0,
+     "on_word": "weird."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "rumble",
+     "on_word": "piece",
+     "volume": 0.6
+    },
+    {
+     "name": "glitch",
+     "on_word": "missing.",
+     "volume": 0.7
+    }
+   ],
+   "music": "tension",
+   "grade": "drama",
+   "emotion": "suspense",
+   "pause_after": 0.4
+  },
+  {
+   "id": "jump",
+   "narration": "So I did what any main character would do. I jumped right in!",
+   "setting": "main_street",
+   "time_of_day": "evening",
+   "characters": [
+    {
+     "id": "max",
+     "action": "jump",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      4
+     ],
+     "facing": 180
+    }
+   ],
+   "shots": [
+    {
+     "camera": "low_angle",
+     "focus": "max"
+    },
+    {
+     "camera": "path",
+     "from": [
+      4,
+      2,
+      10
+     ],
+     "to": [
+      2,
+      6,
+      7
+     ],
+     "look": [
+      0,
+      9,
+      -6
+     ],
+     "fov": 56,
+     "ease": "inout",
+     "look_to": [
+      0,
+      22,
+      -40
+     ],
+     "at": 2.4
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "dust",
+     "count": 40,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "portal",
+     "pos": [
+      0,
+      24,
+      -44
+     ],
+     "radius": 7,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "flash",
+     "color": "#c18bff",
+     "duration": 0.5,
+     "on_word": "in!"
+    },
+    {
+     "type": "vanish",
+     "target": "max",
+     "on_word": "in!"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "riser",
+     "on_word": "jumped",
+     "volume": 0.6,
+     "offset_s": -0.4
+    },
+    {
+     "name": "teleport",
+     "on_word": "in!",
+     "volume": 0.8
+    }
+   ],
+   "music": "drop",
+   "grade": "drama",
+   "emotion": "excited",
+   "pause_after": 0.25
+  },
+  {
+   "id": "void",
+   "narration": "I landed in a giant control room. On the wall it said: town controls, do not touch.",
+   "setting": "system_void",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "shocked",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      3
+     ],
+     "facing": 0
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      9,
+      22
+     ],
+     "to": [
+      0,
+      6,
+      14
+     ],
+     "look": [
+      0,
+      4,
+      -4
+     ],
+     "fov": 55,
+     "ease": "inout"
+    },
+    {
+     "camera": "medium",
+     "focus": "max",
+     "at": 2.4
+    }
+   ],
+   "effects": [
+    {
+     "type": "fall_in",
+     "target": "max",
+     "height": 24,
+     "duration": 0.7,
+     "at": 0.1
+    },
+    {
+     "type": "shake",
+     "at": 0.8
+    },
+    {
+     "type": "ambient",
+     "kind": "sparks",
+     "count": 80,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "TOWN.EXE",
+     "screen": [
+      0,
+      0.55
+     ],
+     "color": "#38f6ff",
+     "size": 6,
+     "duration": 1.4,
+     "on_word": "town"
+    },
+    {
+     "type": "comic_text",
+     "text": "DO NOT TOUCH",
+     "screen": [
+      0,
+      0.55
+     ],
+     "color": "#ff3355",
+     "size": 6,
+     "duration": 1.4,
+     "on_word": "not"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "impact",
+     "at": 0.8,
+     "volume": 0.7
+    },
+    {
+     "name": "static",
+     "at": 0.9,
+     "volume": 0.3
+    },
+    {
+     "name": "alarm",
+     "on_word": "not",
+     "volume": 0.3
+    }
+   ],
+   "props": [
+    {
+     "type": "big_button",
+     "id": "button",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -2.5
+     ],
+     "scale": 1.0
+    }
+   ],
+   "grade": "pop",
+   "emotion": "mysterious",
+   "pause_after": 0.3
+  },
+  {
+   "id": "alarm",
+   "narration": "Then every single screen turned red.",
+   "setting": "system_void",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "scared",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      3
+     ],
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "close_up",
+     "focus": "max"
+    },
+    {
+     "camera": "path",
+     "from": [
+      5,
+      7,
+      16
+     ],
+     "to": [
+      3,
+      6,
+      13
+     ],
+     "look": [
+      0,
+      4,
+      0
+     ],
+     "fov": 54,
+     "ease": "inout",
+     "at": 1.6
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "embers",
+     "count": 80,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "flicker",
+     "duration": 30,
+     "strength": 0.6,
+     "on_word": "red."
+    },
+    {
+     "type": "flash",
+     "color": "#ff1a1a",
+     "duration": 0.6,
+     "on_word": "red."
+    },
+    {
+     "type": "alert_banner",
+     "title": "⚠ WARNING ⚠",
+     "text": "UNKNOWN PLAYER|DETECTED",
+     "duration": 3.0,
+     "on_word": "red."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "alarm",
+     "on_word": "red.",
+     "volume": 0.6
+    }
+   ],
+   "music": "tension",
+   "props": [
+    {
+     "type": "big_button",
+     "id": "button",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -2.5
+     ],
+     "scale": 1.0
+    }
+   ],
+   "grade": "crimson",
+   "emotion": "scared",
+   "pause_after": 0.2
+  },
+  {
+   "id": "guards",
+   "narration": "Unknown player detected. Delete him!",
+   "setting": "system_void",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "guard1",
+     "action": "point",
+     "position": "center",
+     "offset": [
+      -3.4,
+      0,
+      -6.5
+     ],
+     "facing": 10,
+     "rank": "admin"
+    },
+    {
+     "id": "guard2",
+     "action": "angry",
+     "position": "center",
+     "offset": [
+      3.4,
+      0,
+      -7
+     ],
+     "facing": -10,
+     "rank": "admin"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      5.6,
+      9
+     ],
+     "to": [
+      0,
+      5.4,
+      7.6
+     ],
+     "look": [
+      0,
+      4.2,
+      -6.7
+     ],
+     "fov": 58,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      0.6,
+      5.4,
+      3
+     ],
+     "to": [
+      0.2,
+      5.3,
+      2.2
+     ],
+     "look": [
+      -3.4,
+      4.4,
+      -6.5
+     ],
+     "fov": 40,
+     "ease": "inout",
+     "at": 1.6
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "bm_george",
+    "lang": "en-gb",
+    "prompt": "assets/voices/h_manager.wav",
+    "fx": "radio"
+   },
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "embers",
+     "count": 70,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "flicker",
+     "duration": 30,
+     "strength": 0.6,
+     "at": 0
+    },
+    {
+     "type": "appear",
+     "target": "guard1",
+     "at": 0
+    },
+    {
+     "type": "appear",
+     "target": "guard2",
+     "at": 0.2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "glitch",
+     "at": 0.05,
+     "volume": 0.5
+    },
+    {
+     "name": "vine_boom",
+     "on_word": "Delete",
+     "volume": 0.8
+    }
+   ],
+   "props": [
+    {
+     "type": "big_button",
+     "id": "button",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -2.5
+     ],
+     "scale": 1.0
+    }
+   ],
+   "grade": "crimson",
+   "emotion": "frustrated",
+   "pause_after": 0.15
+  },
+  {
+   "id": "run",
+   "narration": "I ran faster than ever before, dodging their laser beams!",
+   "setting": "system_void",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "run",
+     "position": "center",
+     "move": [
+      [
+       -10,
+       6
+      ],
+      [
+       8,
+       2
+      ]
+     ],
+     "facing": 90
+    },
+    {
+     "id": "guard1",
+     "action": "run",
+     "position": "center",
+     "move": [
+      [
+       -18,
+       4
+      ],
+      [
+       -2,
+       0
+      ]
+     ],
+     "rank": "admin"
+    },
+    {
+     "id": "guard2",
+     "action": "run",
+     "position": "center",
+     "move": [
+      [
+       -21,
+       7
+      ],
+      [
+       -5,
+       3
+      ]
+     ],
+     "rank": "admin"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      -4,
+      4.5,
+      20
+     ],
+     "to": [
+      6,
+      4.5,
+      18
+     ],
+     "look": [
+      -6,
+      3,
+      3
+     ],
+     "fov": 52,
+     "ease": "linear",
+     "look_to": [
+      6,
+      3,
+      2
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "embers",
+     "count": 70,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "flicker",
+     "duration": 30,
+     "strength": 0.6,
+     "at": 0
+    },
+    {
+     "type": "explosion",
+     "pos": [
+      -2,
+      0,
+      5
+     ],
+     "on_word": "dodging"
+    },
+    {
+     "type": "explosion",
+     "pos": [
+      4,
+      0,
+      1
+     ],
+     "on_word": "laser"
+    },
+    {
+     "type": "shake",
+     "on_word": "laser"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0.2,
+     "volume": 0.5
+    },
+    {
+     "name": "explosion",
+     "on_word": "dodging",
+     "volume": 0.5
+    },
+    {
+     "name": "explosion",
+     "on_word": "laser",
+     "volume": 0.6
+    }
+   ],
+   "music": "drop",
+   "grade": "crimson",
+   "emotion": "scared",
+   "pause_after": 0.2
+  },
+  {
+   "id": "button",
+   "narration": "And right in the middle, there was one giant red button.",
+   "setting": "system_void",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      1.2
+     ],
+     "facing": 180
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      8.5,
+      4.6,
+      3.4
+     ],
+     "to": [
+      7.4,
+      4.4,
+      2.6
+     ],
+     "look": [
+      0,
+      2.6,
+      -1
+     ],
+     "fov": 50,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      0,
+      4.8,
+      -8.4
+     ],
+     "to": [
+      0,
+      4.6,
+      -7.4
+     ],
+     "look": [
+      0,
+      4,
+      1.2
+     ],
+     "fov": 46,
+     "ease": "inout",
+     "at": 2.6
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "embers",
+     "count": 60,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "flicker",
+     "duration": 30,
+     "strength": 0.5,
+     "at": 0
+    },
+    {
+     "type": "sparkle",
+     "prop": "button",
+     "duration": 2,
+     "radius": 1.8,
+     "height": 2.6,
+     "on_word": "button."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": 0.1,
+     "volume": 0.6
+    },
+    {
+     "name": "bling",
+     "on_word": "button.",
+     "volume": 0.5
+    }
+   ],
+   "music": "tension",
+   "props": [
+    {
+     "type": "big_button",
+     "id": "button",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -2.5
+     ],
+     "scale": 1.0
+    }
+   ],
+   "grade": "crimson",
+   "emotion": "suspense",
+   "pause_after": 0.3
+  },
+  {
+   "id": "smash",
+   "narration": "I didn't think twice. I just smashed it!",
+   "setting": "system_void",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "touch",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      0.6
+     ],
+     "facing": 180
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      12,
+      6,
+      4
+     ],
+     "to": [
+      10.5,
+      5.6,
+      3.4
+     ],
+     "look": [
+      0,
+      3,
+      -1
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "sparks",
+     "count": 80,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "flash",
+     "color": "#ffffff",
+     "duration": 0.7,
+     "on_word": "smashed"
+    },
+    {
+     "type": "shake",
+     "on_word": "smashed"
+    },
+    {
+     "type": "glitch",
+     "duration": 0.6,
+     "on_word": "smashed"
+    },
+    {
+     "type": "day_card",
+     "text": "UPDATING...",
+     "sub": "100%",
+     "color": "#7CFF6B",
+     "duration": 1.6,
+     "y": -0.15,
+     "on_word": "smashed",
+     "offset_s": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "name": "final_hit",
+     "on_word": "smashed",
+     "volume": 0.8
+    },
+    {
+     "name": "level_up",
+     "on_word": "smashed",
+     "volume": 0.6,
+     "offset_s": 0.6
+    }
+   ],
+   "music": "break",
+   "props": [
+    {
+     "type": "big_button",
+     "id": "button",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -2.5
+     ],
+     "scale": 1.0
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.6
+  },
+  {
+   "id": "back",
+   "narration": "When I got back, the whole town was different.",
+   "setting": "main_street",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "max",
+     "action": "shocked",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      5
+     ],
+     "facing": 0
+    },
+    {
+     "id": "townsfolk",
+     "action": "cheer",
+     "count": 10
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      14,
+      30
+     ],
+     "to": [
+      0,
+      7,
+      17
+     ],
+     "look": [
+      0,
+      6,
+      -10
+     ],
+     "fov": 52,
+     "ease": "inout",
+     "look_to": [
+      0,
+      4,
+      4
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "confetti",
+     "count": 80,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "tag",
+     "target": "townsfolk",
+     "text": "NPC",
+     "color": "#7CFF6B",
+     "duration": 1.8,
+     "glitch_out": 0.9,
+     "at": 0
+    },
+    {
+     "type": "fireworks",
+     "duration": 4,
+     "rate": 2,
+     "height": 13,
+     "on_word": "different."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "glitch",
+     "at": 1.0,
+     "volume": 0.5
+    },
+    {
+     "name": "firework",
+     "on_word": "different.",
+     "volume": 0.6
+    },
+    {
+     "name": "crowd_cheer",
+     "on_word": "different.",
+     "volume": 0.5
+    }
+   ],
+   "music": "drop",
+   "grade": "festival",
+   "emotion": "surprised",
+   "pause_after": 0.25
+  },
+  {
+   "id": "lilyfree",
+   "narration": "Wait, I can say other things now?! Pizza! Banana! Freedom!",
+   "setting": "main_street",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "lily",
+     "action": "cheer",
+     "position": "center",
+     "facing": "camera"
+    },
+    {
+     "id": "townsfolk",
+     "action": "dance",
+     "count": 6
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "lily"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "af_heart*0.7+af_bella*0.3",
+    "prompt": "assets/voices/h_girl.wav",
+    "tag": "[laugh]"
+   },
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "confetti",
+     "count": 70,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "speech",
+     "target": "lily",
+     "text": "PIZZA!",
+     "duration": 1.0,
+     "color": "#ffe14d",
+     "on_word": "Pizza!"
+    },
+    {
+     "type": "speech",
+     "target": "lily",
+     "text": "BANANA!",
+     "duration": 1.0,
+     "color": "#fff3a0",
+     "on_word": "Banana!"
+    },
+    {
+     "type": "speech",
+     "target": "lily",
+     "text": "FREEDOM!",
+     "duration": 1.4,
+     "color": "#b5ffb0",
+     "on_word": "Freedom!"
+    },
+    {
+     "type": "fireworks",
+     "duration": 6,
+     "rate": 1.4,
+     "height": 13,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "on_word": "Pizza!",
+     "volume": 0.5
+    },
+    {
+     "name": "pop",
+     "on_word": "Banana!",
+     "volume": 0.5
+    },
+    {
+     "name": "firework",
+     "on_word": "Freedom!",
+     "volume": 0.5
+    }
+   ],
+   "grade": "festival",
+   "emotion": "excited",
+   "pause_after": 0.05
+  },
+  {
+   "id": "wallfree",
+   "narration": "Bro... there was a door the whole time.",
+   "setting": "main_street",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "wallguy",
+     "action": "shocked",
+     "position": "shop_left",
+     "offset": [
+      1.2,
+      0,
+      0.6
+     ],
+     "facing": 40
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      -4.4,
+      5.2,
+      4.6
+     ],
+     "to": [
+      -5,
+      5,
+      3.6
+     ],
+     "look": [
+      -8.6,
+      4.4,
+      -3.6
+     ],
+     "fov": 44,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_eric*0.6+am_liam*0.4",
+    "prompt": "assets/voices/h_friend.wav"
+   },
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "confetti",
+     "count": 50,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "DOOR?!",
+     "screen": [
+      0,
+      0.55
+     ],
+     "color": "#ffd60a",
+     "size": 6,
+     "duration": 1.4,
+     "on_word": "door"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vine_boom",
+     "on_word": "door",
+     "volume": 0.6
+    }
+   ],
+   "grade": "festival",
+   "emotion": "funny",
+   "pause_after": 0.05
+  },
+  {
+   "id": "party",
+   "narration": "Everyone was finally free. Best night ever!",
+   "setting": "main_street",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "max",
+     "action": "dance",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      4
+     ],
+     "facing": 0
+    },
+    {
+     "id": "lily",
+     "action": "six_seven",
+     "position": "center",
+     "offset": [
+      -3,
+      0,
+      2.6
+     ],
+     "facing": 20
+    },
+    {
+     "id": "wallguy",
+     "action": "rizz",
+     "position": "center",
+     "offset": [
+      3,
+      0,
+      2.6
+     ],
+     "facing": -20
+    },
+    {
+     "id": "townsfolk",
+     "action": "dance",
+     "count": 10
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      3.2,
+      16
+     ],
+     "to": [
+      0,
+      5,
+      13
+     ],
+     "look": [
+      0,
+      4.5,
+      0
+     ],
+     "fov": 52,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      0,
+      15,
+      24
+     ],
+     "to": [
+      0,
+      12,
+      19
+     ],
+     "look": [
+      0,
+      3,
+      0
+     ],
+     "fov": 50,
+     "ease": "inout",
+     "at": 2.0
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "confetti",
+     "count": 90,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "fireworks",
+     "duration": 6,
+     "rate": 2.6,
+     "height": 13,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "firework",
+     "at": 0.2,
+     "volume": 0.6
+    },
+    {
+     "name": "crowd_cheer",
+     "on_word": "free.",
+     "volume": 0.6
+    },
+    {
+     "name": "firework",
+     "on_word": "Best",
+     "volume": 0.6
+    }
+   ],
+   "grade": "festival",
+   "emotion": "excited",
+   "pause_after": 0.5
+  },
+  {
+   "id": "left",
+   "narration": "Player one has left the game.",
+   "setting": "main_street",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "max",
+     "action": "still",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      4
+     ],
+     "facing": 0
+    },
+    {
+     "id": "lily",
+     "action": "still",
+     "position": "center",
+     "offset": [
+      -3,
+      0,
+      2.6
+     ],
+     "facing": 20
+    },
+    {
+     "id": "wallguy",
+     "action": "still",
+     "position": "center",
+     "offset": [
+      3,
+      0,
+      2.6
+     ],
+     "facing": -20
+    },
+    {
+     "id": "townsfolk",
+     "action": "still",
+     "count": 10
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      8,
+      18
+     ],
+     "to": [
+      0,
+      9.5,
+      21
+     ],
+     "look": [
+      0,
+      4,
+      0
+     ],
+     "fov": 52,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "bm_george",
+    "lang": "en-gb",
+    "prompt": "assets/voices/h_manager.wav",
+    "fx": "deep"
+   },
+   "effects": [
+    {
+     "type": "glitch",
+     "duration": 0.5,
+     "at": 0
+    },
+    {
+     "type": "flash",
+     "color": "#ffffff",
+     "duration": 0.3,
+     "at": 0.05
+    }
+   ],
+   "sfx": [
+    {
+     "name": "record_scratch",
+     "at": 0,
+     "volume": 0.6
+    },
+    {
+     "name": "power_down",
+     "on_word": "left",
+     "volume": 0.6
+    }
+   ],
+   "music": "silence",
+   "grade": "night",
+   "emotion": "mysterious",
+   "pause_after": 0.6
+  },
+  {
+   "id": "tag",
+   "narration": "Wait... why is there a tag above my head?!",
+   "setting": "main_street",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "max",
+     "action": "shocked",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      4
+     ],
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "max"
+    },
+    {
+     "camera": "path",
+     "from": [
+      0,
+      6.4,
+      11
+     ],
+     "to": [
+      0,
+      6.3,
+      10
+     ],
+     "look": [
+      0,
+      6,
+      4
+     ],
+     "fov": 46,
+     "ease": "inout",
+     "at": 1.4
+    }
+   ],
+   "effects": [
+    {
+     "type": "tag",
+     "target": "max",
+     "text": "NPC",
+     "color": "#ff3355",
+     "duration": 30,
+     "on_word": "tag"
+    },
+    {
+     "type": "glitch",
+     "duration": 0.4,
+     "on_word": "tag"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "glitch",
+     "on_word": "tag",
+     "volume": 0.6
+    },
+    {
+     "name": "vine_boom",
+     "on_word": "head?!",
+     "volume": 0.7
+    }
+   ],
+   "music": "tension",
+   "grade": "night",
+   "emotion": "scared",
+   "pause_after": 0.2
+  },
+  {
+   "id": "final",
+   "narration": "Was I the NPC... the whole time?!",
+   "setting": "main_street",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "max",
+     "action": "scared",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      4
+     ],
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      6.2,
+      11.5
+     ],
+     "to": [
+      0,
+      6,
+      10.2
+     ],
+     "look": [
+      0,
+      5.6,
+      4
+     ],
+     "fov": 44,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "tag",
+     "target": "max",
+     "text": "NPC",
+     "color": "#ff3355",
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "blackout",
+     "on_word": "time?!",
+     "offset_s": 0.9
+    }
+   ],
+   "sfx": [
+    {
+     "name": "final_hit",
+     "on_word": "time?!",
+     "volume": 0.8,
+     "offset_s": 0.6
+    }
+   ],
+   "music": "silence",
+   "grade": "night",
+   "pause_after": 1.2,
+   "emotion": "scared"
+  }
+ ]
+}
