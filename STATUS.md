@@ -33,3 +33,10 @@
 - Mix: Wärme/Präsenz-EQ, Entzischen, sanfte Kompression, kleiner Raum.
 - Room-100-Skript nutzt die neuen Stimmen (noch nicht neu gerendert). Vergleich: output/stimmen-vergleich-room100.m4a
 - Bessere Modelle (z. B. Chatterbox) bräuchten Zugriff auf huggingface.co – vom Nutzer abgelehnt; bezahlte APIs nur mit Zustimmung.
+
+## Episode: The Longer You Don't Shower, The Richer You Get (fertig)
+- Skript: scripts/make_shower_episode.py (QUICK=1 = nur Kokoro für schnelle Timings)
+- Neue Sets: modern_bathroom, golden_bathroom, restaurant (renderer/src/shower.js); Effekte shower, stink, day_card; Look "dirt"
+- Neue Sounds: shower/water, vibrate, engine, drain
+- Chatterbox-Lektion: kurze Sätze wie "Day five." oder "Wait..." werden falsch gesprochen -> immer ganze Sätze mit Kommas
+- Ergebnis: output/the-longer-you-dont-shower-the-richer-you-get.mp4 (70,3 s, -13,9 LUFS)
