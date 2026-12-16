@@ -1,0 +1,1963 @@
+{
+ "id": "high-five-swaps-your-body",
+ "title": "In This Town, If You High-Five Someone, You Swap Bodies",
+ "premise": "Standalone comedy: a high-five swaps your body. Max swaps with the smartest kid to ace a math test, the principal high-fives the wrong kid, the whole school swaps, Max fixes everything... and then his mom wants a high-five.",
+ "duration": {
+  "min": 65,
+  "max": 75
+ },
+ "voice": {
+  "engine": "chatterbox",
+  "model": "turbo",
+  "no_stretch": true,
+  "max_gap": 0.4,
+  "temperature": 0.8,
+  "name": "am_fenrir*0.7+am_puck*0.3",
+  "prompt": "assets/voices/h_narrator.wav",
+  "default_tag": "[narration]",
+  "speed": 1.0,
+  "lang": "en-us",
+  "pace": "natural",
+  "max_speed": 1.15
+ },
+ "captions": {
+  "max_words": 2
+ },
+ "music": {
+  "track": "synth:fun",
+  "volume": 0.4
+ },
+ "caption_keywords": [
+  "high-five",
+  "high",
+  "five",
+  "swap",
+  "bodies",
+  "body",
+  "genius",
+  "smartest",
+  "plus",
+  "principal",
+  "school",
+  "swapping",
+  "fixing",
+  "normal",
+  "mom",
+  "work"
+ ],
+ "caption_keywords_red": [
+  "never",
+  "test",
+  "wrong",
+  "short",
+  "no"
+ ],
+ "cast": [
+  {
+   "id": "max",
+   "name": "Max",
+   "role": "hero",
+   "look": {
+    "skin": "#eac086",
+    "hair": "#4a2c17",
+    "hair_style": "messy",
+    "shirt": "#ff7b00",
+    "jacket": "#2b2d42",
+    "pants": "#3d405b",
+    "shoes": "#ffffff",
+    "sole": "#4cc9f0",
+    "accessory": "none",
+    "face": "neutral"
+   }
+  },
+  {
+   "id": "ethan",
+   "name": "Ethan",
+   "role": "nerd",
+   "look": {
+    "skin": "#8d5524",
+    "hair": "#1a1a1a",
+    "hair_style": "curly",
+    "shirt": "#ffffff",
+    "jacket": "#2a9d8f",
+    "pants": "#4a4e69",
+    "shoes": "#111111",
+    "accessory": "glasses",
+    "face": "neutral"
+   }
+  },
+  {
+   "id": "principal",
+   "name": "Principal",
+   "role": "principal",
+   "look": {
+    "skin": "#f1c27d",
+    "hair": "#8d8d8d",
+    "hair_style": "bald",
+    "shirt": "#ffffff",
+    "jacket": "#343a40",
+    "tie": "#c1121f",
+    "pants": "#343a40",
+    "shoes": "#111111",
+    "accessory": "none",
+    "face": "grumpy",
+    "size": 1.1
+   }
+  },
+  {
+   "id": "mom",
+   "name": "Mom",
+   "role": "mom",
+   "look": {
+    "skin": "#eac086",
+    "hair": "#6b3e26",
+    "hair_style": "long",
+    "shirt": "#e76f51",
+    "pants": "#264653",
+    "shoes": "#ffffff",
+    "accessory": "none",
+    "face": "happy"
+   }
+  },
+  {
+   "id": "buff",
+   "name": "Buff guy",
+   "role": "extra",
+   "look": {
+    "skin": "#c68642",
+    "hair": "#111111",
+    "hair_style": "short",
+    "shirt": "#e63946",
+    "pants": "#1d3557",
+    "shoes": "#ffffff",
+    "accessory": "sunglasses",
+    "face": "smug",
+    "size": 1.18
+   }
+  },
+  {
+   "id": "granny",
+   "name": "Granny",
+   "role": "extra",
+   "look": {
+    "skin": "#f1c27d",
+    "hair": "#e5e5e5",
+    "hair_style": "curly",
+    "shirt": "#b5838d",
+    "jacket": "#6d597a",
+    "pants": "#4a4e69",
+    "shoes": "#6b4f3a",
+    "accessory": "glasses",
+    "face": "happy",
+    "size": 0.88
+   }
+  },
+  {
+   "id": "kid0",
+   "name": "Kid 0",
+   "role": "extra",
+   "look": {
+    "skin": "#f1c27d",
+    "hair": "#e09f3e",
+    "hair_style": "ponytail",
+    "shirt": "#3a86ff",
+    "pants": "#22223b",
+    "shoes": "#ffffff",
+    "accessory": "none"
+   }
+  },
+  {
+   "id": "kid1",
+   "name": "Kid 1",
+   "role": "extra",
+   "look": {
+    "skin": "#8d5524",
+    "hair": "#111111",
+    "hair_style": "spiky",
+    "shirt": "#ffbe0b",
+    "pants": "#3d405b",
+    "shoes": "#111111",
+    "accessory": "cap"
+   }
+  },
+  {
+   "id": "kid2",
+   "name": "Kid 2",
+   "role": "extra",
+   "look": {
+    "skin": "#e0ac69",
+    "hair": "#3b2414",
+    "hair_style": "short",
+    "shirt": "#8338ec",
+    "pants": "#22223b",
+    "shoes": "#ffffff",
+    "accessory": "none"
+   }
+  },
+  {
+   "id": "kid3",
+   "name": "Kid 3",
+   "role": "extra",
+   "look": {
+    "skin": "#c68642",
+    "hair": "#1a1a1a",
+    "hair_style": "long",
+    "shirt": "#06d6a0",
+    "pants": "#4a4e69",
+    "shoes": "#111111",
+    "accessory": "none"
+   }
+  },
+  {
+   "id": "townsfolk",
+   "role": "crowd",
+   "look": {}
+  }
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "narration": "In this town, if you high-five someone... you swap bodies!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "buff",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      -1.5,
+      0,
+      0.6
+     ],
+     "facing": 72
+    },
+    {
+     "id": "granny",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      1.5,
+      0,
+      0.6
+     ],
+     "facing": -72
+    },
+    {
+     "id": "townsfolk",
+     "action": "idle",
+     "count": 8
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0.6,
+      5.6,
+      17.5
+     ],
+     "to": [
+      0.3,
+      5.3,
+      15.8
+     ],
+     "look": [
+      0,
+      3.4,
+      0.4
+     ],
+     "fov": 46,
+     "ease": "inout"
+    },
+    {
+     "camera": "medium",
+     "focus": "granny",
+     "at": 3.0
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "prompt": "assets/voices/h_narrator.wav",
+    "default_tag": "[narration]"
+   },
+   "effects": [
+    {
+     "type": "action",
+     "target": "buff",
+     "action": "high_five",
+     "on_word": "swap",
+     "offset_s": -0.45
+    },
+    {
+     "type": "action",
+     "target": "granny",
+     "action": "high_five",
+     "on_word": "swap",
+     "offset_s": -0.45
+    },
+    {
+     "type": "body_swap",
+     "from": "buff",
+     "to": "granny",
+     "colors": [
+      "#ff5a5a",
+      "#c77dff"
+     ],
+     "on_word": "swap",
+     "offset_s": -0.12
+    },
+    {
+     "type": "shake",
+     "on_word": "swap",
+     "offset_s": -0.12
+    },
+    {
+     "type": "comic_text",
+     "text": "SWAP!",
+     "screen": [
+      0,
+      -0.3
+     ],
+     "color": "#ffffff",
+     "size": 7,
+     "duration": 0.9,
+     "star": true,
+     "on_word": "swap",
+     "offset_s": -0.1
+    },
+    {
+     "type": "action",
+     "target": "granny",
+     "action": "flex",
+     "on_word": "bodies",
+     "offset_s": 0.5
+    },
+    {
+     "type": "action",
+     "target": "buff",
+     "action": "scared",
+     "on_word": "bodies",
+     "offset_s": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "name": "impact",
+     "volume": 0.7,
+     "on_word": "swap",
+     "offset_s": -0.12
+    },
+    {
+     "name": "whoosh",
+     "volume": 0.6,
+     "on_word": "swap"
+    },
+    {
+     "name": "level_up",
+     "volume": 0.35,
+     "on_word": "swap",
+     "offset_s": 0.85
+    }
+   ],
+   "music": "intro",
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.3
+  },
+  {
+   "id": "rule",
+   "narration": "That's why nobody here ever gives high-fives. Ever. Not even on birthdays.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "granny",
+     "action": "flex",
+     "position": "center",
+     "offset": [
+      -1.2,
+      0,
+      1
+     ],
+     "facing": "camera"
+    },
+    {
+     "id": "buff",
+     "action": "scared",
+     "position": "center",
+     "offset": [
+      1.4,
+      0,
+      0.6
+     ],
+     "facing": -25
+    },
+    {
+     "id": "townsfolk",
+     "action": "walk",
+     "count": 8
+    }
+   ],
+   "shots": [
+    {
+     "camera": "low_angle",
+     "focus": "granny"
+    },
+    {
+     "camera": "medium",
+     "focus": "buff",
+     "at": 1.8
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "prompt": "assets/voices/h_narrator.wav",
+    "default_tag": "[narration]"
+   },
+   "effects": [
+    {
+     "type": "comic_text",
+     "text": "NO HIGH-FIVES!",
+     "screen": [
+      0,
+      0.3
+     ],
+     "color": "#ff3b3b",
+     "size": 6,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "high-fives"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "record_scratch",
+     "on_word": "nobody",
+     "volume": 0.5
+    },
+    {
+     "name": "boing",
+     "on_word": "Ever.",
+     "volume": 0.5
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.2
+  },
+  {
+   "id": "test",
+   "narration": "But Max had a huge math test today, and he didn't study at all. Not even one page.",
+   "setting": "bedroom_day",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "sad",
+     "position": "center",
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "max"
+    },
+    {
+     "camera": "close_up",
+     "focus": "max",
+     "at": 2.2
+    }
+   ],
+   "effects": [
+    {
+     "type": "comic_text",
+     "text": "MATH TEST",
+     "screen": [
+      0,
+      0.3
+     ],
+     "color": "#ff3b3b",
+     "size": 6,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "math"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sad_trombone",
+     "on_word": "all",
+     "volume": 0.45
+    }
+   ],
+   "music": "break",
+   "grade": "pop",
+   "emotion": "frustrated",
+   "pause_after": 0.15
+  },
+  {
+   "id": "idea",
+   "narration": "Wait a second... Ethan is the smartest kid in school!",
+   "setting": "bedroom_day",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "jump",
+     "position": "center",
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "low_angle",
+     "focus": "max"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav"
+   },
+   "effects": [
+    {
+     "type": "comic_text",
+     "text": "!!!",
+     "screen": [
+      0,
+      0.32
+     ],
+     "color": "#ffd60a",
+     "size": 7,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "smartest"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "ding",
+     "on_word": "smartest",
+     "volume": 0.6
+    }
+   ],
+   "music": "build",
+   "grade": "pop",
+   "emotion": "surprised",
+   "pause_after": 0.05
+  },
+  {
+   "id": "offer",
+   "narration": "Hey Ethan! Give me a high five, buddy!",
+   "setting": "school",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      -1.55,
+      0,
+      0.6
+     ],
+     "facing": 72
+    },
+    {
+     "id": "ethan",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      1.55,
+      0,
+      0.6
+     ],
+     "facing": -72
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "max"
+    },
+    {
+     "camera": "medium",
+     "focus": "ethan",
+     "at": 1.4
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav"
+   },
+   "effects": [
+    {
+     "type": "action",
+     "target": "max",
+     "action": "wave",
+     "at": 0
+    },
+    {
+     "type": "action",
+     "target": "ethan",
+     "action": "scared",
+     "at": 0.2
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.05
+  },
+  {
+   "id": "swap1",
+   "narration": "Before Ethan could say no... SWAP!",
+   "setting": "school",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      -1.55,
+      0,
+      0.6
+     ],
+     "facing": 72
+    },
+    {
+     "id": "ethan",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      1.55,
+      0,
+      0.6
+     ],
+     "facing": -72
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0.6,
+      5.6,
+      17.5
+     ],
+     "to": [
+      0.3,
+      5.3,
+      15.8
+     ],
+     "look": [
+      0,
+      3.4,
+      0.4
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "prompt": "assets/voices/h_narrator.wav",
+    "default_tag": "[narration]"
+   },
+   "effects": [
+    {
+     "type": "action",
+     "target": "max",
+     "action": "high_five",
+     "on_word": "SWAP!",
+     "offset_s": -0.45
+    },
+    {
+     "type": "action",
+     "target": "ethan",
+     "action": "high_five",
+     "on_word": "SWAP!",
+     "offset_s": -0.45
+    },
+    {
+     "type": "body_swap",
+     "from": "max",
+     "to": "ethan",
+     "colors": [
+      "#ff9f1c",
+      "#2ec4b6"
+     ],
+     "on_word": "SWAP!",
+     "offset_s": -0.12
+    },
+    {
+     "type": "shake",
+     "on_word": "SWAP!",
+     "offset_s": -0.12
+    },
+    {
+     "type": "comic_text",
+     "text": "SWAP!",
+     "screen": [
+      0,
+      -0.3
+     ],
+     "color": "#ffffff",
+     "size": 7,
+     "duration": 0.9,
+     "star": true,
+     "on_word": "SWAP!",
+     "offset_s": -0.1
+    },
+    {
+     "type": "action",
+     "target": "ethan",
+     "action": "cheer",
+     "on_word": "SWAP!",
+     "offset_s": 1.2
+    },
+    {
+     "type": "action",
+     "target": "max",
+     "action": "shocked",
+     "on_word": "SWAP!",
+     "offset_s": 1.2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "impact",
+     "volume": 0.7,
+     "on_word": "SWAP!",
+     "offset_s": -0.12
+    },
+    {
+     "name": "whoosh",
+     "volume": 0.6,
+     "on_word": "SWAP!"
+    },
+    {
+     "name": "level_up",
+     "volume": 0.35,
+     "on_word": "SWAP!",
+     "offset_s": 0.85
+    }
+   ],
+   "music": "drop",
+   "grade": "pop",
+   "emotion": "suspense",
+   "pause_after": 0.4
+  },
+  {
+   "id": "genius",
+   "narration": "Yes! I'm in Ethan's body! Now I'm a genius!",
+   "setting": "school",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "ethan",
+     "action": "cheer",
+     "position": "center",
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "low_angle",
+     "focus": "ethan"
+    },
+    {
+     "camera": "close_up",
+     "focus": "ethan",
+     "at": 1.6
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav",
+    "tag": "[laugh]"
+   },
+   "effects": [
+    {
+     "type": "comic_text",
+     "text": "GENIUS MODE",
+     "screen": [
+      0,
+      0.3
+     ],
+     "color": "#4fe3ff",
+     "size": 6,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "genius"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "bling",
+     "on_word": "genius"
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.15
+  },
+  {
+   "id": "aplus",
+   "narration": "He finished the whole test in ten seconds, and got an A plus!",
+   "setting": "school",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "ethan",
+     "action": "flex",
+     "position": "center",
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "ethan"
+    }
+   ],
+   "effects": [
+    {
+     "type": "comic_text",
+     "text": "A+",
+     "screen": [
+      0,
+      0.3
+     ],
+     "color": "#3dff7a",
+     "size": 9,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "plus"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crowd_cheer",
+     "on_word": "plus",
+     "volume": 0.6
+    },
+    {
+     "name": "cha_ching",
+     "on_word": "plus",
+     "volume": 0.5
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.3
+  },
+  {
+   "id": "angry",
+   "narration": "Hey! That's my body! Give it back, right now!",
+   "setting": "school",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "angry",
+     "position": "center",
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "close_up",
+     "focus": "max"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_eric*0.6+am_liam*0.4",
+    "prompt": "assets/voices/h_friend.wav"
+   },
+   "sfx": [
+    {
+     "name": "vine_boom",
+     "on_word": "body",
+     "volume": 0.5
+    }
+   ],
+   "grade": "pop",
+   "emotion": "frustrated",
+   "pause_after": 0.05
+  },
+  {
+   "id": "principal",
+   "narration": "But then the principal walked in... and high-fived the wrong kid.",
+   "setting": "school",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "principal",
+     "action": "walk",
+     "position": "center",
+     "offset": [
+      -1.55,
+      0,
+      0.6
+     ],
+     "facing": 72
+    },
+    {
+     "id": "max",
+     "action": "angry",
+     "position": "center",
+     "offset": [
+      1.55,
+      0,
+      0.6
+     ],
+     "facing": -72
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0.6,
+      5.6,
+      17.5
+     ],
+     "to": [
+      0.3,
+      5.3,
+      15.8
+     ],
+     "look": [
+      0,
+      3.4,
+      0.4
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "prompt": "assets/voices/h_narrator.wav",
+    "default_tag": "[narration]"
+   },
+   "effects": [
+    {
+     "type": "action",
+     "target": "principal",
+     "action": "high_five",
+     "on_word": "wrong",
+     "offset_s": -0.3
+    },
+    {
+     "type": "action",
+     "target": "max",
+     "action": "high_five",
+     "on_word": "wrong",
+     "offset_s": -0.3
+    },
+    {
+     "type": "body_swap",
+     "from": "principal",
+     "to": "max",
+     "colors": [
+      "#adb5bd",
+      "#2ec4b6"
+     ],
+     "on_word": "wrong",
+     "offset_s": 0.03
+    },
+    {
+     "type": "shake",
+     "on_word": "wrong",
+     "offset_s": 0.03
+    },
+    {
+     "type": "comic_text",
+     "text": "SWAP!",
+     "screen": [
+      0,
+      -0.3
+     ],
+     "color": "#ffffff",
+     "size": 7,
+     "duration": 0.9,
+     "star": true,
+     "on_word": "wrong",
+     "offset_s": 0.05
+    },
+    {
+     "type": "action",
+     "target": "principal",
+     "action": "idle",
+     "at": 0.8
+    },
+    {
+     "type": "action",
+     "target": "principal",
+     "action": "shocked",
+     "on_word": "kid",
+     "offset_s": 0.9
+    },
+    {
+     "type": "action",
+     "target": "max",
+     "action": "angry",
+     "on_word": "kid",
+     "offset_s": 0.9
+    }
+   ],
+   "sfx": [
+    {
+     "name": "impact",
+     "volume": 0.7,
+     "on_word": "wrong",
+     "offset_s": 0.03
+    },
+    {
+     "name": "whoosh",
+     "volume": 0.6,
+     "on_word": "wrong",
+     "offset_s": 0.15
+    },
+    {
+     "name": "level_up",
+     "volume": 0.35,
+     "on_word": "wrong",
+     "offset_s": 1.0
+    }
+   ],
+   "music": "tension",
+   "grade": "pop",
+   "emotion": "suspense",
+   "pause_after": 0.35
+  },
+  {
+   "id": "uhoh",
+   "narration": "Uh oh... wait, am I the principal now?",
+   "setting": "school",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "principal",
+     "action": "shocked",
+     "position": "center",
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "principal"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_eric*0.6+am_liam*0.4",
+    "prompt": "assets/voices/h_friend.wav",
+    "tag": "[fear]"
+   },
+   "grade": "pop",
+   "emotion": "scared",
+   "pause_after": 0.05
+  },
+  {
+   "id": "short",
+   "narration": "Young man! Why am I so short?!",
+   "setting": "school",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "angry",
+     "position": "center",
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "low_angle",
+     "focus": "max"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "bm_george",
+    "lang": "en-gb",
+    "prompt": "assets/voices/h_manager.wav"
+   },
+   "effects": [
+    {
+     "type": "shake",
+     "on_word": "short?!"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "boing",
+     "on_word": "short?!",
+     "volume": 0.6
+    }
+   ],
+   "grade": "pop",
+   "emotion": "frustrated",
+   "pause_after": 0.05
+  },
+  {
+   "id": "spread",
+   "narration": "Soon, the whole school was swapping bodies, again and again!",
+   "setting": "school",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "kid0",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      -4.2,
+      0,
+      -1.5
+     ],
+     "facing": 72
+    },
+    {
+     "id": "kid1",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      -1.2,
+      0,
+      -1.5
+     ],
+     "facing": -72
+    },
+    {
+     "id": "kid2",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      1.4,
+      0,
+      1.2
+     ],
+     "facing": 72
+    },
+    {
+     "id": "kid3",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      4.4,
+      0,
+      1.2
+     ],
+     "facing": -72
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      8.5,
+      23
+     ],
+     "to": [
+      0,
+      8,
+      21
+     ],
+     "look": [
+      0,
+      3,
+      -0.2
+     ],
+     "fov": 50,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "prompt": "assets/voices/h_narrator.wav",
+    "default_tag": "[narration]"
+   },
+   "effects": [
+    {
+     "type": "action",
+     "target": "kid0",
+     "action": "high_five",
+     "on_word": "whole",
+     "offset_s": -0.45
+    },
+    {
+     "type": "action",
+     "target": "kid1",
+     "action": "high_five",
+     "on_word": "whole",
+     "offset_s": -0.45
+    },
+    {
+     "type": "body_swap",
+     "from": "kid0",
+     "to": "kid1",
+     "colors": [
+      "#3a86ff",
+      "#ffbe0b"
+     ],
+     "on_word": "whole",
+     "offset_s": -0.12
+    },
+    {
+     "type": "shake",
+     "on_word": "whole",
+     "offset_s": -0.12
+    },
+    {
+     "type": "comic_text",
+     "text": "SWAP!",
+     "screen": [
+      0,
+      -0.22
+     ],
+     "color": "#ffffff",
+     "size": 7,
+     "duration": 0.9,
+     "star": true,
+     "on_word": "whole",
+     "offset_s": -0.1
+    },
+    {
+     "type": "action",
+     "target": "kid2",
+     "action": "high_five",
+     "on_word": "swapping",
+     "offset_s": -0.45
+    },
+    {
+     "type": "action",
+     "target": "kid3",
+     "action": "high_five",
+     "on_word": "swapping",
+     "offset_s": -0.45
+    },
+    {
+     "type": "body_swap",
+     "from": "kid2",
+     "to": "kid3",
+     "colors": [
+      "#8338ec",
+      "#06d6a0"
+     ],
+     "on_word": "swapping",
+     "offset_s": -0.12
+    },
+    {
+     "type": "shake",
+     "on_word": "swapping",
+     "offset_s": -0.12
+    },
+    {
+     "type": "comic_text",
+     "text": "SWAP!",
+     "screen": [
+      0,
+      -0.38
+     ],
+     "color": "#ffffff",
+     "size": 7,
+     "duration": 0.9,
+     "star": true,
+     "on_word": "swapping",
+     "offset_s": -0.1
+    },
+    {
+     "type": "action",
+     "target": "kid0",
+     "action": "dance",
+     "on_word": "bodies,",
+     "offset_s": 0.4
+    },
+    {
+     "type": "action",
+     "target": "kid1",
+     "action": "scared",
+     "on_word": "bodies,",
+     "offset_s": 0.4
+    },
+    {
+     "type": "action",
+     "target": "kid2",
+     "action": "shocked",
+     "on_word": "bodies,",
+     "offset_s": 0.4
+    },
+    {
+     "type": "action",
+     "target": "kid3",
+     "action": "cheer",
+     "on_word": "bodies,",
+     "offset_s": 0.4
+    }
+   ],
+   "sfx": [
+    {
+     "name": "impact",
+     "volume": 0.7,
+     "on_word": "whole",
+     "offset_s": -0.12
+    },
+    {
+     "name": "whoosh",
+     "volume": 0.6,
+     "on_word": "whole"
+    },
+    {
+     "name": "level_up",
+     "volume": 0.35,
+     "on_word": "whole",
+     "offset_s": 0.85
+    },
+    {
+     "name": "impact",
+     "volume": 0.7,
+     "on_word": "swapping",
+     "offset_s": -0.12
+    },
+    {
+     "name": "whoosh",
+     "volume": 0.6,
+     "on_word": "swapping"
+    },
+    {
+     "name": "level_up",
+     "volume": 0.35,
+     "on_word": "swapping",
+     "offset_s": 0.85
+    }
+   ],
+   "music": "drop",
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.5
+  },
+  {
+   "id": "fix",
+   "narration": "Okay, everybody, line up! Don't worry, I'm fixing this!",
+   "setting": "school",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "ethan",
+     "action": "point",
+     "position": "center",
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "ethan"
+    },
+    {
+     "camera": "low_angle",
+     "focus": "ethan",
+     "at": 1.4
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav"
+   },
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.05
+  },
+  {
+   "id": "montage",
+   "narration": "One high five, two high fives... and done!",
+   "setting": "school",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "principal",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      -3.2,
+      0,
+      0.3
+     ],
+     "facing": 72
+    },
+    {
+     "id": "max",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      0.6
+     ],
+     "facing": -90
+    },
+    {
+     "id": "ethan",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      3.2,
+      0,
+      0.3
+     ],
+     "facing": -72
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      6.5,
+      20
+     ],
+     "to": [
+      0,
+      6.2,
+      18.5
+     ],
+     "look": [
+      0,
+      3.4,
+      0.2
+     ],
+     "fov": 50,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "prompt": "assets/voices/h_narrator.wav",
+    "default_tag": "[narration]"
+   },
+   "effects": [
+    {
+     "type": "action",
+     "target": "max",
+     "action": "high_five",
+     "on_word": "One",
+     "offset_s": -0.2
+    },
+    {
+     "type": "action",
+     "target": "principal",
+     "action": "high_five",
+     "on_word": "One",
+     "offset_s": -0.2
+    },
+    {
+     "type": "body_swap",
+     "from": "max",
+     "to": "principal",
+     "colors": [
+      "#2ec4b6",
+      "#adb5bd"
+     ],
+     "on_word": "One",
+     "offset_s": 0.13
+    },
+    {
+     "type": "shake",
+     "on_word": "One",
+     "offset_s": 0.13
+    },
+    {
+     "type": "comic_text",
+     "text": "SWAP!",
+     "screen": [
+      0,
+      -0.24
+     ],
+     "color": "#ffffff",
+     "size": 7,
+     "duration": 0.9,
+     "star": true,
+     "on_word": "One",
+     "offset_s": 0.15
+    },
+    {
+     "type": "action",
+     "target": "ethan",
+     "action": "high_five",
+     "on_word": "two",
+     "offset_s": -0.2
+    },
+    {
+     "type": "action",
+     "target": "max",
+     "action": "high_five",
+     "on_word": "two",
+     "offset_s": -0.2
+    },
+    {
+     "type": "body_swap",
+     "from": "ethan",
+     "to": "max",
+     "colors": [
+      "#ff9f1c",
+      "#2ec4b6"
+     ],
+     "on_word": "two",
+     "offset_s": 0.13
+    },
+    {
+     "type": "shake",
+     "on_word": "two",
+     "offset_s": 0.13
+    },
+    {
+     "type": "comic_text",
+     "text": "SWAP!",
+     "screen": [
+      0,
+      -0.36
+     ],
+     "color": "#ffffff",
+     "size": 7,
+     "duration": 0.9,
+     "star": true,
+     "on_word": "two",
+     "offset_s": 0.15
+    },
+    {
+     "type": "turn",
+     "target": "max",
+     "to_deg": 90,
+     "on_word": "two",
+     "offset_s": -0.85,
+     "duration": 0.35
+    }
+   ],
+   "sfx": [
+    {
+     "name": "impact",
+     "volume": 0.7,
+     "on_word": "One",
+     "offset_s": 0.13
+    },
+    {
+     "name": "whoosh",
+     "volume": 0.6,
+     "on_word": "One",
+     "offset_s": 0.25
+    },
+    {
+     "name": "level_up",
+     "volume": 0.35,
+     "on_word": "One",
+     "offset_s": 1.1
+    },
+    {
+     "name": "impact",
+     "volume": 0.7,
+     "on_word": "two",
+     "offset_s": 0.13
+    },
+    {
+     "name": "whoosh",
+     "volume": 0.6,
+     "on_word": "two",
+     "offset_s": 0.25
+    },
+    {
+     "name": "level_up",
+     "volume": 0.35,
+     "on_word": "two",
+     "offset_s": 1.1
+    },
+    {
+     "name": "ding",
+     "on_word": "done!",
+     "volume": 0.6
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.4
+  },
+  {
+   "id": "normal",
+   "narration": "Phew! I'm finally me again!",
+   "setting": "school",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "cheer",
+     "position": "center",
+     "facing": "camera"
+    },
+    {
+     "id": "ethan",
+     "action": "wave",
+     "position": "center",
+     "offset": [
+      2.6,
+      0,
+      -1
+     ],
+     "facing": -30
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "max"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav",
+    "tag": "[sigh]"
+   },
+   "sfx": [
+    {
+     "name": "bling",
+     "at": 0.2,
+     "volume": 0.5
+    }
+   ],
+   "music": "break",
+   "grade": "pop",
+   "pause_after": 0.3,
+   "emotion": "warm"
+  },
+  {
+   "id": "twist",
+   "narration": "After school, his mom was already waiting for him at the gate.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "mom",
+     "action": "wave",
+     "position": "center",
+     "offset": [
+      1.5,
+      0,
+      0.6
+     ],
+     "facing": -60
+    },
+    {
+     "id": "max",
+     "action": "walk",
+     "position": "center",
+     "offset": [
+      -1.5,
+      0,
+      0.6
+     ],
+     "facing": 60
+    }
+   ],
+   "shots": [
+    {
+     "camera": "wide"
+    },
+    {
+     "camera": "medium",
+     "focus": "mom",
+     "at": 1.4
+    }
+   ],
+   "grade": "pop",
+   "emotion": "warm",
+   "pause_after": 0.1
+  },
+  {
+   "id": "mom",
+   "narration": "Max! You got an A plus? Give me a high five!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      -1.45,
+      0,
+      0.6
+     ],
+     "facing": 72
+    },
+    {
+     "id": "mom",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      1.45,
+      0,
+      0.6
+     ],
+     "facing": -72
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "mom"
+    },
+    {
+     "camera": "path",
+     "from": [
+      0.6,
+      5.6,
+      17.5
+     ],
+     "to": [
+      0.3,
+      5.3,
+      15.8
+     ],
+     "look": [
+      0,
+      3.4,
+      0.4
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "af_heart",
+    "prompt": "assets/voices/h_mom.wav"
+   },
+   "effects": [
+    {
+     "type": "action",
+     "target": "max",
+     "action": "high_five",
+     "on_word": "five!",
+     "offset_s": -0.35
+    },
+    {
+     "type": "action",
+     "target": "mom",
+     "action": "high_five",
+     "on_word": "five!",
+     "offset_s": -0.35
+    },
+    {
+     "type": "body_swap",
+     "from": "max",
+     "to": "mom",
+     "colors": [
+      "#ff9f1c",
+      "#ff4fd8"
+     ],
+     "on_word": "five!",
+     "offset_s": -0.02
+    },
+    {
+     "type": "shake",
+     "on_word": "five!",
+     "offset_s": -0.02
+    },
+    {
+     "type": "comic_text",
+     "text": "SWAP!",
+     "screen": [
+      0,
+      -0.3
+     ],
+     "color": "#ffffff",
+     "size": 7,
+     "duration": 0.9,
+     "star": true,
+     "on_word": "five!"
+    },
+    {
+     "type": "action",
+     "target": "mom",
+     "action": "shocked",
+     "on_word": "five!",
+     "offset_s": 1.1
+    },
+    {
+     "type": "action",
+     "target": "max",
+     "action": "dance",
+     "on_word": "five!",
+     "offset_s": 1.1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "impact",
+     "volume": 0.7,
+     "on_word": "five!",
+     "offset_s": -0.02
+    },
+    {
+     "name": "whoosh",
+     "volume": 0.6,
+     "on_word": "five!",
+     "offset_s": 0.1
+    },
+    {
+     "name": "level_up",
+     "volume": 0.35,
+     "on_word": "five!",
+     "offset_s": 0.95
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.6
+  },
+  {
+   "id": "final",
+   "narration": "Oh no... now I have to go to WORK?!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "mom",
+     "action": "shocked",
+     "position": "center",
+     "facing": "camera"
+    },
+    {
+     "id": "max",
+     "action": "dance",
+     "position": "center",
+     "offset": [
+      2.4,
+      0,
+      -1.4
+     ],
+     "facing": -30
+    }
+   ],
+   "shots": [
+    {
+     "camera": "punch_in",
+     "focus": "mom"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav",
+    "tag": "[fear]"
+   },
+   "effects": [
+    {
+     "type": "shake",
+     "on_word": "WORK?!"
+    },
+    {
+     "type": "blackout",
+     "on_word": "WORK?!",
+     "offset_s": 1.1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vine_boom",
+     "on_word": "WORK?!"
+    },
+    {
+     "name": "final_hit",
+     "on_word": "WORK?!",
+     "volume": 0.9,
+     "offset_s": 1.1
+    }
+   ],
+   "music": "silence",
+   "grade": "pop",
+   "pause_after": 1.3,
+   "emotion": "scared"
+  }
+ ]
+}

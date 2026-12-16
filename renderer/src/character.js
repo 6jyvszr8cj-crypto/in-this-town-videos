@@ -978,6 +978,21 @@ export class Character {
         face = 'happy';
         break;
       }
+      case 'high_five': { // Ausholen (Arm hoch-hinten), dann Klatsch nach vorn-oben, kurz halten
+        const up = easeOut(clamp(t / 0.3));
+        const hit = easeOut(clamp((t - 0.3) / 0.14));
+        const back = clamp((t - 0.9) / 0.5);
+        // Doppel-High-Five: beide Hände hoch, dann nach vorn klatschen (trifft auch frontal gegenüber)
+        const ax = (-2.95 + 0.75 * hit) * (1 - 0.55 * back);
+        armR.rotation.x = ax; armL.rotation.x = ax;
+        armR.rotation.z = -0.12 * up; armL.rotation.z = 0.12 * up;
+        this.body.rotation.x = -0.08 * up * (1 - hit) + 0.14 * hit * (1 - back);
+        this.body.position.y = Math.max(0, Math.sin(clamp(t / 0.45) * Math.PI)) * 0.18;
+        legL.rotation.x = -0.35 * hit * (1 - back);
+        legR.rotation.x = 0.25 * hit * (1 - back);
+        face = face === 'neutral' ? 'happy' : face;
+        break;
+      }
       case 'touch': { // Hand ausstrecken und berühren
         const k = easeOut(clamp(t / 0.4));
         armR.rotation.x = -1.45 * k;
