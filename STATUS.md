@@ -40,3 +40,10 @@
 - Neue Sounds: shower/water, vibrate, engine, drain
 - Chatterbox-Lektion: kurze Sätze wie "Day five." oder "Wait..." werden falsch gesprochen -> immer ganze Sätze mit Kommas
 - Ergebnis: output/the-longer-you-dont-shower-the-richer-you-get.mp4 (70,3 s, -13,9 LUFS)
+
+## Episode: The Richer You Are, The Bigger You Get (fertig, 16.12.2026)
+- Skript: scripts/make_bigger_episode.py – erste Episode mit menschlichen Turbo-Stimmen (H_*-Presets)
+- Neu: Effekt `grow` (federndes Wachsen/Schrumpfen), lebendigere Arme (jump/cheer/flex/shocked ohne T-Pose)
+- Tipp: bei Riesen-Figuren (size ≥ 3) keine Auto-Kameras (low_angle/close_up) nah am Körper → Pfad-Kameras mit Abstand
+- Teil-Reparatur ohne Komplett-Render: Einzelbilder per --stills neu rendern und mit ffmpeg einsetzen (siehe Verlauf)
+- Ergebnis: output/the-richer-you-are-the-bigger-you-get.mp4 (64,6 s, -14 LUFS)

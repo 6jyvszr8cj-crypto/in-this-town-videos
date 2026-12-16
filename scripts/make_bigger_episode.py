@@ -230,7 +230,7 @@ sc("free", "Who wants free stuff?!", "town_square",
    sfx=[snd("airhorn", word="free", volume=0.5), snd("crowd_cheer", word="stuff", volume=0.6)], voice={**MAXV, "tag": "[happy]"}, hud=10030000)
 sc("give", "New toys for the kids, a park for the town, and free pizza for everyone!", "town_square",
    [A("max", "cheer", "center", look={**GIANT, "accessory": "none"}, facing="camera"), A("townsfolk", "cheer", count=16)],
-   [cam("low_angle", "max"), cam("wide", at=1.8), cam("medium", "max", at=3.4)],
+   [path([5, 3, 24], [4, 3.5, 21], [0, 11, 0], fov=58), cam("wide", at=1.8), cam("medium", "max", at=3.4)],
    effects=[ct("TOYS!", word="toys", color="#4cc9f0", size=6, star=True, y=0.3), ct("PARK!", word="park", color="#3dff7a", size=6, star=True, y=0.3),
             ct("PIZZA!", word="pizza", color="#ff9f1c", size=7, star=True, y=0.3),
             money_to(6000000, word="toys", dur=0.6), money_to(2000000, word="park", dur=0.6), money_to(1000, word="pizza", dur=0.8),

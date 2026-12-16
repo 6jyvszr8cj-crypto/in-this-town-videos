@@ -1794,8 +1794,24 @@
    ],
    "shots": [
     {
-     "camera": "low_angle",
-     "focus": "max"
+     "camera": "path",
+     "from": [
+      5,
+      3,
+      24
+     ],
+     "to": [
+      4,
+      3.5,
+      21
+     ],
+     "look": [
+      0,
+      11,
+      0
+     ],
+     "fov": 58,
+     "ease": "inout"
     },
     {
      "camera": "wide",
