@@ -409,9 +409,92 @@ function mansion({ night }) {
   g.add(block(10, 0.5, 0.5, null, { x: 22, y: 5.5, z: -10, r: 0.05, material: gold }));
   place(g, P.statue(), 14, 0, -18);
   for (const [x, z] of [[-12, 4], [12, 4]]) place(g, P.lampPost({ night }), x, 0, z);
+  villaNeighborhood(g, { night });
   addClouds(g, 'mansion');
   villa.userData.keep = true;
   return { group: g, size: 44, villa };
+}
+
+/** Moderne Nachbar-Villa: versetzte Kuben, Glasbänder, Holzakzent, Flachdach. */
+function modernVilla({ seed = 'mv', night = false } = {}) {
+  const r = rng(seed);
+  const g = new THREE.Group();
+  const wall = mat(r.pick(['#f7f5f0', '#ecebe6', '#f3eadb', '#e6edf1']));
+  const dark = mat(r.pick(['#3d405b', '#4a4e57', '#5c4b3b']));
+  const wood = mat(r.pick(['#a9744f', '#c08b5c', '#8d5a3b']));
+  const glass = night ? mat('#ffd88a', { emissive: '#ffcc66', emissiveIntensity: 1.1 }) : mat('#86c5ea', { roughness: 0.06, metalness: 0.45 });
+  const w = r.range(16, 22), d = r.range(10, 13), h1 = 5.5, h2 = 5;
+  g.add(block(w, h1, d, null, { y: h1 / 2, r: 0.1, material: wall }));
+  const w2 = w * r.range(0.55, 0.7), sx = r.pick([-1, 1]) * (w - w2) * 0.35;
+  g.add(block(w2, h2, d * 0.85, null, { x: sx, y: h1 + h2 / 2, z: -0.4, r: 0.1, material: r.chance(0.5) ? wall : dark }));
+  g.add(block(w + 0.6, 0.35, d + 0.6, null, { y: h1 + 0.17, r: 0.05, material: dark }));
+  g.add(block(w2 + 0.6, 0.35, d * 0.85 + 0.6, null, { x: sx, y: h1 + h2 + 0.17, z: -0.4, r: 0.05, material: dark }));
+  g.add(block(w * 0.55, h1 * 0.6, 0.25, null, { x: -sx * 0.6, y: h1 * 0.42, z: d / 2 + 0.05, r: 0.03, material: glass }));
+  g.add(block(w2 * 0.7, h2 * 0.55, 0.25, null, { x: sx, y: h1 + h2 * 0.5, z: d * 0.425 - 0.35, r: 0.03, material: glass }));
+  g.add(block(3.2, h1 * 0.9, 0.3, null, { x: sx * 0.6 + w * 0.3 * Math.sign(sx || 1), y: h1 * 0.45, z: d / 2 + 0.08, r: 0.03, material: wood }));
+  g.add(block(2, 3.4, 0.3, '#2b2d42', { x: w * 0.38 * -Math.sign(sx || 1), y: 1.7, z: d / 2 + 0.1 }));
+  return g;
+}
+
+/** Nachbarschaft um die Villa: Hecke, Straße mit parkenden Autos, Häuser gegenüber, Nachbar-Villen, Bäume, Hügel. */
+function villaNeighborhood(g, { night, seed = 'nb' }) {
+  const r = rng(seed);
+  const hedge = mat('#3f8f3a', { roughness: 0.95 });
+  // Hecke um das Grundstück (vorne mit Einfahrt)
+  g.add(block(1.6, 2.2, 60, null, { x: -31.5, y: 1.1, z: -11, r: 0.4, material: hedge }));
+  g.add(block(1.6, 2.2, 60, null, { x: 31.5, y: 1.1, z: -11, r: 0.4, material: hedge }));
+  for (const x of [-19, 19]) g.add(block(25, 2.2, 1.6, null, { x, y: 1.1, z: 19, r: 0.4, material: hedge }));
+  for (const x of [-6.6, 6.6]) g.add(block(1.3, 3.2, 1.3, null, { x, y: 1.6, z: 19, r: 0.1, material: goldMat() }));
+  // Gehweg + Straße
+  const walk = tiledTexture('#d9d4c8', '#cdc6b6', { repeat: 60, grout: '#bdb4a2' });
+  g.add(ground(400, 3.2, null, { z: 21.6, y: 0.04, texture: walk }));
+  g.add(ground(400, 12, '#3c3f45', { z: 29.2, y: 0.03 }));
+  for (let x = -190; x <= 190; x += 8) g.add(block(4, 0.05, 0.35, '#f5f1e3', { x, y: 0.06, z: 29.2 }));
+  g.add(ground(400, 3.2, null, { z: 36.8, y: 0.04, texture: walk }));
+  for (let x = -60; x <= 60; x += 20) {
+    place(g, P.lampPost({ night }), x + 4, 0, 20.6);
+    place(g, P.tree({ seed: `nbt${x}`, scale: r.range(0.9, 1.2) }), x - 4, 0, 38.2);
+  }
+  const carCols = ['#e63946', '#457b9d', '#f1faee', '#2a9d8f', '#ffb703', '#6d6875', '#1d3557'];
+  for (const [x, z, ry] of [[-38, 25.2, Math.PI / 2], [-20, 33.2, -Math.PI / 2], [26, 25.2, Math.PI / 2], [44, 33.2, -Math.PI / 2], [-62, 33.2, -Math.PI / 2]]) {
+    place(g, P.car({ color: r.pick(carCols), seed: `nbc${x}` }), x, 0, z, ry);
+  }
+  // Häuser gegenüber (Blick zurück)
+  for (let x = -84; x <= 84; x += 16) {
+    if (r.chance(0.5)) place(g, modernVilla({ seed: `nbo${x}`, night }), x, 0, 46, Math.PI);
+    else place(g, house({ w: r.range(10, 13), d: 8, h: r.range(6.5, 9), seed: `nbh${x}`, night }), x, 0, 44, Math.PI);
+    place(g, P.tree({ seed: `nbo2${x}`, scale: 1.1 }), x + 8, 0, 41);
+  }
+  // Nachbar-Villen links/rechts
+  for (const [x, z, k] of [[-44, -24, 'a'], [44, -26, 'b'], [-70, -14, 'c'], [70, -12, 'd'], [-96, -20, 'e'], [96, -18, 'f']]) {
+    place(g, modernVilla({ seed: `nbv${k}`, night }), x, 0, z);
+    place(g, P.tree({ seed: `nbvt${k}`, scale: 1.2 }), x + r.range(-11, 11), 0, z + 11);
+    g.add(block(22, 1.6, 1.2, null, { x, y: 0.8, z: z + 13, r: 0.3, material: hedge }));
+  }
+  // zweite Reihe Häuser dahinter + Bäume
+  for (let x = -110; x <= 110; x += 15) {
+    place(g, house({ w: r.range(10, 14), d: 9, h: r.range(7, 10), seed: `nbr${x}`, night }), x + r.range(-3, 3), 0, -66 + r.range(-4, 4));
+    place(g, P.tree({ seed: `nbrt${x}`, scale: r.range(1.1, 1.6) }), x + 7, 0, -56);
+  }
+  for (let i = 0; i < 16; i++) place(g, P.tree({ seed: `nbf${i}`, scale: r.range(1.2, 1.8) }), r.range(-130, 130), 0, r.range(-48, -40));
+  // hohe Bäume direkt hinter der Villa
+  for (let i = 0; i < 10; i++) place(g, P.tree({ seed: `nbb${i}`, scale: r.range(2.0, 2.8) }), -34 + i * 7.5 + r.range(-2, 2), 0, -44 + r.range(-3, 3));
+  // Skyline der Stadt in der Ferne (über der Villa sichtbar)
+  const towerCols = ['#cfd8e3', '#b9c6d6', '#dfe4ea', '#c4cdd8', '#aebdcc'];
+  const tGlass = night ? mat('#ffe2a0', { emissive: '#ffcc66', emissiveIntensity: 0.8 }) : mat('#9fc3df', { roughness: 0.1, metalness: 0.5 });
+  for (let i = 0; i < 22; i++) {
+    const x = -150 + i * 14 + r.range(-4, 4), z = r.range(-170, -140), h = r.range(28, 75), w = r.range(9, 15);
+    g.add(block(w, h, w, null, { x, y: h / 2, z, r: 0.2, material: mat(r.pick(towerCols), { roughness: 0.6 }) }));
+    for (let yy = 4; yy < h - 2; yy += 4.5) g.add(block(w * 0.8, 1.6, 0.2, null, { x, y: yy, z: z + w / 2 + 0.05, r: 0, material: tGlass }));
+  }
+  // sanfte Hügel am Horizont
+  const hill = mat('#5aa864', { roughness: 1 });
+  for (let i = 0; i < 9; i++) {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 12), hill);
+    m.scale.set(r.range(40, 70), r.range(14, 26), 20);
+    m.position.set(-200 + i * 50 + r.range(-10, 10), -2, -170 + r.range(-15, 15));
+    g.add(m);
+  }
 }
 
 /** Dunkles Penthouse: Marmor, Skyline-Fenster, Goldsäulen, roter Teppich. */
