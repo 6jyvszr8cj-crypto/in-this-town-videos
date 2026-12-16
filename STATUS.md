@@ -47,3 +47,8 @@
 - Tipp: bei Riesen-Figuren (size ≥ 3) keine Auto-Kameras (low_angle/close_up) nah am Körper → Pfad-Kameras mit Abstand
 - Teil-Reparatur ohne Komplett-Render: Einzelbilder per --stills neu rendern und mit ffmpeg einsetzen (siehe Verlauf)
 - Ergebnis: output/the-richer-you-are-the-bigger-you-get.mp4 (64,6 s, -14 LUFS)
+
+## Episode: Every Time You Sneeze, Money Comes Out (in Arbeit, 16.12.2026)
+- Skript: scripts/make_sneeze_episode.py – 23 Szenen, H_*-Stimmen (66,0 s)
+- Neu: Effekt `sneeze` (Ausholen + Geld-/Gold-Fontäne, auch für Requisiten wie die Katze), echte Brille mit Glas
+- Status: Stimme fertig, Render läuft → danach mix + compose + QC
