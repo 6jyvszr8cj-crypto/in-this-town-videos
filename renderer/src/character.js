@@ -671,25 +671,37 @@ export class Character {
         this.body.rotation.y = Math.sin(T * 1.5) * 0.04;
         break;
       }
-      case 'jump':
-      case 'cheer': {
-        const p = (T * 1.5) % 1;
+      case 'jump': { // Sprung mit Schwung: Arme nach vorne-oben, versetzt, Knie anziehen
+        const p = (T * 1.4 + (this.seed % 1)) % 1;
         const h = Math.sin(p * Math.PI);
-        this.body.position.y = h * (action === 'jump' ? 1.6 : 0.6);
-        const up = 2.6 + Math.sin(T * 12) * 0.2;
-        armL.rotation.z = action === 'cheer' ? up : 0.4 + h * 2.2;
-        armR.rotation.z = action === 'cheer' ? -up : -0.4 - h * 2.2;
-        legL.rotation.x = -h * 0.5;
-        legR.rotation.x = -h * 0.3;
+        const hl = Math.sin(clamp(p * 1.15) * Math.PI), hr = Math.sin(clamp(p * 1.15 - 0.12) * Math.PI);
+        this.body.position.y = h * 1.5;
+        armL.rotation.x = -0.25 - hl * 2.55; armL.rotation.z = 0.18 + hl * 0.35;
+        armR.rotation.x = -0.25 - hr * 2.4; armR.rotation.z = -0.18 - hr * 0.45;
+        legL.rotation.x = -h * 0.7; legR.rotation.x = -h * 0.35;
+        this.body.rotation.x = -h * 0.08;
+        this.body.rotation.y = Math.sin(T * 2.8) * 0.12;
+        this.neck.rotation.x = -h * 0.15;
         face = 'happy';
-        if (action === 'cheer') face = 'laugh';
+        break;
+      }
+      case 'cheer': { // Jubeln: abwechselndes Faustpumpen, Wippen, Hüftdreh
+        const beat = T * 3.2 + (this.seed % 1) * 2;
+        const pumpL = Math.max(0, Math.sin(beat * Math.PI)), pumpR = Math.max(0, -Math.sin(beat * Math.PI));
+        this.body.position.y = Math.abs(Math.sin(beat * Math.PI)) * 0.35;
+        armL.rotation.x = -1.0 - pumpL * 1.9; armL.rotation.z = 0.25 + pumpL * 0.15;
+        armR.rotation.x = -1.0 - pumpR * 1.9; armR.rotation.z = -0.25 - pumpR * 0.15;
+        legL.rotation.x = Math.sin(beat * Math.PI) * 0.15; legR.rotation.x = -Math.sin(beat * Math.PI) * 0.15;
+        this.body.rotation.y = Math.sin(beat * Math.PI * 0.5) * 0.18;
+        this.body.rotation.z = Math.sin(beat * Math.PI) * 0.05;
+        this.neck.rotation.x = -0.15;
+        face = 'laugh';
         break;
       }
       case 'shocked': {
         const shake = Math.sin(T * 40) * 0.03;
-        armL.rotation.z = 2.3 + shake;
-        armR.rotation.z = -2.3 - shake;
-        armL.rotation.x = armR.rotation.x = -0.4;
+        armL.rotation.z = 0.55 + shake; armR.rotation.z = -0.6 - shake; // Hände zum Kopf
+        armL.rotation.x = -2.55 + Math.sin(T * 3) * 0.06; armR.rotation.x = -2.45 + Math.sin(T * 3.4) * 0.06;
         this.body.rotation.x = -0.12;
         this.body.position.y = Math.max(0, Math.sin(clamp(t * 4) * Math.PI) * 0.5);
         this.neck.rotation.x = -0.1;
@@ -1001,9 +1013,11 @@ export class Character {
       case 'flex': { // Arme hoch, Bizeps, wippen
         const b = Math.abs(Math.sin(T * 5));
         this.body.position.y = b * 0.18;
-        armL.rotation.z = 1.55; armR.rotation.z = -1.55;
+        // Arme schräg nach oben (kein T): abwechselnd pumpen, leicht nach vorne
+        const fl = Math.sin(T * 5 + this.seed) * 0.5 + 0.5;
+        armL.rotation.z = 2.25 + fl * 0.3; armR.rotation.z = -2.25 - (1 - fl) * 0.3;
         armL.rotation.y = armR.rotation.y = 0;
-        armL.rotation.x = armR.rotation.x = -0.15 - b * 0.25;
+        armL.rotation.x = -0.35 - fl * 0.2; armR.rotation.x = -0.35 - (1 - fl) * 0.2;
         this.neck.rotation.x = -0.12;
         this.body.rotation.y = Math.sin(T * 2.5) * 0.12;
         face = face === 'mog' ? 'mog' : 'smug';
