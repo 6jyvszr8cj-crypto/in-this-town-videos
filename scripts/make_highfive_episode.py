@@ -20,7 +20,7 @@ ETHAN = {"skin": "#8d5524", "hair": "#1a1a1a", "hair_style": "curly", "shirt": "
          "shoes": "#111111", "accessory": "glasses", "face": "neutral"}
 PRINC = {"skin": "#f1c27d", "hair": "#8d8d8d", "hair_style": "bald", "shirt": "#ffffff", "jacket": "#343a40", "tie": "#c1121f",
          "pants": "#343a40", "shoes": "#111111", "accessory": "none", "face": "grumpy", "size": 1.1}
-MOM = {"skin": "#eac086", "hair": "#6b3e26", "hair_style": "long", "shirt": "#e76f51", "pants": "#264653", "shoes": "#ffffff",
+MOM = {"skin": "#eac086", "hair": "#6b3e26", "hair_style": "ponytail", "shirt": "#ff6fa8", "pants": "#264653", "shoes": "#ffffff",
        "accessory": "none", "face": "happy"}
 BUFF = {"skin": "#c68642", "hair": "#111111", "hair_style": "short", "shirt": "#e63946", "pants": "#1d3557", "shoes": "#ffffff",
         "accessory": "sunglasses", "face": "smug", "size": 1.18}
@@ -178,7 +178,7 @@ sc("rule", "That's why nobody here ever gives high-fives. Ever. Not even on birt
 sc("test", "But Max had a huge math test today, and he didn't study at all. Not even one page.", "bedroom_day",
    [A("max", "sad", "center", facing="camera")],
    [cam("medium", "max"), cam("close_up", "max", at=2.2)],
-   effects=[ct("MATH TEST", word="math", color="#ff3b3b", size=6, star=True, y=0.3)],
+   effects=[ct("MATH TEST", word="math", color="#ff3b3b", size=6, star=True, y=-0.32)],
    sfx=[snd("sad_trombone", word="all", volume=0.45)], music="break")
 sc("idea", "Wait a second... Ethan is the smartest kid in school!", "bedroom_day",
    [A("max", "jump", "center", facing="camera")],
@@ -190,11 +190,11 @@ sc("offer", "Hey Ethan! Give me a high five, buddy!", "school",
    [cam("medium", "max"), cam("medium", "ethan", at=1.4)],
    effects=[ACT("max", "wave", at=0), ACT("ethan", "scared", at=0.2)],
    voice=MAXV)
-e, s = swap("max", "ethan", "SWAP!", ca="#ff9f1c", cb="#2ec4b6")
-sc("swap1", "Before Ethan could say no... SWAP!", "school",
+e, s = swap("max", "ethan", "swapped!", ca="#ff9f1c", cb="#2ec4b6")
+sc("swap1", "Before Ethan could even say no, they swapped!", "school",
    pair("max", "ethan"),
    [SIDE],
-   effects=e + [ACT("ethan", "cheer", "SWAP!", offset=1.2), ACT("max", "shocked", "SWAP!", offset=1.2)],
+   effects=e + [ACT("ethan", "cheer", "swapped!", offset=1.2), ACT("max", "shocked", "swapped!", offset=1.2)],
    sfx=s, voice=NARR, music="drop")
 
 # ======================= 3: GENIE =======================
@@ -262,7 +262,7 @@ sc("twist", "After school, his mom was already waiting for him at the gate.", "m
    [A("mom", "wave", "center", offset=[1.5, 0, 0.6], facing=-60), A("max", "walk", "center", offset=[-1.5, 0, 0.6], facing=60)],
    [cam("wide"), cam("medium", "mom", at=1.4)])
 e, s = swap("max", "mom", "five!", offset=0.1, ca="#ff9f1c", cb="#ff4fd8", text="SWAP!", y=-0.3)
-sc("mom", "Max! You got an A plus? Give me a high five!", "main_street",
+sc("mom", "Max, you got an A plus? Give me a high five!", "main_street",
    pair("max", "mom", gap=1.45),
    [cam("medium", "mom"), SIDE],
    effects=e + [ACT("mom", "shocked", "five!", offset=1.1), ACT("max", "dance", "five!", offset=1.1)],

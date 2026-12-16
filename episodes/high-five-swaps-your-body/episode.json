@@ -111,8 +111,8 @@
    "look": {
     "skin": "#eac086",
     "hair": "#6b3e26",
-    "hair_style": "long",
-    "shirt": "#e76f51",
+    "hair_style": "ponytail",
+    "shirt": "#ff6fa8",
     "pants": "#264653",
     "shoes": "#ffffff",
     "accessory": "none",
@@ -486,7 +486,7 @@
      "text": "MATH TEST",
      "screen": [
       0,
-      0.3
+      -0.32
      ],
      "color": "#ff3b3b",
      "size": 6,
@@ -631,7 +631,7 @@
   },
   {
    "id": "swap1",
-   "narration": "Before Ethan could say no... SWAP!",
+   "narration": "Before Ethan could even say no, they swapped!",
    "setting": "school",
    "time_of_day": "day",
    "characters": [
@@ -695,14 +695,14 @@
      "type": "action",
      "target": "max",
      "action": "high_five",
-     "on_word": "SWAP!",
+     "on_word": "swapped!",
      "offset_s": -0.45
     },
     {
      "type": "action",
      "target": "ethan",
      "action": "high_five",
-     "on_word": "SWAP!",
+     "on_word": "swapped!",
      "offset_s": -0.45
     },
     {
@@ -713,12 +713,12 @@
       "#ff9f1c",
       "#2ec4b6"
      ],
-     "on_word": "SWAP!",
+     "on_word": "swapped!",
      "offset_s": -0.12
     },
     {
      "type": "shake",
-     "on_word": "SWAP!",
+     "on_word": "swapped!",
      "offset_s": -0.12
     },
     {
@@ -732,21 +732,21 @@
      "size": 7,
      "duration": 0.9,
      "star": true,
-     "on_word": "SWAP!",
+     "on_word": "swapped!",
      "offset_s": -0.1
     },
     {
      "type": "action",
      "target": "ethan",
      "action": "cheer",
-     "on_word": "SWAP!",
+     "on_word": "swapped!",
      "offset_s": 1.2
     },
     {
      "type": "action",
      "target": "max",
      "action": "shocked",
-     "on_word": "SWAP!",
+     "on_word": "swapped!",
      "offset_s": 1.2
     }
    ],
@@ -754,18 +754,18 @@
     {
      "name": "impact",
      "volume": 0.7,
-     "on_word": "SWAP!",
+     "on_word": "swapped!",
      "offset_s": -0.12
     },
     {
      "name": "whoosh",
      "volume": 0.6,
-     "on_word": "SWAP!"
+     "on_word": "swapped!"
     },
     {
      "name": "level_up",
      "volume": 0.35,
-     "on_word": "SWAP!",
+     "on_word": "swapped!",
      "offset_s": 0.85
     }
    ],
@@ -1746,7 +1746,7 @@
   },
   {
    "id": "mom",
-   "narration": "Max! You got an A plus? Give me a high five!",
+   "narration": "Max, you got an A plus? Give me a high five!",
    "setting": "main_street",
    "time_of_day": "day",
    "characters": [
