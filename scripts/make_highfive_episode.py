@@ -135,7 +135,7 @@ def money_to(n, word=None, at=None, dur=0.9, offset=0):
 
 W = 0.45
 
-def swap(a, b, word=None, at=None, offset=0.0, ca="#4fe3ff", cb="#ff4fd8", text="SWAP!", y=-0.3, hf=0.45):
+def swap(a, b, word=None, at=None, offset=0.0, ca="#4fe3ff", cb="#ff4fd8", text="SWAP!", y=0.4, hf=0.45):
     """High-Five zwischen a und b, Tausch auf `word`: beide holen hf s vorher aus. Gibt (Effekte, Sounds) zurück."""
     k = {"on_word": word} if word else {"at": at}
     def ev(d, off):
@@ -178,7 +178,6 @@ sc("rule", "That's why nobody here ever gives high-fives. Ever. Not even on birt
 sc("test", "But Max had a huge math test today, and he didn't study at all. Not even one page.", "bedroom_day",
    [A("max", "sad", "center", facing="camera")],
    [cam("medium", "max"), cam("close_up", "max", at=2.2)],
-   effects=[ct("MATH TEST", word="math", color="#ff3b3b", size=6, star=True, y=-0.32)],
    sfx=[snd("sad_trombone", word="all", volume=0.45)], music="break")
 sc("idea", "Wait a second... Ethan is the smartest kid in school!", "bedroom_day",
    [A("max", "jump", "center", facing="camera")],
@@ -229,8 +228,8 @@ sc("short", "Young man! Why am I so short?!", "school",
    [cam("low_angle", "max")],
    effects=[{"type": "shake", "on_word": "short?!"}],
    sfx=[snd("boing", word="short?!", volume=0.6)], voice=PRV)
-e1, s1 = swap("kid0", "kid1", "whole", ca="#3a86ff", cb="#ffbe0b", text="SWAP!", y=-0.22)
-e2, s2 = swap("kid2", "kid3", "swapping", ca="#8338ec", cb="#06d6a0", text="SWAP!", y=-0.38)
+e1, s1 = swap("kid0", "kid1", "whole", ca="#3a86ff", cb="#ffbe0b", text="SWAP!", y=0.42)
+e2, s2 = swap("kid2", "kid3", "swapping", ca="#8338ec", cb="#06d6a0", text="SWAP!", y=0.3)
 sc("spread", "Soon, the whole school was swapping bodies, again and again!", "school",
    [A("kid0", "idle", "center", offset=[-4.2, 0, -1.5], facing=72), A("kid1", "idle", "center", offset=[-1.2, 0, -1.5], facing=-72),
     A("kid2", "idle", "center", offset=[1.4, 0, 1.2], facing=72), A("kid3", "idle", "center", offset=[4.4, 0, 1.2], facing=-72)],
@@ -244,8 +243,8 @@ sc("fix", "Okay, everybody, line up! Don't worry, I'm fixing this!", "school",
    [A("ethan", "point", "center", facing="camera")],
    [cam("medium", "ethan"), cam("low_angle", "ethan", at=1.4)],
    voice=MAXV)
-e1, s1 = swap("max", "principal", "One", offset=0.25, ca="#2ec4b6", cb="#adb5bd", text="SWAP!", y=-0.24)
-e2, s2 = swap("ethan", "max", "two", offset=0.25, ca="#ff9f1c", cb="#2ec4b6", text="SWAP!", y=-0.36)
+e1, s1 = swap("max", "principal", "One", offset=0.25, ca="#2ec4b6", cb="#adb5bd", text="SWAP!", y=0.4)
+e2, s2 = swap("ethan", "max", "two", offset=0.25, ca="#ff9f1c", cb="#2ec4b6", text="SWAP!", y=0.4)
 sc("montage", "One high five, two high fives... and done!", "school",
    [A("principal", "idle", "center", offset=[-3.2, 0, 0.3], facing=72), A("max", "idle", "center", offset=[0, 0, 0.6], facing=-90),
     A("ethan", "idle", "center", offset=[3.2, 0, 0.3], facing=-72)],
@@ -261,7 +260,7 @@ sc("normal", "Phew! I'm finally me again!", "school",
 sc("twist", "After school, his mom was already waiting for him at the gate.", "main_street",
    [A("mom", "wave", "center", offset=[1.5, 0, 0.6], facing=-60), A("max", "walk", "center", offset=[-1.5, 0, 0.6], facing=60)],
    [cam("wide"), cam("medium", "mom", at=1.4)])
-e, s = swap("max", "mom", "five!", offset=0.1, ca="#ff9f1c", cb="#ff4fd8", text="SWAP!", y=-0.3)
+e, s = swap("max", "mom", "five!", offset=0.1, ca="#ff9f1c", cb="#ff4fd8", text="SWAP!", y=0.4)
 sc("mom", "Max, you got an A plus? Give me a high five!", "main_street",
    pair("max", "mom", gap=1.45),
    [cam("medium", "mom"), SIDE],

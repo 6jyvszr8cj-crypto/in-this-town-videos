@@ -53,9 +53,11 @@
 - Neu: Effekt `sneeze` (Ausholen + Geld-/Gold-Fontäne, auch für Requisiten wie die Katze), echte Brille mit Glas
 - Ergebnis: output/every-time-you-sneeze-money-comes-out.mp4 (66,0 s, -14 LUFS)
 
-## Episode: If You High-Five Someone, You Swap Bodies (in Arbeit, 16.12.2026)
+## Episode: If You High-Five Someone, You Swap Bodies (fertig, 16.12.2026)
 - Skript: scripts/make_highfive_episode.py – 19 Szenen, H_*-Stimmen (67,3 s); Stimme der Figur = wessen Geist im Körper steckt
 - Neu: Aktion `high_five` (Doppel-High-Five), Effekt `body_swap` (Blitz + zwei leuchtende Seelen fliegen über Kreuz)
 - Tipp: Figuren sind ~5,5 Einheiten hoch → Zwei-Personen-Seitenansicht braucht ~16–18 Abstand (9:16 ist schmal)
 - Tipp: Kurze Ausrufe wie "SWAP!" oder "Max!" als eigener Satz werden von Chatterbox gern doppelt gesprochen → in längere Sätze einbauen
-- Status: Stimme fertig, Render läuft → danach mix + compose + QC
+- Tipp: Comic-Texte nicht bei y≈-0.3 (kollidiert mit Untertiteln) → oben (y 0.4) oder weglassen, wenn sie ein Gesicht verdecken
+- Teil-Reparatur: Skript für Fenster-Austausch per Einzelbilder (Frames per --stills n/30, dann ffmpeg trim/concat)
+- Ergebnis: output/if-you-high-five-someone-you-swap-bodies.mp4 (67,3 s, -14,4 LUFS)

@@ -322,7 +322,7 @@
      "text": "SWAP!",
      "screen": [
       0,
-      -0.3
+      0.4
      ],
      "color": "#ffffff",
      "size": 7,
@@ -478,21 +478,6 @@
      "camera": "close_up",
      "focus": "max",
      "at": 2.2
-    }
-   ],
-   "effects": [
-    {
-     "type": "comic_text",
-     "text": "MATH TEST",
-     "screen": [
-      0,
-      -0.32
-     ],
-     "color": "#ff3b3b",
-     "size": 6,
-     "duration": 1.2,
-     "star": true,
-     "on_word": "math"
     }
    ],
    "sfx": [
@@ -726,7 +711,7 @@
      "text": "SWAP!",
      "screen": [
       0,
-      -0.3
+      0.4
      ],
      "color": "#ffffff",
      "size": 7,
@@ -1019,7 +1004,7 @@
      "text": "SWAP!",
      "screen": [
       0,
-      -0.3
+      0.4
      ],
      "color": "#ffffff",
      "size": 7,
@@ -1272,7 +1257,7 @@
      "text": "SWAP!",
      "screen": [
       0,
-      -0.22
+      0.42
      ],
      "color": "#ffffff",
      "size": 7,
@@ -1316,7 +1301,7 @@
      "text": "SWAP!",
      "screen": [
       0,
-      -0.38
+      0.3
      ],
      "color": "#ffffff",
      "size": 7,
@@ -1540,7 +1525,7 @@
      "text": "SWAP!",
      "screen": [
       0,
-      -0.24
+      0.4
      ],
      "color": "#ffffff",
      "size": 7,
@@ -1584,7 +1569,7 @@
      "text": "SWAP!",
      "screen": [
       0,
-      -0.36
+      0.4
      ],
      "color": "#ffffff",
      "size": 7,
@@ -1844,7 +1829,7 @@
      "text": "SWAP!",
      "screen": [
       0,
-      -0.3
+      0.4
      ],
      "color": "#ffffff",
      "size": 7,
