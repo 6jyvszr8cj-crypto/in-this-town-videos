@@ -182,14 +182,14 @@ sc("giant", "Now Max was a millionaire... and three stories tall.", "main_street
    effects=[ct("MILLIONAIRE", word="millionaire", color="#ffd60a", size=6, star=True, y=0.32)],
    sfx=[snd("bling", word="millionaire"), snd("vine_boom", word="tall", volume=0.6)], hud=10030000)
 sc("lookme", "Ha ha! Look at me now!", "main_street",
-   [A("max", "laugh", "center", look=GIANT, facing="camera"), A("richman", "shocked", "front_right", offset=[3, 0, 3], facing=-160)],
+   [A("max", "laugh", "center", look=GIANT, facing="camera"), A("richman", "shocked", "front_right", offset=[6, 0, -3], facing=-160)],
    [path([3, 1.5, 14], [2, 1.5, 12], [0, 14, 0], fov=60)],
    effects=[{"type": "shake", "at": 0.2}],
    sfx=[snd("bass_drop", at=0.2, volume=0.5)], voice={**MAXV, "tag": "[laugh]"}, hud=10030000)
 
 sc("revenge", "And the rich guy who called him tiny? Now he looked tiny.", "main_street",
-   [A("max", "point", "center", look=GIANT, facing=20), A("richman", "scared", "front_right", offset=[2.5, 0, 3], facing=-150)],
-   [path([-16, 7, 22], [-14, 7.5, 19], [2, 7, 2], fov=55), path([12, 2, 20], [11, 2.5, 17], [3, 5, 4], look_to=[0, 14, 0], fov=58, at=2.2)],
+   [A("max", "point", "center", look=GIANT, facing=20), A("richman", "scared", "front_right", offset=[1.5, 0, 0], facing=-150, look={**RICHMAN, "size": 0.9})],
+   [path([-6, 6, 28], [-5, 6.5, 24], [2, 7, 2], fov=55), path([3, 2, 26], [2.5, 2.4, 22], [3, 5, 4], look_to=[0, 15, 0], fov=60, at=2.2)],
    effects=[ct("TINY", word="tiny", color="#ff3b3b", size=6, star=True, y=0.3)],
    sfx=[snd("boing", word="looked", volume=0.6)], hud=10030000)
 
@@ -262,12 +262,12 @@ sc("viral", "Five hundred million dollars?!", "town_square",
    sfx=[snd("cha_ching", word="million"), snd("vine_boom", word="dollars")], voice=MAXV, hud=1000)
 sc("ohno", "Oh no... no no no no!", "main_street",
    [A("max", "shocked", "center", look=MAXL, facing="camera"), A("townsfolk", "run", count=14, toward=[0, 1])],
-   [path([0, 6, 22], [0, 45, 150], [0, 5, 0], look_to=[0, 45, 0], fov=50, fov_to=60, ease="inout")],
+   [path([0, 6, 22], [0, 70, 200], [0, 5, 0], look_to=[0, 80, 0], fov=50, fov_to=62, ease="inout")],
    effects=[grow(14, at=0.2, dur=3.6), {"type": "shake", "at": 0.6}, {"type": "shake", "at": 1.8}],
    sfx=[snd("rumble", at=0.2, volume=0.7), snd("slide_up", at=0.4, volume=0.6)], voice={**MAXV, "tag": "[fear]"}, hud=500001000, music="drop")
 sc("final", "And Max just kept on growing.", "main_street",
    [A("max", "shocked", "center", look={**MAXL, "size": 8}, facing="camera"), A("townsfolk", "run", count=14, toward=[0, 1])],
-   [path([0, 60, 120], [0, 90, 150], [0, 50, 0], look_to=[0, 70, 0], fov=55)],
+   [path([0, 90, 210], [0, 120, 250], [0, 90, 0], look_to=[0, 125, 0], fov=60)],
    effects=[grow(20, at=0, dur=3), {"type": "blackout", "on_word": "growing", "offset_s": 0.9}],
    sfx=[snd("rumble", at=0, volume=0.6), snd("final_hit", word="growing", offset=0.9, volume=0.9)], hud=500001000, music="silence", pause=1.3)
 

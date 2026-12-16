@@ -1,0 +1,2409 @@
+{
+ "id": "the-richer-you-are-the-bigger-you-get",
+ "title": "In This Town, The Richer You Are, The Bigger You Get",
+ "premise": "Standalone comedy: money decides your size. Broke Max is as small as a cat, becomes a rich giant, gives everything away to be normal again - and his good deed goes viral.",
+ "duration": {
+  "min": 64,
+  "max": 75
+ },
+ "voice": {
+  "engine": "chatterbox",
+  "model": "turbo",
+  "no_stretch": true,
+  "max_gap": 0.4,
+  "temperature": 0.8,
+  "name": "am_fenrir*0.7+am_puck*0.3",
+  "prompt": "assets/voices/h_narrator.wav",
+  "default_tag": "[narration]",
+  "speed": 1.0,
+  "lang": "en-us",
+  "pace": "natural",
+  "max_speed": 1.15
+ },
+ "captions": {
+  "max_words": 2
+ },
+ "music": {
+  "track": "synth:fun",
+  "volume": 0.4
+ },
+ "caption_keywords": [
+  "richer",
+  "bigger",
+  "cat",
+  "grandma",
+  "thousand",
+  "dollars",
+  "growing",
+  "coin",
+  "percent",
+  "millionaire",
+  "tall",
+  "mansion",
+  "lamborghini",
+  "cars",
+  "normal",
+  "give",
+  "toys",
+  "park",
+  "pizza",
+  "everyone",
+  "cheered",
+  "better",
+  "viral",
+  "growing",
+  "huge"
+ ],
+ "caption_keywords_red": [
+  "tiny",
+  "crushed",
+  "stop",
+  "no",
+  "easy"
+ ],
+ "cast": [
+  {
+   "id": "max",
+   "name": "Max",
+   "role": "hero",
+   "look": {
+    "skin": "#eac086",
+    "hair": "#2b1b10",
+    "hair_style": "spiky",
+    "shirt": "#4cc9f0",
+    "jacket": "#3a3f58",
+    "pants": "#2b2d42",
+    "shoes": "#f1f1f1",
+    "sole": "#ff006e",
+    "accessory": "none",
+    "face": "neutral",
+    "size": 0.45
+   }
+  },
+  {
+   "id": "richman",
+   "name": "Rich Guy",
+   "role": "rich",
+   "look": {
+    "skin": "#f1c27d",
+    "hair": "#d9d9d9",
+    "hair_style": "short",
+    "shirt": "#ffffff",
+    "jacket": "#1c1c1f",
+    "tie": "#c9971a",
+    "pants": "#1c1c1f",
+    "shoes": "#111111",
+    "chain": "gold",
+    "accessory": "sunglasses",
+    "size": 2.3,
+    "face": "smug"
+   }
+  },
+  {
+   "id": "girl",
+   "name": "Girl",
+   "role": "kid",
+   "look": {
+    "skin": "#c68642",
+    "hair": "#1a1a1a",
+    "hair_style": "ponytail",
+    "shirt": "#ff5d8f",
+    "pants": "#5e548e",
+    "shoes": "#ffffff",
+    "accessory": "none",
+    "face": "angry"
+   }
+  },
+  {
+   "id": "townsfolk",
+   "role": "crowd",
+   "look": {}
+  }
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "narration": "In this town, the richer you are... the bigger you get!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "walk",
+     "position": "front",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "hair_style": "spiky",
+      "shirt": "#4cc9f0",
+      "jacket": "#3a3f58",
+      "pants": "#2b2d42",
+      "shoes": "#f1f1f1",
+      "sole": "#ff006e",
+      "accessory": "none",
+      "face": "neutral",
+      "size": 0.45
+     },
+     "move": [
+      [
+       1.5,
+       6
+      ],
+      [
+       1.5,
+       2
+      ]
+     ]
+    },
+    {
+     "id": "richman",
+     "action": "walk",
+     "position": "center",
+     "move": [
+      [
+       -2,
+       -14
+      ],
+      [
+       -2,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "townsfolk",
+     "action": "walk",
+     "count": 10
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      6,
+      2.2,
+      12
+     ],
+     "to": [
+      5,
+      2.6,
+      9
+     ],
+     "look": [
+      0,
+      4,
+      -4
+     ],
+     "fov": 60,
+     "ease": "inout",
+     "look_to": [
+      -2,
+      9,
+      -2
+     ],
+     "fov_to": 52
+    },
+    {
+     "camera": "low_angle",
+     "focus": "richman",
+     "at": 2.4
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "prompt": "assets/voices/h_narrator.wav",
+    "default_tag": "[narration]"
+   },
+   "effects": [
+    {
+     "type": "comic_text",
+     "text": "$3",
+     "screen": [
+      0.2,
+      -0.2
+     ],
+     "color": "#ff3b3b",
+     "size": 6,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "richer"
+    },
+    {
+     "type": "comic_text",
+     "text": "$50,000,000",
+     "screen": [
+      -0.1,
+      0.3
+     ],
+     "color": "#3dff7a",
+     "size": 6,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "bigger"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0
+    },
+    {
+     "name": "boing",
+     "on_word": "bigger",
+     "volume": 0.6
+    }
+   ],
+   "music": "intro",
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.15
+  },
+  {
+   "id": "outway",
+   "narration": "Out of my way, tiny!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "richman",
+     "action": "point",
+     "position": "center",
+     "facing": "camera"
+    },
+    {
+     "id": "max",
+     "action": "scared",
+     "position": "front_right",
+     "facing": -150,
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "hair_style": "spiky",
+      "shirt": "#4cc9f0",
+      "jacket": "#3a3f58",
+      "pants": "#2b2d42",
+      "shoes": "#f1f1f1",
+      "sole": "#ff006e",
+      "accessory": "none",
+      "face": "neutral",
+      "size": 0.45
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "low_angle",
+     "focus": "richman"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "bm_george",
+    "lang": "en-gb",
+    "prompt": "assets/voices/h_manager.wav"
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 3,
+     "only": "money"
+    },
+    {
+     "type": "shake",
+     "at": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vine_boom",
+     "at": 0.1,
+     "volume": 0.6
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.05
+  },
+  {
+   "id": "three",
+   "narration": "And Max? He had exactly three dollars.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "sad",
+     "position": "front",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "hair_style": "spiky",
+      "shirt": "#4cc9f0",
+      "jacket": "#3a3f58",
+      "pants": "#2b2d42",
+      "shoes": "#f1f1f1",
+      "sole": "#ff006e",
+      "accessory": "none",
+      "face": "neutral",
+      "size": 0.45
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0.4,
+      1.8,
+      8.5
+     ],
+     "to": [
+      0.3,
+      1.7,
+      7.0
+     ],
+     "look": [
+      0,
+      1.5,
+      3.5
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 3,
+     "only": "money"
+    },
+    {
+     "type": "comic_text",
+     "text": "$3",
+     "screen": [
+      0,
+      0.25
+     ],
+     "color": "#ff3b3b",
+     "size": 8,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "three"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sad_trombone",
+     "on_word": "dollars",
+     "volume": 0.5
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.05
+  },
+  {
+   "id": "tiny",
+   "narration": "Bro, I'm literally the size of a cat.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "talk",
+     "position": "front",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "hair_style": "spiky",
+      "shirt": "#4cc9f0",
+      "jacket": "#3a3f58",
+      "pants": "#2b2d42",
+      "shoes": "#f1f1f1",
+      "sole": "#ff006e",
+      "accessory": "none",
+      "face": "sad",
+      "size": 0.45
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0.2,
+      1.6,
+      7.5
+     ],
+     "to": [
+      0.2,
+      1.5,
+      6.5
+     ],
+     "look": [
+      0.6,
+      1.4,
+      3.5
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav"
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 3,
+     "only": "money"
+    },
+    {
+     "type": "comic_text",
+     "text": "SAME SIZE",
+     "screen": [
+      0,
+      0.3
+     ],
+     "color": "#ffd60a",
+     "size": 5,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "cat"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "record_scratch",
+     "on_word": "cat",
+     "volume": 0.4
+    }
+   ],
+   "props": [
+    {
+     "type": "cat",
+     "id": "cat",
+     "position": "front",
+     "offset": [
+      1.6,
+      0,
+      0.2
+     ],
+     "rotation": -30
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.15
+  },
+  {
+   "id": "grandma",
+   "narration": "Then his phone buzzed. Grandma sent him a thousand dollars!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "phone",
+     "position": "front",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "hair_style": "spiky",
+      "shirt": "#4cc9f0",
+      "jacket": "#3a3f58",
+      "pants": "#2b2d42",
+      "shoes": "#f1f1f1",
+      "sole": "#ff006e",
+      "accessory": "none",
+      "face": "neutral",
+      "size": 0.45
+     },
+     "holding": "phone"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0.8,
+      2.0,
+      8
+     ],
+     "to": [
+      0.5,
+      1.9,
+      6.6
+     ],
+     "look": [
+      0,
+      1.6,
+      3.5
+     ],
+     "fov": 46,
+     "ease": "inout"
+    },
+    {
+     "camera": "medium",
+     "focus": "max",
+     "at": 2.2
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 3,
+     "only": "money"
+    },
+    {
+     "type": "notify",
+     "title": "Grandma sent you $1,000!",
+     "text": "Buy yourself something nice, sweetie",
+     "icon": "money",
+     "duration": 3,
+     "y": 0.3,
+     "on_word": "buzzed"
+    },
+    {
+     "type": "hud",
+     "money_to": 1003,
+     "duration": 0.8,
+     "only": "money",
+     "on_word": "thousand"
+    },
+    {
+     "type": "grow",
+     "target": "max",
+     "to": 0.8,
+     "duration": 1.0,
+     "on_word": "dollars"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vibrate",
+     "on_word": "buzzed",
+     "volume": 0.7
+    },
+    {
+     "name": "cha_ching",
+     "on_word": "thousand"
+    },
+    {
+     "name": "slide_up",
+     "on_word": "dollars",
+     "volume": 0.6
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.05
+  },
+  {
+   "id": "growing",
+   "narration": "Wait, wait... I'm actually growing!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "jump",
+     "position": "front",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "hair_style": "spiky",
+      "shirt": "#4cc9f0",
+      "jacket": "#3a3f58",
+      "pants": "#2b2d42",
+      "shoes": "#f1f1f1",
+      "sole": "#ff006e",
+      "accessory": "none",
+      "face": "neutral",
+      "size": 0.8
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "max"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav"
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 1003,
+     "only": "money"
+    },
+    {
+     "type": "comic_text",
+     "text": "+1 FOOT",
+     "screen": [
+      0,
+      0.3
+     ],
+     "color": "#3dff7a",
+     "size": 6,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "growing"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "boing",
+     "on_word": "growing",
+     "volume": 0.6
+    }
+   ],
+   "grade": "pop",
+   "emotion": "surprised",
+   "pause_after": 0.05
+  },
+  {
+   "id": "coin",
+   "narration": "So he put all of it into a weird little coin called Blockcoin.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "phone",
+     "position": "front",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "hair_style": "spiky",
+      "shirt": "#4cc9f0",
+      "jacket": "#3a3f58",
+      "pants": "#2b2d42",
+      "shoes": "#f1f1f1",
+      "sole": "#ff006e",
+      "accessory": "none",
+      "face": "neutral",
+      "size": 0.8
+     },
+     "holding": "phone"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "close_up",
+     "focus": "max"
+    },
+    {
+     "camera": "dutch",
+     "focus": "max",
+     "at": 2.0
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 1003,
+     "only": "money"
+    },
+    {
+     "type": "notify",
+     "title": "BLOCKCOIN",
+     "text": "You bought 1,000 coins",
+     "icon": "fire",
+     "duration": 2.2,
+     "on_word": "blockcoin"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "blip",
+     "on_word": "coin"
+    },
+    {
+     "name": "pop",
+     "on_word": "blockcoin",
+     "volume": 0.6
+    }
+   ],
+   "music": "build",
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.05
+  },
+  {
+   "id": "boom",
+   "narration": "Overnight, it went up ten thousand percent!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "cheer",
+     "position": "front",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "hair_style": "spiky",
+      "shirt": "#4cc9f0",
+      "jacket": "#3a3f58",
+      "pants": "#2b2d42",
+      "shoes": "#f1f1f1",
+      "sole": "#ff006e",
+      "accessory": "none",
+      "face": "neutral",
+      "size": 0.8
+     }
+    },
+    {
+     "id": "townsfolk",
+     "action": "shocked",
+     "count": 10
+    }
+   ],
+   "shots": [
+    {
+     "camera": "low_angle",
+     "focus": "max"
+    },
+    {
+     "camera": "wide",
+     "at": 1.6
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 1003,
+     "only": "money"
+    },
+    {
+     "type": "comic_text",
+     "text": "+10,000%",
+     "screen": [
+      0,
+      0.28
+     ],
+     "color": "#3dff7a",
+     "size": 8,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "ten"
+    },
+    {
+     "type": "hud",
+     "money_to": 10030000,
+     "duration": 1.2,
+     "only": "money",
+     "on_word": "percent"
+    },
+    {
+     "type": "money_rain",
+     "duration": 2.5,
+     "count": 180,
+     "wind": 3,
+     "on_word": "percent"
+    },
+    {
+     "type": "grow",
+     "target": "max",
+     "to": 3.0,
+     "duration": 1.6,
+     "on_word": "percent"
+    },
+    {
+     "type": "shake",
+     "on_word": "percent"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "airhorn",
+     "on_word": "ten",
+     "volume": 0.5
+    },
+    {
+     "name": "cha_ching",
+     "on_word": "percent"
+    },
+    {
+     "name": "rumble",
+     "on_word": "percent",
+     "volume": 0.6
+    }
+   ],
+   "music": "drop",
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.05
+  },
+  {
+   "id": "giant",
+   "narration": "Now Max was a millionaire... and three stories tall.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "flex",
+     "position": "center",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "hair_style": "spiky",
+      "shirt": "#ffffff",
+      "jacket": "#ffcc33",
+      "pants": "#2b2d42",
+      "shoes": "#f1f1f1",
+      "sole": "#ff006e",
+      "accessory": "sunglasses",
+      "face": "neutral",
+      "chain": "gold",
+      "watch": "gold",
+      "size": 3.0
+     }
+    },
+    {
+     "id": "townsfolk",
+     "action": "point",
+     "count": 14
+    }
+   ],
+   "shots": [
+    {
+     "camera": "drone",
+     "focus": "max"
+    },
+    {
+     "camera": "path",
+     "from": [
+      8,
+      3,
+      26
+     ],
+     "to": [
+      7,
+      4,
+      22
+     ],
+     "look": [
+      0,
+      8,
+      0
+     ],
+     "fov": 58,
+     "ease": "inout",
+     "look_to": [
+      0,
+      16,
+      0
+     ],
+     "at": 2.0
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 10030000,
+     "only": "money"
+    },
+    {
+     "type": "comic_text",
+     "text": "MILLIONAIRE",
+     "screen": [
+      0,
+      0.32
+     ],
+     "color": "#ffd60a",
+     "size": 6,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "millionaire"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "bling",
+     "on_word": "millionaire"
+    },
+    {
+     "name": "vine_boom",
+     "on_word": "tall",
+     "volume": 0.6
+    }
+   ],
+   "props": [
+    {
+     "type": "sports_car",
+     "id": "car0",
+     "position": "front_left",
+     "offset": [
+      -2,
+      0,
+      4
+     ],
+     "color": "#3a86ff",
+     "rotation": 30
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.05
+  },
+  {
+   "id": "lookme",
+   "narration": "Ha ha! Look at me now!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "laugh",
+     "position": "center",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "hair_style": "spiky",
+      "shirt": "#ffffff",
+      "jacket": "#ffcc33",
+      "pants": "#2b2d42",
+      "shoes": "#f1f1f1",
+      "sole": "#ff006e",
+      "accessory": "sunglasses",
+      "face": "neutral",
+      "chain": "gold",
+      "watch": "gold",
+      "size": 3.0
+     }
+    },
+    {
+     "id": "richman",
+     "action": "shocked",
+     "position": "front_right",
+     "offset": [
+      6,
+      0,
+      -3
+     ],
+     "facing": -160
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      3,
+      1.5,
+      14
+     ],
+     "to": [
+      2,
+      1.5,
+      12
+     ],
+     "look": [
+      0,
+      14,
+      0
+     ],
+     "fov": 60,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav",
+    "tag": "[laugh]"
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 10030000,
+     "only": "money"
+    },
+    {
+     "type": "shake",
+     "at": 0.2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "bass_drop",
+     "at": 0.2,
+     "volume": 0.5
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.2
+  },
+  {
+   "id": "revenge",
+   "narration": "And the rich guy who called him tiny? Now he looked tiny.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "point",
+     "position": "center",
+     "facing": 20,
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "hair_style": "spiky",
+      "shirt": "#ffffff",
+      "jacket": "#ffcc33",
+      "pants": "#2b2d42",
+      "shoes": "#f1f1f1",
+      "sole": "#ff006e",
+      "accessory": "sunglasses",
+      "face": "neutral",
+      "chain": "gold",
+      "watch": "gold",
+      "size": 3.0
+     }
+    },
+    {
+     "id": "richman",
+     "action": "scared",
+     "position": "front_right",
+     "offset": [
+      1.5,
+      0,
+      0
+     ],
+     "facing": -150,
+     "look": {
+      "skin": "#f1c27d",
+      "hair": "#d9d9d9",
+      "hair_style": "short",
+      "shirt": "#ffffff",
+      "jacket": "#1c1c1f",
+      "tie": "#c9971a",
+      "pants": "#1c1c1f",
+      "shoes": "#111111",
+      "chain": "gold",
+      "accessory": "sunglasses",
+      "size": 0.9,
+      "face": "smug"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      -6,
+      6,
+      28
+     ],
+     "to": [
+      -5,
+      6.5,
+      24
+     ],
+     "look": [
+      2,
+      7,
+      2
+     ],
+     "fov": 55,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      3,
+      2,
+      26
+     ],
+     "to": [
+      2.5,
+      2.4,
+      22
+     ],
+     "look": [
+      3,
+      5,
+      4
+     ],
+     "fov": 60,
+     "ease": "inout",
+     "look_to": [
+      0,
+      15,
+      0
+     ],
+     "at": 2.2
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 10030000,
+     "only": "money"
+    },
+    {
+     "type": "comic_text",
+     "text": "TINY",
+     "screen": [
+      0,
+      0.3
+     ],
+     "color": "#ff3b3b",
+     "size": 6,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "tiny"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "boing",
+     "on_word": "looked",
+     "volume": 0.6
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.05
+  },
+  {
+   "id": "noteasy",
+   "narration": "But being huge was not easy.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "idle",
+     "position": "center",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "hair_style": "spiky",
+      "shirt": "#ffffff",
+      "jacket": "#ffcc33",
+      "pants": "#2b2d42",
+      "shoes": "#f1f1f1",
+      "sole": "#ff006e",
+      "accessory": "sunglasses",
+      "face": "neutral",
+      "chain": "gold",
+      "watch": "gold",
+      "size": 3.0
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "wide"
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 10030000,
+     "only": "money"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sad_trombone",
+     "on_word": "easy",
+     "volume": 0.4
+    }
+   ],
+   "music": "break",
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.05
+  },
+  {
+   "id": "door",
+   "narration": "He couldn't even fit through the door of his own mansion.",
+   "setting": "mansion",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "kneel",
+     "position": "front",
+     "offset": [
+      0,
+      0,
+      -16
+     ],
+     "facing": 180,
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "hair_style": "spiky",
+      "shirt": "#ffffff",
+      "jacket": "#ffcc33",
+      "pants": "#2b2d42",
+      "shoes": "#f1f1f1",
+      "sole": "#ff006e",
+      "accessory": "sunglasses",
+      "face": "neutral",
+      "chain": "gold",
+      "watch": "gold",
+      "size": 3.0
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "wide"
+    },
+    {
+     "camera": "path",
+     "from": [
+      16,
+      6,
+      8
+     ],
+     "to": [
+      14,
+      7,
+      5
+     ],
+     "look": [
+      0,
+      8,
+      -22
+     ],
+     "fov": 50,
+     "ease": "inout",
+     "at": 2.0
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 10030000,
+     "only": "money"
+    },
+    {
+     "type": "comic_text",
+     "text": "STUCK",
+     "screen": [
+      0,
+      0.3
+     ],
+     "color": "#ff3b3b",
+     "size": 6,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "door"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wood_hit",
+     "on_word": "door",
+     "volume": 0.6
+    },
+    {
+     "name": "boing",
+     "on_word": "mansion",
+     "volume": 0.5
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.05
+  },
+  {
+   "id": "car",
+   "narration": "And his brand new Lamborghini? Crushed.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "shocked",
+     "position": "center",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "hair_style": "spiky",
+      "shirt": "#ffffff",
+      "jacket": "#ffcc33",
+      "pants": "#2b2d42",
+      "shoes": "#f1f1f1",
+      "sole": "#ff006e",
+      "accessory": "sunglasses",
+      "face": "neutral",
+      "chain": "gold",
+      "watch": "gold",
+      "size": 3.0
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      10,
+      5,
+      20
+     ],
+     "to": [
+      9,
+      5.5,
+      17
+     ],
+     "look": [
+      1,
+      6,
+      1
+     ],
+     "fov": 55,
+     "ease": "inout",
+     "look_to": [
+      1.8,
+      3,
+      2
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 10030000,
+     "only": "money"
+    },
+    {
+     "type": "vanish",
+     "target": "lambo",
+     "scale": 3,
+     "on_word": "crushed"
+    },
+    {
+     "type": "comic_text",
+     "text": "CRUNCH!",
+     "screen": [
+      0,
+      0.0
+     ],
+     "color": "#ffffff",
+     "size": 7,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "crushed"
+    },
+    {
+     "type": "shake",
+     "on_word": "crushed"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "car_crash",
+     "on_word": "crushed"
+    },
+    {
+     "name": "sad_trombone",
+     "on_word": "crushed",
+     "volume": 0.4,
+     "offset_s": 0.4
+    }
+   ],
+   "props": [
+    {
+     "type": "sports_car",
+     "id": "lambo",
+     "position": "front",
+     "offset": [
+      1.8,
+      0,
+      0
+     ],
+     "color": "#ffbe0b",
+     "rotation": 70,
+     "convertible": true
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.05
+  },
+  {
+   "id": "stop",
+   "narration": "Hey! Stop stepping on our cars!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "girl",
+     "action": "angry",
+     "position": "front",
+     "facing": "camera"
+    },
+    {
+     "id": "townsfolk",
+     "action": "angry",
+     "count": 10
+    }
+   ],
+   "shots": [
+    {
+     "camera": "punch_in",
+     "focus": "girl"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "af_heart*0.7+af_bella*0.3",
+    "prompt": "assets/voices/h_girl.wav"
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 10030000,
+     "only": "money"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "record_scratch",
+     "at": 0,
+     "volume": 0.4
+    }
+   ],
+   "grade": "pop",
+   "emotion": "frustrated",
+   "pause_after": 0.05
+  },
+  {
+   "id": "normal",
+   "narration": "Okay... honestly, I just want to be normal again.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "sad",
+     "position": "center",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "hair_style": "spiky",
+      "shirt": "#ffffff",
+      "jacket": "#ffcc33",
+      "pants": "#2b2d42",
+      "shoes": "#f1f1f1",
+      "sole": "#ff006e",
+      "accessory": "none",
+      "face": "neutral",
+      "chain": "gold",
+      "watch": "gold",
+      "size": 3.0
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      6,
+      18
+     ],
+     "to": [
+      0,
+      10,
+      15
+     ],
+     "look": [
+      0,
+      15.5,
+      0
+     ],
+     "fov": 44,
+     "ease": "inout",
+     "fov_to": 36
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav",
+    "tag": "[sigh]"
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 10030000,
+     "only": "money"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "inhale",
+     "at": 0,
+     "volume": 0.4
+    }
+   ],
+   "grade": "pop",
+   "emotion": "frustrated",
+   "pause_after": 0.3
+  },
+  {
+   "id": "plan",
+   "narration": "So he decided to give his money away.",
+   "setting": "town_square",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "wave",
+     "position": "center",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "hair_style": "spiky",
+      "shirt": "#ffffff",
+      "jacket": "#ffcc33",
+      "pants": "#2b2d42",
+      "shoes": "#f1f1f1",
+      "sole": "#ff006e",
+      "accessory": "none",
+      "face": "neutral",
+      "chain": "gold",
+      "watch": "gold",
+      "size": 3.0
+     }
+    },
+    {
+     "id": "townsfolk",
+     "action": "idle",
+     "count": 14
+    }
+   ],
+   "shots": [
+    {
+     "camera": "drone",
+     "focus": "max"
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 10030000,
+     "only": "money"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0
+    }
+   ],
+   "music": "build",
+   "grade": "pop",
+   "emotion": "warm",
+   "pause_after": 0.05
+  },
+  {
+   "id": "free",
+   "narration": "Who wants free stuff?!",
+   "setting": "town_square",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "wave",
+     "position": "center",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "hair_style": "spiky",
+      "shirt": "#ffffff",
+      "jacket": "#ffcc33",
+      "pants": "#2b2d42",
+      "shoes": "#f1f1f1",
+      "sole": "#ff006e",
+      "accessory": "none",
+      "face": "neutral",
+      "chain": "gold",
+      "watch": "gold",
+      "size": 3.0
+     }
+    },
+    {
+     "id": "townsfolk",
+     "action": "cheer",
+     "count": 16
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      6,
+      2,
+      22
+     ],
+     "to": [
+      5,
+      2.5,
+      19
+     ],
+     "look": [
+      0,
+      12,
+      0
+     ],
+     "fov": 58,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav",
+    "tag": "[happy]"
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 10030000,
+     "only": "money"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "airhorn",
+     "on_word": "free",
+     "volume": 0.5
+    },
+    {
+     "name": "crowd_cheer",
+     "on_word": "stuff",
+     "volume": 0.6
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.05
+  },
+  {
+   "id": "give",
+   "narration": "New toys for the kids, a park for the town, and free pizza for everyone!",
+   "setting": "town_square",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "cheer",
+     "position": "center",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "hair_style": "spiky",
+      "shirt": "#ffffff",
+      "jacket": "#ffcc33",
+      "pants": "#2b2d42",
+      "shoes": "#f1f1f1",
+      "sole": "#ff006e",
+      "accessory": "none",
+      "face": "neutral",
+      "chain": "gold",
+      "watch": "gold",
+      "size": 3.0
+     }
+    },
+    {
+     "id": "townsfolk",
+     "action": "cheer",
+     "count": 16
+    }
+   ],
+   "shots": [
+    {
+     "camera": "low_angle",
+     "focus": "max"
+    },
+    {
+     "camera": "wide",
+     "at": 1.8
+    },
+    {
+     "camera": "medium",
+     "focus": "max",
+     "at": 3.4
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 10030000,
+     "only": "money"
+    },
+    {
+     "type": "comic_text",
+     "text": "TOYS!",
+     "screen": [
+      0,
+      0.3
+     ],
+     "color": "#4cc9f0",
+     "size": 6,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "toys"
+    },
+    {
+     "type": "comic_text",
+     "text": "PARK!",
+     "screen": [
+      0,
+      0.3
+     ],
+     "color": "#3dff7a",
+     "size": 6,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "park"
+    },
+    {
+     "type": "comic_text",
+     "text": "PIZZA!",
+     "screen": [
+      0,
+      0.3
+     ],
+     "color": "#ff9f1c",
+     "size": 7,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "pizza"
+    },
+    {
+     "type": "hud",
+     "money_to": 6000000,
+     "duration": 0.6,
+     "only": "money",
+     "on_word": "toys"
+    },
+    {
+     "type": "hud",
+     "money_to": 2000000,
+     "duration": 0.6,
+     "only": "money",
+     "on_word": "park"
+    },
+    {
+     "type": "hud",
+     "money_to": 1000,
+     "duration": 0.8,
+     "only": "money",
+     "on_word": "pizza"
+    },
+    {
+     "type": "grow",
+     "target": "max",
+     "to": 2.3,
+     "duration": 0.7,
+     "on_word": "toys"
+    },
+    {
+     "type": "grow",
+     "target": "max",
+     "to": 1.6,
+     "duration": 0.7,
+     "on_word": "park"
+    },
+    {
+     "type": "grow",
+     "target": "max",
+     "to": 1.0,
+     "duration": 0.9,
+     "on_word": "pizza"
+    },
+    {
+     "type": "hearts",
+     "target": "max",
+     "duration": 3,
+     "on_word": "pizza"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "on_word": "toys"
+    },
+    {
+     "name": "pop",
+     "on_word": "park"
+    },
+    {
+     "name": "pop",
+     "on_word": "pizza"
+    },
+    {
+     "name": "crowd_cheer",
+     "on_word": "everyone",
+     "volume": 0.6
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.05
+  },
+  {
+   "id": "shrink",
+   "narration": "Max shrank back to normal size, and the whole town cheered.",
+   "setting": "town_square",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "jump",
+     "position": "center",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "hair_style": "spiky",
+      "shirt": "#4cc9f0",
+      "jacket": "#3a3f58",
+      "pants": "#2b2d42",
+      "shoes": "#f1f1f1",
+      "sole": "#ff006e",
+      "accessory": "none",
+      "face": "neutral"
+     }
+    },
+    {
+     "id": "townsfolk",
+     "action": "cheer",
+     "count": 16
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "max"
+    },
+    {
+     "camera": "drone",
+     "focus": "max",
+     "at": 2.0
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 1000,
+     "only": "money"
+    },
+    {
+     "type": "hearts",
+     "target": "max",
+     "duration": 4,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crowd_cheer",
+     "on_word": "cheered",
+     "volume": 0.7
+    }
+   ],
+   "grade": "pop",
+   "emotion": "warm",
+   "pause_after": 0.05
+  },
+  {
+   "id": "better",
+   "narration": "This feels even better than being rich.",
+   "setting": "town_square",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "talk",
+     "position": "center",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "hair_style": "spiky",
+      "shirt": "#4cc9f0",
+      "jacket": "#3a3f58",
+      "pants": "#2b2d42",
+      "shoes": "#f1f1f1",
+      "sole": "#ff006e",
+      "accessory": "none",
+      "face": "happy"
+     }
+    },
+    {
+     "id": "townsfolk",
+     "action": "cheer",
+     "count": 10
+    }
+   ],
+   "shots": [
+    {
+     "camera": "close_up",
+     "focus": "max"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav",
+    "tag": "[happy]"
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 1000,
+     "only": "money"
+    }
+   ],
+   "grade": "pop",
+   "pause_after": 0.3,
+   "emotion": "warm"
+  },
+  {
+   "id": "buzz",
+   "narration": "Then his phone buzzed again.",
+   "setting": "town_square",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "phone",
+     "position": "center",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "hair_style": "spiky",
+      "shirt": "#4cc9f0",
+      "jacket": "#3a3f58",
+      "pants": "#2b2d42",
+      "shoes": "#f1f1f1",
+      "sole": "#ff006e",
+      "accessory": "none",
+      "face": "neutral"
+     },
+     "holding": "phone"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "close_up",
+     "focus": "max"
+    },
+    {
+     "camera": "dutch",
+     "focus": "max",
+     "at": 1.0
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 1000,
+     "only": "money"
+    },
+    {
+     "type": "notify",
+     "title": "YOUR VIDEO WENT VIRAL!",
+     "text": "Fans sent you $500,000,000",
+     "icon": "fire",
+     "duration": 4,
+     "y": 0.3,
+     "on_word": "buzzed"
+    },
+    {
+     "type": "shake",
+     "on_word": "buzzed"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vibrate",
+     "on_word": "buzzed",
+     "volume": 0.8
+    }
+   ],
+   "music": "tension",
+   "grade": "pop",
+   "emotion": "suspense",
+   "pause_after": 0.05
+  },
+  {
+   "id": "viral",
+   "narration": "Five hundred million dollars?!",
+   "setting": "town_square",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "shocked",
+     "position": "center",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "hair_style": "spiky",
+      "shirt": "#4cc9f0",
+      "jacket": "#3a3f58",
+      "pants": "#2b2d42",
+      "shoes": "#f1f1f1",
+      "sole": "#ff006e",
+      "accessory": "none",
+      "face": "neutral"
+     },
+     "holding": "phone"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "punch_in",
+     "focus": "max"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav"
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 1000,
+     "only": "money"
+    },
+    {
+     "type": "hud",
+     "money_to": 500001000,
+     "duration": 0.8,
+     "only": "money",
+     "on_word": "million"
+    },
+    {
+     "type": "shake",
+     "on_word": "million"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cha_ching",
+     "on_word": "million"
+    },
+    {
+     "name": "vine_boom",
+     "on_word": "dollars"
+    }
+   ],
+   "grade": "pop",
+   "emotion": "surprised",
+   "pause_after": 0.05
+  },
+  {
+   "id": "ohno",
+   "narration": "Oh no... no no no no!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "shocked",
+     "position": "center",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "hair_style": "spiky",
+      "shirt": "#4cc9f0",
+      "jacket": "#3a3f58",
+      "pants": "#2b2d42",
+      "shoes": "#f1f1f1",
+      "sole": "#ff006e",
+      "accessory": "none",
+      "face": "neutral"
+     }
+    },
+    {
+     "id": "townsfolk",
+     "action": "run",
+     "count": 14,
+     "toward": [
+      0,
+      1
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      6,
+      22
+     ],
+     "to": [
+      0,
+      70,
+      200
+     ],
+     "look": [
+      0,
+      5,
+      0
+     ],
+     "fov": 50,
+     "ease": "inout",
+     "look_to": [
+      0,
+      80,
+      0
+     ],
+     "fov_to": 62
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav",
+    "tag": "[fear]"
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 500001000,
+     "only": "money"
+    },
+    {
+     "type": "grow",
+     "target": "max",
+     "to": 14,
+     "duration": 3.6,
+     "at": 0.2
+    },
+    {
+     "type": "shake",
+     "at": 0.6
+    },
+    {
+     "type": "shake",
+     "at": 1.8
+    }
+   ],
+   "sfx": [
+    {
+     "name": "rumble",
+     "at": 0.2,
+     "volume": 0.7
+    },
+    {
+     "name": "slide_up",
+     "at": 0.4,
+     "volume": 0.6
+    }
+   ],
+   "music": "drop",
+   "grade": "pop",
+   "emotion": "scared",
+   "pause_after": 0.05
+  },
+  {
+   "id": "final",
+   "narration": "And Max just kept on growing.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "shocked",
+     "position": "center",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "hair_style": "spiky",
+      "shirt": "#4cc9f0",
+      "jacket": "#3a3f58",
+      "pants": "#2b2d42",
+      "shoes": "#f1f1f1",
+      "sole": "#ff006e",
+      "accessory": "none",
+      "face": "neutral",
+      "size": 8
+     }
+    },
+    {
+     "id": "townsfolk",
+     "action": "run",
+     "count": 14,
+     "toward": [
+      0,
+      1
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      90,
+      210
+     ],
+     "to": [
+      0,
+      120,
+      250
+     ],
+     "look": [
+      0,
+      90,
+      0
+     ],
+     "fov": 60,
+     "ease": "inout",
+     "look_to": [
+      0,
+      125,
+      0
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 500001000,
+     "only": "money"
+    },
+    {
+     "type": "grow",
+     "target": "max",
+     "to": 20,
+     "duration": 3,
+     "at": 0
+    },
+    {
+     "type": "blackout",
+     "on_word": "growing",
+     "offset_s": 0.9
+    }
+   ],
+   "sfx": [
+    {
+     "name": "rumble",
+     "at": 0,
+     "volume": 0.6
+    },
+    {
+     "name": "final_hit",
+     "on_word": "growing",
+     "volume": 0.9,
+     "offset_s": 0.9
+    }
+   ],
+   "music": "silence",
+   "grade": "pop",
+   "pause_after": 1.3,
+   "emotion": "suspense"
+  }
+ ]
+}

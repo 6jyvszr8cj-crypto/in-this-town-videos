@@ -74,7 +74,7 @@ const SHOPS = [
   ['JEWELRY', '#000000', '#ffd700', 'stripes', '#1b1b1b/#c9a227'],
   ['CAFE', '#606c38', '#fefae0', 'stripes', '#606c38/#fefae0'],
   ['TOY STORE', '#ff006e', '#ffffff', 'stripes', '#ff006e/#ffbe0b'],
-  ['67 MART', '#3a86ff', '#ffffff', 'stripes', '#3a86ff/#ffffff'],
+  ['MEGA MART', '#3a86ff', '#ffffff', 'stripes', '#3a86ff/#ffffff'],
   ['ICE CREAM', '#ff8fab', '#ffffff', 'stripes', '#ff8fab/#ffffff'],
   ['BOOKS', '#3d405b', '#f2cc8f', 'stripes', '#3d405b/#f2cc8f'],
   ['TACOS', '#f77f00', '#003049', 'stripes', '#f77f00/#fcbf49'],
