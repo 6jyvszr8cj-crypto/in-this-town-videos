@@ -81,6 +81,7 @@
   `tag` (schwebendes Schild wie "NPC" über Figur oder ganzer Menge, `glitch_out`); Requisite `big_button`
 - Neu: Tageszeit `crimson`, Sounds `firework` und `crowd`/`crowd_cheer` (echter Jubel)
 
-## Episode: Everyone Is An NPC... Except Me (16.12.2026)
+## Episode: Everyone Is An NPC... Except Me (fertig, 16.12.2026)
 - Skript: scripts/make_npc_episode.py – 22 Szenen, Ich-Erzähler (H_MAX), Lily/Kevin/System-Wächter mit eigenen Stimmen
 - Ablauf: NPC-Stadt → Loch im Himmel → Kontrollraum (TOWN.EXE) → Alarm + Wächter-Jagd → roter Knopf → Fest mit Feuerwerk → Twist (NPC-Schild über Max)
+- Ergebnis: output/everyone-is-an-npc-except-me.mp4 (77,2 s, -14 LUFS); Render ~69 Min (Feuerwerk-/Massen-Szenen sind langsamer)
