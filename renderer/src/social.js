@@ -124,8 +124,11 @@ export class SocialHud {
         while (g.measureText(label).width > w - 200 && s > 30) { s -= 4; g.font = FONT(900, s); }
         g.fillStyle = col; g.fillText(label, x + 178, 200);
       };
-      pill(8, 496, 'follow', '#fe2c55', num(f.v), 'FOLLOWERS', fCol);
-      pill(520, 496, 'money', '#25c26e', '$' + num(m.v), 'BANK', mCol);
+      if (this.events.some((e) => e.only === 'money')) pill(192, 640, 'money', '#25c26e', '$' + num(m.v), 'BANK', mCol); // nur Kontostand
+      else {
+        pill(8, 496, 'follow', '#fe2c55', num(f.v), 'FOLLOWERS', fCol);
+        pill(520, 496, 'money', '#25c26e', '$' + num(m.v), 'BANK', mCol);
+      }
       this.tex.needsUpdate = true;
       this.shown = key;
     }
@@ -322,7 +325,7 @@ function puffGroup(scene, color) {
 export class Vanish {
   constructor(e, ctx) {
     const a = ctx.actor(e.target);
-    this.obj = a ? a.c.root : ctx.prop(e.target);
+    this.obj = a ? a.c.root : (e.target === 'villa' && ctx.set && ctx.set.villa) || ctx.prop(e.target);
     this.isActor = !!a;
     this.t0 = e.t;
     this.scale = e.scale || (a ? 1.4 : 3);

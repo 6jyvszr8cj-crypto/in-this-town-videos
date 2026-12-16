@@ -140,6 +140,31 @@ def _chatterbox_prepare(episode: dict, cache: Path) -> dict:
     return {k: j["out"] for k, j in jobs.items()}
 
 
+def _squeeze_silence(audio: np.ndarray, max_gap: float = 0.3) -> np.ndarray:
+    """Lange Sprechpausen innerhalb eines Satzes (Chatterbox bei "…") auf max_gap kürzen."""
+    hop = int(0.01 * SAMPLE_RATE)
+    n = len(audio) // hop
+    if n < 10:
+        return audio
+    rms = np.sqrt(np.mean(audio[: n * hop].reshape(n, hop) ** 2, axis=1))
+    quiet = rms < max(2e-4, 0.05 * float(np.percentile(rms, 90)))
+    keep = np.ones(len(audio), dtype=bool)
+    i, lim = 0, int(max_gap / 0.01)
+    while i < n:
+        if quiet[i]:
+            j = i
+            while j < n and quiet[j]:
+                j += 1
+            if j - i > lim:
+                a = (i + lim // 2) * hop
+                b = (j - lim // 2) * hop
+                keep[a:b] = False
+            i = j
+        else:
+            i += 1
+    return audio[keep]
+
+
 def _tempo(audio: np.ndarray, factor: float) -> np.ndarray:
     """Sprechtempo ändern, Tonhöhe bleibt (rubberband)."""
     if abs(factor - 1) < 0.01:
@@ -349,7 +374,7 @@ def synthesize(episode: dict, episode_dir: Path, speed: float | None = None) -> 
                 audio, sr = sf.read(cb_files[ckey], dtype="float32")
                 if sr != SAMPLE_RATE:
                     audio = _resample(audio, sr / SAMPLE_RATE); sr = SAMPLE_RATE
-                audio = _tempo(_trim(audio, 0.006), sspeed / sv.get("base_speed", 1.0))
+                audio = _tempo(_squeeze_silence(_trim(audio, 0.006), sv.get("max_gap", 0.32)), sspeed / sv.get("base_speed", 1.0))
             elif sv.get("phonemes") and len(parts) == 1:  # Lautschrift (z. B. langgezogene Schreie)
                 audio, sr = k.create(sv["phonemes"], voice=_style(sv["name"]), speed=sspeed, lang=sv["lang"], is_phonemes=True)
             else:

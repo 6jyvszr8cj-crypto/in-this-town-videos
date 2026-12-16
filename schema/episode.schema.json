@@ -269,6 +269,12 @@
               },
               "badge": {
                 "type": "string"
+              },
+              "dirt": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "0 sauber … 1 total verwahrlost (Flecken, Falten, Strubbelhaar)"
               }
             }
           }
@@ -337,7 +343,12 @@
               "room_100",
               "hotel_hallway",
               "hotel_hallway_dark",
-              "hotel_room"
+              "hotel_room",
+              "bathroom",
+              "modern_bathroom",
+              "golden_bathroom",
+              "luxury_bathroom",
+              "restaurant"
             ],
             "description": "Umgebung"
           },
@@ -430,7 +441,9 @@
                     "lie_awake",
                     "bed_scream",
                     "hands",
-                    "call"
+                    "call",
+                    "cover_nose",
+                    "disgust"
                   ]
                 },
                 "position": {
@@ -489,7 +502,26 @@
                     "hall_far",
                     "doorway",
                     "room_center",
-                    "tv"
+                    "tv",
+                    "shower",
+                    "mirror",
+                    "knob",
+                    "middle",
+                    "tub",
+                    "money",
+                    "counter",
+                    "seat1a",
+                    "seat1b",
+                    "seat2a",
+                    "seat2b",
+                    "seat3a",
+                    "seat3b",
+                    "seat4a",
+                    "seat4b",
+                    "seat5a",
+                    "seat5b",
+                    "seat6a",
+                    "seat6b"
                   ],
                   "description": "Platz auf der Spielfläche; Standard je nach Anzahl der Figuren"
                 },
@@ -599,6 +631,12 @@
                     },
                     "badge": {
                       "type": "string"
+                    },
+                    "dirt": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "0 sauber … 1 total verwahrlost (Flecken, Falten, Strubbelhaar)"
                     }
                   }
                 },
@@ -728,7 +766,8 @@
                     "toy_package",
                     "toy_box",
                     "telephone",
-                    "name_badge"
+                    "name_badge",
+                    "mirror"
                   ]
                 },
                 "position": {
@@ -787,7 +826,26 @@
                     "hall_far",
                     "doorway",
                     "room_center",
-                    "tv"
+                    "tv",
+                    "shower",
+                    "mirror",
+                    "knob",
+                    "middle",
+                    "tub",
+                    "money",
+                    "counter",
+                    "seat1a",
+                    "seat1b",
+                    "seat2a",
+                    "seat2b",
+                    "seat3a",
+                    "seat3b",
+                    "seat4a",
+                    "seat4b",
+                    "seat5a",
+                    "seat5b",
+                    "seat6a",
+                    "seat6b"
                   ],
                   "default": "back"
                 },
@@ -1094,7 +1152,10 @@
                     "elevator",
                     "hotel_door",
                     "tv",
-                    "photos"
+                    "photos",
+                    "shower",
+                    "stink",
+                    "day_card"
                   ]
                 },
                 "target": {
@@ -1111,7 +1172,7 @@
                 "scale": {
                   "type": "number",
                   "exclusiveMinimum": 0,
-                  "maximum": 5
+                  "maximum": 20
                 },
                 "on_word": {
                   "type": "string",
@@ -1522,6 +1583,23 @@
                 },
                 "light": {
                   "type": "number"
+                },
+                "level": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 3,
+                  "description": "stink: Stärke 1–3"
+                },
+                "sub": {
+                  "type": "string",
+                  "description": "day_card: Untertitel"
+                },
+                "only": {
+                  "type": "string",
+                  "enum": [
+                    "money"
+                  ],
+                  "description": "hud: nur den Kontostand zeigen"
                 }
               }
             }
@@ -1643,7 +1721,8 @@
               "drama",
               "freeze",
               "horror",
-              "cctv"
+              "cctv",
+              "pop"
             ],
             "description": "Farbstimmung der Szene (sonst automatisch nach Tageszeit/Ort)"
           },

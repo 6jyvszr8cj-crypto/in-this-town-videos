@@ -8,6 +8,7 @@ import { monsterHead } from './blink.js';
 import { bedroom, townHallPlaza, mayorOffice, secretLab } from './midnight.js';
 import { fleaMarket } from './toys.js';
 import { hotelExterior, hotelLobby, room100, hotelHallway, hotelRoom } from './hotel.js';
+import { modernBathroom, goldenBathroom, restaurant } from './shower.js';
 
 const STAGE_ANCHORS = {
   center: [0, 0, 0], left: [-3.1, 0, 0], right: [3.1, 0, 0],
@@ -409,7 +410,8 @@ function mansion({ night }) {
   place(g, P.statue(), 14, 0, -18);
   for (const [x, z] of [[-12, 4], [12, 4]]) place(g, P.lampPost({ night }), x, 0, z);
   addClouds(g, 'mansion');
-  return { group: g, size: 44 };
+  villa.userData.keep = true;
+  return { group: g, size: 44, villa };
 }
 
 /** Dunkles Penthouse: Marmor, Skyline-Fenster, Goldsäulen, roter Teppich. */
@@ -669,6 +671,7 @@ const SETS = {
   town_square: townSquare, street, park,
   town_hall: townHall, house_interior: houseInterior, school, classroom: school, shop, store: shop,
   viking_village: vikingVillage, shore, beach: shore, farm,
+  bathroom: modernBathroom, modern_bathroom: modernBathroom, golden_bathroom: goldenBathroom, luxury_bathroom: goldenBathroom, restaurant,
 };
 
 export const SET_NAMES = Object.keys(SETS);

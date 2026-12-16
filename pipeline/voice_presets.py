@@ -22,8 +22,8 @@ MAX = {**CB, "name": "am_puck*0.6+am_eric*0.4", "pitch_st": 3.0, "speed_factor":
 MANAGER = {**CB, "name": "bm_george", "lang": "en-gb", "pitch_st": 0.0, "speed_factor": 0.95,
            "prompt": "assets/voices/manager_prompt.wav", "exaggeration_scale": 0.9}
 # weitere Figuren: natürlich, aber klar unterscheidbar
-FRIEND = {"name": "am_eric*0.6+am_liam*0.4", "pitch_st": 2.5, "speed_factor": 1.05}
-GIRL = {"name": "af_heart*0.7+af_bella*0.3", "pitch_st": 1.0, "speed_factor": 1.03}
+FRIEND = {**CB, "name": "am_eric*0.6+am_liam*0.4", "pitch_st": 2.5, "speed_factor": 1.05, "prompt": "assets/voices/friend_prompt.wav"}
+GIRL = {**CB, "name": "af_heart*0.7+af_bella*0.3", "pitch_st": 1.0, "speed_factor": 1.03, "prompt": "assets/voices/girl_prompt.wav"}
 MOM = {"name": "af_heart", "pitch_st": 0.0, "speed_factor": 0.97}
 OLD_MAN = {"name": "bm_george", "lang": "en-gb", "pitch_st": -0.5, "speed_factor": 0.93}
 

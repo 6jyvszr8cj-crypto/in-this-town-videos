@@ -15,6 +15,7 @@ import { Monster, WorldFlip, Antigravity, Fly, BlowAway, FallIn } from './blink.
 import { SocialHud, Notify, ProfileFrame, Tears, Vanish, Drive } from './social.js';
 import { ToyFx, Cctv } from './toys.js';
 import { ElevatorFx, HotelDoorFx, TvFx, PhotosFx } from './hotel.js';
+import { ShowerFx, StinkFx, DayCard } from './shower.js';
 import { ClockFx, EmptyTown, VanishAll, Flicker, GlowEyes, Turn, WindowFrame, PhoneScreen, AlertBanner, Blackout, SecretDoor, LabFx } from './midnight.js';
 import { rng, hashString } from './util.js';
 
@@ -279,7 +280,7 @@ export class Director {
       if (e.type === 'hud') {
         hud ??= new SocialHud(this.camera, { per: e.per || 100, y: e.y ?? 0.74 });
         if (!effects.includes(hud)) effects.push(hud);
-        hud.set(e.t, { followers: e.followers, followers_to: e.followers_to, money: e.money, money_to: e.money_to, duration: e.duration, hidden: e.hidden });
+        hud.set(e.t, { followers: e.followers, followers_to: e.followers_to, money: e.money, money_to: e.money_to, duration: e.duration, hidden: e.hidden, only: e.only });
         continue;
       }
       if (e.type === 'money_set') {
@@ -292,7 +293,7 @@ export class Director {
         monster: Monster, world_flip: WorldFlip, antigravity: Antigravity, fly: Fly, blow_away: BlowAway, fall_in: FallIn,
         clock: ClockFx, empty_town: EmptyTown, vanish_all: VanishAll, flicker: Flicker, glow_eyes: GlowEyes, turn: Turn,
         window_frame: WindowFrame, phone_screen: PhoneScreen, alert_banner: AlertBanner, blackout: Blackout, secret_door: SecretDoor, lab: LabFx, toy: ToyFx, cctv: Cctv,
-        elevator: ElevatorFx, hotel_door: HotelDoorFx, tv: TvFx, photos: PhotosFx };
+        elevator: ElevatorFx, hotel_door: HotelDoorFx, tv: TvFx, photos: PhotosFx, shower: ShowerFx, stink: StinkFx, day_card: DayCard };
       if (BATTLE[e.type]) { effects.push(new BATTLE[e.type](e, fxCtx)); continue; }
       if (e.type === 'action') {
         const targets = byId[e.target] ? [byId[e.target]] : (CROWD_IDS.test(e.target) ? crowd : []);

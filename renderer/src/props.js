@@ -730,12 +730,13 @@ export function groundPhone() {
 }
 
 import { telephone, nameBadge } from './hotel.js';
+import { standMirror } from './shower.js';
 import { teddy, robot, robotCar, dino, toySoldier, meetingBoard, toyAudience, blanketLump, securityCam, toyPackage, toyBox } from './toys.js';
 
 export const PROPS = {
   teddy, robot, robot_car: robotCar, dino, toy_soldier: toySoldier, meeting_board: meetingBoard, toy_audience: toyAudience,
   blanket_lump: blanketLump, security_cam: securityCam, toy_package: toyPackage, toy_box: toyBox,
-  ground_phone: groundPhone, telephone, name_badge: nameBadge,
+  ground_phone: groundPhone, telephone, name_badge: nameBadge, mirror: standMirror,
   cat, pizza, moving_truck: movingTruck, boxes,
   helicopter,
   sports_car: sportsCar, money_stack: moneyStack, gold_bars: goldBars, palm, throne,

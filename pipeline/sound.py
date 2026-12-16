@@ -758,7 +758,44 @@ def sfx_creak(dur=1.4):
     return norm(reverb(x * e, 0.6, 0.2), 0.55)
 
 
+def sfx_shower(dur=3.0):
+    """Rauschende Dusche: gefiltertes Rauschen mit leichtem Plätschern."""
+    n = int(dur * SR)
+    t = t_axis(dur)
+    x = bandpass(RNG.standard_normal(n), 700, 7000)
+    drops = bandpass(RNG.standard_normal(n) * (RNG.random(n) > 0.985), 1500, 5000) * 3
+    e = np.minimum(1, t / 0.25) * np.minimum(1, (dur - t) / 0.4)
+    return norm((x * (0.8 + 0.2 * np.sin(2 * np.pi * 3.1 * t)) + drops) * e, 0.45)
+
+
+def sfx_vibrate(dur=0.9):
+    """Handy vibriert: zwei kurze Brumm-Stöße."""
+    t = t_axis(dur)
+    x = np.sign(np.sin(2 * np.pi * 150 * t)) * 0.5 + np.sin(2 * np.pi * 300 * t) * 0.3
+    gate = ((t % 0.45) < 0.3).astype(float)
+    return norm(lowpass(x, 900) * gate * np.minimum(1, (dur - t) / 0.05), 0.6)
+
+
+def sfx_engine(dur=2.2):
+    """Sportwagen gibt Gas: Sägezahn mit steigender Drehzahl."""
+    ph, _ = sweep_phase(70, 210, dur)
+    t = t_axis(dur)
+    x = (((ph / (2 * np.pi)) % 1.0) * 2 - 1) + 0.5 * np.sign(np.sin(ph * 0.5))
+    x = lowpass(np.tanh(x * 2), 1800)
+    e = np.minimum(1, t / 0.08) * np.minimum(1, (dur - t) / 0.5)
+    return norm(x * e, 0.7)
+
+
+def sfx_drain(dur=1.6):
+    """Geld fließt ab: absteigendes Gluckern."""
+    ph, _ = sweep_phase(900, 120, dur)
+    t = t_axis(dur)
+    x = np.sin(ph) * (0.6 + 0.4 * np.sin(2 * np.pi * 14 * t))
+    return norm(x * np.minimum(1, (dur - t) / 0.2), 0.6)
+
+
 SFX = {
+    "shower": sfx_shower, "water": sfx_shower, "vibrate": sfx_vibrate, "engine": sfx_engine, "drain": sfx_drain,
     "old_phone": sfx_old_phone, "ding": sfx_ding, "elevator_ding": sfx_ding, "footsteps": sfx_footsteps, "creak": sfx_creak,
     "ring": sfx_ring, "phone_ring": sfx_ring, "clock_bell": sfx_clock_bell, "bell": sfx_clock_bell, "lever": sfx_lever,
     "static": sfx_static, "power_up": sfx_power_up, "stinger": sfx_drone_hit,
