@@ -378,7 +378,8 @@
               "day",
               "evening",
               "night",
-              "black_sky"
+              "black_sky",
+              "crimson"
             ]
           },
           "camera": {
@@ -794,7 +795,8 @@
                     "treasure_map",
                     "chest",
                     "treasure_chest",
-                    "golden_key"
+                    "golden_key",
+                    "big_button"
                   ]
                 },
                 "position": {
@@ -1189,7 +1191,11 @@
                     "map_card",
                     "chest_open",
                     "sparkle",
-                    "prop_rise"
+                    "prop_rise",
+                    "ambient",
+                    "fireworks",
+                    "speech",
+                    "tag"
                   ]
                 },
                 "target": {
@@ -1654,6 +1660,9 @@
                 },
                 "quiet": {
                   "type": "boolean"
+                },
+                "glitch_out": {
+                  "type": "number"
                 }
               }
             }
@@ -1792,7 +1801,9 @@
               "freeze",
               "horror",
               "cctv",
-              "pop"
+              "pop",
+              "crimson",
+              "festival"
             ],
             "description": "Farbstimmung der Szene (sonst automatisch nach Tageszeit/Ort)"
           },

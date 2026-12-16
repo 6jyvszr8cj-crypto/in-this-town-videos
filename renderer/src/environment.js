@@ -5,6 +5,8 @@ const PRESETS = {
   morning: { top: '#7cc6fe', bottom: '#ffe8c2', sun: '#fff1d6', sunI: 2.4, hemiSky: '#cfe8ff', hemiGround: '#a7c18a', hemiI: 1.15, sunPos: [-30, 28, 22], fog: '#dff0ff' },
   day:     { top: '#3d9bff', bottom: '#cfeaff', sun: '#ffffff', sunI: 2.8, hemiSky: '#d6ecff', hemiGround: '#9cc27a', hemiI: 1.25, sunPos: [24, 40, 26], fog: '#cfe7ff' },
   evening: { top: '#3b3b8f', bottom: '#ff9a62', sun: '#ffb070', sunI: 2.2, hemiSky: '#ffc9a3', hemiGround: '#6b5a7a', hemiI: 0.95, sunPos: [36, 14, 10], fog: '#f2a77e' },
+  // Roter Gefahren-Sonnenuntergang (Referenz 3: Angriff im Abendrot)
+  crimson: { top: '#5a1426', bottom: '#ff6a45', sun: '#ff9a6a', sunI: 2.3, hemiSky: '#ffa184', hemiGround: '#5a2a30', hemiI: 1.0, sunPos: [34, 12, 14], fog: '#d9583f' },
   black_sky: { top: '#000000', bottom: '#2a1a05', sun: '#ffcf7a', sunI: 1.0, hemiSky: '#4a3d22', hemiGround: '#0b0906', hemiI: 0.55, sunPos: [-20, 22, 30], fog: '#0a0703' },
   night:   { top: '#05081c', bottom: '#1d2b5a', sun: '#9fb6ff', sunI: 0.75, hemiSky: '#3b4f8f', hemiGround: '#1a1a2e', hemiI: 0.55, sunPos: [-20, 30, 15], fog: '#141c3a' },
 };

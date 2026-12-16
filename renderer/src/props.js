@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { block, cylinder, mat, rng, textTexture } from './util.js';
 import { treasureMap, chest, goldenKey } from './treasure.js';
+import { bigButton } from './atmos.js';
 
 const G = () => new THREE.Group();
 const lit = (color, on) => (on ? mat(color, { emissive: color, emissiveIntensity: 1.4 }) : mat(color));
@@ -745,6 +746,6 @@ export const PROPS = {
   money_bag: moneyBag, banana, banana_peel: (o) => banana({ ...o, peel: true }), dog, cloud,
   potato_cloud: (o) => cloud({ ...o, shape: 'potato' }), table, desk, chair, podium, sofa, tv, plant, fountain, statue,
   flag, cake, trash_can: trashCan, books: bookStack, ball, phone, fence, counter, shelf, bed,
-  treasure_map: treasureMap, chest, treasure_chest: chest, golden_key: goldenKey,
+  treasure_map: treasureMap, chest, treasure_chest: chest, golden_key: goldenKey, big_button: bigButton,
   longship, campfire, barrel, haystack, wheat_field: wheatField, feast_table: feastTable, weapon_pile: weaponPile,
 };

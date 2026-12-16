@@ -794,6 +794,41 @@ def sfx_drain(dur=1.6):
     return norm(x * np.minimum(1, (dur - t) / 0.2), 0.6)
 
 
+
+def sfx_firework():
+    """Pfeifende Rakete, dumpfer Knall, knisternder Funkenregen."""
+    up = 0.55
+    t = t_axis(up)
+    ph, _ = sweep_phase(900, 2600, up)
+    whistle = np.sin(ph) * np.minimum(1, t / 0.05) * 0.12
+    tb = t_axis(1.6)
+    boom = np.sin(2 * np.pi * 55 * tb * np.exp(-tb * 2)) * np.exp(-tb * 7) * 0.8 + RNG.normal(0, 1, len(tb)) * np.exp(-tb * 14) * 0.35
+    crackle = np.zeros(len(tb))
+    for _ in range(70):
+        i = int(RNG.uniform(0.15, 1.5) * SR)
+        n = int(0.004 * SR)
+        if i + n < len(crackle):
+            crackle[i:i + n] += RNG.normal(0, 1, n) * RNG.uniform(0.15, 0.4)
+    return np.concatenate([whistle, boom + crackle]) * 0.8
+
+
+def sfx_crowd(dur=2.4):
+    """Jubelnde Menge: gefiltertes Rauschen mit Schwankungen + einzelne "Wuuh"-Rufe."""
+    t = t_axis(dur)
+    n = RNG.normal(0, 1, len(t))
+    k = np.ones(18) / 18
+    body = np.convolve(n, k, mode="same") - np.convolve(n, np.ones(90) / 90, mode="same")
+    env = np.minimum(1, t / 0.25) * np.minimum(1, (dur - t) / 0.7) * (0.75 + 0.25 * np.sin(2 * np.pi * 3.1 * t) * np.sin(2 * np.pi * 1.3 * t))
+    out = body * env * 2.2
+    for _ in range(7):
+        st = RNG.uniform(0.1, dur - 0.6); d = RNG.uniform(0.3, 0.5)
+        i0 = int(st * SR); tt = t_axis(d)
+        f0 = RNG.uniform(320, 620)
+        ph = 2 * np.pi * np.cumsum(f0 * (1 + 0.35 * np.sin(np.pi * tt / d))) / SR
+        v = (np.sin(ph) + 0.4 * np.sin(2 * ph)) * np.sin(np.pi * tt / d) * 0.12
+        out[i0:i0 + len(v)] += v[: len(out) - i0]
+    return out * 0.8
+
 SFX = {
     "shower": sfx_shower, "water": sfx_shower, "vibrate": sfx_vibrate, "engine": sfx_engine, "drain": sfx_drain,
     "old_phone": sfx_old_phone, "ding": sfx_ding, "elevator_ding": sfx_ding, "footsteps": sfx_footsteps, "creak": sfx_creak,
@@ -811,7 +846,7 @@ SFX = {
     "honk": sfx_honk, "sad_trombone": sfx_sad_trombone, "record_scratch": sfx_record_scratch,
     "glitch": sfx_glitch, "bass_drop": sfx_bass_drop, "car_horn": sfx_car_horn, "final_hit": sfx_final_hit,
     # Kompatibilität mit älteren Episoden
-    "coin_pile": sfx_cha_ching, "crowd_cheer": sfx_bling, "slip": sfx_whoosh, "wood_hit": sfx_heartbeat,
+    "coin_pile": sfx_cha_ching, "crowd_cheer": sfx_crowd, "crowd": sfx_crowd, "firework": sfx_firework, "fireworks": sfx_firework, "slip": sfx_whoosh, "wood_hit": sfx_heartbeat,
     "war_horn": sfx_riser, "metal_drop": sfx_impact,
 }
 
