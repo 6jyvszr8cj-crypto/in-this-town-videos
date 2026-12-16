@@ -12,7 +12,7 @@ const HAIR_STYLES = ['short', 'short', 'spiky', 'long', 'cap', 'bald', 'ponytail
 // ---------------- Gesichter (Canvas-Texturen, gecacht) ----------------
 const faceCache = new Map();
 
-export function drawFace(expr, blink) {
+export function drawFace(expr, blink, rim = false) {
   // 512 px (Zeichnung in 256er-Koordinaten): scharf auch in großen Nahaufnahmen
   const c = document.createElement('canvas');
   c.width = c.height = 512;
@@ -104,6 +104,9 @@ export function drawFace(expr, blink) {
       // glänzende Cartoon-Augen: Iris-Verlauf + großes und kleines Glanzlicht
       const rx = expr === 'shocked' ? 19 : 16.5;
       const ry = expr === 'shocked' ? 24 : 22;
+      // heller Rand: Augen bleiben auf jeder Hautfarbe und hinter Brillen klar sichtbar
+      g.fillStyle = rim ? '#ffffff' : 'rgba(255,255,255,0.55)';
+      g.beginPath(); g.ellipse(ex, eyeY, rx + (rim ? 4.5 : 2.2), ry + (rim ? 4.5 : 2.2), 0, 0, Math.PI * 2); g.fill();
       const iris = g.createRadialGradient(ex, eyeY + 6, 1, ex, eyeY + 2, ry);
       iris.addColorStop(0, '#6b4528'); iris.addColorStop(0.5, '#2e1d12'); iris.addColorStop(1, ink);
       g.fillStyle = iris;
@@ -237,10 +240,11 @@ export function drawFace(expr, blink) {
   return tex;
 }
 
-function faceMaterial(expr, blink) {
-  const key = `${expr}|${blink}`;
+function faceMaterial(expr, blink, rim = false) {
+  const key = `${expr}|${blink}|${rim}`;
   if (!faceCache.has(key)) {
-    faceCache.set(key, new THREE.MeshBasicMaterial({ map: drawFace(expr, blink), transparent: true, depthWrite: false }));
+    faceCache.set(key, new THREE.MeshBasicMaterial({ map: drawFace(expr, blink, rim), transparent: true, depthWrite: false,
+      polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }));
   }
   return faceCache.get(key);
 }
@@ -378,14 +382,15 @@ function addAccessory(head, acc) {
   } else if (acc === 'glasses') {
     // Echte Brille: dünner Rahmen + helles, durchsichtiges Glas (Augen bleiben sichtbar)
     const fm = mat('#1a1a1a');
-    const gm = mat('#dff1ff', { transparent: true, opacity: 0.22, roughness: 0.05, metalness: 0.1 });
+    const gm = mat('#eef8ff', { transparent: true, opacity: 0.1, roughness: 0.05, metalness: 0.1, depthWrite: false });
     for (const x of [-0.3, 0.3]) {
-      head.add(block(0.44, 0.05, 0.05, null, { x, y: 0.225, z: 0.69, r: 0, material: fm }));
-      head.add(block(0.44, 0.05, 0.05, null, { x, y: -0.065, z: 0.69, r: 0, material: fm }));
-      for (const dx of [-0.2, 0.2]) head.add(block(0.05, 0.34, 0.05, null, { x: x + dx, y: 0.08, z: 0.69, r: 0, material: fm }));
-      head.add(block(0.36, 0.25, 0.02, null, { x, y: 0.08, z: 0.68, r: 0, shadow: false, material: gm }));
+      head.add(block(0.46, 0.045, 0.04, null, { x, y: 0.235, z: 0.715, r: 0, material: fm }));
+      head.add(block(0.46, 0.045, 0.04, null, { x, y: -0.075, z: 0.715, r: 0, material: fm }));
+      for (const dx of [-0.21, 0.21]) head.add(block(0.045, 0.355, 0.04, null, { x: x + dx, y: 0.08, z: 0.715, r: 0, material: fm }));
+      const lens = block(0.38, 0.27, 0.01, null, { x, y: 0.08, z: 0.712, r: 0, shadow: false, material: gm });
+      lens.renderOrder = 3; head.add(lens);
     }
-    head.add(block(0.18, 0.05, 0.05, null, { y: 0.14, z: 0.69, r: 0, material: fm }));
+    head.add(block(0.16, 0.045, 0.04, null, { y: 0.15, z: 0.715, r: 0, material: fm }));
   } else if (acc === 'sunglasses') {
     const fm = mat('#0b0b0b', { metalness: 0.6, roughness: 0.15 });
     for (const x of [-0.3, 0.3]) head.add(block(0.5, 0.3, 0.06, null, { x, y: 0.1, z: 0.7, r: 0.04, material: fm }));
@@ -574,8 +579,12 @@ export class Character {
     this.head.position.y = 0.72;
     this.neck.add(this.head);
     this.head.add(block(1.36, 1.36, 1.36, null, { r: 0.22, material: skin }));
-    this.face = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.2), faceMaterial(L.face, false));
-    this.face.position.z = 0.685;
+    // dunkle Haut oder Brille → kräftiger weißer Augenrand
+    const sk = new THREE.Color(L.skin || '#eac086');
+    this.rim = (0.2126 * sk.r + 0.7152 * sk.g + 0.0722 * sk.b) < 0.32 || L.accessory === 'glasses';
+    this.face = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.2), faceMaterial(L.face, false, this.rim));
+    this.face.position.z = 0.69;
+    this.face.renderOrder = 2;
     this.head.add(this.face);
     addHair(this.head, L.hair_style, L.hair);
     if (L.dirt >= 0.3) { // Strubbelhaar: abstehende Strähnen, mehr je schmutziger
@@ -623,7 +632,7 @@ export class Character {
 
   setFace(expr, t) {
     const blink = (t + this.seed) % 3.7 < 0.13 && !/laugh|stare|strain|closed|cry|look_|creepy|grin/.test(expr) && !this.noBlink;
-    this.face.material = faceMaterial(expr, blink);
+    this.face.material = faceMaterial(expr, blink, this.rim);
   }
 
   /**
