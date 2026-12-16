@@ -1,0 +1,2699 @@
+{
+ "id": "the-longer-you-dont-shower-the-richer-you-get",
+ "title": "In This Town, The Longer You Don't Shower, The Richer You Get",
+ "premise": "Standalone comedy: a new town rule pays Max $10,000 for every day he doesn't shower. He gets rich and smelly - until he finally showers and loses everything. Then a new challenge arrives.",
+ "duration": {
+  "min": 65,
+  "max": 75
+ },
+ "voice": {
+  "engine": "chatterbox",
+  "model": "standard",
+  "name": "am_fenrir*0.7+am_puck*0.3",
+  "pitch_st": 2.0,
+  "prompt": "assets/voices/narrator_prompt.wav",
+  "cb_pitch_st": 1.0,
+  "speed": 1.05,
+  "lang": "en-us",
+  "pace": "natural",
+  "max_speed": 1.2
+ },
+ "captions": {
+  "max_words": 2
+ },
+ "music": {
+  "track": "synth:fun",
+  "volume": 0.4
+ },
+ "caption_keywords": [
+  "days",
+  "shower",
+  "showering",
+  "richer",
+  "paid",
+  "day",
+  "thousand",
+  "hundred",
+  "fifty",
+  "store",
+  "sneakers",
+  "jacket",
+  "chain",
+  "best",
+  "rule",
+  "smell",
+  "noses",
+  "lamborghini",
+  "mansion",
+  "gold",
+  "rich",
+  "ran",
+  "golden",
+  "bathtub",
+  "warning",
+  "water",
+  "drain",
+  "money",
+  "clothes",
+  "phone",
+  "need"
+ ],
+ "caption_keywords_red": [
+  "not",
+  "never",
+  "gone",
+  "no",
+  "what",
+  "away"
+ ],
+ "cast": [
+  {
+   "id": "max",
+   "name": "Max",
+   "role": "hero",
+   "look": {
+    "skin": "#eac086",
+    "hair": "#2b1b10",
+    "face": "neutral",
+    "hair_style": "spiky",
+    "shirt": "#8d99ae",
+    "pants": "#4a5568",
+    "shoes": "#6b6b6b"
+   }
+  },
+  {
+   "id": "maxrich",
+   "name": "Max",
+   "role": "hero",
+   "look": {
+    "skin": "#eac086",
+    "hair": "#2b1b10",
+    "face": "neutral",
+    "hair_style": "spiky",
+    "shirt": "#f8f9fa",
+    "jacket": "#ff7b00",
+    "pants": "#1c1c1f",
+    "shoes": "#ffffff",
+    "sole": "#ff7b00",
+    "chain": "silver",
+    "watch": "silver",
+    "earring": "silver"
+   }
+  },
+  {
+   "id": "customer",
+   "name": "Customer",
+   "role": "kid",
+   "look": {
+    "accessory": "none",
+    "skin": "#c68642",
+    "hair": "#111111",
+    "hair_style": "short",
+    "shirt": "#3a86ff",
+    "pants": "#22223b",
+    "shoes": "#111111"
+   }
+  },
+  {
+   "id": "girl",
+   "name": "Girl",
+   "role": "kid",
+   "look": {
+    "accessory": "none",
+    "skin": "#f1c27d",
+    "hair": "#e09f3e",
+    "hair_style": "ponytail",
+    "shirt": "#ff5d8f",
+    "pants": "#5e548e",
+    "shoes": "#ffffff"
+   }
+  },
+  {
+   "id": "guests",
+   "role": "crowd",
+   "look": {}
+  },
+  {
+   "id": "townsfolk",
+   "role": "crowd",
+   "look": {}
+  }
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "narration": "In this town, the longer you don't shower... the richer you get!",
+   "setting": "modern_bathroom",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "touch",
+     "position": "knob",
+     "facing": 180
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      1.5,
+      7.2,
+      4.5
+     ],
+     "to": [
+      3.2,
+      6.6,
+      0.5
+     ],
+     "look": [
+      7,
+      5,
+      -8.6
+     ],
+     "fov": 50,
+     "ease": "inout",
+     "fov_to": 44
+    },
+    {
+     "camera": "close_up",
+     "focus": "max",
+     "at": 2.0
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "pitch_st": 2.0,
+    "speed_factor": 1.0,
+    "prompt": "assets/voices/narrator_prompt.wav",
+    "cb_pitch_st": 1.0
+   },
+   "effects": [
+    {
+     "type": "shower",
+     "duration": 30,
+     "at": 0.15
+    },
+    {
+     "type": "turn",
+     "target": "max",
+     "to_deg": 0,
+     "duration": 0.5,
+     "at": 1.1
+    },
+    {
+     "type": "notify",
+     "title": "NEW TOWN RULE!",
+     "text": "Every day without showering = $10,000!",
+     "icon": "money",
+     "duration": 4.6,
+     "y": -0.4,
+     "at": 1.0
+    },
+    {
+     "type": "shake",
+     "on_word": "richer"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "shower",
+     "at": 0.1,
+     "volume": 0.45
+    },
+    {
+     "name": "vibrate",
+     "at": 0.9,
+     "volume": 0.7
+    },
+    {
+     "name": "cha_ching",
+     "on_word": "richer",
+     "volume": 0.6
+    }
+   ],
+   "music": "intro",
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.15
+  },
+  {
+   "id": "read",
+   "narration": "Wait, wait, I get paid for NOT showering?!",
+   "setting": "modern_bathroom",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "shocked",
+     "position": "knob",
+     "offset": [
+      -1.6,
+      0,
+      2.2
+     ],
+     "facing": 0,
+     "holding": "phone"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "close_up",
+     "focus": "max"
+    },
+    {
+     "camera": "path",
+     "from": [
+      7.0,
+      5.6,
+      -3.0
+     ],
+     "to": [
+      7.0,
+      5.5,
+      -4.6
+     ],
+     "look": [
+      7.0,
+      5.3,
+      -7.2
+     ],
+     "fov": 46,
+     "ease": "inout",
+     "fov_to": 38,
+     "at": 1.7
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
+    "name": "am_puck*0.6+am_eric*0.4",
+    "pitch_st": 3.0,
+    "speed_factor": 1.03,
+    "prompt": "assets/voices/max_prompt.wav",
+    "exaggeration_scale": 1.1
+   },
+   "effects": [
+    {
+     "type": "shower",
+     "duration": 1.9,
+     "at": 0
+    },
+    {
+     "type": "shake",
+     "on_word": "not"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "shower",
+     "at": 0,
+     "volume": 0.35
+    },
+    {
+     "name": "lever",
+     "at": 1.8,
+     "volume": 0.7
+    },
+    {
+     "name": "vine_boom",
+     "on_word": "not",
+     "volume": 0.7
+    }
+   ],
+   "music": "intro",
+   "grade": "pop",
+   "emotion": "surprised",
+   "pause_after": 0.2
+  },
+  {
+   "id": "day1",
+   "narration": "After one day, he got ten thousand dollars!",
+   "setting": "modern_bathroom",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "cheer",
+     "position": "middle",
+     "facing": 0,
+     "holding": "phone"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "low_angle",
+     "focus": "max"
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 0,
+     "only": "money"
+    },
+    {
+     "type": "day_card",
+     "y": -0.2,
+     "text": "DAY 1",
+     "sub": "+$10,000",
+     "duration": 1.5,
+     "at": 0
+    },
+    {
+     "type": "hud",
+     "money_to": 10000,
+     "duration": 0.8,
+     "only": "money",
+     "on_word": "thousand"
+    },
+    {
+     "type": "notify",
+     "title": "+$10,000!",
+     "text": "Deposit received",
+     "icon": "money",
+     "duration": 1.8,
+     "on_word": "thousand"
+    },
+    {
+     "type": "money_rain",
+     "duration": 2,
+     "count": 80,
+     "on_word": "dollars"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0
+    },
+    {
+     "name": "cha_ching",
+     "on_word": "thousand"
+    }
+   ],
+   "music": "build",
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.05
+  },
+  {
+   "id": "shop",
+   "narration": "He ran straight to the fanciest store in town.",
+   "setting": "boutique",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "run",
+     "position": "center",
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "tracking",
+     "focus": "max"
+    },
+    {
+     "camera": "low_angle",
+     "focus": "max",
+     "at": 1.6
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 10000,
+     "only": "money"
+    },
+    {
+     "type": "comic_text",
+     "text": "SHOPPING TIME",
+     "screen": [
+      0,
+      0.0
+     ],
+     "color": "#ff006e",
+     "size": 7,
+     "duration": 1.2,
+     "tilt": -4,
+     "on_word": "fanciest"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0.1
+    },
+    {
+     "name": "bling",
+     "on_word": "store"
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.05
+  },
+  {
+   "id": "buys",
+   "narration": "New sneakers, a designer jacket, and a silver chain!",
+   "setting": "boutique",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "idle",
+     "position": "center",
+     "facing": "camera"
+    },
+    {
+     "id": "maxrich",
+     "action": "flex",
+     "position": "center",
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "max"
+    },
+    {
+     "camera": "close_up",
+     "focus": "maxrich",
+     "at": 1.3
+    },
+    {
+     "camera": "low_angle",
+     "focus": "maxrich",
+     "at": 2.5
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 10000,
+     "only": "money"
+    },
+    {
+     "type": "vanish",
+     "target": "max",
+     "scale": 1.6,
+     "on_word": "sneakers"
+    },
+    {
+     "type": "appear",
+     "target": "maxrich",
+     "on_word": "sneakers"
+    },
+    {
+     "type": "comic_text",
+     "text": "SNEAKERS",
+     "screen": [
+      0,
+      -0.3
+     ],
+     "color": "#4cc9f0",
+     "size": 6,
+     "duration": 0.9,
+     "star": true,
+     "on_word": "sneakers"
+    },
+    {
+     "type": "comic_text",
+     "text": "JACKET",
+     "screen": [
+      0,
+      -0.3
+     ],
+     "color": "#ff7b00",
+     "size": 6,
+     "duration": 0.9,
+     "star": true,
+     "on_word": "jacket"
+    },
+    {
+     "type": "comic_text",
+     "text": "CHAIN",
+     "screen": [
+      0,
+      -0.3
+     ],
+     "color": "#e9ecef",
+     "size": 6,
+     "duration": 0.9,
+     "star": true,
+     "on_word": "chain"
+    },
+    {
+     "type": "hud",
+     "money_to": 9000,
+     "duration": 0.5,
+     "only": "money",
+     "on_word": "chain"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "on_word": "sneakers"
+    },
+    {
+     "name": "cha_ching",
+     "on_word": "jacket"
+    },
+    {
+     "name": "bling",
+     "on_word": "chain"
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.05
+  },
+  {
+   "id": "mirror",
+   "narration": "This is the best rule ever!",
+   "setting": "boutique",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "maxrich",
+     "action": "flex",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -1.5
+     ],
+     "facing": 180
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      1.3,
+      6.6,
+      3.6
+     ],
+     "to": [
+      1.1,
+      6.6,
+      3.0
+     ],
+     "look": [
+      0,
+      5.6,
+      -6
+     ],
+     "fov": 40,
+     "ease": "inout"
+    },
+    {
+     "camera": "close_up",
+     "focus": "maxrich",
+     "at": 1.4
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
+    "name": "am_puck*0.6+am_eric*0.4",
+    "pitch_st": 3.0,
+    "speed_factor": 1.03,
+    "prompt": "assets/voices/max_prompt.wav",
+    "exaggeration_scale": 1.1
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 9000,
+     "only": "money"
+    },
+    {
+     "type": "comic_text",
+     "text": "BEST RULE EVER",
+     "screen": [
+      0,
+      0.25
+     ],
+     "color": "#ffd60a",
+     "size": 6,
+     "duration": 1.4,
+     "tilt": -4,
+     "star": true,
+     "on_word": "best"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "bling",
+     "on_word": "best",
+     "volume": 0.6
+    }
+   ],
+   "props": [
+    {
+     "id": "mirror",
+     "type": "mirror",
+     "position": "back",
+     "offset": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.15
+  },
+  {
+   "id": "day5",
+   "narration": "After five days, fifty thousand dollars, and a little smell.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "maxrich",
+     "action": "idle",
+     "position": "center",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "face": "neutral",
+      "hair_style": "messy",
+      "shirt": "#f8f9fa",
+      "jacket": "#ff7b00",
+      "pants": "#1c1c1f",
+      "shoes": "#ffffff",
+      "sole": "#ff7b00",
+      "chain": "silver",
+      "watch": "silver",
+      "earring": "silver",
+      "dirt": 0.35
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "maxrich"
+    },
+    {
+     "camera": "close_up",
+     "focus": "maxrich",
+     "at": 2.0
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 9000,
+     "only": "money"
+    },
+    {
+     "type": "day_card",
+     "y": -0.2,
+     "text": "DAY 5",
+     "sub": "$50,000",
+     "duration": 1.5,
+     "at": 0
+    },
+    {
+     "type": "hud",
+     "money_to": 50000,
+     "duration": 0.8,
+     "only": "money",
+     "on_word": "fifty"
+    },
+    {
+     "type": "stink",
+     "target": "maxrich",
+     "level": 1,
+     "duration": 30,
+     "on_word": "smell"
+    },
+    {
+     "type": "comic_text",
+     "text": "smell...",
+     "screen": [
+      0,
+      0.25
+     ],
+     "color": "#7ed957",
+     "size": 5,
+     "duration": 1.0,
+     "on_word": "smell"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0
+    },
+    {
+     "name": "cha_ching",
+     "on_word": "fifty"
+    },
+    {
+     "name": "fly",
+     "on_word": "smell",
+     "volume": 0.5
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.05
+  },
+  {
+   "id": "resto",
+   "narration": "At the restaurant, everyone covered their noses.",
+   "setting": "restaurant",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "maxrich",
+     "action": "walk",
+     "position": "aisle",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "face": "neutral",
+      "hair_style": "messy",
+      "shirt": "#f8f9fa",
+      "jacket": "#ff7b00",
+      "pants": "#1c1c1f",
+      "shoes": "#ffffff",
+      "sole": "#ff7b00",
+      "chain": "silver",
+      "watch": "silver",
+      "earring": "silver",
+      "dirt": 0.35
+     },
+     "move": [
+      [
+       3,
+       9
+      ],
+      [
+       3,
+       3
+      ]
+     ]
+    },
+    {
+     "id": "customer",
+     "action": "cover_nose",
+     "position": "seat4b",
+     "facing": -90
+    },
+    {
+     "id": "guests",
+     "action": "cover_nose",
+     "count": 8
+    }
+   ],
+   "shots": [
+    {
+     "camera": "wide"
+    },
+    {
+     "camera": "medium",
+     "focus": "customer",
+     "at": 1.4
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 50000,
+     "only": "money"
+    },
+    {
+     "type": "stink",
+     "target": "maxrich",
+     "level": 1,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "EWWW!",
+     "screen": [
+      0,
+      0.0
+     ],
+     "color": "#7ed957",
+     "size": 7,
+     "duration": 1.0,
+     "star": true,
+     "on_word": "covered"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "boing",
+     "on_word": "covered",
+     "volume": 0.6
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.05
+  },
+  {
+   "id": "bro",
+   "narration": "Bro... have you ever heard of a shower?!",
+   "setting": "restaurant",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "maxrich",
+     "action": "idle",
+     "position": "aisle",
+     "offset": [
+      0,
+      0,
+      1
+     ],
+     "facing": 90,
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "face": "neutral",
+      "hair_style": "messy",
+      "shirt": "#f8f9fa",
+      "jacket": "#ff7b00",
+      "pants": "#1c1c1f",
+      "shoes": "#ffffff",
+      "sole": "#ff7b00",
+      "chain": "silver",
+      "watch": "silver",
+      "earring": "silver",
+      "dirt": 0.35
+     }
+    },
+    {
+     "id": "customer",
+     "action": "disgust",
+     "position": "seat4b",
+     "facing": "camera"
+    },
+    {
+     "id": "guests",
+     "action": "cover_nose",
+     "count": 8
+    }
+   ],
+   "shots": [
+    {
+     "camera": "close_up",
+     "focus": "customer"
+    },
+    {
+     "camera": "over_shoulder",
+     "focus": "customer",
+     "at": 1.6
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
+    "name": "am_eric*0.6+am_liam*0.4",
+    "pitch_st": 2.5,
+    "speed_factor": 1.05,
+    "prompt": "assets/voices/friend_prompt.wav"
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 50000,
+     "only": "money"
+    },
+    {
+     "type": "stink",
+     "target": "maxrich",
+     "level": 1,
+     "duration": 30,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "record_scratch",
+     "at": 0,
+     "volume": 0.5
+    }
+   ],
+   "grade": "pop",
+   "emotion": "frustrated",
+   "pause_after": 0.05
+  },
+  {
+   "id": "paid",
+   "narration": "Not when I'm getting paid!",
+   "setting": "restaurant",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "maxrich",
+     "action": "flex",
+     "position": "aisle",
+     "offset": [
+      0,
+      0,
+      1
+     ],
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "face": "neutral",
+      "hair_style": "messy",
+      "shirt": "#f8f9fa",
+      "jacket": "#ff7b00",
+      "pants": "#1c1c1f",
+      "shoes": "#ffffff",
+      "sole": "#ff7b00",
+      "chain": "silver",
+      "watch": "silver",
+      "earring": "silver",
+      "dirt": 0.35
+     }
+    },
+    {
+     "id": "guests",
+     "action": "cover_nose",
+     "count": 8
+    }
+   ],
+   "shots": [
+    {
+     "camera": "punch_in",
+     "focus": "maxrich"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
+    "name": "am_puck*0.6+am_eric*0.4",
+    "pitch_st": 3.0,
+    "speed_factor": 1.03,
+    "prompt": "assets/voices/max_prompt.wav",
+    "exaggeration_scale": 1.1
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 50000,
+     "only": "money"
+    },
+    {
+     "type": "stink",
+     "target": "maxrich",
+     "level": 1,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "$$$",
+     "screen": [
+      0,
+      0.0
+     ],
+     "color": "#3dff7a",
+     "size": 7,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "paid"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cha_ching",
+     "on_word": "paid"
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.15
+  },
+  {
+   "id": "day15",
+   "narration": "After fifteen days, one hundred fifty thousand dollars!",
+   "setting": "mansion",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "maxrich",
+     "action": "cheer",
+     "position": "left",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "face": "neutral",
+      "hair_style": "messy",
+      "shirt": "#f8f9fa",
+      "jacket": "#ff7b00",
+      "pants": "#1c1c1f",
+      "shoes": "#ffffff",
+      "sole": "#ff7b00",
+      "chain": "gold",
+      "watch": "gold",
+      "earring": "silver",
+      "dirt": 0.65,
+      "accessory": "sunglasses"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "low_angle",
+     "focus": "maxrich"
+    },
+    {
+     "camera": "orbit",
+     "at": 1.6
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 50000,
+     "only": "money"
+    },
+    {
+     "type": "day_card",
+     "y": -0.2,
+     "text": "DAY 15",
+     "sub": "$150,000",
+     "duration": 1.5,
+     "at": 0
+    },
+    {
+     "type": "hud",
+     "money_to": 150000,
+     "duration": 0.9,
+     "only": "money",
+     "on_word": "hundred"
+    },
+    {
+     "type": "stink",
+     "target": "maxrich",
+     "level": 2,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "money_rain",
+     "duration": 2,
+     "count": 120,
+     "on_word": "fifty"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0
+    },
+    {
+     "name": "cha_ching",
+     "on_word": "hundred"
+    },
+    {
+     "name": "coin_pile",
+     "on_word": "thousand",
+     "volume": 0.5
+    }
+   ],
+   "music": "drop",
+   "props": [
+    {
+     "type": "sports_car",
+     "id": "lambo",
+     "position": "right",
+     "offset": [
+      2,
+      0,
+      1
+     ],
+     "color": "#ffbe0b",
+     "rotation": -25,
+     "convertible": true
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.05
+  },
+  {
+   "id": "buys2",
+   "narration": "A Lamborghini, a giant mansion, and gold everything!",
+   "setting": "mansion",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "maxrich",
+     "action": "point",
+     "position": "left",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "face": "neutral",
+      "hair_style": "messy",
+      "shirt": "#f8f9fa",
+      "jacket": "#ff7b00",
+      "pants": "#1c1c1f",
+      "shoes": "#ffffff",
+      "sole": "#ff7b00",
+      "chain": "gold",
+      "watch": "gold",
+      "earring": "silver",
+      "dirt": 0.65,
+      "accessory": "sunglasses"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "maxrich"
+    },
+    {
+     "camera": "drone",
+     "focus": "maxrich",
+     "at": 1.3
+    },
+    {
+     "camera": "close_up",
+     "focus": "maxrich",
+     "at": 2.6
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 150000,
+     "only": "money"
+    },
+    {
+     "type": "stink",
+     "target": "maxrich",
+     "level": 2,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "SOLD!",
+     "screen": [
+      0,
+      0.0
+     ],
+     "color": "#ff3b3b",
+     "size": 7,
+     "duration": 0.9,
+     "star": true,
+     "on_word": "lamborghini"
+    },
+    {
+     "type": "comic_text",
+     "text": "SOLD!",
+     "screen": [
+      0,
+      0.0
+     ],
+     "color": "#ff3b3b",
+     "size": 7,
+     "duration": 0.9,
+     "star": true,
+     "on_word": "mansion"
+    },
+    {
+     "type": "comic_text",
+     "text": "GOLD!",
+     "screen": [
+      0,
+      0.0
+     ],
+     "color": "#ffd60a",
+     "size": 7,
+     "duration": 1.0,
+     "star": true,
+     "on_word": "gold"
+    },
+    {
+     "type": "hud",
+     "money_to": 120000,
+     "duration": 0.6,
+     "only": "money",
+     "on_word": "gold"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cha_ching",
+     "on_word": "lamborghini"
+    },
+    {
+     "name": "cha_ching",
+     "on_word": "mansion"
+    },
+    {
+     "name": "bling",
+     "on_word": "gold"
+    }
+   ],
+   "props": [
+    {
+     "type": "sports_car",
+     "id": "lambo",
+     "position": "right",
+     "offset": [
+      2,
+      0,
+      1
+     ],
+     "color": "#ffbe0b",
+     "rotation": -25,
+     "convertible": true
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.05
+  },
+  {
+   "id": "drive",
+   "narration": "Everywhere he drove, people ran for their lives.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "maxrich",
+     "action": "cheer",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "face": "neutral",
+      "hair_style": "messy",
+      "shirt": "#f8f9fa",
+      "jacket": "#ff7b00",
+      "pants": "#1c1c1f",
+      "shoes": "#ffffff",
+      "sole": "#ff7b00",
+      "chain": "gold",
+      "watch": "gold",
+      "earring": "silver",
+      "dirt": 0.65,
+      "accessory": "sunglasses"
+     }
+    },
+    {
+     "id": "townsfolk",
+     "action": "scared",
+     "count": 16,
+     "toward": [
+      0,
+      -1
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      7,
+      4.5,
+      26
+     ],
+     "to": [
+      6,
+      4.5,
+      30
+     ],
+     "look": [
+      0,
+      3,
+      6
+     ],
+     "fov": 55,
+     "ease": "inout",
+     "look_to": [
+      0,
+      3,
+      12
+     ]
+    },
+    {
+     "camera": "wide",
+     "at": 2.0
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 120000,
+     "only": "money"
+    },
+    {
+     "type": "drive",
+     "target": "lambo",
+     "rider": "maxrich",
+     "duration": 4,
+     "from": [
+      0,
+      0,
+      -6
+     ],
+     "to": [
+      0,
+      0,
+      18
+     ],
+     "seat": [
+      -0.7,
+      0.5,
+      0
+     ],
+     "at": 0
+    },
+    {
+     "type": "stink",
+     "target": "maxrich",
+     "level": 2,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "RUN!!",
+     "screen": [
+      0,
+      0.0
+     ],
+     "color": "#ff3b3b",
+     "size": 7,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "ran"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "volume": 0.6
+    },
+    {
+     "name": "honk",
+     "on_word": "people",
+     "volume": 0.5
+    },
+    {
+     "name": "whoosh",
+     "on_word": "ran"
+    }
+   ],
+   "props": [
+    {
+     "type": "sports_car",
+     "id": "lambo",
+     "position": "center",
+     "color": "#ffbe0b",
+     "convertible": true
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.05
+  },
+  {
+   "id": "scream",
+   "narration": "Get him away from here!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "girl",
+     "action": "scared",
+     "position": "front",
+     "facing": "camera"
+    },
+    {
+     "id": "townsfolk",
+     "action": "run",
+     "count": 10,
+     "toward": [
+      0,
+      -1
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "camera": "punch_in",
+     "focus": "girl"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
+    "name": "af_heart*0.7+af_bella*0.3",
+    "pitch_st": 1.0,
+    "speed_factor": 1.03,
+    "prompt": "assets/voices/girl_prompt.wav"
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 120000,
+     "only": "money"
+    },
+    {
+     "type": "shake",
+     "on_word": "away"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "airhorn",
+     "on_word": "away",
+     "volume": 0.4
+    }
+   ],
+   "grade": "pop",
+   "emotion": "scared",
+   "pause_after": 0.05
+  },
+  {
+   "id": "laugh",
+   "narration": "Ha ha ha, I'm rich! I'm so rich!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "maxrich",
+     "action": "laugh",
+     "position": "center",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "face": "neutral",
+      "hair_style": "messy",
+      "shirt": "#f8f9fa",
+      "jacket": "#ff7b00",
+      "pants": "#1c1c1f",
+      "shoes": "#ffffff",
+      "sole": "#ff7b00",
+      "chain": "gold",
+      "watch": "gold",
+      "earring": "silver",
+      "dirt": 0.65,
+      "accessory": "sunglasses"
+     }
+    },
+    {
+     "id": "townsfolk",
+     "action": "run",
+     "count": 8,
+     "toward": [
+      0,
+      -1
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "camera": "low_angle",
+     "focus": "maxrich"
+    },
+    {
+     "camera": "close_up",
+     "focus": "maxrich",
+     "at": 1.3
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
+    "name": "am_puck*0.6+am_eric*0.4",
+    "pitch_st": 3.0,
+    "speed_factor": 1.03,
+    "prompt": "assets/voices/max_prompt.wav",
+    "exaggeration_scale": 1.1
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 120000,
+     "only": "money"
+    },
+    {
+     "type": "stink",
+     "target": "maxrich",
+     "level": 2,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "money_rain",
+     "duration": 3,
+     "count": 140,
+     "wind": 3,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cha_ching",
+     "on_word": "rich"
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.15
+  },
+  {
+   "id": "day30",
+   "narration": "After thirty days, three hundred thousand dollars, and a legendary smell.",
+   "setting": "mansion",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "maxrich",
+     "action": "flex",
+     "position": "front",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "face": "neutral",
+      "hair_style": "messy",
+      "shirt": "#f8f9fa",
+      "jacket": "#ff7b00",
+      "pants": "#1c1c1f",
+      "shoes": "#ffffff",
+      "sole": "#ff7b00",
+      "chain": "gold",
+      "watch": "gold",
+      "earring": "silver",
+      "dirt": 1.0,
+      "accessory": "none"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "drone",
+     "focus": "maxrich"
+    },
+    {
+     "camera": "low_angle",
+     "focus": "maxrich",
+     "at": 1.8
+    },
+    {
+     "camera": "close_up",
+     "focus": "maxrich",
+     "at": 3.2
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 120000,
+     "only": "money"
+    },
+    {
+     "type": "day_card",
+     "y": -0.2,
+     "text": "DAY 30",
+     "sub": "$300,000",
+     "duration": 1.5,
+     "at": 0
+    },
+    {
+     "type": "hud",
+     "money_to": 300000,
+     "duration": 1.0,
+     "only": "money",
+     "on_word": "three"
+    },
+    {
+     "type": "stink",
+     "target": "maxrich",
+     "level": 3,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "LEGENDARY STINK",
+     "screen": [
+      0,
+      0.24
+     ],
+     "color": "#7ed957",
+     "size": 6,
+     "duration": 1.4,
+     "star": true,
+     "on_word": "legendary"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0
+    },
+    {
+     "name": "cha_ching",
+     "on_word": "three"
+    },
+    {
+     "name": "fly",
+     "on_word": "smell",
+     "volume": 0.6
+    },
+    {
+     "name": "vine_boom",
+     "on_word": "legendary",
+     "volume": 0.5
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.05
+  },
+  {
+   "id": "tub",
+   "narration": "He even bought a golden bathtub... but never used it.",
+   "setting": "golden_bathroom",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "maxrich",
+     "action": "point",
+     "position": "tub",
+     "offset": [
+      3.5,
+      0,
+      2.5
+     ],
+     "facing": 20,
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "face": "neutral",
+      "hair_style": "messy",
+      "shirt": "#f8f9fa",
+      "jacket": "#ff7b00",
+      "pants": "#1c1c1f",
+      "shoes": "#ffffff",
+      "sole": "#ff7b00",
+      "chain": "gold",
+      "watch": "gold",
+      "earring": "silver",
+      "dirt": 1.0,
+      "accessory": "none"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      4,
+      9,
+      10
+     ],
+     "to": [
+      2,
+      8,
+      7
+     ],
+     "look": [
+      -9,
+      3,
+      -6
+     ],
+     "fov": 50,
+     "ease": "inout"
+    },
+    {
+     "camera": "close_up",
+     "focus": "maxrich",
+     "at": 2.4
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 300000,
+     "only": "money"
+    },
+    {
+     "type": "stink",
+     "target": "maxrich",
+     "level": 3,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "NEVER USED",
+     "screen": [
+      0,
+      0.22
+     ],
+     "color": "#ff3b3b",
+     "size": 6,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "never"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "bling",
+     "on_word": "golden"
+    },
+    {
+     "name": "record_scratch",
+     "on_word": "never",
+     "volume": 0.5
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.05
+  },
+  {
+   "id": "warning",
+   "narration": "Then his phone flashed a warning.",
+   "setting": "golden_bathroom",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "maxrich",
+     "action": "phone",
+     "position": "middle",
+     "facing": "camera",
+     "holding": "phone",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "face": "neutral",
+      "hair_style": "messy",
+      "shirt": "#f8f9fa",
+      "jacket": "#ff7b00",
+      "pants": "#1c1c1f",
+      "shoes": "#ffffff",
+      "sole": "#ff7b00",
+      "chain": "gold",
+      "watch": "gold",
+      "earring": "silver",
+      "dirt": 1.0,
+      "accessory": "none"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "close_up",
+     "focus": "maxrich"
+    },
+    {
+     "camera": "dutch",
+     "focus": "maxrich",
+     "at": 1.2
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 300000,
+     "only": "money"
+    },
+    {
+     "type": "stink",
+     "target": "maxrich",
+     "level": 3,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "alert_banner",
+     "title": "WARNING!",
+     "text": "SHOWERING WILL|DELETE ALL YOUR MONEY!",
+     "duration": 3.2,
+     "on_word": "flashed"
+    },
+    {
+     "type": "shake",
+     "on_word": "warning"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vibrate",
+     "at": 0,
+     "volume": 0.7
+    },
+    {
+     "name": "alarm",
+     "on_word": "flashed",
+     "volume": 0.6
+    }
+   ],
+   "music": "tension",
+   "grade": "pop",
+   "emotion": "suspense",
+   "pause_after": 0.05
+  },
+  {
+   "id": "what",
+   "narration": "What?! No way, that's not fair!",
+   "setting": "golden_bathroom",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "maxrich",
+     "action": "shocked",
+     "position": "middle",
+     "facing": "camera",
+     "holding": "phone",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "face": "neutral",
+      "hair_style": "messy",
+      "shirt": "#f8f9fa",
+      "jacket": "#ff7b00",
+      "pants": "#1c1c1f",
+      "shoes": "#ffffff",
+      "sole": "#ff7b00",
+      "chain": "gold",
+      "watch": "gold",
+      "earring": "silver",
+      "dirt": 1.0,
+      "accessory": "none"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "punch_in",
+     "focus": "maxrich"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
+    "name": "am_puck*0.6+am_eric*0.4",
+    "pitch_st": 3.0,
+    "speed_factor": 1.03,
+    "prompt": "assets/voices/max_prompt.wav",
+    "exaggeration_scale": 1.1
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 300000,
+     "only": "money"
+    },
+    {
+     "type": "stink",
+     "target": "maxrich",
+     "level": 3,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "shake",
+     "at": 0.05
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vine_boom",
+     "at": 0.05,
+     "volume": 0.7
+    }
+   ],
+   "grade": "pop",
+   "emotion": "surprised",
+   "pause_after": 0.2
+  },
+  {
+   "id": "decide",
+   "narration": "Okay... I really, really need this.",
+   "setting": "golden_bathroom",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "maxrich",
+     "action": "sad",
+     "position": "mirror",
+     "facing": 90,
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "face": "neutral",
+      "hair_style": "messy",
+      "shirt": "#f8f9fa",
+      "jacket": "#ff7b00",
+      "pants": "#1c1c1f",
+      "shoes": "#ffffff",
+      "sole": "#ff7b00",
+      "chain": "gold",
+      "watch": "gold",
+      "earring": "silver",
+      "dirt": 1.0,
+      "accessory": "none"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      -7.0,
+      6.4,
+      3.0
+     ],
+     "to": [
+      -7.0,
+      6.4,
+      2.5
+     ],
+     "look": [
+      -15.6,
+      5.2,
+      -1.0
+     ],
+     "fov": 42,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      0.5,
+      5.0,
+      0.5
+     ],
+     "to": [
+      0.5,
+      5.0,
+      0.09999999999999998
+     ],
+     "look": [
+      2.5,
+      3.0,
+      -7.2
+     ],
+     "fov": 40,
+     "ease": "inout",
+     "at": 1.3
+    },
+    {
+     "camera": "path",
+     "from": [
+      3.0,
+      7.0,
+      -2.0
+     ],
+     "to": [
+      3.0,
+      7.0,
+      -2.4
+     ],
+     "look": [
+      9.5,
+      6.0,
+      -10.5
+     ],
+     "fov": 44,
+     "ease": "inout",
+     "at": 2.3
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
+    "name": "am_puck*0.6+am_eric*0.4",
+    "pitch_st": 3.0,
+    "speed_factor": 1.03,
+    "prompt": "assets/voices/max_prompt.wav",
+    "exaggeration_scale": 1.1
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 300000,
+     "only": "money"
+    },
+    {
+     "type": "stink",
+     "target": "maxrich",
+     "level": 3,
+     "duration": 30,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": 0,
+     "volume": 0.5
+    }
+   ],
+   "grade": "pop",
+   "pause_after": 0.3,
+   "emotion": "frustrated"
+  },
+  {
+   "id": "water",
+   "narration": "He turned on the water...",
+   "setting": "golden_bathroom",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "maxrich",
+     "action": "touch",
+     "position": "shower",
+     "facing": 180,
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "face": "neutral",
+      "hair_style": "messy",
+      "shirt": "#f8f9fa",
+      "jacket": "#ff7b00",
+      "pants": "#1c1c1f",
+      "shoes": "#ffffff",
+      "sole": "#ff7b00",
+      "chain": "gold",
+      "watch": "gold",
+      "earring": "silver",
+      "dirt": 1.0,
+      "accessory": "none"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      5.0,
+      8.5,
+      -1.0
+     ],
+     "to": [
+      6.5,
+      7.8,
+      -3.5
+     ],
+     "look": [
+      9.5,
+      5.0,
+      -10.0
+     ],
+     "fov": 48,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 300000,
+     "only": "money"
+    },
+    {
+     "type": "stink",
+     "target": "maxrich",
+     "level": 3,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "shower",
+     "duration": 30,
+     "on_word": "water"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "lever",
+     "on_word": "turned"
+    },
+    {
+     "name": "shower",
+     "on_word": "water",
+     "volume": 0.5
+    }
+   ],
+   "grade": "pop",
+   "emotion": "suspense",
+   "pause_after": 0.05
+  },
+  {
+   "id": "gone",
+   "narration": "...and his money went right down the drain!",
+   "setting": "golden_bathroom",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "maxrich",
+     "action": "shocked",
+     "position": "shower",
+     "facing": 0,
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "face": "neutral",
+      "hair_style": "messy",
+      "shirt": "#f8f9fa",
+      "jacket": "#ff7b00",
+      "pants": "#1c1c1f",
+      "shoes": "#ffffff",
+      "sole": "#ff7b00",
+      "chain": "gold",
+      "watch": "gold",
+      "earring": "silver",
+      "dirt": 1.0,
+      "accessory": "none"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "close_up",
+     "focus": "maxrich"
+    },
+    {
+     "camera": "punch_in",
+     "focus": "maxrich",
+     "at": 1.6
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 300000,
+     "only": "money"
+    },
+    {
+     "type": "shower",
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "hud",
+     "money_to": 100000,
+     "duration": 0.5,
+     "only": "money",
+     "on_word": "money"
+    },
+    {
+     "type": "hud",
+     "money_to": 10000,
+     "duration": 0.5,
+     "only": "money",
+     "on_word": "down"
+    },
+    {
+     "type": "hud",
+     "money_to": 0,
+     "duration": 0.4,
+     "only": "money",
+     "on_word": "drain"
+    },
+    {
+     "type": "comic_text",
+     "text": "$100,000",
+     "screen": [
+      0,
+      0.24
+     ],
+     "color": "#ffd60a",
+     "size": 6,
+     "duration": 0.7,
+     "on_word": "money"
+    },
+    {
+     "type": "comic_text",
+     "text": "$10,000",
+     "screen": [
+      0,
+      0.24
+     ],
+     "color": "#ff9f1c",
+     "size": 6,
+     "duration": 0.7,
+     "on_word": "down"
+    },
+    {
+     "type": "comic_text",
+     "text": "$0",
+     "screen": [
+      0,
+      0.24
+     ],
+     "color": "#ff3b3b",
+     "size": 8,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "drain"
+    },
+    {
+     "type": "shake",
+     "on_word": "drain"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "shower",
+     "at": 0,
+     "volume": 0.4
+    },
+    {
+     "name": "slide_down",
+     "on_word": "money"
+    },
+    {
+     "name": "drain",
+     "on_word": "down"
+    },
+    {
+     "name": "vine_boom",
+     "on_word": "drain"
+    }
+   ],
+   "music": "break",
+   "grade": "pop",
+   "emotion": "surprised",
+   "pause_after": 0.2
+  },
+  {
+   "id": "poof",
+   "narration": "The Lamborghini, the mansion... all gone!",
+   "setting": "mansion",
+   "time_of_day": "day",
+   "characters": [],
+   "shots": [
+    {
+     "camera": "wide"
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 0,
+     "only": "money"
+    },
+    {
+     "type": "vanish",
+     "target": "lambo",
+     "scale": 3,
+     "on_word": "lamborghini"
+    },
+    {
+     "type": "vanish",
+     "target": "villa",
+     "scale": 13,
+     "on_word": "mansion"
+    },
+    {
+     "type": "comic_text",
+     "text": "POOF!",
+     "screen": [
+      0,
+      0.0
+     ],
+     "color": "#ffffff",
+     "size": 7,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "gone"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "on_word": "lamborghini"
+    },
+    {
+     "name": "power_down",
+     "on_word": "mansion"
+    },
+    {
+     "name": "sad_trombone",
+     "on_word": "gone",
+     "volume": 0.6
+    }
+   ],
+   "props": [
+    {
+     "type": "sports_car",
+     "id": "lambo",
+     "position": "right",
+     "offset": [
+      2,
+      0,
+      1
+     ],
+     "color": "#ffbe0b",
+     "rotation": -25,
+     "convertible": true
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.05
+  },
+  {
+   "id": "clothes",
+   "narration": "Even his fancy clothes turned back to cheap ones.",
+   "setting": "golden_bathroom",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "maxrich",
+     "action": "shocked",
+     "position": "middle",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#2b1b10",
+      "face": "neutral",
+      "hair_style": "messy",
+      "shirt": "#f8f9fa",
+      "jacket": "#ff7b00",
+      "pants": "#1c1c1f",
+      "shoes": "#ffffff",
+      "sole": "#ff7b00",
+      "chain": "gold",
+      "watch": "gold",
+      "earring": "silver",
+      "dirt": 1.0,
+      "accessory": "none"
+     }
+    },
+    {
+     "id": "max",
+     "action": "sad",
+     "position": "middle",
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "max"
+    },
+    {
+     "camera": "close_up",
+     "focus": "max",
+     "at": 1.7
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 0,
+     "only": "money"
+    },
+    {
+     "type": "vanish",
+     "target": "maxrich",
+     "scale": 1.6,
+     "on_word": "clothes"
+    },
+    {
+     "type": "appear",
+     "target": "max",
+     "on_word": "clothes"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "on_word": "clothes"
+    },
+    {
+     "name": "sad_trombone",
+     "on_word": "cheap",
+     "volume": 0.5
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.05
+  },
+  {
+   "id": "nooo",
+   "narration": "No no no, not my money! My beautiful money!",
+   "setting": "modern_bathroom",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "kneel",
+     "position": "middle",
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      5,
+      6
+     ],
+     "to": [
+      0,
+      13,
+      18
+     ],
+     "look": [
+      0,
+      2.5,
+      -2
+     ],
+     "fov": 50,
+     "ease": "out"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
+    "name": "am_puck*0.6+am_eric*0.4",
+    "pitch_st": 3.0,
+    "speed_factor": 1.03,
+    "prompt": "assets/voices/max_prompt.wav",
+    "exaggeration_scale": 1.1
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 0,
+     "only": "money"
+    },
+    {
+     "type": "shake",
+     "at": 0.1
+    },
+    {
+     "type": "tears",
+     "target": "max",
+     "at": 0,
+     "duration": 9
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vine_boom",
+     "at": 0.05
+    }
+   ],
+   "grade": "neutral",
+   "emotion": "frustrated",
+   "pause_after": 0.25
+  },
+  {
+   "id": "twist",
+   "narration": "Then his phone buzzed one last time.",
+   "setting": "modern_bathroom",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "phone",
+     "position": "middle",
+     "facing": "camera",
+     "holding": "phone"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "close_up",
+     "focus": "max"
+    },
+    {
+     "camera": "dutch",
+     "focus": "max",
+     "at": 1.4
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 0,
+     "only": "money"
+    },
+    {
+     "type": "notify",
+     "title": "NEW CHALLENGE UNLOCKED!",
+     "text": "Don't brush your teeth for 100 days!",
+     "icon": "fire",
+     "duration": 4.5,
+     "on_word": "buzzed"
+    },
+    {
+     "type": "shake",
+     "on_word": "buzzed"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vibrate",
+     "on_word": "buzzed",
+     "volume": 0.8
+    },
+    {
+     "name": "level_up",
+     "on_word": "last",
+     "volume": 0.5
+    }
+   ],
+   "music": "tension",
+   "grade": "neutral",
+   "emotion": "suspense",
+   "pause_after": 0.05
+  },
+  {
+   "id": "final",
+   "narration": "Wait, wait, wait, what?!",
+   "setting": "modern_bathroom",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "shocked",
+     "position": "middle",
+     "facing": "camera",
+     "holding": "phone"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "punch_in",
+     "focus": "max"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "standard",
+    "name": "am_puck*0.6+am_eric*0.4",
+    "pitch_st": 3.0,
+    "speed_factor": 1.03,
+    "prompt": "assets/voices/max_prompt.wav",
+    "exaggeration_scale": 1.1
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 0,
+     "only": "money"
+    },
+    {
+     "type": "notify",
+     "title": "NEW CHALLENGE UNLOCKED!",
+     "text": "Don't brush your teeth for 100 days!",
+     "icon": "fire",
+     "duration": 2,
+     "at": 0
+    },
+    {
+     "type": "shake",
+     "on_word": "what"
+    },
+    {
+     "type": "blackout",
+     "on_word": "what",
+     "offset_s": 0.9
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vine_boom",
+     "on_word": "what"
+    },
+    {
+     "name": "boing",
+     "on_word": "what",
+     "volume": 0.6,
+     "offset_s": 0.45
+    },
+    {
+     "name": "final_hit",
+     "on_word": "what",
+     "volume": 0.9,
+     "offset_s": 0.9
+    }
+   ],
+   "music": "silence",
+   "grade": "neutral",
+   "pause_after": 1.3,
+   "emotion": "surprised"
+  }
+ ]
+}
