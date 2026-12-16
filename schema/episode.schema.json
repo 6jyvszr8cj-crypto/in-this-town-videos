@@ -291,6 +291,9 @@
                 "minimum": 0,
                 "maximum": 1,
                 "description": "0 sauber … 1 total verwahrlost (Flecken, Falten, Strubbelhaar)"
+              },
+              "hood_color": {
+                "type": "string"
               }
             }
           }
@@ -654,6 +657,9 @@
                       "minimum": 0,
                       "maximum": 1,
                       "description": "0 sauber … 1 total verwahrlost (Flecken, Falten, Strubbelhaar)"
+                    },
+                    "hood_color": {
+                      "type": "string"
                     }
                   }
                 },
@@ -784,7 +790,11 @@
                     "toy_box",
                     "telephone",
                     "name_badge",
-                    "mirror"
+                    "mirror",
+                    "treasure_map",
+                    "chest",
+                    "treasure_chest",
+                    "golden_key"
                   ]
                 },
                 "position": {
@@ -1175,7 +1185,11 @@
                     "stink",
                     "day_card",
                     "grow",
-                    "sneeze"
+                    "sneeze",
+                    "map_card",
+                    "chest_open",
+                    "sparkle",
+                    "prop_rise"
                   ]
                 },
                 "target": {
@@ -1634,6 +1648,12 @@
                   "type": "number",
                   "minimum": 0,
                   "maximum": 2
+                },
+                "depth": {
+                  "type": "number"
+                },
+                "quiet": {
+                  "type": "boolean"
                 }
               }
             }

@@ -64,7 +64,8 @@ export class Swap {
   constructor(e, ctx) {
     this.a = ctx.actor(e.from); this.b = ctx.actor(e.to);
     this.t0 = e.t;
-    this.bits = confetti(ctx.scene, `swap:${e.t}`);
+    this.quiet = !!e.quiet; // ohne Puff-Wolke: harter Wechsel (z. B. Kapuze runter, mit Kameraschnitt)
+    this.bits = this.quiet ? [] : confetti(ctx.scene, `swap:${e.t}`);
     this.cloud = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), glow('#ffffff', 0.9));
     this.cloud.visible = false;
     ctx.scene.add(this.cloud);
@@ -78,10 +79,11 @@ export class Swap {
       const s = this.b.c.look.scale;
       const k = clamp((lt - 0.08) / 0.4);
       const bounce = lt < 0.08 ? 0 : 1 + 0.35 * Math.sin(Math.PI * k) * (1 - k);
-      this.b.c.root.scale.setScalar(s * Math.max(0.01, easeOut(clamp((lt - 0.08) / 0.18)) * bounce));
+      if (this.quiet) this.b.c.root.scale.setScalar(s);
+      else this.b.c.root.scale.setScalar(s * Math.max(0.01, easeOut(clamp((lt - 0.08) / 0.18)) * bounce));
     }
     const p = (this.a || this.b).c.root.position;
-    this.cloud.visible = lt >= 0 && lt < 0.5;
+    this.cloud.visible = !this.quiet && lt >= 0 && lt < 0.5;
     if (this.cloud.visible) {
       this.cloud.position.copy(p).setY(3);
       this.cloud.scale.setScalar(1 + easeOut(clamp(lt / 0.5)) * 4);

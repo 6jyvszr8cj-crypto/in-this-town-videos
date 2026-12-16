@@ -1,0 +1,1836 @@
+{
+ "id": "the-hidden-treasure",
+ "title": "In This Town, A Treasure Has Been Hidden For 100 Years",
+ "premise": "Standalone adventure for all ages: Max finds his grandpa's old treasure map, follows the clues through town, is chased by a hooded stranger, finds the chest - and the stranger was Grandpa, testing if he was brave enough.",
+ "duration": {
+  "min": 65,
+  "max": 82
+ },
+ "voice": {
+  "engine": "chatterbox",
+  "model": "turbo",
+  "no_stretch": true,
+  "max_gap": 0.4,
+  "temperature": 0.8,
+  "name": "am_fenrir*0.7+am_puck*0.3",
+  "prompt": "assets/voices/h_narrator.wav",
+  "default_tag": "[narration]",
+  "speed": 1.0,
+  "lang": "en-us",
+  "pace": "natural",
+  "max_speed": 1.15
+ },
+ "captions": {
+  "max_words": 2
+ },
+ "music": {
+  "track": "synth:fun",
+  "volume": 0.38
+ },
+ "caption_keywords": [
+  "treasure",
+  "map",
+  "grandpa",
+  "clock",
+  "tower",
+  "golden",
+  "key",
+  "statue",
+  "chest",
+  "gold",
+  "brave",
+  "adventure",
+  "hundred"
+ ],
+ "caption_keywords_red": [
+  "nobody",
+  "watching",
+  "shadows",
+  "stop",
+  "mine",
+  "hood",
+  "ran"
+ ],
+ "cast": [
+  {
+   "id": "max",
+   "name": "Max",
+   "role": "hero",
+   "look": {
+    "skin": "#eac086",
+    "hair": "#4a2c17",
+    "hair_style": "messy",
+    "shirt": "#ff7b00",
+    "jacket": "#2b2d42",
+    "pants": "#3d405b",
+    "shoes": "#ffffff",
+    "sole": "#4cc9f0",
+    "accessory": "none",
+    "face": "neutral",
+    "backpack": "#e63946"
+   }
+  },
+  {
+   "id": "grandpa",
+   "name": "Grandpa",
+   "role": "grandpa",
+   "look": {
+    "skin": "#f1c27d",
+    "hair": "#e8e8e8",
+    "hair_style": "short",
+    "beard": "#e8e8e8",
+    "shirt": "#f1faee",
+    "jacket": "#8d6e63",
+    "pants": "#5c4d3c",
+    "shoes": "#4a3426",
+    "accessory": "glasses",
+    "face": "happy"
+   }
+  },
+  {
+   "id": "stranger",
+   "name": "Stranger",
+   "role": "mystery",
+   "look": {
+    "skin": "#f1c27d",
+    "hair": "#e8e8e8",
+    "hair_style": "short",
+    "shirt": "#2e2e35",
+    "jacket": "#1f1f24",
+    "pants": "#1f1f24",
+    "shoes": "#111111",
+    "accessory": "hood",
+    "face": "grumpy",
+    "hood_color": "#141418"
+   }
+  },
+  {
+   "id": "townsfolk",
+   "role": "crowd",
+   "look": {}
+  }
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "narration": "In this town, a treasure has been hidden for one hundred years... and nobody has ever found it.",
+   "setting": "town_hall_plaza",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "idle",
+     "position": "center",
+     "facing": 180
+    },
+    {
+     "id": "townsfolk",
+     "action": "walk",
+     "count": 6
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      3,
+      16
+     ],
+     "to": [
+      0,
+      9,
+      9
+     ],
+     "look": [
+      0,
+      6,
+      -10
+     ],
+     "fov": 55,
+     "ease": "inout",
+     "look_to": [
+      0,
+      22,
+      -32
+     ]
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "prompt": "assets/voices/h_narrator.wav",
+    "default_tag": "[narration]"
+   },
+   "effects": [
+    {
+     "type": "comic_text",
+     "text": "100 YEARS",
+     "screen": [
+      0,
+      0.38
+     ],
+     "color": "#ffd60a",
+     "size": 6,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "hundred"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "rumble",
+     "at": 0.2,
+     "volume": 0.4
+    },
+    {
+     "name": "vine_boom",
+     "on_word": "nobody",
+     "volume": 0.5
+    }
+   ],
+   "music": "intro",
+   "grade": "pop",
+   "emotion": "mysterious",
+   "pause_after": 0.4
+  },
+  {
+   "id": "attic",
+   "narration": "One rainy day, in his grandpa's dusty attic, Max found an old map.",
+   "setting": "house_interior",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "kneel",
+     "position": "center",
+     "facing": 30
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      6.5,
+      8.5,
+      12.5
+     ],
+     "to": [
+      5.6,
+      7.6,
+      11
+     ],
+     "look": [
+      0.8,
+      1.2,
+      1.2
+     ],
+     "fov": 50,
+     "ease": "inout"
+    },
+    {
+     "camera": "medium",
+     "focus": "max",
+     "at": 2.6
+    }
+   ],
+   "effects": [
+    {
+     "type": "sparkle",
+     "prop": "map",
+     "duration": 2.5,
+     "radius": 1.3,
+     "height": 0.4,
+     "on_word": "map."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "rumble",
+     "at": 0.1,
+     "volume": 0.6
+    },
+    {
+     "name": "bling",
+     "on_word": "map.",
+     "volume": 0.5
+    }
+   ],
+   "music": "tension",
+   "props": [
+    {
+     "type": "treasure_map",
+     "id": "map",
+     "position": "center",
+     "offset": [
+      1.3,
+      0,
+      2.0
+     ],
+     "rotation": 20,
+     "scale": 1.5
+    }
+   ],
+   "grade": "pop",
+   "emotion": "suspense",
+   "pause_after": 0.2
+  },
+  {
+   "id": "mapq",
+   "narration": "Grandpa... is this a real treasure map?!",
+   "setting": "house_interior",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "max",
+     "action": "shocked",
+     "position": "center",
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "close_up",
+     "focus": "max"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav"
+   },
+   "effects": [
+    {
+     "type": "map_card",
+     "duration": 2.6,
+     "from": 0.0,
+     "to": 1.0,
+     "on_word": "treasure",
+     "offset_s": -0.3
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "on_word": "treasure",
+     "volume": 0.5,
+     "offset_s": -0.3
+    },
+    {
+     "name": "ding",
+     "on_word": "map?!",
+     "volume": 0.5
+    }
+   ],
+   "props": [
+    {
+     "type": "treasure_map",
+     "id": "map",
+     "position": "center",
+     "offset": [
+      1.3,
+      0,
+      2.0
+     ],
+     "rotation": 20,
+     "scale": 1.5
+    }
+   ],
+   "grade": "pop",
+   "emotion": "surprised",
+   "pause_after": 0.05
+  },
+  {
+   "id": "grandpa",
+   "narration": "It is. I searched for it my whole life. Now, it's your turn.",
+   "setting": "house_interior",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "grandpa",
+     "action": "talk",
+     "position": "center",
+     "offset": [
+      -1.2,
+      0,
+      0.4
+     ],
+     "facing": 35
+    },
+    {
+     "id": "max",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      1.6,
+      0,
+      0.8
+     ],
+     "facing": -45
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      1.2,
+      5.4,
+      6.5
+     ],
+     "to": [
+      0.6,
+      5.2,
+      5.6
+     ],
+     "look": [
+      -1.2,
+      4.6,
+      0.4
+     ],
+     "fov": 46,
+     "ease": "inout"
+    },
+    {
+     "camera": "close_up",
+     "focus": "grandpa",
+     "at": 2.6
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "bm_george",
+    "lang": "en-gb",
+    "prompt": "assets/voices/h_manager.wav"
+   },
+   "props": [
+    {
+     "type": "treasure_map",
+     "id": "map",
+     "position": "center",
+     "offset": [
+      1.3,
+      0,
+      2.0
+     ],
+     "rotation": 20,
+     "scale": 1.5
+    }
+   ],
+   "grade": "pop",
+   "emotion": "warm",
+   "pause_after": 0.2
+  },
+  {
+   "id": "clue1",
+   "narration": "The first clue said: look where time stands still.",
+   "setting": "house_interior",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "max",
+     "action": "idle",
+     "position": "center",
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "max"
+    }
+   ],
+   "effects": [
+    {
+     "type": "comic_text",
+     "text": "WHERE TIME STANDS STILL",
+     "screen": [
+      0,
+      0.4
+     ],
+     "color": "#ffd60a",
+     "size": 5,
+     "duration": 2.0,
+     "on_word": "time"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "blip",
+     "on_word": "time",
+     "volume": 0.5
+    }
+   ],
+   "grade": "pop",
+   "emotion": "mysterious",
+   "pause_after": 0.2
+  },
+  {
+   "id": "idea",
+   "narration": "The old clock tower! Let's go!",
+   "setting": "house_interior",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "max",
+     "action": "jump",
+     "position": "center",
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "low_angle",
+     "focus": "max"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav"
+   },
+   "sfx": [
+    {
+     "name": "ding",
+     "on_word": "clock",
+     "volume": 0.6
+    }
+   ],
+   "music": "build",
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.05
+  },
+  {
+   "id": "key",
+   "narration": "Behind a loose stone at the bottom of the tower, he found a golden key!",
+   "setting": "town_hall_plaza",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "kneel",
+     "position": "center",
+     "facing": 40
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      5,
+      4.5,
+      10
+     ],
+     "to": [
+      4.2,
+      4,
+      8.6
+     ],
+     "look": [
+      1.2,
+      2,
+      1.2
+     ],
+     "fov": 50,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "sparkle",
+     "prop": "key",
+     "duration": 3,
+     "radius": 1.0,
+     "height": 0.5,
+     "on_word": "golden"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "bling",
+     "on_word": "golden"
+    },
+    {
+     "name": "level_up",
+     "on_word": "key!",
+     "volume": 0.5
+    }
+   ],
+   "props": [
+    {
+     "type": "golden_key",
+     "id": "key",
+     "position": "center",
+     "offset": [
+      1.5,
+      1.6,
+      1.4
+     ]
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.3
+  },
+  {
+   "id": "watch",
+   "narration": "But someone was watching him from the shadows...",
+   "setting": "town_hall_plaza",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "stranger",
+     "action": "stare",
+     "position": "center",
+     "offset": [
+      -7,
+      0,
+      -6
+     ],
+     "facing": 40
+    },
+    {
+     "id": "max",
+     "action": "kneel",
+     "position": "center",
+     "offset": [
+      3,
+      0,
+      2
+     ],
+     "facing": 40
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      -2,
+      5.2,
+      4
+     ],
+     "to": [
+      -3.2,
+      5.2,
+      1
+     ],
+     "look": [
+      -7,
+      4.6,
+      -6
+     ],
+     "fov": 40,
+     "ease": "inout"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vine_boom",
+     "on_word": "watching",
+     "volume": 0.6
+    }
+   ],
+   "music": "tension",
+   "grade": "pop",
+   "emotion": "suspense",
+   "pause_after": 0.4
+  },
+  {
+   "id": "run",
+   "narration": "Max grabbed the key and ran as fast as he could!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "run",
+     "position": "center",
+     "move": [
+      [
+       0,
+       -10
+      ],
+      [
+       0,
+       6
+      ]
+     ],
+     "look": {
+      "face": "shocked"
+     }
+    },
+    {
+     "id": "stranger",
+     "action": "run",
+     "position": "center",
+     "move": [
+      [
+       1.5,
+       -20
+      ],
+      [
+       1.5,
+       -4
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      4.5,
+      16
+     ],
+     "to": [
+      0,
+      4.2,
+      13
+     ],
+     "look": [
+      0,
+      3.2,
+      -2
+     ],
+     "fov": 50,
+     "ease": "inout"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "on_word": "ran",
+     "volume": 0.6
+    }
+   ],
+   "music": "drop",
+   "grade": "pop",
+   "emotion": "scared",
+   "pause_after": 0.2
+  },
+  {
+   "id": "clue2",
+   "narration": "The map led him to the old statue in the park.",
+   "setting": "park",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "walk",
+     "position": "center",
+     "move": [
+      [
+       3,
+       4
+      ],
+      [
+       1.6,
+       0
+      ]
+     ],
+     "facing": 200
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      6,
+      6,
+      12
+     ],
+     "to": [
+      5,
+      5.5,
+      10
+     ],
+     "look": [
+      0,
+      4,
+      -3
+     ],
+     "fov": 52,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "map_card",
+     "duration": 2.2,
+     "from": 0.55,
+     "to": 1.0,
+     "on_word": "led",
+     "offset_s": -0.2
+    }
+   ],
+   "props": [
+    {
+     "type": "statue",
+     "id": "statue",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -4.5
+     ]
+    }
+   ],
+   "grade": "pop",
+   "emotion": "suspense",
+   "pause_after": 0.05
+  },
+  {
+   "id": "keyhole",
+   "narration": "He put the key into a tiny keyhole, and the ground began to shake!",
+   "setting": "park",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "touch",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -2.4
+     ],
+     "facing": 180
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      9,
+      5.5,
+      6
+     ],
+     "to": [
+      8,
+      5,
+      5
+     ],
+     "look": [
+      0,
+      3.2,
+      -3.2
+     ],
+     "fov": 48,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "shake",
+     "on_word": "shake!"
+    },
+    {
+     "type": "shake",
+     "on_word": "ground"
+    },
+    {
+     "type": "sparkle",
+     "prop": "statue",
+     "duration": 1.6,
+     "radius": 1.2,
+     "height": 2.5,
+     "on_word": "keyhole"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "on_word": "keyhole",
+     "volume": 0.7
+    },
+    {
+     "name": "rumble",
+     "on_word": "ground",
+     "volume": 0.9
+    }
+   ],
+   "music": "tension",
+   "props": [
+    {
+     "type": "statue",
+     "id": "statue",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -4.5
+     ]
+    }
+   ],
+   "grade": "pop",
+   "emotion": "suspense",
+   "pause_after": 0.3
+  },
+  {
+   "id": "rise",
+   "narration": "Out of the earth rose an ancient treasure chest!",
+   "setting": "park",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "shocked",
+     "position": "center",
+     "offset": [
+      2.6,
+      0,
+      1.4
+     ],
+     "facing": -120
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      -1,
+      4,
+      9
+     ],
+     "to": [
+      -0.6,
+      3.6,
+      7.5
+     ],
+     "look": [
+      0,
+      1.6,
+      -1.2
+     ],
+     "fov": 50,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "prop_rise",
+     "prop": "chest",
+     "duration": 1.8,
+     "depth": 2.8,
+     "at": 0.1
+    },
+    {
+     "type": "shake",
+     "at": 0.1
+    },
+    {
+     "type": "sparkle",
+     "prop": "chest",
+     "duration": 2,
+     "radius": 1.8,
+     "height": 1.2,
+     "on_word": "chest!"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "rumble",
+     "at": 0.1,
+     "volume": 0.8
+    },
+    {
+     "name": "bling",
+     "on_word": "chest!"
+    }
+   ],
+   "props": [
+    {
+     "type": "statue",
+     "id": "statue",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -4.5
+     ]
+    },
+    {
+     "type": "chest",
+     "id": "chest",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -1.2
+     ]
+    }
+   ],
+   "grade": "pop",
+   "emotion": "surprised",
+   "pause_after": 0.4
+  },
+  {
+   "id": "stop",
+   "narration": "Stop right there, kid! That treasure is mine!",
+   "setting": "park",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "stranger",
+     "action": "point",
+     "position": "center",
+     "offset": [
+      -3,
+      0,
+      1.6
+     ],
+     "facing": 60
+    },
+    {
+     "id": "max",
+     "action": "scared",
+     "position": "center",
+     "offset": [
+      2.4,
+      0,
+      1.4
+     ],
+     "facing": -100
+    }
+   ],
+   "shots": [
+    {
+     "camera": "low_angle",
+     "focus": "stranger"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "bm_george",
+    "lang": "en-gb",
+    "prompt": "assets/voices/h_manager.wav",
+    "fx": "deep"
+   },
+   "sfx": [
+    {
+     "name": "vine_boom",
+     "on_word": "Stop",
+     "volume": 0.7
+    }
+   ],
+   "music": "tension",
+   "props": [
+    {
+     "type": "statue",
+     "id": "statue",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -4.5
+     ]
+    },
+    {
+     "type": "chest",
+     "id": "chest",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -1.2
+     ]
+    }
+   ],
+   "grade": "pop",
+   "emotion": "frustrated",
+   "pause_after": 0.05
+  },
+  {
+   "id": "who",
+   "narration": "No way! Who are you, and what do you want?!",
+   "setting": "park",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "angry",
+     "position": "center",
+     "offset": [
+      2.4,
+      0,
+      1.4
+     ],
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "max"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav"
+   },
+   "props": [
+    {
+     "type": "statue",
+     "id": "statue",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -4.5
+     ]
+    },
+    {
+     "type": "chest",
+     "id": "chest",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -1.2
+     ]
+    }
+   ],
+   "grade": "pop",
+   "emotion": "scared",
+   "pause_after": 0.05
+  },
+  {
+   "id": "hood",
+   "narration": "The stranger slowly reached for his hood... and pulled it down.",
+   "setting": "park",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "stranger",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      -3,
+      0,
+      1.6
+     ],
+     "facing": 60
+    },
+    {
+     "id": "grandpa",
+     "action": "laugh",
+     "position": "center",
+     "offset": [
+      -3,
+      0,
+      1.6
+     ],
+     "facing": 60,
+     "look": {
+      "skin": "#f1c27d",
+      "hair": "#e8e8e8",
+      "hair_style": "short",
+      "beard": "#e8e8e8",
+      "shirt": "#2e2e35",
+      "jacket": "#1f1f24",
+      "pants": "#1f1f24",
+      "shoes": "#111111",
+      "accessory": "glasses",
+      "face": "happy"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      -1.2,
+      5.2,
+      7
+     ],
+     "to": [
+      -1.8,
+      5.1,
+      5.6
+     ],
+     "look": [
+      -3,
+      4.9,
+      1.6
+     ],
+     "fov": 42,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      3.5,
+      5.2,
+      9.5
+     ],
+     "to": [
+      3.2,
+      5.0,
+      8.6
+     ],
+     "look": [
+      -3,
+      4.2,
+      1.6
+     ],
+     "fov": 44,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "swap",
+     "on_word": "and",
+     "offset_s": -0.12,
+     "from": "stranger",
+     "to": "grandpa",
+     "quiet": true
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "on_word": "and",
+     "volume": 0.5,
+     "offset_s": -0.1
+    },
+    {
+     "name": "record_scratch",
+     "on_word": "down.",
+     "volume": 0.5
+    }
+   ],
+   "props": [
+    {
+     "type": "statue",
+     "id": "statue",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -4.5
+     ]
+    },
+    {
+     "type": "chest",
+     "id": "chest",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -1.2
+     ]
+    }
+   ],
+   "grade": "pop",
+   "emotion": "suspense",
+   "pause_after": 0.5
+  },
+  {
+   "id": "reveal",
+   "narration": "Wait... GRANDPA?! It was you the whole time?!",
+   "setting": "park",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "shocked",
+     "position": "center",
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "close_up",
+     "focus": "max"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav"
+   },
+   "sfx": [
+    {
+     "name": "vine_boom",
+     "on_word": "GRANDPA?!",
+     "volume": 0.6
+    }
+   ],
+   "music": "break",
+   "props": [
+    {
+     "type": "statue",
+     "id": "statue",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -4.5
+     ]
+    },
+    {
+     "type": "chest",
+     "id": "chest",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -1.2
+     ]
+    }
+   ],
+   "grade": "pop",
+   "emotion": "surprised",
+   "pause_after": 0.05
+  },
+  {
+   "id": "brave",
+   "narration": "Ha ha! I just had to see if you were brave enough. And you are!",
+   "setting": "park",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "grandpa",
+     "action": "laugh",
+     "position": "center",
+     "facing": "camera",
+     "look": {
+      "skin": "#f1c27d",
+      "hair": "#e8e8e8",
+      "hair_style": "short",
+      "beard": "#e8e8e8",
+      "shirt": "#2e2e35",
+      "jacket": "#1f1f24",
+      "pants": "#1f1f24",
+      "shoes": "#111111",
+      "accessory": "glasses",
+      "face": "happy"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0.4,
+      5.0,
+      7.2
+     ],
+     "to": [
+      0.2,
+      4.9,
+      6.4
+     ],
+     "look": [
+      0,
+      4.4,
+      0
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "bm_george",
+    "lang": "en-gb",
+    "prompt": "assets/voices/h_manager.wav",
+    "tag": "[laugh]"
+   },
+   "props": [
+    {
+     "type": "statue",
+     "id": "statue",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -4.5
+     ]
+    },
+    {
+     "type": "chest",
+     "id": "chest",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -1.2
+     ]
+    }
+   ],
+   "grade": "pop",
+   "emotion": "warm",
+   "pause_after": 0.05
+  },
+  {
+   "id": "open",
+   "narration": "Together, they opened the chest...",
+   "setting": "park",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "kneel",
+     "position": "center",
+     "offset": [
+      2.5,
+      0,
+      -0.4
+     ],
+     "facing": -115
+    },
+    {
+     "id": "grandpa",
+     "action": "kneel",
+     "position": "center",
+     "offset": [
+      -2.5,
+      0,
+      -0.4
+     ],
+     "facing": 115,
+     "look": {
+      "skin": "#f1c27d",
+      "hair": "#e8e8e8",
+      "hair_style": "short",
+      "beard": "#e8e8e8",
+      "shirt": "#2e2e35",
+      "jacket": "#1f1f24",
+      "pants": "#1f1f24",
+      "shoes": "#111111",
+      "accessory": "glasses",
+      "face": "happy"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      7.5,
+      13.5
+     ],
+     "to": [
+      0,
+      6.6,
+      11.8
+     ],
+     "look": [
+      0,
+      1.8,
+      -1.2
+     ],
+     "fov": 48,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "chest_open",
+     "prop": "chest",
+     "duration": 1.0,
+     "gold": true,
+     "on_word": "chest..."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "slide_up",
+     "on_word": "opened",
+     "volume": 0.5
+    },
+    {
+     "name": "bling",
+     "on_word": "chest...",
+     "volume": 0.7
+    }
+   ],
+   "music": "build",
+   "props": [
+    {
+     "type": "statue",
+     "id": "statue",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -4.5
+     ]
+    },
+    {
+     "type": "chest",
+     "id": "chest",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -1.2
+     ]
+    }
+   ],
+   "grade": "pop",
+   "emotion": "suspense",
+   "pause_after": 0.5
+  },
+  {
+   "id": "gold",
+   "narration": "And it was full of gold! But on top, there was a little note.",
+   "setting": "park",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "cheer",
+     "position": "center",
+     "offset": [
+      1.6,
+      0,
+      0.8
+     ],
+     "facing": "camera"
+    },
+    {
+     "id": "grandpa",
+     "action": "cheer",
+     "position": "center",
+     "offset": [
+      -1.6,
+      0,
+      0.8
+     ],
+     "facing": "camera",
+     "look": {
+      "skin": "#f1c27d",
+      "hair": "#e8e8e8",
+      "hair_style": "short",
+      "beard": "#e8e8e8",
+      "shirt": "#2e2e35",
+      "jacket": "#1f1f24",
+      "pants": "#1f1f24",
+      "shoes": "#111111",
+      "accessory": "glasses",
+      "face": "happy"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      3.4,
+      9
+     ],
+     "to": [
+      0,
+      3.2,
+      7.8
+     ],
+     "look": [
+      0,
+      2.4,
+      -1
+     ],
+     "fov": 52,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "chest_open",
+     "prop": "chest2",
+     "duration": 0.1,
+     "gold": true,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "JACKPOT!",
+     "screen": [
+      0,
+      0.4
+     ],
+     "color": "#ffd60a",
+     "size": 7,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "gold!"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "coin_pile",
+     "on_word": "gold!",
+     "volume": 0.7
+    },
+    {
+     "name": "crowd_cheer",
+     "on_word": "gold!",
+     "volume": 0.4
+    }
+   ],
+   "props": [
+    {
+     "type": "statue",
+     "id": "statue",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -4.5
+     ]
+    },
+    {
+     "type": "chest",
+     "id": "chest2",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -1.2
+     ]
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.15
+  },
+  {
+   "id": "note",
+   "narration": "It says... the real treasure is the adventure we share.",
+   "setting": "park",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      0.9,
+      0,
+      1
+     ],
+     "facing": -30
+    },
+    {
+     "id": "grandpa",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      -1.4,
+      0,
+      0.6
+     ],
+     "facing": 40,
+     "look": {
+      "skin": "#f1c27d",
+      "hair": "#e8e8e8",
+      "hair_style": "short",
+      "beard": "#e8e8e8",
+      "shirt": "#2e2e35",
+      "jacket": "#1f1f24",
+      "pants": "#1f1f24",
+      "shoes": "#111111",
+      "accessory": "glasses",
+      "face": "happy"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "max"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav"
+   },
+   "effects": [
+    {
+     "type": "chest_open",
+     "prop": "chest3",
+     "duration": 0.1,
+     "gold": true,
+     "at": 0
+    }
+   ],
+   "music": "break",
+   "props": [
+    {
+     "type": "statue",
+     "id": "statue",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -4.5
+     ]
+    },
+    {
+     "type": "chest",
+     "id": "chest3",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -1.2
+     ]
+    }
+   ],
+   "grade": "pop",
+   "emotion": "warm",
+   "pause_after": 0.05
+  },
+  {
+   "id": "final",
+   "narration": "Ha ha! But the gold is pretty nice too!",
+   "setting": "park",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "grandpa",
+     "action": "laugh",
+     "position": "center",
+     "facing": "camera",
+     "look": {
+      "skin": "#f1c27d",
+      "hair": "#e8e8e8",
+      "hair_style": "short",
+      "beard": "#e8e8e8",
+      "shirt": "#2e2e35",
+      "jacket": "#1f1f24",
+      "pants": "#1f1f24",
+      "shoes": "#111111",
+      "accessory": "glasses",
+      "face": "happy"
+     }
+    },
+    {
+     "id": "max",
+     "action": "cheer",
+     "position": "center",
+     "offset": [
+      2.4,
+      0,
+      -0.8
+     ],
+     "facing": -20
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "grandpa"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "bm_george",
+    "lang": "en-gb",
+    "prompt": "assets/voices/h_manager.wav",
+    "tag": "[laugh]"
+   },
+   "effects": [
+    {
+     "type": "chest_open",
+     "prop": "chest4",
+     "duration": 0.1,
+     "gold": true,
+     "at": 0
+    },
+    {
+     "type": "money_rain",
+     "duration": 2.5,
+     "count": 60,
+     "on_word": "gold"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cha_ching",
+     "on_word": "gold",
+     "volume": 0.6
+    },
+    {
+     "name": "final_hit",
+     "on_word": "too!",
+     "volume": 0.8,
+     "offset_s": 0.6
+    }
+   ],
+   "music": "silence",
+   "props": [
+    {
+     "type": "statue",
+     "id": "statue",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -4.5
+     ]
+    },
+    {
+     "type": "chest",
+     "id": "chest4",
+     "position": "center",
+     "offset": [
+      3.2,
+      0,
+      -2.5
+     ]
+    }
+   ],
+   "grade": "pop",
+   "pause_after": 1.2,
+   "emotion": "funny"
+  }
+ ]
+}

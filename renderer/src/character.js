@@ -274,6 +274,7 @@ export function resolveLook(id, role = '', look = {}) {
     watch: look.watch || null,
     earring: look.earring || null,
     badge: look.badge || null,
+    hood_color: look.hood_color || null,
     dirt: Math.max(0, Math.min(1, look.dirt || 0)), // 0 = sauber … 1 = total verwahrlost (Flecken, Falten, Strubbelhaar)
     scale: (kid ? 0.82 : 1.0) * (look.size || 1),
   };

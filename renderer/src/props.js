@@ -1,6 +1,7 @@
 // Requisiten im Klötzchen-Stil. Jede Funktion gibt eine THREE.Group zurück (Boden bei y=0, Vorderseite +z).
 import * as THREE from 'three';
 import { block, cylinder, mat, rng, textTexture } from './util.js';
+import { treasureMap, chest, goldenKey } from './treasure.js';
 
 const G = () => new THREE.Group();
 const lit = (color, on) => (on ? mat(color, { emissive: color, emissiveIntensity: 1.4 }) : mat(color));
@@ -744,5 +745,6 @@ export const PROPS = {
   money_bag: moneyBag, banana, banana_peel: (o) => banana({ ...o, peel: true }), dog, cloud,
   potato_cloud: (o) => cloud({ ...o, shape: 'potato' }), table, desk, chair, podium, sofa, tv, plant, fountain, statue,
   flag, cake, trash_can: trashCan, books: bookStack, ball, phone, fence, counter, shelf, bed,
+  treasure_map: treasureMap, chest, treasure_chest: chest, golden_key: goldenKey,
   longship, campfire, barrel, haystack, wheat_field: wheatField, feast_table: feastTable, weapon_pile: weaponPile,
 };
