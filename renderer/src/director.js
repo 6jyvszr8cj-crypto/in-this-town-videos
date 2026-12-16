@@ -1,6 +1,7 @@
 // Der Regisseur: baut aus episode.json + timings.json (+ cues.json) alle Szenen auf und
 // berechnet für jeden Zeitpunkt Figurenposen, Bewegungen, Effekte und Kamera.
 import { Grow } from './grow.js';
+import { Sneeze } from './sneeze.js';
 import * as THREE from 'three';
 import { Character } from './character.js';
 import { addEnvironment } from './environment.js';
@@ -294,7 +295,7 @@ export class Director {
         monster: Monster, world_flip: WorldFlip, antigravity: Antigravity, fly: Fly, blow_away: BlowAway, fall_in: FallIn,
         clock: ClockFx, empty_town: EmptyTown, vanish_all: VanishAll, flicker: Flicker, glow_eyes: GlowEyes, turn: Turn,
         window_frame: WindowFrame, phone_screen: PhoneScreen, alert_banner: AlertBanner, blackout: Blackout, secret_door: SecretDoor, lab: LabFx, toy: ToyFx, cctv: Cctv,
-        elevator: ElevatorFx, hotel_door: HotelDoorFx, tv: TvFx, photos: PhotosFx, shower: ShowerFx, stink: StinkFx, day_card: DayCard, grow: Grow };
+        elevator: ElevatorFx, hotel_door: HotelDoorFx, tv: TvFx, photos: PhotosFx, shower: ShowerFx, stink: StinkFx, day_card: DayCard, grow: Grow, sneeze: Sneeze };
       if (BATTLE[e.type]) { effects.push(new BATTLE[e.type](e, fxCtx)); continue; }
       if (e.type === 'action') {
         const targets = byId[e.target] ? [byId[e.target]] : (CROWD_IDS.test(e.target) ? crowd : []);

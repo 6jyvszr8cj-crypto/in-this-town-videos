@@ -1,0 +1,2780 @@
+{
+ "id": "every-time-you-sneeze-money-comes-out",
+ "title": "In This Town, Every Time You Sneeze, Money Comes Out",
+ "premise": "Standalone comedy: sneezing makes money. Max never sneezes - until he remembers he is allergic to cats. Cats make him a millionaire, a giant sneeze launches him into the sky, a doctor cures him... and then his cat sneezes gold.",
+ "duration": {
+  "min": 65,
+  "max": 75
+ },
+ "voice": {
+  "engine": "chatterbox",
+  "model": "turbo",
+  "no_stretch": true,
+  "max_gap": 0.4,
+  "temperature": 0.8,
+  "name": "am_fenrir*0.7+am_puck*0.3",
+  "prompt": "assets/voices/h_narrator.wav",
+  "default_tag": "[narration]",
+  "speed": 1.0,
+  "lang": "en-us",
+  "pace": "natural",
+  "max_speed": 1.15
+ },
+ "captions": {
+  "max_words": 2
+ },
+ "music": {
+  "track": "synth:fun",
+  "volume": 0.4
+ },
+ "caption_keywords": [
+  "sneeze",
+  "sneezed",
+  "sneezes",
+  "money",
+  "cats",
+  "cat",
+  "allergic",
+  "hundred",
+  "dollars",
+  "genius",
+  "ten",
+  "millionaire",
+  "mansion",
+  "stronger",
+  "sky",
+  "tissue",
+  "doctor",
+  "pill",
+  "gold",
+  "bars",
+  "richer"
+ ],
+ "caption_keywords_red": [
+  "never",
+  "broke",
+  "car",
+  "away",
+  "launched"
+ ],
+ "cast": [
+  {
+   "id": "max",
+   "name": "Max",
+   "role": "hero",
+   "look": {
+    "skin": "#eac086",
+    "hair": "#4a2c17",
+    "hair_style": "messy",
+    "shirt": "#ff7b00",
+    "jacket": "#2b2d42",
+    "pants": "#3d405b",
+    "shoes": "#ffffff",
+    "sole": "#4cc9f0",
+    "accessory": "none",
+    "face": "neutral"
+   }
+  },
+  {
+   "id": "lady",
+   "name": "Lady",
+   "role": "rich",
+   "look": {
+    "skin": "#c68642",
+    "hair": "#1a1a1a",
+    "hair_style": "long",
+    "shirt": "#ff006e",
+    "jacket": "#ffffff",
+    "pants": "#22223b",
+    "shoes": "#111111",
+    "chain": "gold",
+    "accessory": "sunglasses"
+   }
+  },
+  {
+   "id": "girl",
+   "name": "Girl",
+   "role": "kid",
+   "look": {
+    "skin": "#f1c27d",
+    "hair": "#e09f3e",
+    "hair_style": "ponytail",
+    "shirt": "#3a86ff",
+    "pants": "#22223b",
+    "shoes": "#ffffff",
+    "accessory": "none",
+    "face": "angry"
+   }
+  },
+  {
+   "id": "doctor",
+   "name": "Doctor",
+   "role": "doctor",
+   "look": {
+    "skin": "#e0ac69",
+    "hair": "#d9d9d9",
+    "hair_style": "short",
+    "shirt": "#ffffff",
+    "jacket": "#f8f9fa",
+    "tie": "#2a9d8f",
+    "pants": "#4a5568",
+    "shoes": "#111111",
+    "accessory": "glasses",
+    "face": "neutral"
+   }
+  },
+  {
+   "id": "townsfolk",
+   "role": "crowd",
+   "look": {}
+  }
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "narration": "In this town, every time you sneeze... money comes out!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "lady",
+     "action": "idle",
+     "position": "center",
+     "facing": "camera"
+    },
+    {
+     "id": "townsfolk",
+     "action": "shocked",
+     "count": 10
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      2,
+      5.5,
+      9
+     ],
+     "to": [
+      1.5,
+      5.4,
+      7.5
+     ],
+     "look": [
+      0,
+      4.8,
+      0
+     ],
+     "fov": 50,
+     "ease": "inout"
+    },
+    {
+     "camera": "wide",
+     "at": 2.6
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "prompt": "assets/voices/h_narrator.wav",
+    "default_tag": "[narration]"
+   },
+   "effects": [
+    {
+     "type": "sneeze",
+     "power": 1.4,
+     "gold": false,
+     "windup": 0.45,
+     "target": "lady",
+     "on_word": "money",
+     "offset_s": -0.45
+    },
+    {
+     "type": "comic_text",
+     "text": "ACHOO!",
+     "screen": [
+      0,
+      0.3
+     ],
+     "color": "#ffffff",
+     "size": 7,
+     "duration": 0.9,
+     "star": true,
+     "on_word": "money"
+    },
+    {
+     "type": "shake",
+     "on_word": "money"
+    },
+    {
+     "type": "money_rain",
+     "duration": 2.2,
+     "count": 60,
+     "on_word": "money",
+     "offset_s": 0.2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "inhale",
+     "on_word": "money",
+     "volume": 0.5,
+     "offset_s": -0.45
+    },
+    {
+     "name": "sneeze_blast",
+     "on_word": "money",
+     "volume": 0.9
+    },
+    {
+     "name": "cha_ching",
+     "on_word": "money",
+     "volume": 0.6,
+     "offset_s": 0.25
+    }
+   ],
+   "music": "intro",
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.3
+  },
+  {
+   "id": "rule",
+   "narration": "And the bigger the sneeze, the bigger the money!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "lady",
+     "action": "laugh",
+     "position": "center",
+     "facing": "camera"
+    },
+    {
+     "id": "townsfolk",
+     "action": "cheer",
+     "count": 10
+    }
+   ],
+   "shots": [
+    {
+     "camera": "low_angle",
+     "focus": "lady"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_fenrir*0.7+am_puck*0.3",
+    "prompt": "assets/voices/h_narrator.wav",
+    "default_tag": "[narration]"
+   },
+   "effects": [
+    {
+     "type": "money_rain",
+     "duration": 3,
+     "count": 120,
+     "wind": 2,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "$$$",
+     "screen": [
+      0,
+      0.3
+     ],
+     "color": "#3dff7a",
+     "size": 7,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "money"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cha_ching",
+     "on_word": "money"
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.05
+  },
+  {
+   "id": "never",
+   "narration": "But Max never sneezed. Not even once. So he was totally broke.",
+   "setting": "house_interior",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "sad",
+     "position": "center",
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "max"
+    },
+    {
+     "camera": "close_up",
+     "focus": "max",
+     "at": 2.3
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 0,
+     "only": "money"
+    },
+    {
+     "type": "comic_text",
+     "text": "$0",
+     "screen": [
+      0,
+      0.28
+     ],
+     "color": "#ff3b3b",
+     "size": 8,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "broke"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sad_trombone",
+     "on_word": "broke",
+     "volume": 0.5
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.2
+  },
+  {
+   "id": "idea",
+   "narration": "Wait, wait... I'm allergic to cats!",
+   "setting": "house_interior",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "jump",
+     "position": "center",
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "low_angle",
+     "focus": "max"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav"
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 0,
+     "only": "money"
+    },
+    {
+     "type": "comic_text",
+     "text": "!!!",
+     "screen": [
+      0,
+      0.32
+     ],
+     "color": "#ffd60a",
+     "size": 7,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "allergic"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "ding",
+     "on_word": "allergic",
+     "volume": 0.6
+    }
+   ],
+   "grade": "pop",
+   "emotion": "surprised",
+   "pause_after": 0.05
+  },
+  {
+   "id": "borrow",
+   "narration": "So he borrowed his neighbor's fluffy cat.",
+   "setting": "house_interior",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "idle",
+     "position": "center",
+     "facing": 40
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      5,
+      5,
+      10
+     ],
+     "to": [
+      4.5,
+      4.8,
+      9
+     ],
+     "look": [
+      0.8,
+      2.5,
+      0.5
+     ],
+     "fov": 48,
+     "ease": "inout"
+    },
+    {
+     "camera": "medium",
+     "focus": "max",
+     "at": 1.6
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 0,
+     "only": "money"
+    },
+    {
+     "type": "appear",
+     "target": "kitty",
+     "at": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "at": 0.3,
+     "volume": 0.5
+    }
+   ],
+   "props": [
+    {
+     "type": "cat",
+     "id": "kitty",
+     "position": "center",
+     "offset": [
+      1.6,
+      0,
+      1.2
+     ],
+     "rotation": -60
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.05
+  },
+  {
+   "id": "first",
+   "narration": "One little sniff... and boom! A hundred dollars!",
+   "setting": "house_interior",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "idle",
+     "position": "center",
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "max"
+    },
+    {
+     "camera": "low_angle",
+     "focus": "max",
+     "at": 2.6
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 0,
+     "only": "money"
+    },
+    {
+     "type": "sneeze",
+     "power": 1.2,
+     "gold": false,
+     "windup": 0.45,
+     "target": "max",
+     "on_word": "boom",
+     "offset_s": -0.45
+    },
+    {
+     "type": "comic_text",
+     "text": "ACHOO!",
+     "screen": [
+      0,
+      0.3
+     ],
+     "color": "#ffffff",
+     "size": 7,
+     "duration": 0.9,
+     "star": true,
+     "on_word": "boom"
+    },
+    {
+     "type": "shake",
+     "on_word": "boom"
+    },
+    {
+     "type": "hud",
+     "money_to": 100,
+     "duration": 0.6,
+     "only": "money",
+     "on_word": "hundred"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "inhale",
+     "on_word": "boom",
+     "volume": 0.5,
+     "offset_s": -0.45
+    },
+    {
+     "name": "sneeze_blast",
+     "on_word": "boom",
+     "volume": 0.9
+    },
+    {
+     "name": "cha_ching",
+     "on_word": "hundred"
+    }
+   ],
+   "props": [
+    {
+     "type": "cat",
+     "id": "kitty",
+     "position": "center",
+     "offset": [
+      1.6,
+      0,
+      1.2
+     ],
+     "rotation": -60
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.4
+  },
+  {
+   "id": "genius",
+   "narration": "Ha ha! This is pure genius!",
+   "setting": "house_interior",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "cheer",
+     "position": "center",
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "close_up",
+     "focus": "max"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav",
+    "tag": "[laugh]"
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 100,
+     "only": "money"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "bling",
+     "at": 0.2,
+     "volume": 0.5
+    }
+   ],
+   "props": [
+    {
+     "type": "cat",
+     "id": "kitty",
+     "position": "center",
+     "offset": [
+      1.6,
+      0,
+      1.2
+     ],
+     "rotation": -60
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.2
+  },
+  {
+   "id": "ten",
+   "narration": "So he got ten more cats.",
+   "setting": "house_interior",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "idle",
+     "position": "center",
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "wide"
+    },
+    {
+     "camera": "medium",
+     "focus": "max",
+     "at": 1.5
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 100,
+     "only": "money"
+    },
+    {
+     "type": "sneeze",
+     "power": 1.6,
+     "gold": false,
+     "windup": 0.45,
+     "target": "max",
+     "on_word": "cats",
+     "offset_s": -0.45
+    },
+    {
+     "type": "comic_text",
+     "text": "ACHOO!",
+     "screen": [
+      0,
+      0.3
+     ],
+     "color": "#ffffff",
+     "size": 7,
+     "duration": 0.9,
+     "star": true,
+     "on_word": "cats"
+    },
+    {
+     "type": "shake",
+     "on_word": "cats"
+    },
+    {
+     "type": "hud",
+     "money_to": 5000,
+     "duration": 0.6,
+     "only": "money",
+     "on_word": "cats"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "inhale",
+     "on_word": "cats",
+     "volume": 0.5,
+     "offset_s": -0.45
+    },
+    {
+     "name": "sneeze_blast",
+     "on_word": "cats",
+     "volume": 0.9
+    },
+    {
+     "name": "cha_ching",
+     "on_word": "cats",
+     "offset_s": 0.1
+    }
+   ],
+   "props": [
+    {
+     "type": "cat",
+     "id": "cat1_0",
+     "position": "center",
+     "offset": [
+      -5.85,
+      0,
+      4.17
+     ],
+     "rotation": -50,
+     "color": "#f4a261",
+     "stripes": "#c76d2a"
+    },
+    {
+     "type": "cat",
+     "id": "cat1_1",
+     "position": "center",
+     "offset": [
+      -6.11,
+      0,
+      3.13
+     ],
+     "rotation": 153,
+     "color": "#ffffff",
+     "stripes": "#d9d9d9"
+    },
+    {
+     "type": "cat",
+     "id": "cat1_2",
+     "position": "center",
+     "offset": [
+      -1.93,
+      0,
+      -3.48
+     ],
+     "rotation": -166,
+     "color": "#ffffff",
+     "stripes": "#d9d9d9"
+    },
+    {
+     "type": "cat",
+     "id": "cat1_3",
+     "position": "center",
+     "offset": [
+      6.29,
+      0,
+      -1.32
+     ],
+     "rotation": -179,
+     "color": "#e9c46a",
+     "stripes": "#b08a2e"
+    },
+    {
+     "type": "cat",
+     "id": "cat1_4",
+     "position": "center",
+     "offset": [
+      3.13,
+      0,
+      -2.8
+     ],
+     "rotation": 122,
+     "color": "#9a9a9a",
+     "stripes": "#555555"
+    },
+    {
+     "type": "cat",
+     "id": "cat1_5",
+     "position": "center",
+     "offset": [
+      7.12,
+      0,
+      4.82
+     ],
+     "rotation": -169,
+     "color": "#f4a261",
+     "stripes": "#c76d2a"
+    },
+    {
+     "type": "cat",
+     "id": "cat1_6",
+     "position": "center",
+     "offset": [
+      -7.59,
+      0,
+      0.5
+     ],
+     "rotation": 171,
+     "color": "#ffffff",
+     "stripes": "#d9d9d9"
+    },
+    {
+     "type": "cat",
+     "id": "cat1_7",
+     "position": "center",
+     "offset": [
+      -4.53,
+      0,
+      -0.93
+     ],
+     "rotation": 90,
+     "color": "#f4a261",
+     "stripes": "#c76d2a"
+    },
+    {
+     "type": "cat",
+     "id": "cat1_8",
+     "position": "center",
+     "offset": [
+      -4.45,
+      0,
+      -0.75
+     ],
+     "rotation": 103,
+     "color": "#ffffff",
+     "stripes": "#d9d9d9"
+    },
+    {
+     "type": "cat",
+     "id": "cat1_9",
+     "position": "center",
+     "offset": [
+      -4.27,
+      0,
+      -3.23
+     ],
+     "rotation": 55,
+     "color": "#9a9a9a",
+     "stripes": "#555555"
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.6
+  },
+  {
+   "id": "hundred",
+   "narration": "Then a hundred cats!",
+   "setting": "mansion",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "idle",
+     "position": "front",
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "drone",
+     "focus": "max"
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 5000,
+     "only": "money"
+    },
+    {
+     "type": "sneeze",
+     "power": 2.2,
+     "gold": false,
+     "windup": 0.45,
+     "target": "max",
+     "on_word": "hundred",
+     "offset_s": -0.45
+    },
+    {
+     "type": "comic_text",
+     "text": "ACHOOOO!",
+     "screen": [
+      0,
+      0.3
+     ],
+     "color": "#ffffff",
+     "size": 7,
+     "duration": 0.9,
+     "star": true,
+     "on_word": "hundred"
+    },
+    {
+     "type": "shake",
+     "on_word": "hundred"
+    },
+    {
+     "type": "hud",
+     "money_to": 1000000,
+     "duration": 1.0,
+     "only": "money",
+     "on_word": "cats"
+    },
+    {
+     "type": "money_rain",
+     "duration": 3,
+     "count": 200,
+     "wind": 2,
+     "on_word": "cats"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "inhale",
+     "on_word": "hundred",
+     "volume": 0.5,
+     "offset_s": -0.45
+    },
+    {
+     "name": "sneeze_blast",
+     "on_word": "hundred",
+     "volume": 0.9
+    },
+    {
+     "name": "coin_pile",
+     "on_word": "cats",
+     "volume": 0.6
+    }
+   ],
+   "music": "drop",
+   "props": [
+    {
+     "type": "cat",
+     "id": "cat2_0",
+     "position": "center",
+     "offset": [
+      16.42,
+      0,
+      11.96
+     ],
+     "rotation": -134,
+     "color": "#f4a261",
+     "stripes": "#c76d2a"
+    },
+    {
+     "type": "cat",
+     "id": "cat2_1",
+     "position": "center",
+     "offset": [
+      -14.94,
+      0,
+      9.71
+     ],
+     "rotation": -52,
+     "color": "#2b2b2b",
+     "stripes": "#111111"
+    },
+    {
+     "type": "cat",
+     "id": "cat2_2",
+     "position": "center",
+     "offset": [
+      3.81,
+      0,
+      5.14
+     ],
+     "rotation": 168,
+     "color": "#e9c46a",
+     "stripes": "#b08a2e"
+    },
+    {
+     "type": "cat",
+     "id": "cat2_3",
+     "position": "center",
+     "offset": [
+      -12.3,
+      0,
+      1.61
+     ],
+     "rotation": 80,
+     "color": "#ffffff",
+     "stripes": "#d9d9d9"
+    },
+    {
+     "type": "cat",
+     "id": "cat2_4",
+     "position": "center",
+     "offset": [
+      16.18,
+      0,
+      3.88
+     ],
+     "rotation": 77,
+     "color": "#ffffff",
+     "stripes": "#d9d9d9"
+    },
+    {
+     "type": "cat",
+     "id": "cat2_5",
+     "position": "center",
+     "offset": [
+      -8.34,
+      0,
+      -6.28
+     ],
+     "rotation": 6,
+     "color": "#f4a261",
+     "stripes": "#c76d2a"
+    },
+    {
+     "type": "cat",
+     "id": "cat2_6",
+     "position": "center",
+     "offset": [
+      -1.26,
+      0,
+      -0.63
+     ],
+     "rotation": 36,
+     "color": "#ffffff",
+     "stripes": "#d9d9d9"
+    },
+    {
+     "type": "cat",
+     "id": "cat2_7",
+     "position": "center",
+     "offset": [
+      14.1,
+      0,
+      3.52
+     ],
+     "rotation": -90,
+     "color": "#e9c46a",
+     "stripes": "#b08a2e"
+    },
+    {
+     "type": "cat",
+     "id": "cat2_8",
+     "position": "center",
+     "offset": [
+      -9.5,
+      0,
+      -6.52
+     ],
+     "rotation": -92,
+     "color": "#2b2b2b",
+     "stripes": "#111111"
+    },
+    {
+     "type": "cat",
+     "id": "cat2_9",
+     "position": "center",
+     "offset": [
+      -13.08,
+      0,
+      3.2
+     ],
+     "rotation": 165,
+     "color": "#e9c46a",
+     "stripes": "#b08a2e"
+    },
+    {
+     "type": "cat",
+     "id": "cat2_10",
+     "position": "center",
+     "offset": [
+      2.16,
+      0,
+      12.9
+     ],
+     "rotation": 32,
+     "color": "#ffffff",
+     "stripes": "#d9d9d9"
+    },
+    {
+     "type": "cat",
+     "id": "cat2_11",
+     "position": "center",
+     "offset": [
+      8.44,
+      0,
+      11.13
+     ],
+     "rotation": 123,
+     "color": "#2b2b2b",
+     "stripes": "#111111"
+    },
+    {
+     "type": "cat",
+     "id": "cat2_12",
+     "position": "center",
+     "offset": [
+      -5.26,
+      0,
+      12.62
+     ],
+     "rotation": -98,
+     "color": "#ffffff",
+     "stripes": "#d9d9d9"
+    },
+    {
+     "type": "cat",
+     "id": "cat2_13",
+     "position": "center",
+     "offset": [
+      16.38,
+      0,
+      1.0
+     ],
+     "rotation": 155,
+     "color": "#ffffff",
+     "stripes": "#d9d9d9"
+    },
+    {
+     "type": "cat",
+     "id": "cat2_14",
+     "position": "center",
+     "offset": [
+      4.59,
+      0,
+      2.8
+     ],
+     "rotation": 76,
+     "color": "#ffffff",
+     "stripes": "#d9d9d9"
+    },
+    {
+     "type": "cat",
+     "id": "cat2_15",
+     "position": "center",
+     "offset": [
+      0.55,
+      0,
+      8.92
+     ],
+     "rotation": 56,
+     "color": "#ffffff",
+     "stripes": "#d9d9d9"
+    },
+    {
+     "type": "cat",
+     "id": "cat2_16",
+     "position": "center",
+     "offset": [
+      -5.37,
+      0,
+      7.52
+     ],
+     "rotation": 53,
+     "color": "#e9c46a",
+     "stripes": "#b08a2e"
+    },
+    {
+     "type": "cat",
+     "id": "cat2_17",
+     "position": "center",
+     "offset": [
+      -0.48,
+      0,
+      -2.56
+     ],
+     "rotation": 178,
+     "color": "#2b2b2b",
+     "stripes": "#111111"
+    },
+    {
+     "type": "cat",
+     "id": "cat2_18",
+     "position": "center",
+     "offset": [
+      12.06,
+      0,
+      10.53
+     ],
+     "rotation": -43,
+     "color": "#e9c46a",
+     "stripes": "#b08a2e"
+    },
+    {
+     "type": "cat",
+     "id": "cat2_19",
+     "position": "center",
+     "offset": [
+      9.83,
+      0,
+      2.6
+     ],
+     "rotation": 78,
+     "color": "#2b2b2b",
+     "stripes": "#111111"
+    },
+    {
+     "type": "cat",
+     "id": "cat2_20",
+     "position": "center",
+     "offset": [
+      2.24,
+      0,
+      3.15
+     ],
+     "rotation": 121,
+     "color": "#e9c46a",
+     "stripes": "#b08a2e"
+    },
+    {
+     "type": "cat",
+     "id": "cat2_21",
+     "position": "center",
+     "offset": [
+      -3.36,
+      0,
+      7.62
+     ],
+     "rotation": 82,
+     "color": "#ffffff",
+     "stripes": "#d9d9d9"
+    },
+    {
+     "type": "cat",
+     "id": "cat2_22",
+     "position": "center",
+     "offset": [
+      -4.8,
+      0,
+      6.68
+     ],
+     "rotation": -6,
+     "color": "#f4a261",
+     "stripes": "#c76d2a"
+    },
+    {
+     "type": "cat",
+     "id": "cat2_23",
+     "position": "center",
+     "offset": [
+      8.13,
+      0,
+      11.15
+     ],
+     "rotation": -126,
+     "color": "#9a9a9a",
+     "stripes": "#555555"
+    },
+    {
+     "type": "cat",
+     "id": "cat2_24",
+     "position": "center",
+     "offset": [
+      -15.88,
+      0,
+      6.06
+     ],
+     "rotation": 122,
+     "color": "#2b2b2b",
+     "stripes": "#111111"
+    },
+    {
+     "type": "cat",
+     "id": "cat2_25",
+     "position": "center",
+     "offset": [
+      -9.84,
+      0,
+      10.51
+     ],
+     "rotation": 87,
+     "color": "#f4a261",
+     "stripes": "#c76d2a"
+    },
+    {
+     "type": "cat",
+     "id": "cat2_26",
+     "position": "center",
+     "offset": [
+      -13.09,
+      0,
+      -1.68
+     ],
+     "rotation": -150,
+     "color": "#9a9a9a",
+     "stripes": "#555555"
+    },
+    {
+     "type": "cat",
+     "id": "cat2_27",
+     "position": "center",
+     "offset": [
+      -2.77,
+      0,
+      7.34
+     ],
+     "rotation": -151,
+     "color": "#f4a261",
+     "stripes": "#c76d2a"
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.8
+  },
+  {
+   "id": "rich",
+   "narration": "Soon he was a millionaire, with a mansion full of cats.",
+   "setting": "mansion_interior",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "flex",
+     "position": "center",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#4a2c17",
+      "hair_style": "messy",
+      "shirt": "#ffffff",
+      "jacket": "#7b2cbf",
+      "pants": "#3d405b",
+      "shoes": "#ffffff",
+      "sole": "#4cc9f0",
+      "accessory": "none",
+      "face": "neutral",
+      "chain": "gold",
+      "watch": "gold"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "low_angle",
+     "focus": "max"
+    },
+    {
+     "camera": "wide",
+     "at": 2.2
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 1000000,
+     "only": "money"
+    },
+    {
+     "type": "comic_text",
+     "text": "MILLIONAIRE",
+     "screen": [
+      0,
+      0.32
+     ],
+     "color": "#ffd60a",
+     "size": 6,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "millionaire"
+    },
+    {
+     "type": "money_rain",
+     "duration": 4,
+     "count": 90,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "bling",
+     "on_word": "millionaire"
+    }
+   ],
+   "props": [
+    {
+     "type": "cat",
+     "id": "cat3_0",
+     "position": "center",
+     "offset": [
+      -4.72,
+      0,
+      0.53
+     ],
+     "rotation": 129,
+     "color": "#2b2b2b",
+     "stripes": "#111111"
+    },
+    {
+     "type": "cat",
+     "id": "cat3_1",
+     "position": "center",
+     "offset": [
+      3.03,
+      0,
+      0.97
+     ],
+     "rotation": -174,
+     "color": "#e9c46a",
+     "stripes": "#b08a2e"
+    },
+    {
+     "type": "cat",
+     "id": "cat3_2",
+     "position": "center",
+     "offset": [
+      7.36,
+      0,
+      -0.37
+     ],
+     "rotation": -61,
+     "color": "#e9c46a",
+     "stripes": "#b08a2e"
+    },
+    {
+     "type": "cat",
+     "id": "cat3_3",
+     "position": "center",
+     "offset": [
+      -5.55,
+      0,
+      2.61
+     ],
+     "rotation": 101,
+     "color": "#e9c46a",
+     "stripes": "#b08a2e"
+    },
+    {
+     "type": "cat",
+     "id": "cat3_4",
+     "position": "center",
+     "offset": [
+      3.07,
+      0,
+      1.67
+     ],
+     "rotation": -62,
+     "color": "#9a9a9a",
+     "stripes": "#555555"
+    },
+    {
+     "type": "cat",
+     "id": "cat3_5",
+     "position": "center",
+     "offset": [
+      2.43,
+      0,
+      4.42
+     ],
+     "rotation": 19,
+     "color": "#e9c46a",
+     "stripes": "#b08a2e"
+    },
+    {
+     "type": "cat",
+     "id": "cat3_6",
+     "position": "center",
+     "offset": [
+      4.34,
+      0,
+      2.06
+     ],
+     "rotation": -99,
+     "color": "#f4a261",
+     "stripes": "#c76d2a"
+    },
+    {
+     "type": "cat",
+     "id": "cat3_7",
+     "position": "center",
+     "offset": [
+      4.65,
+      0,
+      1.09
+     ],
+     "rotation": -165,
+     "color": "#2b2b2b",
+     "stripes": "#111111"
+    },
+    {
+     "type": "cat",
+     "id": "cat3_8",
+     "position": "center",
+     "offset": [
+      5.82,
+      0,
+      -2.77
+     ],
+     "rotation": 18,
+     "color": "#e9c46a",
+     "stripes": "#b08a2e"
+    },
+    {
+     "type": "cat",
+     "id": "cat3_9",
+     "position": "center",
+     "offset": [
+      3.85,
+      0,
+      5.05
+     ],
+     "rotation": 115,
+     "color": "#ffffff",
+     "stripes": "#d9d9d9"
+    },
+    {
+     "type": "cat",
+     "id": "cat3_10",
+     "position": "center",
+     "offset": [
+      -1.0,
+      0,
+      5.23
+     ],
+     "rotation": -131,
+     "color": "#2b2b2b",
+     "stripes": "#111111"
+    },
+    {
+     "type": "cat",
+     "id": "cat3_11",
+     "position": "center",
+     "offset": [
+      -8.35,
+      0,
+      -0.06
+     ],
+     "rotation": 164,
+     "color": "#2b2b2b",
+     "stripes": "#111111"
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.2
+  },
+  {
+   "id": "stronger",
+   "narration": "But his sneezes got stronger... and stronger.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "idle",
+     "position": "center",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#4a2c17",
+      "hair_style": "messy",
+      "shirt": "#ffffff",
+      "jacket": "#7b2cbf",
+      "pants": "#3d405b",
+      "shoes": "#ffffff",
+      "sole": "#4cc9f0",
+      "accessory": "none",
+      "face": "neutral",
+      "chain": "gold",
+      "watch": "gold"
+     }
+    },
+    {
+     "id": "townsfolk",
+     "action": "scared",
+     "count": 10
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "max"
+    },
+    {
+     "camera": "wide",
+     "at": 2.0
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 1000000,
+     "only": "money"
+    },
+    {
+     "type": "sneeze",
+     "power": 2.6,
+     "gold": false,
+     "windup": 0.45,
+     "target": "max",
+     "on_word": "stronger",
+     "offset_s": -0.45
+    },
+    {
+     "type": "comic_text",
+     "text": "ACHOOO!",
+     "screen": [
+      0,
+      0.3
+     ],
+     "color": "#ffffff",
+     "size": 7,
+     "duration": 0.9,
+     "star": true,
+     "on_word": "stronger"
+    },
+    {
+     "type": "shake",
+     "on_word": "stronger"
+    },
+    {
+     "type": "sneeze",
+     "target": "max",
+     "power": 3.0,
+     "windup": 0.45,
+     "on_word": "and",
+     "offset_s": 0.3
+    },
+    {
+     "type": "blow_away",
+     "target": "townsfolk",
+     "dir": [
+      0,
+      5,
+      -26
+     ],
+     "on_word": "and",
+     "offset_s": 0.75
+    }
+   ],
+   "sfx": [
+    {
+     "name": "inhale",
+     "on_word": "stronger",
+     "volume": 0.5,
+     "offset_s": -0.45
+    },
+    {
+     "name": "sneeze_blast",
+     "on_word": "stronger",
+     "volume": 0.9
+    },
+    {
+     "name": "sneeze_blast",
+     "on_word": "and",
+     "volume": 1.0,
+     "offset_s": 0.75
+    },
+    {
+     "name": "whoosh",
+     "on_word": "and",
+     "offset_s": 0.8
+    }
+   ],
+   "music": "tension",
+   "grade": "pop",
+   "emotion": "suspense",
+   "pause_after": 0.4
+  },
+  {
+   "id": "car",
+   "narration": "Hey! You just sneezed my car away!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "girl",
+     "action": "angry",
+     "position": "front_left",
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "girl"
+    },
+    {
+     "camera": "path",
+     "from": [
+      -3,
+      4,
+      14
+     ],
+     "to": [
+      -2,
+      4.5,
+      11
+     ],
+     "look": [
+      3,
+      2,
+      -4
+     ],
+     "fov": 55,
+     "ease": "inout",
+     "look_to": [
+      3,
+      12,
+      -30
+     ],
+     "at": 1.0
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "af_heart*0.7+af_bella*0.3",
+    "prompt": "assets/voices/h_girl.wav"
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 1000000,
+     "only": "money"
+    },
+    {
+     "type": "blow_away",
+     "prop": "car",
+     "dir": [
+      0,
+      10,
+      -30
+     ],
+     "spin": 8,
+     "at": 0.9
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sneeze_blast",
+     "at": 0.8,
+     "volume": 0.8
+    },
+    {
+     "name": "whoosh",
+     "at": 1.0
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "id": "car",
+     "position": "front_right",
+     "offset": [
+      2.5,
+      0,
+      -3
+     ],
+     "color": "#e63946",
+     "rotation": 90
+    }
+   ],
+   "grade": "pop",
+   "emotion": "frustrated",
+   "pause_after": 0.05
+  },
+  {
+   "id": "sorry",
+   "narration": "Sorry! I'll buy you a new one!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "talk",
+     "position": "center",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#4a2c17",
+      "hair_style": "messy",
+      "shirt": "#ffffff",
+      "jacket": "#7b2cbf",
+      "pants": "#3d405b",
+      "shoes": "#ffffff",
+      "sole": "#4cc9f0",
+      "accessory": "none",
+      "face": "neutral",
+      "chain": "gold",
+      "watch": "gold"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "close_up",
+     "focus": "max"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav"
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 1000000,
+     "only": "money"
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.05
+  },
+  {
+   "id": "launch",
+   "narration": "Then one giant sneeze launched him into the sky!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "idle",
+     "position": "center",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#4a2c17",
+      "hair_style": "messy",
+      "shirt": "#ffffff",
+      "jacket": "#7b2cbf",
+      "pants": "#3d405b",
+      "shoes": "#ffffff",
+      "sole": "#4cc9f0",
+      "accessory": "none",
+      "face": "neutral",
+      "chain": "gold",
+      "watch": "gold"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "max"
+    },
+    {
+     "camera": "path",
+     "from": [
+      0,
+      6,
+      22
+     ],
+     "to": [
+      0,
+      20,
+      30
+     ],
+     "look": [
+      0,
+      6,
+      0
+     ],
+     "fov": 55,
+     "ease": "inout",
+     "look_to": [
+      0,
+      40,
+      -10
+     ],
+     "at": 1.6
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 1000000,
+     "only": "money"
+    },
+    {
+     "type": "sneeze",
+     "power": 3.5,
+     "gold": false,
+     "windup": 0.45,
+     "target": "max",
+     "on_word": "giant",
+     "offset_s": -0.45
+    },
+    {
+     "type": "comic_text",
+     "text": "ACHOOOOO!",
+     "screen": [
+      0,
+      0.3
+     ],
+     "color": "#ffffff",
+     "size": 7,
+     "duration": 0.9,
+     "star": true,
+     "on_word": "giant"
+    },
+    {
+     "type": "shake",
+     "on_word": "giant"
+    },
+    {
+     "type": "blow_away",
+     "target": "max",
+     "dir": [
+      0,
+      26,
+      -8
+     ],
+     "spin": 3,
+     "on_word": "launched"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "inhale",
+     "on_word": "giant",
+     "volume": 0.5,
+     "offset_s": -0.45
+    },
+    {
+     "name": "sneeze_blast",
+     "on_word": "giant",
+     "volume": 0.9
+    },
+    {
+     "name": "whoosh",
+     "on_word": "launched",
+     "volume": 0.8
+    }
+   ],
+   "grade": "pop",
+   "emotion": "surprised",
+   "pause_after": 0.5
+  },
+  {
+   "id": "tissue",
+   "narration": "Somebody get me a tissue!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "float",
+     "position": "center",
+     "offset": [
+      0,
+      38,
+      -10
+     ],
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#4a2c17",
+      "hair_style": "messy",
+      "shirt": "#ffffff",
+      "jacket": "#7b2cbf",
+      "pants": "#3d405b",
+      "shoes": "#ffffff",
+      "sole": "#4cc9f0",
+      "accessory": "none",
+      "face": "shocked",
+      "chain": "gold",
+      "watch": "gold"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      2,
+      44,
+      2
+     ],
+     "to": [
+      1,
+      43,
+      0
+     ],
+     "look": [
+      0,
+      41,
+      -10
+     ],
+     "fov": 48,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav",
+    "tag": "[fear]"
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 1000000,
+     "only": "money"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0,
+     "volume": 0.5
+    }
+   ],
+   "grade": "pop",
+   "emotion": "scared",
+   "pause_after": 0.2
+  },
+  {
+   "id": "land",
+   "narration": "He crash-landed right in front of a doctor.",
+   "setting": "town_square",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "kneel",
+     "position": "center",
+     "facing": 30,
+     "look": {
+      "skin": "#eac086",
+      "hair": "#4a2c17",
+      "hair_style": "messy",
+      "shirt": "#ffffff",
+      "jacket": "#7b2cbf",
+      "pants": "#3d405b",
+      "shoes": "#ffffff",
+      "sole": "#4cc9f0",
+      "accessory": "none",
+      "face": "neutral",
+      "chain": "gold",
+      "watch": "gold"
+     }
+    },
+    {
+     "id": "doctor",
+     "action": "shocked",
+     "position": "right",
+     "facing": -60
+    }
+   ],
+   "shots": [
+    {
+     "camera": "wide"
+    },
+    {
+     "camera": "medium",
+     "focus": "doctor",
+     "at": 1.8
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 1000000,
+     "only": "money"
+    },
+    {
+     "type": "fall_in",
+     "target": "max",
+     "height": 30,
+     "duration": 0.8,
+     "at": 0.2
+    },
+    {
+     "type": "shake",
+     "at": 1.0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0.1
+    },
+    {
+     "name": "impact",
+     "at": 1.0,
+     "volume": 0.8
+    }
+   ],
+   "music": "break",
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.05
+  },
+  {
+   "id": "help",
+   "narration": "Doctor, please, you have to help me!",
+   "setting": "town_square",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "talk",
+     "position": "center",
+     "facing": 60,
+     "look": {
+      "skin": "#eac086",
+      "hair": "#4a2c17",
+      "hair_style": "messy",
+      "shirt": "#ffffff",
+      "jacket": "#7b2cbf",
+      "pants": "#3d405b",
+      "shoes": "#ffffff",
+      "sole": "#4cc9f0",
+      "accessory": "none",
+      "face": "neutral",
+      "chain": "gold",
+      "watch": "gold"
+     }
+    },
+    {
+     "id": "doctor",
+     "action": "idle",
+     "position": "right",
+     "facing": -60
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      3.0,
+      5.0,
+      5.2
+     ],
+     "to": [
+      2.6,
+      4.9,
+      4.5
+     ],
+     "look": [
+      0,
+      4.6,
+      0
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav",
+    "tag": "[fear]"
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 1000000,
+     "only": "money"
+    }
+   ],
+   "grade": "pop",
+   "emotion": "scared",
+   "pause_after": 0.05
+  },
+  {
+   "id": "doctor",
+   "narration": "Take this pill, and you will never sneeze again.",
+   "setting": "town_square",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "doctor",
+     "action": "talk",
+     "position": "right",
+     "facing": -45
+    },
+    {
+     "id": "max",
+     "action": "idle",
+     "position": "center",
+     "facing": 60,
+     "look": {
+      "skin": "#eac086",
+      "hair": "#4a2c17",
+      "hair_style": "messy",
+      "shirt": "#ffffff",
+      "jacket": "#7b2cbf",
+      "pants": "#3d405b",
+      "shoes": "#ffffff",
+      "sole": "#4cc9f0",
+      "accessory": "none",
+      "face": "neutral",
+      "chain": "gold",
+      "watch": "gold"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0.2,
+      5.0,
+      5.4
+     ],
+     "to": [
+      0.6,
+      4.9,
+      4.7
+     ],
+     "look": [
+      3.1,
+      4.6,
+      0
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "bm_george",
+    "lang": "en-gb",
+    "prompt": "assets/voices/h_manager.wav"
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 1000000,
+     "only": "money"
+    }
+   ],
+   "grade": "pop",
+   "emotion": "warm",
+   "pause_after": 0.05
+  },
+  {
+   "id": "pill",
+   "narration": "Max swallowed it. No more sneezing, but he still kept his millions.",
+   "setting": "town_square",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "cheer",
+     "position": "center",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#4a2c17",
+      "hair_style": "messy",
+      "shirt": "#ffffff",
+      "jacket": "#7b2cbf",
+      "pants": "#3d405b",
+      "shoes": "#ffffff",
+      "sole": "#4cc9f0",
+      "accessory": "none",
+      "face": "neutral",
+      "chain": "gold",
+      "watch": "gold"
+     }
+    },
+    {
+     "id": "doctor",
+     "action": "wave",
+     "position": "right",
+     "facing": -40
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "max"
+    },
+    {
+     "camera": "low_angle",
+     "focus": "max",
+     "at": 2.3
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 1000000,
+     "only": "money"
+    },
+    {
+     "type": "comic_text",
+     "text": "CURED!",
+     "screen": [
+      0,
+      0.3
+     ],
+     "color": "#3dff7a",
+     "size": 6,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "sneezing"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "on_word": "swallowed",
+     "volume": 0.6
+    },
+    {
+     "name": "level_up",
+     "on_word": "millions",
+     "volume": 0.5
+    }
+   ],
+   "music": "build",
+   "grade": "pop",
+   "emotion": "warm",
+   "pause_after": 0.05
+  },
+  {
+   "id": "phew",
+   "narration": "Phew. Finally, a normal life.",
+   "setting": "house_interior",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "idle",
+     "position": "center",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#4a2c17",
+      "hair_style": "messy",
+      "shirt": "#ffffff",
+      "jacket": "#7b2cbf",
+      "pants": "#3d405b",
+      "shoes": "#ffffff",
+      "sole": "#4cc9f0",
+      "accessory": "none",
+      "face": "neutral",
+      "chain": "gold",
+      "watch": "gold"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "max"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav",
+    "tag": "[sigh]"
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 1000000,
+     "only": "money"
+    }
+   ],
+   "props": [
+    {
+     "type": "cat",
+     "id": "kitty",
+     "position": "center",
+     "offset": [
+      1.4,
+      0,
+      1.4
+     ],
+     "rotation": -40
+    }
+   ],
+   "grade": "pop",
+   "pause_after": 0.3,
+   "emotion": "warm"
+  },
+  {
+   "id": "twist",
+   "narration": "Then his cat looked up at him, wiggled its little nose... and sneezed.",
+   "setting": "house_interior",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "idle",
+     "position": "center",
+     "facing": 40,
+     "look": {
+      "skin": "#eac086",
+      "hair": "#4a2c17",
+      "hair_style": "messy",
+      "shirt": "#ffffff",
+      "jacket": "#7b2cbf",
+      "pants": "#3d405b",
+      "shoes": "#ffffff",
+      "sole": "#4cc9f0",
+      "accessory": "none",
+      "face": "neutral",
+      "chain": "gold",
+      "watch": "gold"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      6.0,
+      4.4,
+      11.0
+     ],
+     "to": [
+      5.3,
+      4.0,
+      9.8
+     ],
+     "look": [
+      0.2,
+      2.6,
+      0.8
+     ],
+     "fov": 50,
+     "ease": "inout",
+     "fov_to": 44
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 1000000,
+     "only": "money"
+    },
+    {
+     "type": "sneeze",
+     "prop": "kitty",
+     "power": 2.0,
+     "gold": true,
+     "windup": 0.45,
+     "on_word": "sneezed",
+     "offset_s": -0.45
+    },
+    {
+     "type": "shake",
+     "on_word": "sneezed"
+    },
+    {
+     "type": "comic_text",
+     "text": "ACHOO!",
+     "screen": [
+      0,
+      0.3
+     ],
+     "color": "#ffd60a",
+     "size": 6,
+     "duration": 0.9,
+     "star": true,
+     "on_word": "sneezed"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "inhale",
+     "on_word": "sneezed",
+     "volume": 0.4,
+     "offset_s": -0.45
+    },
+    {
+     "name": "pop",
+     "on_word": "sneezed",
+     "volume": 0.8
+    },
+    {
+     "name": "bling",
+     "on_word": "sneezed",
+     "offset_s": 0.2
+    }
+   ],
+   "music": "tension",
+   "props": [
+    {
+     "type": "cat",
+     "id": "kitty",
+     "position": "center",
+     "offset": [
+      1.4,
+      0,
+      1.4
+     ],
+     "rotation": -40
+    }
+   ],
+   "grade": "pop",
+   "emotion": "suspense",
+   "pause_after": 0.5
+  },
+  {
+   "id": "gold",
+   "narration": "Out came solid gold bars!",
+   "setting": "house_interior",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "shocked",
+     "position": "center",
+     "facing": 40,
+     "look": {
+      "skin": "#eac086",
+      "hair": "#4a2c17",
+      "hair_style": "messy",
+      "shirt": "#ffffff",
+      "jacket": "#7b2cbf",
+      "pants": "#3d405b",
+      "shoes": "#ffffff",
+      "sole": "#4cc9f0",
+      "accessory": "none",
+      "face": "neutral",
+      "chain": "gold",
+      "watch": "gold"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "close_up",
+     "focus": "max"
+    },
+    {
+     "camera": "path",
+     "from": [
+      4,
+      3,
+      7
+     ],
+     "to": [
+      3.5,
+      2.6,
+      6
+     ],
+     "look": [
+      1.4,
+      1.0,
+      1.4
+     ],
+     "fov": 48,
+     "ease": "inout",
+     "at": 1.0
+    }
+   ],
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 1000000,
+     "only": "money"
+    },
+    {
+     "type": "sneeze",
+     "prop": "kitty",
+     "power": 3.0,
+     "gold": true,
+     "windup": 0.3,
+     "at": 0.6
+    },
+    {
+     "type": "comic_text",
+     "text": "+$1,000,000,000",
+     "screen": [
+      0,
+      0.3
+     ],
+     "color": "#ffd60a",
+     "size": 6,
+     "duration": 1.6,
+     "star": true,
+     "on_word": "gold"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "at": 0.9,
+     "volume": 0.8
+    },
+    {
+     "name": "coin_pile",
+     "on_word": "gold",
+     "volume": 0.7
+    }
+   ],
+   "props": [
+    {
+     "type": "cat",
+     "id": "kitty",
+     "position": "center",
+     "offset": [
+      1.4,
+      0,
+      1.4
+     ],
+     "rotation": -40
+    },
+    {
+     "type": "gold_bars",
+     "id": "gb",
+     "position": "center",
+     "offset": [
+      2.8,
+      0,
+      3.2
+     ]
+    }
+   ],
+   "grade": "pop",
+   "emotion": "surprised",
+   "pause_after": 0.4
+  },
+  {
+   "id": "final",
+   "narration": "Wait... my CAT is richer than me?!",
+   "setting": "house_interior",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "shocked",
+     "position": "center",
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#4a2c17",
+      "hair_style": "messy",
+      "shirt": "#ffffff",
+      "jacket": "#7b2cbf",
+      "pants": "#3d405b",
+      "shoes": "#ffffff",
+      "sole": "#4cc9f0",
+      "accessory": "none",
+      "face": "neutral",
+      "chain": "gold",
+      "watch": "gold"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "punch_in",
+     "focus": "max"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav"
+   },
+   "effects": [
+    {
+     "type": "hud",
+     "at": 0,
+     "money": 1000000,
+     "only": "money"
+    },
+    {
+     "type": "shake",
+     "on_word": "richer"
+    },
+    {
+     "type": "blackout",
+     "on_word": "me",
+     "offset_s": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vine_boom",
+     "on_word": "richer"
+    },
+    {
+     "name": "boing",
+     "on_word": "me",
+     "volume": 0.6,
+     "offset_s": 0.4
+    },
+    {
+     "name": "final_hit",
+     "on_word": "me",
+     "volume": 0.9,
+     "offset_s": 0.8
+    }
+   ],
+   "music": "silence",
+   "props": [
+    {
+     "type": "cat",
+     "id": "kitty",
+     "position": "center",
+     "offset": [
+      1.4,
+      0,
+      1.4
+     ],
+     "rotation": -40
+    }
+   ],
+   "grade": "pop",
+   "pause_after": 1.3,
+   "emotion": "surprised"
+  }
+ ]
+}

@@ -41,7 +41,7 @@ function billTexture() {
   billTex.colorSpace = THREE.SRGBColorSpace;
   return billTex;
 }
-const billMaterial = () => new THREE.MeshStandardMaterial({ map: billTexture(), side: THREE.DoubleSide, roughness: 0.8, emissive: '#1f5f22', emissiveIntensity: 0.25 });
+export const billMaterial = () => new THREE.MeshStandardMaterial({ map: billTexture(), side: THREE.DoubleSide, roughness: 0.8, emissive: '#1f5f22', emissiveIntensity: 0.25 });
 
 // ---------------- Goldene Aura ----------------
 class GoldAura {

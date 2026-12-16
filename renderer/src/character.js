@@ -376,9 +376,16 @@ function addAccessory(head, acc) {
     head.add(cylinder(0.6, 0.6, 1.1, '#111', { y: 1.3, seg: 20 }));
     head.add(cylinder(0.62, 0.62, 0.16, '#b91c1c', { y: 0.86, seg: 20 }));
   } else if (acc === 'glasses') {
-    const fm = mat('#111111');
-    for (const x of [-0.3, 0.3]) head.add(block(0.42, 0.3, 0.05, null, { x, y: 0.08, z: 0.68, r: 0.02, material: fm }));
-    head.add(block(0.2, 0.05, 0.05, null, { y: 0.12, z: 0.68, r: 0, material: fm }));
+    // Echte Brille: dünner Rahmen + helles, durchsichtiges Glas (Augen bleiben sichtbar)
+    const fm = mat('#1a1a1a');
+    const gm = mat('#dff1ff', { transparent: true, opacity: 0.22, roughness: 0.05, metalness: 0.1 });
+    for (const x of [-0.3, 0.3]) {
+      head.add(block(0.44, 0.05, 0.05, null, { x, y: 0.225, z: 0.69, r: 0, material: fm }));
+      head.add(block(0.44, 0.05, 0.05, null, { x, y: -0.065, z: 0.69, r: 0, material: fm }));
+      for (const dx of [-0.2, 0.2]) head.add(block(0.05, 0.34, 0.05, null, { x: x + dx, y: 0.08, z: 0.69, r: 0, material: fm }));
+      head.add(block(0.36, 0.25, 0.02, null, { x, y: 0.08, z: 0.68, r: 0, shadow: false, material: gm }));
+    }
+    head.add(block(0.18, 0.05, 0.05, null, { y: 0.14, z: 0.69, r: 0, material: fm }));
   } else if (acc === 'sunglasses') {
     const fm = mat('#0b0b0b', { metalness: 0.6, roughness: 0.15 });
     for (const x of [-0.3, 0.3]) head.add(block(0.5, 0.3, 0.06, null, { x, y: 0.1, z: 0.7, r: 0.04, material: fm }));
