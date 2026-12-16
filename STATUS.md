@@ -66,9 +66,9 @@
 - Augen haben jetzt einen hellen Rand (kräftig bei dunkler Haut oder Brille) → nie mehr "unsichtbare" oder nur ein Auge
 - Gesichts-Decal liegt etwas vor dem Kopf (polygonOffset), Brillenglas davor und kaum getönt
 
-## Episode: A Treasure Has Been Hidden For 100 Years (in Arbeit, 16.12.2026)
+## Episode: A Treasure Has Been Hidden For 100 Years (fertig, 16.12.2026)
 - Skript: scripts/make_treasure_episode.py – 21 Szenen, Abenteuer für Jung und Alt, H_*-Stimmen (76,0 s)
 - Neu (renderer/src/treasure.js): Requisiten treasure_map, chest, golden_key; Effekte map_card (Karte im Vollbild, Weg zeichnet sich),
   chest_open (Deckel + Goldlicht + Funken), sparkle, prop_rise; swap mit quiet (ohne Puff, für Enthüllungen mit Schnitt)
 - Kapuze (accessory hood) mit hood_color
-- Status: Stimme fertig, Render läuft → danach mix + compose + QC
+- Ergebnis: output/a-treasure-has-been-hidden-for-100-years.mp4 (76,0 s, -14 LUFS)
