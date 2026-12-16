@@ -44,10 +44,10 @@ ep = {
   "voice": EPV,
   "captions": {"max_words": 2},
   "music": {"track": "synth:fun", "volume": 0.4},
-  "caption_keywords": ["shower", "showering", "richer", "paid", "day", "thousand", "hundred", "fifty", "store", "sneakers", "jacket",
+  "caption_keywords": ["days", "shower", "showering", "richer", "paid", "day", "thousand", "hundred", "fifty", "store", "sneakers", "jacket",
                        "chain", "best", "rule", "smell", "noses", "lamborghini", "mansion", "gold", "rich", "ran", "golden", "bathtub",
                        "warning", "water", "drain", "money", "clothes", "phone", "need"],
-  "caption_keywords_red": ["not", "never", "gone", "no", "nooooo", "what", "away"],
+  "caption_keywords_red": ["not", "never", "gone", "no", "what", "away"],
   "cast": [
     {"id": "max", "name": "Max", "role": "hero", "look": CHEAP},
     {"id": "maxrich", "name": "Max", "role": "hero", "look": RICH},
@@ -151,7 +151,7 @@ sc("hook", "In this town, the longer you don't shower... the richer you get!", "
             {"type": "shake", "on_word": "richer"}],
    sfx=[snd("shower", at=0.1, volume=0.45), snd("vibrate", at=0.9, volume=0.7), snd("cha_ching", word="richer", volume=0.6)],
    voice=NARR, music="intro")
-sc("read", "Wait... I get paid for NOT showering?!", "modern_bathroom",
+sc("read", "Wait, wait, I get paid for NOT showering?!", "modern_bathroom",
    [A("max", "shocked", "knob", [-1.6, 0, 2.2], facing=0, holding="phone")],
    [cam("close_up", "max"), path([7.0, 5.6, -3.0], [7.0, 5.5, -4.6], [7.0, 5.3, -7.2], fov=46, fov_to=38, at=1.7)],
    effects=[fx("shower", at=0, duration=1.9), {"type": "shake", "on_word": "not"}],
@@ -159,7 +159,7 @@ sc("read", "Wait... I get paid for NOT showering?!", "modern_bathroom",
    voice=MAXV, music="intro")
 
 # ======================= 2: DAY 1 =======================
-sc("day1", "Day one. Ten thousand dollars!", "modern_bathroom",
+sc("day1", "After one day, he got ten thousand dollars!", "modern_bathroom",
    [A("max", "cheer", "middle", facing=0, holding="phone")],
    [cam("low_angle", "max")],
    effects=[fx("day_card", at=0, y=-0.2, text="DAY 1", sub="+$10,000", duration=1.5),
@@ -190,7 +190,7 @@ sc("mirror", "This is the best rule ever!", "boutique",
    sfx=[snd("bling", word="best", volume=0.6)], voice=MAXV, hud=9000)
 
 # ======================= 3: DAY 5 =======================
-sc("day5", "Day five. Fifty thousand dollars... and a little smell.", "main_street",
+sc("day5", "After five days, fifty thousand dollars, and a little smell.", "main_street",
    [A("maxrich", "idle", "center", facing="camera", look=D5)],
    [cam("medium", "maxrich"), cam("close_up", "maxrich", at=2.0)],
    effects=[fx("day_card", at=0, y=-0.2, text="DAY 5", sub="$50,000", duration=1.5), money_to(50000, word="fifty", dur=0.8),
@@ -217,7 +217,7 @@ sc("paid", "Not when I'm getting paid!", "restaurant",
 
 # ======================= 4: DAY 15 =======================
 CAR = {"type": "sports_car", "id": "lambo", "position": "right", "offset": [2, 0, 1], "color": "#ffbe0b", "rotation": -25, "convertible": True}
-sc("day15", "Day fifteen. One hundred fifty thousand!", "mansion",
+sc("day15", "After fifteen days, one hundred fifty thousand dollars!", "mansion",
    [A("maxrich", "cheer", "left", facing="camera", look=D15)],
    [cam("low_angle", "maxrich"), cam("orbit", at=1.6)],
    props=[CAR],
@@ -244,14 +244,14 @@ sc("scream", "Get him away from here!", "main_street",
    [cam("punch_in", "girl")],
    effects=[{"type": "shake", "on_word": "away"}],
    sfx=[snd("airhorn", word="away", volume=0.4)], voice=GIRLV, hud=120000)
-sc("laugh", "Hahaha! I'm rich! I'm so rich!", "main_street",
+sc("laugh", "Ha ha ha, I'm rich! I'm so rich!", "main_street",
    [A("maxrich", "laugh", "center", facing="camera", look=D15), A("townsfolk", "run", count=8, toward=[0, -1])],
    [cam("low_angle", "maxrich"), cam("close_up", "maxrich", at=1.3)],
    effects=[stink("maxrich", 2), fx("money_rain", at=0, duration=3, count=140, wind=3)],
    sfx=[snd("cha_ching", word="rich")], voice=MAXV, hud=120000)
 
 # ======================= 5: DAY 30 =======================
-sc("day30", "Day thirty. Three hundred thousand... and a legendary smell.", "mansion",
+sc("day30", "After thirty days, three hundred thousand dollars, and a legendary smell.", "mansion",
    [A("maxrich", "flex", "front", facing="camera", look=D30)],
    [cam("drone", "maxrich"), cam("low_angle", "maxrich", at=1.8), cam("close_up", "maxrich", at=3.2)],
    effects=[fx("day_card", at=0, y=-0.2, text="DAY 30", sub="$300,000", duration=1.5), money_to(300000, word="three", dur=1.0),
@@ -309,7 +309,7 @@ sc("clothes", "Even his fancy clothes turned back to cheap ones.", "golden_bathr
    [cam("medium", "max"), cam("close_up", "max", at=1.7)],
    effects=[fx("vanish", word="clothes", target="maxrich", scale=1.6), fx("appear", word="clothes", target="max")],
    sfx=[snd("pop", word="clothes"), snd("sad_trombone", word="cheap", volume=0.5)], hud=0)
-sc("nooo", "Nooooo! My money! My beautiful money!", "modern_bathroom",
+sc("nooo", "No no no, not my money! My beautiful money!", "modern_bathroom",
    [A("max", "kneel", "middle", facing="camera")],
    [path([0, 5, 6], [0, 13, 18], [0, 2.5, -2], fov=50, ease="out")],
    effects=[{"type": "shake", "at": 0.1}, {"type": "tears", "target": "max", "at": 0, "duration": 9}],
@@ -322,7 +322,7 @@ sc("twist", "Then his phone buzzed one last time.", "modern_bathroom",
    effects=[fx("notify", word="buzzed", title="NEW CHALLENGE UNLOCKED!", text="Don't brush your teeth for 100 days!", icon="fire", duration=4.5),
             {"type": "shake", "on_word": "buzzed"}],
    sfx=[snd("vibrate", word="buzzed", volume=0.8), snd("level_up", word="last", volume=0.5)], hud=0, music="tension", grade="neutral")
-sc("final", "Wait... wait... what?!", "modern_bathroom",
+sc("final", "Wait, wait, wait, what?!", "modern_bathroom",
    [A("max", "shocked", "middle", facing="camera", holding="phone")],
    [cam("punch_in", "max")],
    effects=[fx("notify", at=0, title="NEW CHALLENGE UNLOCKED!", text="Don't brush your teeth for 100 days!", icon="fire", duration=2),
