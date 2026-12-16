@@ -61,3 +61,14 @@
 - Tipp: Comic-Texte nicht bei y≈-0.3 (kollidiert mit Untertiteln) → oben (y 0.4) oder weglassen, wenn sie ein Gesicht verdecken
 - Teil-Reparatur: Skript für Fenster-Austausch per Einzelbilder (Frames per --stills n/30, dann ffmpeg trim/concat)
 - Ergebnis: output/if-you-high-five-someone-you-swap-bodies.mp4 (67,3 s, -14,4 LUFS)
+
+## Augen-Fix (16.12.2026)
+- Augen haben jetzt einen hellen Rand (kräftig bei dunkler Haut oder Brille) → nie mehr "unsichtbare" oder nur ein Auge
+- Gesichts-Decal liegt etwas vor dem Kopf (polygonOffset), Brillenglas davor und kaum getönt
+
+## Episode: A Treasure Has Been Hidden For 100 Years (in Arbeit, 16.12.2026)
+- Skript: scripts/make_treasure_episode.py – 21 Szenen, Abenteuer für Jung und Alt, H_*-Stimmen (76,0 s)
+- Neu (renderer/src/treasure.js): Requisiten treasure_map, chest, golden_key; Effekte map_card (Karte im Vollbild, Weg zeichnet sich),
+  chest_open (Deckel + Goldlicht + Funken), sparkle, prop_rise; swap mit quiet (ohne Puff, für Enthüllungen mit Schnitt)
+- Kapuze (accessory hood) mit hood_color
+- Status: Stimme fertig, Render läuft → danach mix + compose + QC
