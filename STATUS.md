@@ -72,3 +72,15 @@
   chest_open (Deckel + Goldlicht + Funken), sparkle, prop_rise; swap mit quiet (ohne Puff, für Enthüllungen mit Schnitt)
 - Kapuze (accessory hood) mit hood_color
 - Ergebnis: output/a-treasure-has-been-hidden-for-100-years.mp4 (76,0 s, -14 LUFS)
+
+## Referenz 3 (Ninja-Dorf-Video) – Lehren & Upgrade (16.12.2026)
+- Bild lebt: ständig treibende Partikel (Blüten/Blätter am Tag, Glut im Alarm, Funken im System, Konfetti beim Fest)
+- Lichtbogen der Geschichte: heller Tag → roter Alarm (Grade `crimson`) → Nacht mit Feuerwerk (Grade `festival`)
+- Schnelle Schnitte, Drohnen- und Untersicht-Fahrten, Ein-Wort-Untertitel (max_words 1)
+- Neu (renderer/src/atmos.js): Effekte `ambient` (petals/leaves/embers/sparks/dust/confetti), `fireworks`, `speech` (Sprechblase),
+  `tag` (schwebendes Schild wie "NPC" über Figur oder ganzer Menge, `glitch_out`); Requisite `big_button`
+- Neu: Tageszeit `crimson`, Sounds `firework` und `crowd`/`crowd_cheer` (echter Jubel)
+
+## Episode: Everyone Is An NPC... Except Me (16.12.2026)
+- Skript: scripts/make_npc_episode.py – 22 Szenen, Ich-Erzähler (H_MAX), Lily/Kevin/System-Wächter mit eigenen Stimmen
+- Ablauf: NPC-Stadt → Loch im Himmel → Kontrollraum (TOWN.EXE) → Alarm + Wächter-Jagd → roter Knopf → Fest mit Feuerwerk → Twist (NPC-Schild über Max)
