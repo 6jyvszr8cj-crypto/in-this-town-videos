@@ -86,9 +86,10 @@
 - Ablauf: NPC-Stadt → Loch im Himmel → Kontrollraum (TOWN.EXE) → Alarm + Wächter-Jagd → roter Knopf → Fest mit Feuerwerk → Twist (NPC-Schild über Max)
 - Ergebnis: output/everyone-is-an-npc-except-me.mp4 (77,2 s, -14 LUFS); Render ~69 Min (Feuerwerk-/Massen-Szenen sind langsamer)
 
-## Episode: Everyone Has An Aura Meter (17.12.2026)
+## Episode: Everyone Has An Aura Meter (fertig, 17.12.2026)
 - Skript: scripts/make_aura_episode.py – 20 Szenen, Ich-Erzähler (H_MAX), Chad (H_FRIEND), Lily (H_MOM), Mia (H_GIRL, klein: look.size 0.8)
 - Neu: Effekt `aura_meter` (animierter Aura-Zähler über Kopf oder ganzer Menge; from/to/ramp, text z. B. "ERROR",
   Farbe automatisch rot/grün/gold; pro Figur ist immer nur der zuletzt gestartete Zähler sichtbar)
 - Ablauf: Aura-Stadt → Max -9000, Chad 1 Mio → Aura farmen scheitert → Lastwagen rollt auf Mia zu, Chad rennt weg → Rettung → Zähler ERROR → Twist "+10 Aura"
 - Hinweis: Kamera nie in Gebäude (x < -9 / > 9 auf main_street) und Laternen am Gehweg beachten
+- Ergebnis: output/everyone-has-an-aura-meter.mp4 (76,0 s, -14 LUFS), Render ~56 Min
