@@ -93,3 +93,13 @@
 - Ablauf: Aura-Stadt → Max -9000, Chad 1 Mio → Aura farmen scheitert → Lastwagen rollt auf Mia zu, Chad rennt weg → Rettung → Zähler ERROR → Twist "+10 Aura"
 - Hinweis: Kamera nie in Gebäude (x < -9 / > 9 auf main_street) und Laternen am Gehweg beachten
 - Ergebnis: output/everyone-has-an-aura-meter.mp4 (76,0 s, -14 LUFS), Render ~56 Min
+
+## Neue Erzählerstimme H_STORYTELLER (17.12.2026)
+- Wunsch: wieder Erzähler in der 3. Person, männlicher/tiefer, passend zu Story-Videos (statt Ich-Erzähler mit H_MAX)
+- assets/voices/h_storyteller.wav = h_narrator.wav 1,5 Halbtöne tiefer (inkl. Formanten); Ergebnis ~110 Hz statt ~157 Hz
+- Presets: H_STORYTELLER (Szenen), H_STORY_VOICE (Episoden-Standard). Hörprobe: output/stimmprobe-alt-vs-neu.mp3
+
+## Episode: Every Day At 3 PM The Floor Turns Into Lava (17.12.2026)
+- Skript: scripts/make_lava_episode.py – 20 Szenen, Erzähler H_STORYTELLER, Max/Leo, sprechender Hund (H_MANAGER deep)
+- Neu: Effekt `lava` (renderer/src/lava.js: glühende fließende Lava steigt/versinkt, Blasen, oranges Licht von unten; lava_level, rise, drain)
+- Figuren können auf Requisiten stehen (offset y: Bank 1.25, Autodach 3.45, Brunnenrand 1.2); Hund mit scale 0.55

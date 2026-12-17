@@ -1,0 +1,2606 @@
+{
+ "id": "the-floor-is-lava",
+ "title": "In This Town, Every Day At 3 PM The Floor Turns Into Lava",
+ "premise": "Standalone adventure for all ages: every day at 3 PM the floor turns into lava. Max forgets the time, escapes over a bench, a car roof and the fountain, rescues a little dog from the lava - and the dog speaks: same time tomorrow?",
+ "duration": {
+  "min": 65,
+  "max": 100
+ },
+ "voice": {
+  "engine": "chatterbox",
+  "model": "turbo",
+  "no_stretch": true,
+  "max_gap": 0.4,
+  "temperature": 0.8,
+  "name": "am_onyx*0.5+am_fenrir*0.5",
+  "prompt": "assets/voices/h_storyteller.wav",
+  "default_tag": "[narration]",
+  "speed": 1.0,
+  "lang": "en-us",
+  "pace": "natural",
+  "max_speed": 1.15
+ },
+ "captions": {
+  "max_words": 1
+ },
+ "music": {
+  "track": "synth:fun",
+  "volume": 0.36
+ },
+ "caption_keywords": [
+  "three",
+  "lava",
+  "bench",
+  "car",
+  "fountain",
+  "dog",
+  "legend",
+  "jumped",
+  "safe",
+  "tomorrow"
+ ],
+ "caption_keywords_red": [
+  "lava",
+  "forgot",
+  "seconds",
+  "rising",
+  "five",
+  "four",
+  "three...",
+  "red",
+  "glow",
+  "fifty-nine"
+ ],
+ "cast": [
+  {
+   "id": "max",
+   "name": "Max",
+   "role": "hero",
+   "look": {
+    "skin": "#eac086",
+    "hair": "#4a2c17",
+    "hair_style": "messy",
+    "shirt": "#ff7b00",
+    "jacket": "#2b2d42",
+    "pants": "#3d405b",
+    "shoes": "#ffffff",
+    "sole": "#4cc9f0",
+    "accessory": "none",
+    "face": "neutral",
+    "backpack": "#e63946"
+   }
+  },
+  {
+   "id": "max2",
+   "name": "Max",
+   "role": "hero",
+   "look": {
+    "skin": "#eac086",
+    "hair": "#4a2c17",
+    "hair_style": "messy",
+    "shirt": "#ff7b00",
+    "jacket": "#2b2d42",
+    "pants": "#3d405b",
+    "shoes": "#ffffff",
+    "sole": "#4cc9f0",
+    "accessory": "none",
+    "face": "neutral",
+    "backpack": "#e63946"
+   }
+  },
+  {
+   "id": "leo",
+   "name": "Leo",
+   "role": "friend",
+   "look": {
+    "skin": "#8d5524",
+    "hair": "#1b1b1b",
+    "hair_style": "cap",
+    "shirt": "#3a86ff",
+    "pants": "#1d3557",
+    "shoes": "#ffbe0b",
+    "accessory": "none",
+    "face": "happy"
+   }
+  },
+  {
+   "id": "lily",
+   "name": "Lily",
+   "role": "friend",
+   "look": {
+    "skin": "#f1c27d",
+    "hair": "#f4d35e",
+    "hair_style": "ponytail",
+    "shirt": "#ff8fab",
+    "pants": "#5e60ce",
+    "shoes": "#ffffff",
+    "accessory": "none",
+    "face": "happy"
+   }
+  },
+  {
+   "id": "townsfolk",
+   "role": "crowd",
+   "look": {}
+  }
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "narration": "In this town, every single day at exactly three P.M.... the floor turns into lava.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      6
+     ],
+     "facing": 0
+    },
+    {
+     "id": "townsfolk",
+     "action": "walk",
+     "count": 8
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      16,
+      34
+     ],
+     "to": [
+      0,
+      7,
+      16
+     ],
+     "look": [
+      0,
+      2,
+      -10
+     ],
+     "fov": 52,
+     "ease": "inout",
+     "look_to": [
+      0,
+      3.6,
+      6
+     ],
+     "fov_to": 46
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "leaves",
+     "count": 50,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "day_card",
+     "text": "3:00 PM",
+     "sub": "EVERY DAY",
+     "color": "#ff6a1f",
+     "duration": 1.5,
+     "y": 0.25,
+     "on_word": "three"
+    },
+    {
+     "type": "lava",
+     "rise": 0.9,
+     "lava_level": 0.5,
+     "duration": 30,
+     "on_word": "lava."
+    },
+    {
+     "type": "flash",
+     "color": "#ff6a1f",
+     "duration": 0.4,
+     "on_word": "lava."
+    },
+    {
+     "type": "shake",
+     "on_word": "lava."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "clock_tick",
+     "on_word": "three",
+     "volume": 0.5
+    },
+    {
+     "name": "rumble",
+     "on_word": "lava.",
+     "volume": 0.8
+    },
+    {
+     "name": "vine_boom",
+     "on_word": "lava.",
+     "volume": 0.6
+    }
+   ],
+   "music": "intro",
+   "props": [
+    {
+     "type": "bench",
+     "id": "bench",
+     "position": "center",
+     "offset": [
+      -4.5,
+      0,
+      3
+     ]
+    },
+    {
+     "type": "car",
+     "id": "car",
+     "position": "center",
+     "offset": [
+      4.5,
+      0,
+      -2
+     ],
+     "color": "#3a86ff"
+    },
+    {
+     "type": "fountain",
+     "id": "fountain",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -13
+     ]
+    }
+   ],
+   "grade": "pop",
+   "emotion": "mysterious",
+   "pause_after": 0.4
+  },
+  {
+   "id": "rules",
+   "narration": "Everyone knows the rules. At two fifty-nine, the whole town climbs onto something high.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "leo",
+     "action": "jump",
+     "position": "center",
+     "offset": [
+      4.1,
+      3.45,
+      -2
+     ],
+     "facing": -20
+    },
+    {
+     "id": "lily",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      -3.6,
+      1.25,
+      3.2
+     ],
+     "facing": 20
+    },
+    {
+     "id": "townsfolk",
+     "action": "walk",
+     "count": 6
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      7,
+      22
+     ],
+     "to": [
+      0,
+      6,
+      18
+     ],
+     "look": [
+      0,
+      2.4,
+      0
+     ],
+     "fov": 50,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      -1,
+      4.6,
+      12
+     ],
+     "to": [
+      -0.6,
+      4.6,
+      10.6
+     ],
+     "look": [
+      3.6,
+      4.6,
+      -2
+     ],
+     "fov": 48,
+     "ease": "inout",
+     "at": 2.6
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "leaves",
+     "count": 50,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "day_card",
+     "text": "2:59 PM",
+     "sub": "CLIMB!",
+     "color": "#ffd60a",
+     "duration": 1.3,
+     "y": 0.25,
+     "on_word": "fifty-nine,"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "clock_tick",
+     "on_word": "fifty-nine,",
+     "volume": 0.5
+    },
+    {
+     "name": "whoosh",
+     "on_word": "climbs",
+     "volume": 0.4
+    }
+   ],
+   "music": "build",
+   "props": [
+    {
+     "type": "bench",
+     "id": "bench",
+     "position": "center",
+     "offset": [
+      -4.5,
+      0,
+      3
+     ]
+    },
+    {
+     "type": "car",
+     "id": "car",
+     "position": "center",
+     "offset": [
+      4.5,
+      0,
+      -2
+     ],
+     "color": "#3a86ff"
+    },
+    {
+     "type": "fountain",
+     "id": "fountain",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -13
+     ]
+    }
+   ],
+   "grade": "pop",
+   "emotion": "suspense",
+   "pause_after": 0.25
+  },
+  {
+   "id": "phone",
+   "narration": "But today, Max was so busy watching videos on his phone... that he completely forgot the time.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "phone",
+     "position": "center",
+     "move": [
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       7.5
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      5.4,
+      18
+     ],
+     "to": [
+      0,
+      5.2,
+      16.5
+     ],
+     "look": [
+      0,
+      4.2,
+      5
+     ],
+     "fov": 48,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "leaves",
+     "count": 40,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "FORGOT THE TIME",
+     "screen": [
+      0,
+      0.55
+     ],
+     "color": "#ff3b4f",
+     "size": 5,
+     "duration": 1.4,
+     "on_word": "forgot"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "blip",
+     "on_word": "phone...",
+     "volume": 0.4
+    },
+    {
+     "name": "record_scratch",
+     "on_word": "forgot",
+     "volume": 0.5
+    }
+   ],
+   "props": [
+    {
+     "type": "bench",
+     "id": "bench",
+     "position": "center",
+     "offset": [
+      -4.5,
+      0,
+      3
+     ]
+    },
+    {
+     "type": "car",
+     "id": "car",
+     "position": "center",
+     "offset": [
+      4.5,
+      0,
+      -2
+     ],
+     "color": "#3a86ff"
+    },
+    {
+     "type": "fountain",
+     "id": "fountain",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -13
+     ]
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.3
+  },
+  {
+   "id": "leo",
+   "narration": "Max! It's two fifty-nine! Get off the ground, right now!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "leo",
+     "action": "point",
+     "position": "center",
+     "offset": [
+      4.1,
+      3.45,
+      -2
+     ],
+     "facing": 0
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      3,
+      5.2,
+      9
+     ],
+     "to": [
+      3.4,
+      5.4,
+      8
+     ],
+     "look": [
+      4.1,
+      5.8,
+      -2
+     ],
+     "fov": 48,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_eric*0.6+am_liam*0.4",
+    "prompt": "assets/voices/h_friend.wav"
+   },
+   "props": [
+    {
+     "type": "bench",
+     "id": "bench",
+     "position": "center",
+     "offset": [
+      -4.5,
+      0,
+      3
+     ]
+    },
+    {
+     "type": "car",
+     "id": "car",
+     "position": "center",
+     "offset": [
+      4.5,
+      0,
+      -2
+     ],
+     "color": "#3a86ff"
+    },
+    {
+     "type": "fountain",
+     "id": "fountain",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -13
+     ]
+    }
+   ],
+   "grade": "pop",
+   "emotion": "scared",
+   "pause_after": 0.2
+  },
+  {
+   "id": "alarm",
+   "narration": "The town alarm began to ring. Ten seconds left.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "shocked",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      6
+     ],
+     "facing": 0
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      5,
+      15
+     ],
+     "to": [
+      0,
+      4.8,
+      13.6
+     ],
+     "look": [
+      0,
+      4,
+      6
+     ],
+     "fov": 48,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      0,
+      9,
+      22
+     ],
+     "to": [
+      0,
+      7,
+      18
+     ],
+     "look": [
+      0,
+      3.4,
+      4
+     ],
+     "fov": 50,
+     "ease": "inout",
+     "at": 1.8
+    }
+   ],
+   "effects": [
+    {
+     "type": "alert_banner",
+     "title": "⚠ WARNING ⚠",
+     "text": "THE FLOOR IS LAVA|IN 10 SECONDS",
+     "duration": 3.2,
+     "on_word": "alarm"
+    },
+    {
+     "type": "flicker",
+     "duration": 30,
+     "strength": 0.35,
+     "on_word": "alarm"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "alarm",
+     "on_word": "alarm",
+     "volume": 0.6
+    },
+    {
+     "name": "heartbeat",
+     "on_word": "Ten",
+     "volume": 0.6
+    }
+   ],
+   "music": "tension",
+   "props": [
+    {
+     "type": "bench",
+     "id": "bench",
+     "position": "center",
+     "offset": [
+      -4.5,
+      0,
+      3
+     ]
+    },
+    {
+     "type": "car",
+     "id": "car",
+     "position": "center",
+     "offset": [
+      4.5,
+      0,
+      -2
+     ],
+     "color": "#3a86ff"
+    },
+    {
+     "type": "fountain",
+     "id": "fountain",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -13
+     ]
+    }
+   ],
+   "grade": "drama",
+   "emotion": "scared",
+   "pause_after": 0.2
+  },
+  {
+   "id": "run",
+   "narration": "Max ran as fast as he could and jumped onto a bench...",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "run",
+     "position": "center",
+     "move": [
+      [
+       2,
+       8
+      ],
+      [
+       -4.2,
+       4
+      ]
+     ],
+     "look": {
+      "face": "shocked"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      4,
+      4.2,
+      15
+     ],
+     "to": [
+      2.4,
+      4.2,
+      13.4
+     ],
+     "look": [
+      -2,
+      2.6,
+      4
+     ],
+     "fov": 50,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "dust",
+     "count": 40,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "flicker",
+     "duration": 30,
+     "strength": 0.35,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "on_word": "ran",
+     "volume": 0.6
+    },
+    {
+     "name": "whoosh",
+     "on_word": "jumped",
+     "volume": 0.6
+    }
+   ],
+   "music": "drop",
+   "props": [
+    {
+     "type": "bench",
+     "id": "bench",
+     "position": "center",
+     "offset": [
+      -4.5,
+      0,
+      3
+     ]
+    },
+    {
+     "type": "car",
+     "id": "car",
+     "position": "center",
+     "offset": [
+      4.5,
+      0,
+      -2
+     ],
+     "color": "#3a86ff"
+    },
+    {
+     "type": "fountain",
+     "id": "fountain",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -13
+     ]
+    }
+   ],
+   "grade": "drama",
+   "emotion": "excited",
+   "pause_after": 0.0
+  },
+  {
+   "id": "bubble",
+   "narration": "...just as the lava came bubbling up out of the ground!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "scared",
+     "position": "center",
+     "offset": [
+      -4.5,
+      1.25,
+      3.2
+     ],
+     "facing": 20
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      -1,
+      4.6,
+      14
+     ],
+     "to": [
+      -1.6,
+      5.4,
+      12
+     ],
+     "look": [
+      -4.2,
+      2.6,
+      2
+     ],
+     "fov": 50,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      0,
+      14,
+      20
+     ],
+     "to": [
+      0,
+      13,
+      17
+     ],
+     "look": [
+      -2,
+      0,
+      0
+     ],
+     "fov": 55,
+     "ease": "inout",
+     "at": 2.0
+    }
+   ],
+   "effects": [
+    {
+     "type": "lava",
+     "rise": 2.2,
+     "lava_level": 0.5,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "ambient",
+     "kind": "embers",
+     "count": 80,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "shake",
+     "at": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "rumble",
+     "at": 0,
+     "volume": 0.9
+    },
+    {
+     "name": "explosion",
+     "on_word": "bubbling",
+     "volume": 0.4
+    }
+   ],
+   "props": [
+    {
+     "type": "bench",
+     "id": "bench",
+     "position": "center",
+     "offset": [
+      -4.5,
+      0,
+      3
+     ]
+    },
+    {
+     "type": "car",
+     "id": "car",
+     "position": "center",
+     "offset": [
+      4.5,
+      0,
+      -2
+     ],
+     "color": "#3a86ff"
+    },
+    {
+     "type": "fountain",
+     "id": "fountain",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -13
+     ]
+    }
+   ],
+   "grade": "crimson",
+   "emotion": "scared",
+   "pause_after": 0.35
+  },
+  {
+   "id": "phew",
+   "narration": "Phew... okay. That was way too close.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      -4.5,
+      1.25,
+      3.2
+     ],
+     "facing": 0
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      -4.4,
+      6.4,
+      11
+     ],
+     "to": [
+      -4.4,
+      6.2,
+      9.8
+     ],
+     "look": [
+      -4.5,
+      5.6,
+      3.2
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav",
+    "tag": "[sigh]"
+   },
+   "effects": [
+    {
+     "type": "lava",
+     "rise": 0.01,
+     "lava_level": 0.5,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "ambient",
+     "kind": "embers",
+     "count": 70,
+     "duration": 30,
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "bench",
+     "id": "bench",
+     "position": "center",
+     "offset": [
+      -4.5,
+      0,
+      3
+     ]
+    },
+    {
+     "type": "car",
+     "id": "car",
+     "position": "center",
+     "offset": [
+      4.5,
+      0,
+      -2
+     ],
+     "color": "#3a86ff"
+    },
+    {
+     "type": "fountain",
+     "id": "fountain",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -13
+     ]
+    }
+   ],
+   "grade": "crimson",
+   "emotion": "frustrated",
+   "pause_after": 0.2
+  },
+  {
+   "id": "bark",
+   "narration": "But then, Max heard a tiny bark. A little dog was trapped on the old fountain!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "shocked",
+     "position": "center",
+     "offset": [
+      -4.5,
+      1.25,
+      3.2
+     ],
+     "facing": 160
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      -2,
+      6.5,
+      13
+     ],
+     "to": [
+      -2.4,
+      6.2,
+      11.6
+     ],
+     "look": [
+      -1,
+      2.4,
+      -6
+     ],
+     "fov": 50,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      7,
+      5,
+      -5
+     ],
+     "to": [
+      6.4,
+      4.8,
+      -6
+     ],
+     "look": [
+      2.6,
+      1.8,
+      -8.6
+     ],
+     "fov": 44,
+     "ease": "inout",
+     "at": 2.4
+    }
+   ],
+   "effects": [
+    {
+     "type": "lava",
+     "rise": 0.01,
+     "lava_level": 0.5,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "ambient",
+     "kind": "embers",
+     "count": 70,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "WOOF!",
+     "screen": [
+      0,
+      0.55
+     ],
+     "color": "#ffd60a",
+     "size": 5,
+     "duration": 0.8,
+     "on_word": "bark."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "on_word": "bark.",
+     "volume": 0.5
+    },
+    {
+     "name": "vine_boom",
+     "on_word": "trapped",
+     "volume": 0.5
+    }
+   ],
+   "music": "tension",
+   "props": [
+    {
+     "type": "bench",
+     "id": "bench",
+     "position": "center",
+     "offset": [
+      -4.5,
+      0,
+      3
+     ]
+    },
+    {
+     "type": "car",
+     "id": "car",
+     "position": "center",
+     "offset": [
+      4.5,
+      0,
+      -2
+     ],
+     "color": "#3a86ff"
+    },
+    {
+     "type": "fountain",
+     "id": "fountain",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -13
+     ]
+    },
+    {
+     "type": "dog",
+     "id": "dog",
+     "position": "center",
+     "offset": [
+      2.6,
+      1.2,
+      -8.6
+     ],
+     "rotation": 40,
+     "scale": 0.55
+    }
+   ],
+   "grade": "crimson",
+   "emotion": "suspense",
+   "pause_after": 0.3
+  },
+  {
+   "id": "coming",
+   "narration": "Hold on, little buddy! I'm coming to get you!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "point",
+     "position": "center",
+     "offset": [
+      -4.5,
+      1.25,
+      3.2
+     ],
+     "facing": 0
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      -3.4,
+      3.2,
+      10
+     ],
+     "to": [
+      -3.6,
+      3.4,
+      9
+     ],
+     "look": [
+      -4.5,
+      5,
+      3.2
+     ],
+     "fov": 48,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav"
+   },
+   "effects": [
+    {
+     "type": "lava",
+     "rise": 0.01,
+     "lava_level": 0.5,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "ambient",
+     "kind": "embers",
+     "count": 70,
+     "duration": 30,
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "bench",
+     "id": "bench",
+     "position": "center",
+     "offset": [
+      -4.5,
+      0,
+      3
+     ]
+    },
+    {
+     "type": "car",
+     "id": "car",
+     "position": "center",
+     "offset": [
+      4.5,
+      0,
+      -2
+     ],
+     "color": "#3a86ff"
+    },
+    {
+     "type": "fountain",
+     "id": "fountain",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -13
+     ]
+    },
+    {
+     "type": "dog",
+     "id": "dog",
+     "position": "center",
+     "offset": [
+      2.6,
+      1.2,
+      -8.6
+     ],
+     "rotation": 40,
+     "scale": 0.55
+    }
+   ],
+   "grade": "crimson",
+   "emotion": "excited",
+   "pause_after": 0.15
+  },
+  {
+   "id": "hop",
+   "narration": "He jumped from the bench onto a car roof... and from the car, all the way to the fountain!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "jump",
+     "position": "center",
+     "offset": [
+      4.1,
+      3.45,
+      -2
+     ],
+     "facing": 210
+    },
+    {
+     "id": "max2",
+     "action": "jump",
+     "position": "center",
+     "offset": [
+      0.6,
+      1.2,
+      -8.2
+     ],
+     "facing": 160
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      9,
+      5,
+      8
+     ],
+     "to": [
+      8,
+      5.6,
+      6.5
+     ],
+     "look": [
+      4,
+      4.6,
+      -2
+     ],
+     "fov": 50,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      -3,
+      3.4,
+      1
+     ],
+     "to": [
+      -2.4,
+      3.6,
+      0
+     ],
+     "look": [
+      1.6,
+      2.6,
+      -8
+     ],
+     "fov": 50,
+     "ease": "inout",
+     "at": 2.6
+    }
+   ],
+   "effects": [
+    {
+     "type": "lava",
+     "rise": 0.01,
+     "lava_level": 0.5,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "ambient",
+     "kind": "embers",
+     "count": 80,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "fall_in",
+     "target": "max",
+     "at": 0,
+     "height": 5,
+     "duration": 0.4
+    },
+    {
+     "type": "swap",
+     "on_word": "fountain!",
+     "offset_s": -0.2,
+     "from": "max",
+     "to": "max2",
+     "quiet": true
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "on_word": "jumped",
+     "volume": 0.6
+    },
+    {
+     "name": "impact",
+     "on_word": "roof...",
+     "volume": 0.5
+    },
+    {
+     "name": "whoosh",
+     "on_word": "fountain!",
+     "volume": 0.6,
+     "offset_s": -0.4
+    }
+   ],
+   "music": "drop",
+   "props": [
+    {
+     "type": "bench",
+     "id": "bench",
+     "position": "center",
+     "offset": [
+      -4.5,
+      0,
+      3
+     ]
+    },
+    {
+     "type": "car",
+     "id": "car",
+     "position": "center",
+     "offset": [
+      4.5,
+      0,
+      -2
+     ],
+     "color": "#3a86ff"
+    },
+    {
+     "type": "fountain",
+     "id": "fountain",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -13
+     ]
+    },
+    {
+     "type": "dog",
+     "id": "dog",
+     "position": "center",
+     "offset": [
+      2.6,
+      1.2,
+      -8.6
+     ],
+     "rotation": 40,
+     "scale": 0.55
+    }
+   ],
+   "grade": "crimson",
+   "emotion": "excited",
+   "pause_after": 0.25
+  },
+  {
+   "id": "grab",
+   "narration": "He grabbed the little dog, just in time!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "kneel",
+     "position": "center",
+     "offset": [
+      0.6,
+      1.2,
+      -8.2
+     ],
+     "facing": 150
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      5.5,
+      5,
+      -15
+     ],
+     "to": [
+      5,
+      4.8,
+      -14.4
+     ],
+     "look": [
+      1,
+      2.6,
+      -8.4
+     ],
+     "fov": 48,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "lava",
+     "rise": 0.01,
+     "lava_level": 0.5,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "ambient",
+     "kind": "embers",
+     "count": 70,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "hearts",
+     "target": "max",
+     "on_word": "dog,"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "bling",
+     "on_word": "time!",
+     "volume": 0.5
+    }
+   ],
+   "props": [
+    {
+     "type": "bench",
+     "id": "bench",
+     "position": "center",
+     "offset": [
+      -4.5,
+      0,
+      3
+     ]
+    },
+    {
+     "type": "car",
+     "id": "car",
+     "position": "center",
+     "offset": [
+      4.5,
+      0,
+      -2
+     ],
+     "color": "#3a86ff"
+    },
+    {
+     "type": "fountain",
+     "id": "fountain",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -13
+     ]
+    },
+    {
+     "type": "dog",
+     "id": "dog",
+     "position": "center",
+     "offset": [
+      1.6,
+      1.2,
+      -9.0
+     ],
+     "rotation": 40,
+     "scale": 0.55
+    }
+   ],
+   "grade": "crimson",
+   "emotion": "excited",
+   "pause_after": 0.2
+  },
+  {
+   "id": "rising",
+   "narration": "But the lava kept on rising. Five... four... three...",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "scared",
+     "position": "center",
+     "offset": [
+      0.6,
+      1.2,
+      -8.2
+     ],
+     "facing": 0
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0.6,
+      4.4,
+      2
+     ],
+     "to": [
+      0.6,
+      4.6,
+      0.6
+     ],
+     "look": [
+      0.6,
+      3.4,
+      -8.2
+     ],
+     "fov": 50,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "lava",
+     "rise": 6,
+     "lava_level": 1.05,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "ambient",
+     "kind": "embers",
+     "count": 90,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "flicker",
+     "duration": 30,
+     "strength": 0.4,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "5",
+     "screen": [
+      0,
+      0.5
+     ],
+     "color": "#ff3b4f",
+     "size": 9,
+     "duration": 0.7,
+     "on_word": "Five..."
+    },
+    {
+     "type": "comic_text",
+     "text": "4",
+     "screen": [
+      0,
+      0.5
+     ],
+     "color": "#ff3b4f",
+     "size": 9,
+     "duration": 0.7,
+     "on_word": "four..."
+    },
+    {
+     "type": "comic_text",
+     "text": "3",
+     "screen": [
+      0,
+      0.5
+     ],
+     "color": "#ff3b4f",
+     "size": 9,
+     "duration": 0.7,
+     "on_word": "three..."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": 0,
+     "volume": 0.6
+    },
+    {
+     "name": "clock_tick",
+     "on_word": "Five...",
+     "volume": 0.6
+    },
+    {
+     "name": "clock_tick",
+     "on_word": "four...",
+     "volume": 0.6
+    },
+    {
+     "name": "clock_tick",
+     "on_word": "three...",
+     "volume": 0.6
+    }
+   ],
+   "music": "tension",
+   "props": [
+    {
+     "type": "bench",
+     "id": "bench",
+     "position": "center",
+     "offset": [
+      -4.5,
+      0,
+      3
+     ]
+    },
+    {
+     "type": "car",
+     "id": "car",
+     "position": "center",
+     "offset": [
+      4.5,
+      0,
+      -2
+     ],
+     "color": "#3a86ff"
+    },
+    {
+     "type": "fountain",
+     "id": "fountain",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -13
+     ]
+    },
+    {
+     "type": "dog",
+     "id": "dog",
+     "position": "center",
+     "offset": [
+      1.6,
+      1.2,
+      -9.0
+     ],
+     "rotation": 40,
+     "scale": 0.55
+    }
+   ],
+   "grade": "crimson",
+   "emotion": "scared",
+   "pause_after": 0.4
+  },
+  {
+   "id": "drain",
+   "narration": "Then the clock hit three-oh-one... and the lava sank back into the ground.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "shocked",
+     "position": "center",
+     "offset": [
+      0.6,
+      1.2,
+      -8.2
+     ],
+     "facing": 0
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      9,
+      8
+     ],
+     "to": [
+      0,
+      10,
+      10
+     ],
+     "look": [
+      0,
+      1,
+      -7
+     ],
+     "fov": 55,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "lava",
+     "rise": 0.01,
+     "lava_level": 1.05,
+     "duration": 4.0,
+     "drain": 2.6,
+     "at": 0
+    },
+    {
+     "type": "ambient",
+     "kind": "dust",
+     "count": 40,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "day_card",
+     "text": "3:01 PM",
+     "sub": "SAFE!",
+     "color": "#5cff7a",
+     "duration": 1.4,
+     "y": 0.25,
+     "on_word": "three-oh-one..."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "clock_tick",
+     "on_word": "three-oh-one...",
+     "volume": 0.6
+    },
+    {
+     "name": "slide_up",
+     "on_word": "sank",
+     "volume": 0.5
+    }
+   ],
+   "music": "break",
+   "props": [
+    {
+     "type": "bench",
+     "id": "bench",
+     "position": "center",
+     "offset": [
+      -4.5,
+      0,
+      3
+     ]
+    },
+    {
+     "type": "car",
+     "id": "car",
+     "position": "center",
+     "offset": [
+      4.5,
+      0,
+      -2
+     ],
+     "color": "#3a86ff"
+    },
+    {
+     "type": "fountain",
+     "id": "fountain",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -13
+     ]
+    },
+    {
+     "type": "dog",
+     "id": "dog",
+     "position": "center",
+     "offset": [
+      1.6,
+      1.2,
+      -9.0
+     ],
+     "rotation": 40,
+     "scale": 0.55
+    }
+   ],
+   "grade": "pop",
+   "emotion": "surprised",
+   "pause_after": 0.4
+  },
+  {
+   "id": "cheer",
+   "narration": "The whole town came down and cheered for Max!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "cheer",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -6
+     ],
+     "facing": "camera"
+    },
+    {
+     "id": "leo",
+     "action": "cheer",
+     "position": "center",
+     "offset": [
+      -3,
+      0,
+      -4.4
+     ],
+     "facing": 30
+    },
+    {
+     "id": "lily",
+     "action": "cheer",
+     "position": "center",
+     "offset": [
+      3,
+      0,
+      -4.6
+     ],
+     "facing": -30
+    },
+    {
+     "id": "townsfolk",
+     "action": "cheer",
+     "count": 10
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      3.4,
+      8
+     ],
+     "to": [
+      0,
+      5,
+      5
+     ],
+     "look": [
+      0,
+      4.4,
+      -8
+     ],
+     "fov": 52,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      0,
+      14,
+      14
+     ],
+     "to": [
+      0,
+      12,
+      11
+     ],
+     "look": [
+      0,
+      2,
+      -7
+     ],
+     "fov": 50,
+     "ease": "inout",
+     "at": 1.8
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "confetti",
+     "count": 90,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "fireworks",
+     "duration": 4,
+     "rate": 1.6,
+     "height": 13,
+     "at": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crowd_cheer",
+     "at": 0.1,
+     "volume": 0.7
+    },
+    {
+     "name": "firework",
+     "at": 0.6,
+     "volume": 0.5
+    }
+   ],
+   "props": [
+    {
+     "type": "bench",
+     "id": "bench",
+     "position": "center",
+     "offset": [
+      -4.5,
+      0,
+      3
+     ]
+    },
+    {
+     "type": "car",
+     "id": "car",
+     "position": "center",
+     "offset": [
+      4.5,
+      0,
+      -2
+     ],
+     "color": "#3a86ff"
+    },
+    {
+     "type": "fountain",
+     "id": "fountain",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -13
+     ]
+    }
+   ],
+   "grade": "festival",
+   "emotion": "excited",
+   "pause_after": 0.2
+  },
+  {
+   "id": "legend",
+   "narration": "Bro, you're a legend! Nobody ever goes down there during lava time!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "leo",
+     "action": "talk",
+     "position": "center",
+     "offset": [
+      -1.2,
+      0,
+      -4.4
+     ],
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      -1.2,
+      5.6,
+      4
+     ],
+     "to": [
+      -1.2,
+      5.4,
+      2.8
+     ],
+     "look": [
+      -1.2,
+      4.6,
+      -4.4
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_eric*0.6+am_liam*0.4",
+    "prompt": "assets/voices/h_friend.wav"
+   },
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "confetti",
+     "count": 70,
+     "duration": 30,
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "bench",
+     "id": "bench",
+     "position": "center",
+     "offset": [
+      -4.5,
+      0,
+      3
+     ]
+    },
+    {
+     "type": "car",
+     "id": "car",
+     "position": "center",
+     "offset": [
+      4.5,
+      0,
+      -2
+     ],
+     "color": "#3a86ff"
+    },
+    {
+     "type": "fountain",
+     "id": "fountain",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -13
+     ]
+    }
+   ],
+   "grade": "festival",
+   "emotion": "excited",
+   "pause_after": 0.3
+  },
+  {
+   "id": "hug",
+   "narration": "Max smiled and gave the little dog a big hug.",
+   "setting": "main_street",
+   "time_of_day": "evening",
+   "characters": [
+    {
+     "id": "max",
+     "action": "kneel",
+     "position": "center",
+     "offset": [
+      -0.8,
+      0,
+      -3.6
+     ],
+     "facing": 45
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0.4,
+      3.4,
+      6
+     ],
+     "to": [
+      0.4,
+      3.1,
+      4.6
+     ],
+     "look": [
+      0.3,
+      1.6,
+      -3.5
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "dust",
+     "count": 40,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "hearts",
+     "target": "max",
+     "on_word": "hug."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "bling",
+     "on_word": "hug.",
+     "volume": 0.4
+    }
+   ],
+   "music": "silence",
+   "props": [
+    {
+     "type": "bench",
+     "id": "bench",
+     "position": "center",
+     "offset": [
+      -4.5,
+      0,
+      3
+     ]
+    },
+    {
+     "type": "fountain",
+     "id": "fountain",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -13
+     ]
+    },
+    {
+     "type": "dog",
+     "id": "dog2",
+     "position": "center",
+     "offset": [
+      1.4,
+      0,
+      -3.5
+     ],
+     "rotation": 0,
+     "scale": 0.55
+    }
+   ],
+   "grade": "warm",
+   "emotion": "warm",
+   "pause_after": 0.3
+  },
+  {
+   "id": "glow",
+   "narration": "But then... the dog looked up at him with glowing red eyes.",
+   "setting": "main_street",
+   "time_of_day": "evening",
+   "characters": [
+    {
+     "id": "max",
+     "action": "kneel",
+     "position": "center",
+     "offset": [
+      -0.8,
+      0,
+      -3.6
+     ],
+     "facing": 45
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      2.4,
+      1.8,
+      1.5
+     ],
+     "to": [
+      2.1,
+      1.7,
+      0.8
+     ],
+     "look": [
+      1.4,
+      1.3,
+      -3.5
+     ],
+     "fov": 40,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "sparkle",
+     "prop": "dog2",
+     "duration": 2.5,
+     "radius": 0.8,
+     "height": 0.8,
+     "on_word": "glowing"
+    },
+    {
+     "type": "flash",
+     "color": "#ff1a1a",
+     "duration": 0.4,
+     "on_word": "red"
+    },
+    {
+     "type": "flicker",
+     "duration": 30,
+     "strength": 0.5,
+     "on_word": "red"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vine_boom",
+     "on_word": "glowing",
+     "volume": 0.6
+    },
+    {
+     "name": "static",
+     "on_word": "red",
+     "volume": 0.3
+    }
+   ],
+   "music": "tension",
+   "props": [
+    {
+     "type": "bench",
+     "id": "bench",
+     "position": "center",
+     "offset": [
+      -4.5,
+      0,
+      3
+     ]
+    },
+    {
+     "type": "fountain",
+     "id": "fountain",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -13
+     ]
+    },
+    {
+     "type": "dog",
+     "id": "dog2",
+     "position": "center",
+     "offset": [
+      1.4,
+      0,
+      -3.5
+     ],
+     "rotation": 0,
+     "scale": 0.55
+    }
+   ],
+   "grade": "horror",
+   "emotion": "mysterious",
+   "pause_after": 0.3
+  },
+  {
+   "id": "dog",
+   "narration": "Thanks for playing, kid. Same time tomorrow?",
+   "setting": "main_street",
+   "time_of_day": "evening",
+   "characters": [
+    {
+     "id": "max",
+     "action": "shocked",
+     "position": "center",
+     "offset": [
+      -0.8,
+      0,
+      -3.6
+     ],
+     "facing": 45
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      1.8,
+      1.6,
+      0.2
+     ],
+     "to": [
+      1.7,
+      1.5,
+      -0.4
+     ],
+     "look": [
+      1.4,
+      1.2,
+      -3.5
+     ],
+     "fov": 38,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "bm_george",
+    "lang": "en-gb",
+    "prompt": "assets/voices/h_manager.wav",
+    "fx": "deep"
+   },
+   "effects": [
+    {
+     "type": "glitch",
+     "duration": 0.5,
+     "on_word": "tomorrow?"
+    },
+    {
+     "type": "flicker",
+     "duration": 30,
+     "strength": 0.5,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vine_boom",
+     "on_word": "tomorrow?",
+     "volume": 0.8
+    }
+   ],
+   "props": [
+    {
+     "type": "bench",
+     "id": "bench",
+     "position": "center",
+     "offset": [
+      -4.5,
+      0,
+      3
+     ]
+    },
+    {
+     "type": "fountain",
+     "id": "fountain",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -13
+     ]
+    },
+    {
+     "type": "dog",
+     "id": "dog2",
+     "position": "center",
+     "offset": [
+      1.4,
+      0,
+      -3.5
+     ],
+     "rotation": 0,
+     "scale": 0.55
+    }
+   ],
+   "grade": "horror",
+   "emotion": "mysterious",
+   "pause_after": 0.6
+  },
+  {
+   "id": "final",
+   "narration": "And every clock in town... went back to two fifty-nine.",
+   "setting": "main_street",
+   "time_of_day": "evening",
+   "characters": [
+    {
+     "id": "max",
+     "action": "scared",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -3.6
+     ],
+     "facing": 0
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      6.4,
+      7
+     ],
+     "to": [
+      0,
+      6.2,
+      6
+     ],
+     "look": [
+      0,
+      5.4,
+      -3.6
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "day_card",
+     "text": "2:59 PM",
+     "sub": "AGAIN...",
+     "color": "#ff3b4f",
+     "duration": 1.6,
+     "y": 0.25,
+     "on_word": "fifty-nine."
+    },
+    {
+     "type": "glitch",
+     "duration": 0.5,
+     "on_word": "fifty-nine."
+    },
+    {
+     "type": "blackout",
+     "on_word": "fifty-nine.",
+     "offset_s": 1.4
+    }
+   ],
+   "sfx": [
+    {
+     "name": "clock_tick",
+     "on_word": "back",
+     "volume": 0.6
+    },
+    {
+     "name": "final_hit",
+     "on_word": "fifty-nine.",
+     "volume": 0.8
+    }
+   ],
+   "props": [
+    {
+     "type": "bench",
+     "id": "bench",
+     "position": "center",
+     "offset": [
+      -4.5,
+      0,
+      3
+     ]
+    },
+    {
+     "type": "fountain",
+     "id": "fountain",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -13
+     ]
+    }
+   ],
+   "grade": "horror",
+   "pause_after": 1.2,
+   "emotion": "suspense"
+  }
+ ]
+}

@@ -40,6 +40,10 @@ H_FRIEND = {**HUMAN, "name": "am_eric*0.6+am_liam*0.4", "prompt": "assets/voices
 H_MANAGER = {**HUMAN, "name": "bm_george", "lang": "en-gb", "prompt": "assets/voices/h_manager.wav"}
 H_GIRL = {**HUMAN, "name": "af_heart*0.7+af_bella*0.3", "prompt": "assets/voices/h_girl.wav"}
 H_MOM = {**HUMAN, "name": "af_heart", "prompt": "assets/voices/h_mom.wav"}
+# Tiefer, männlicher Story-Erzähler (Wunsch des Nutzers, 17.12.2026): Probe = h_narrator.wav, Klangfarbe 1,5 Halbtöne
+# tiefer (inkl. Formanten → "größere" Stimme). Ergebnis ~110 Hz Grundton statt ~157 Hz – typische Lage von Story-Erzählern.
+H_STORYTELLER = {**HUMAN, "name": "am_onyx*0.5+am_fenrir*0.5", "prompt": "assets/voices/h_storyteller.wav", "default_tag": "[narration]"}
+H_STORY_VOICE = {**H_STORYTELLER, "speed": 1.0, "lang": "en-us", "pace": "natural", "max_speed": 1.15}
 H_EPISODE_VOICE = {**H_NARRATOR, "speed": 1.0, "lang": "en-us", "pace": "natural", "max_speed": 1.15}
 
 # Nur-Kokoro-Varianten (schnell, ohne Chatterbox)

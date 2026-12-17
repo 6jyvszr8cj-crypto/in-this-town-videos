@@ -1196,7 +1196,8 @@
                     "fireworks",
                     "speech",
                     "tag",
-                    "aura_meter"
+                    "aura_meter",
+                    "lava"
                   ]
                 },
                 "target": {
@@ -1670,6 +1671,24 @@
                   "minimum": 0,
                   "maximum": 10,
                   "description": "aura_meter: Sekunden fürs Hochzählen"
+                },
+                "rise": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 30,
+                  "description": "lava: Sekunden bis Endhöhe"
+                },
+                "drain": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 30,
+                  "description": "lava: Sekunden Absinken am Ende"
+                },
+                "lava_level": {
+                  "type": "number",
+                  "minimum": -5,
+                  "maximum": 10,
+                  "description": "lava: Endhöhe der Lava"
                 }
               }
             }
