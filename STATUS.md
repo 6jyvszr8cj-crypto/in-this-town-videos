@@ -99,7 +99,8 @@
 - assets/voices/h_storyteller.wav = h_narrator.wav 1,5 Halbtöne tiefer (inkl. Formanten); Ergebnis ~110 Hz statt ~157 Hz
 - Presets: H_STORYTELLER (Szenen), H_STORY_VOICE (Episoden-Standard). Hörprobe: output/stimmprobe-alt-vs-neu.mp3
 
-## Episode: Every Day At 3 PM The Floor Turns Into Lava (17.12.2026)
+## Episode: Every Day At 3 PM The Floor Turns Into Lava (fertig, 17.12.2026)
 - Skript: scripts/make_lava_episode.py – 20 Szenen, Erzähler H_STORYTELLER, Max/Leo, sprechender Hund (H_MANAGER deep)
 - Neu: Effekt `lava` (renderer/src/lava.js: glühende fließende Lava steigt/versinkt, Blasen, oranges Licht von unten; lava_level, rise, drain)
 - Figuren können auf Requisiten stehen (offset y: Bank 1.25, Autodach 3.45, Brunnenrand 1.2); Hund mit scale 0.55
+- Ergebnis: output/the-floor-is-lava-at-3pm.mp4 (81,2 s, -14 LUFS)
