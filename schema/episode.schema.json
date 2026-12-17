@@ -1195,7 +1195,8 @@
                     "ambient",
                     "fireworks",
                     "speech",
-                    "tag"
+                    "tag",
+                    "aura_meter"
                   ]
                 },
                 "target": {
@@ -1663,6 +1664,12 @@
                 },
                 "glitch_out": {
                   "type": "number"
+                },
+                "ramp": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 10,
+                  "description": "aura_meter: Sekunden fürs Hochzählen"
                 }
               }
             }

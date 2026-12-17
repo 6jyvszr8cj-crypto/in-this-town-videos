@@ -236,3 +236,67 @@ export function bigButton() {
   g.userData.update = (t) => { halo.material.opacity = 0.1 + 0.1 * Math.abs(Math.sin(t * 4)); };
   return g;
 }
+
+// ---------------- Aura-Zähler über dem Kopf ----------------
+const fmtNum = (n) => (n < 0 ? '-' : '+') + Math.abs(Math.round(n)).toLocaleString('en-US');
+/** {type:"aura_meter", target (Figur oder "townsfolk"), from, to, at, ramp (Sekunden fürs Hochzählen), duration,
+ *   text (fester Text statt Zahl, z.B. "ERROR"), color (sonst grün/rot nach Vorzeichen, gold ab 1 Mio.), scale} */
+export class AuraMeter {
+  constructor(e, ctx) {
+    this.t0 = e.t; this.dur = e.duration || 999; this.cnt = e.ramp ?? 0.9;
+    this.from = e.from ?? e.to ?? 0; this.to = e.to ?? this.from; this.fixed = e.text || null; this.col = e.color || null;
+    this.sc = e.scale || 1;
+    const list = /^(townsfolk|crowd)$/.test(e.target || '') ? (ctx.crowd || []) : [ctx.actor(e.target)].filter(Boolean);
+    this.items = list.map((a, i) => {
+      const c = document.createElement('canvas'); c.width = 640; c.height = 240;
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = SRGB;
+      const m = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false, fog: false });
+      m.toneMapped = false;
+      const s = new THREE.Sprite(m); s.center.set(0.5, 0); s.renderOrder = 13; s.visible = false;
+      ctx.scene.add(s);
+      // Menge: jede Person eigener Zufallswert um "to"
+      const r = rng(`aura${e.t}${i}`);
+      const val = list.length > 1 ? Math.round((this.to * r.range(0.3, 1.6)) / 10) * 10 : this.to;
+      (a._auras ||= []).push(this); // mehrere Zähler pro Figur: immer nur der zuletzt gestartete ist sichtbar
+      return { a, s, c, tex, ph: i * 1.3, val, last: null };
+    });
+    this.v = new THREE.Vector3();
+  }
+
+  draw(it, label, color, glowK) {
+    const g = it.c.getContext('2d');
+    g.clearRect(0, 0, 640, 240);
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = 'rgba(8,8,18,0.62)'; rr(g, 30, 40, 580, 170, 52); g.fill();
+    g.shadowColor = color; g.shadowBlur = 18 + 30 * glowK;
+    g.strokeStyle = color; g.lineWidth = 9; rr(g, 30, 40, 580, 170, 52); g.stroke();
+    g.font = FONT(900, 44); g.fillStyle = '#ffffff'; g.shadowBlur = 0; g.fillText('AURA', 320, 82);
+    let fs = 96; g.font = FONT(900, fs);
+    while (g.measureText(label).width > 540 && fs > 40) { fs -= 6; g.font = FONT(900, fs); }
+    g.shadowBlur = 20 + 30 * glowK; g.fillStyle = color; g.fillText(label, 320, 152);
+    it.tex.needsUpdate = true;
+  }
+
+  update(t) {
+    const u = t - this.t0;
+    for (const it of this.items) {
+      const { a, s } = it; const c = a.c;
+      const newer = a._auras.some((o) => o !== this && o.t0 > this.t0 && o.t0 <= t);
+      const on = u >= 0 && u < this.dur && !newer;
+      s.visible = on && c.root.visible; if (!s.visible) continue;
+      const k = this.cnt > 0 ? easeOut(clamp(u / this.cnt)) : 1;
+      const target = this.items.length > 1 ? it.val : this.to;
+      const val = this.from + (target - this.from) * k;
+      const label = this.fixed ? (k < 1 ? fmtNum(val) : this.fixed) : fmtNum(val);
+      const color = this.col || (Math.abs(val) >= 1e6 ? '#ffd23f' : val < 0 ? '#ff3b4f' : '#5cff7a');
+      const glowK = k < 1 ? 1 : 0.3 + 0.3 * Math.sin(t * 5 + it.ph);
+      const key = label + color + Math.round(glowK * 6);
+      if (key !== it.last) { this.draw(it, label, color, glowK); it.last = key; }
+      c.root.updateWorldMatrix(true, false);
+      const p = c.root.getWorldPosition(this.v), sc = c.look.scale;
+      const pop = easeOut(clamp(u / 0.25)) * (1 + (k < 1 ? 0.12 * Math.sin(u * 40) : 0));
+      s.position.set(p.x, p.y + c.headHeight + 1.25 * sc + Math.sin(t * 2 + it.ph) * 0.08, p.z);
+      s.scale.set(2.6 * sc * pop * this.sc, 0.975 * sc * pop * this.sc, 1);
+    }
+  }
+}

@@ -1,0 +1,2159 @@
+{
+ "id": "everyone-has-an-aura-meter",
+ "title": "In This Town, Everyone Has An Aura Meter",
+ "premise": "Standalone meme story, first person: everyone has an aura meter above their head. Max sits at minus nine thousand, Chad at one million. Farming aura fails, until a runaway truck rolls toward a little girl, Chad runs away and Max saves her - his meter overflows to ERROR. Twist: the girl thanks him with plus ten aura.",
+ "duration": {
+  "min": 65,
+  "max": 100
+ },
+ "voice": {
+  "engine": "chatterbox",
+  "model": "turbo",
+  "no_stretch": true,
+  "max_gap": 0.4,
+  "temperature": 0.8,
+  "name": "am_puck*0.6+am_eric*0.4",
+  "prompt": "assets/voices/h_max.wav"
+ },
+ "captions": {
+  "max_words": 1
+ },
+ "music": {
+  "track": "synth:fun",
+  "volume": 0.36
+ },
+ "caption_keywords": [
+  "aura",
+  "million",
+  "chad",
+  "farm",
+  "rizz",
+  "sunglasses",
+  "saved",
+  "hero",
+  "error",
+  "infinite",
+  "right",
+  "ten"
+ ],
+ "caption_keywords_red": [
+  "minus",
+  "nine",
+  "thousand",
+  "truck",
+  "ran",
+  "away",
+  "tripped",
+  "underground",
+  "only"
+ ],
+ "cast": [
+  {
+   "id": "max",
+   "name": "Max",
+   "role": "hero",
+   "look": {
+    "skin": "#eac086",
+    "hair": "#4a2c17",
+    "hair_style": "messy",
+    "shirt": "#ff7b00",
+    "jacket": "#2b2d42",
+    "pants": "#3d405b",
+    "shoes": "#ffffff",
+    "sole": "#4cc9f0",
+    "accessory": "none",
+    "face": "neutral",
+    "backpack": "#e63946"
+   }
+  },
+  {
+   "id": "chad",
+   "name": "Chad",
+   "role": "rival",
+   "look": {
+    "skin": "#f1c27d",
+    "hair": "#f4d35e",
+    "hair_style": "spiky",
+    "shirt": "#ffffff",
+    "jacket": "#111111",
+    "pants": "#1d3557",
+    "shoes": "#ffffff",
+    "accessory": "sunglasses",
+    "face": "smug"
+   }
+  },
+  {
+   "id": "lily",
+   "name": "Lily",
+   "role": "crush",
+   "look": {
+    "skin": "#c68642",
+    "hair": "#2b1b10",
+    "hair_style": "ponytail",
+    "shirt": "#c77dff",
+    "pants": "#3a0ca3",
+    "shoes": "#ffffff",
+    "accessory": "none",
+    "face": "happy"
+   }
+  },
+  {
+   "id": "mia",
+   "name": "Mia",
+   "role": "kid",
+   "look": {
+    "skin": "#ffdbac",
+    "hair": "#d9480f",
+    "hair_style": "ponytail",
+    "shirt": "#ffd60a",
+    "pants": "#4cc9f0",
+    "shoes": "#ff4d6d",
+    "accessory": "none",
+    "face": "happy",
+    "size": 0.8
+   }
+  },
+  {
+   "id": "townsfolk",
+   "role": "crowd",
+   "look": {}
+  }
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "narration": "In this town, everyone has an aura meter floating above their head.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      6
+     ],
+     "facing": 0
+    },
+    {
+     "id": "townsfolk",
+     "action": "walk",
+     "count": 10
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      16,
+      34
+     ],
+     "to": [
+      0,
+      6.5,
+      15
+     ],
+     "look": [
+      0,
+      2,
+      -10
+     ],
+     "fov": 52,
+     "ease": "inout",
+     "look_to": [
+      0,
+      4.6,
+      6
+     ],
+     "fov_to": 46
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "leaves",
+     "count": 60,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "aura_meter",
+     "target": "townsfolk",
+     "ramp": 0.8,
+     "duration": 30,
+     "from": 0,
+     "to": 900,
+     "on_word": "aura"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0.1,
+     "volume": 0.4
+    },
+    {
+     "name": "level_up",
+     "on_word": "aura",
+     "volume": 0.5
+    }
+   ],
+   "music": "intro",
+   "grade": "pop",
+   "emotion": "mysterious",
+   "pause_after": 0.3
+  },
+  {
+   "id": "mine",
+   "narration": "And mine? Mine was at minus nine thousand.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "sad",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      6
+     ],
+     "facing": "camera"
+    },
+    {
+     "id": "townsfolk",
+     "action": "walk",
+     "count": 6
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      6.4,
+      14
+     ],
+     "to": [
+      0,
+      6.2,
+      12
+     ],
+     "look": [
+      0,
+      5.6,
+      6
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "leaves",
+     "count": 50,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "aura_meter",
+     "target": "townsfolk",
+     "ramp": 0,
+     "duration": 30,
+     "from": 800,
+     "to": 800,
+     "at": 0
+    },
+    {
+     "type": "aura_meter",
+     "target": "max",
+     "ramp": 1.2,
+     "duration": 30,
+     "from": 0,
+     "to": -9000,
+     "on_word": "minus"
+    },
+    {
+     "type": "shake",
+     "on_word": "thousand."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "power_down",
+     "on_word": "minus",
+     "volume": 0.6
+    },
+    {
+     "name": "vine_boom",
+     "on_word": "thousand.",
+     "volume": 0.7
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.35
+  },
+  {
+   "id": "trip",
+   "narration": "Last week I tripped in front of my crush. Minus five hundred.",
+   "setting": "park",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "mogged",
+     "position": "center",
+     "offset": [
+      1.6,
+      0,
+      1.2
+     ],
+     "facing": -60
+    },
+    {
+     "id": "lily",
+     "action": "laugh",
+     "position": "center",
+     "offset": [
+      -1.8,
+      0,
+      0.4
+     ],
+     "facing": 40
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      1.8,
+      6.2,
+      15
+     ],
+     "to": [
+      1.4,
+      6,
+      13.4
+     ],
+     "look": [
+      0.6,
+      4.8,
+      0.8
+     ],
+     "fov": 48,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "petals",
+     "count": 60,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "aura_meter",
+     "target": "max",
+     "ramp": 0.6,
+     "duration": 30,
+     "from": -9000,
+     "to": -9500,
+     "on_word": "Minus"
+    },
+    {
+     "type": "aura_meter",
+     "target": "lily",
+     "ramp": 0,
+     "duration": 30,
+     "from": 2400,
+     "to": 2400,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "-500 AURA",
+     "screen": [
+      0,
+      0.55
+     ],
+     "color": "#ff3b4f",
+     "size": 6,
+     "duration": 1.4,
+     "on_word": "Minus"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "slip",
+     "on_word": "tripped",
+     "volume": 0.6
+    },
+    {
+     "name": "record_scratch",
+     "on_word": "Minus",
+     "volume": 0.5
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.3
+  },
+  {
+   "id": "chad",
+   "narration": "And then there's Chad. One million aura. He has never blinked in his life.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "chad",
+     "action": "mog",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      3
+     ],
+     "facing": "camera"
+    },
+    {
+     "id": "townsfolk",
+     "action": "walk",
+     "count": 6
+    }
+   ],
+   "shots": [
+    {
+     "camera": "low_angle",
+     "focus": "chad"
+    },
+    {
+     "camera": "path",
+     "from": [
+      0,
+      6,
+      14
+     ],
+     "to": [
+      0,
+      5.6,
+      11
+     ],
+     "look": [
+      0,
+      4.6,
+      3
+     ],
+     "fov": 44,
+     "ease": "inout",
+     "at": 2.6
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "dust",
+     "count": 50,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "aura_meter",
+     "target": "townsfolk",
+     "ramp": 0,
+     "duration": 30,
+     "from": 800,
+     "to": 800,
+     "at": 0
+    },
+    {
+     "type": "aura_meter",
+     "target": "chad",
+     "ramp": 0,
+     "duration": 30,
+     "from": 1000000,
+     "to": 1000000,
+     "at": 0
+    },
+    {
+     "type": "gold_aura",
+     "target": "chad",
+     "scale": 0.8,
+     "on_word": "million"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "power_up",
+     "on_word": "million",
+     "volume": 0.6
+    },
+    {
+     "name": "bling",
+     "on_word": "blinked",
+     "volume": 0.4
+    }
+   ],
+   "music": "build",
+   "grade": "pop",
+   "emotion": "suspense",
+   "pause_after": 0.25
+  },
+  {
+   "id": "chadline",
+   "narration": "Bro, your aura is so low, it's literally underground.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "chad",
+     "action": "laugh",
+     "position": "center",
+     "offset": [
+      -1.8,
+      0,
+      2.4
+     ],
+     "facing": 40
+    },
+    {
+     "id": "max",
+     "action": "sad",
+     "position": "center",
+     "offset": [
+      2.2,
+      0,
+      3.2
+     ],
+     "facing": -50
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0.4,
+      6,
+      16
+     ],
+     "to": [
+      0.2,
+      5.7,
+      14.2
+     ],
+     "look": [
+      0,
+      4.2,
+      2.6
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_eric*0.6+am_liam*0.4",
+    "prompt": "assets/voices/h_friend.wav"
+   },
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "dust",
+     "count": 40,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "aura_meter",
+     "target": "chad",
+     "ramp": 0,
+     "duration": 30,
+     "from": 1000000,
+     "to": 1000000,
+     "at": 0
+    },
+    {
+     "type": "aura_meter",
+     "target": "max",
+     "ramp": 0,
+     "duration": 30,
+     "from": -9500,
+     "to": -9500,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vine_boom",
+     "on_word": "underground.",
+     "volume": 0.6
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.2
+  },
+  {
+   "id": "ouch",
+   "narration": "Ouch. Minus another hundred.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "cry",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      3.2
+     ],
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      6.8,
+      11.5
+     ],
+     "to": [
+      0,
+      6.6,
+      10.4
+     ],
+     "look": [
+      0,
+      6.0,
+      3.2
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "aura_meter",
+     "target": "max",
+     "ramp": 0.6,
+     "duration": 30,
+     "from": -9500,
+     "to": -9600,
+     "on_word": "Minus"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "power_down",
+     "on_word": "Minus",
+     "volume": 0.5
+    }
+   ],
+   "grade": "pop",
+   "emotion": "frustrated",
+   "pause_after": 0.25
+  },
+  {
+   "id": "farm",
+   "narration": "So I tried everything to farm aura. I tried the rizz face. Minus fifty.",
+   "setting": "park",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "max",
+     "action": "rizz",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      2
+     ],
+     "facing": "camera"
+    },
+    {
+     "id": "lily",
+     "action": "disgust",
+     "position": "center",
+     "offset": [
+      -2.8,
+      0,
+      -0.6
+     ],
+     "facing": 40
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0.6,
+      5.6,
+      13
+     ],
+     "to": [
+      0.4,
+      5.4,
+      11.6
+     ],
+     "look": [
+      -0.6,
+      4.6,
+      1
+     ],
+     "fov": 48,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      2,
+      6.4,
+      11
+     ],
+     "to": [
+      1.6,
+      6.3,
+      10
+     ],
+     "look": [
+      0,
+      5.6,
+      2
+     ],
+     "fov": 46,
+     "ease": "inout",
+     "at": 2.6
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "petals",
+     "count": 50,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "aura_meter",
+     "target": "max",
+     "ramp": 0,
+     "duration": 30,
+     "from": -9600,
+     "to": -9600,
+     "at": 0
+    },
+    {
+     "type": "aura_meter",
+     "target": "max",
+     "ramp": 0.5,
+     "duration": 30,
+     "from": -9600,
+     "to": -9650,
+     "on_word": "fifty.",
+     "offset_s": -0.5
+    },
+    {
+     "type": "aura_meter",
+     "target": "lily",
+     "ramp": 0,
+     "duration": 30,
+     "from": 2400,
+     "to": 2400,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "-50",
+     "screen": [
+      0,
+      0.55
+     ],
+     "color": "#ff3b4f",
+     "size": 6,
+     "duration": 1.0,
+     "on_word": "fifty.",
+     "offset_s": -0.5
+    }
+   ],
+   "sfx": [
+    {
+     "name": "bling",
+     "on_word": "rizz",
+     "volume": 0.4
+    },
+    {
+     "name": "record_scratch",
+     "on_word": "fifty.",
+     "volume": 0.5,
+     "offset_s": -0.5
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.25
+  },
+  {
+   "id": "farm2",
+   "narration": "I tried sunglasses at night. Minus two hundred.",
+   "setting": "main_street",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "max",
+     "action": "glasses_on",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      3
+     ],
+     "facing": "camera",
+     "look": {
+      "skin": "#eac086",
+      "hair": "#4a2c17",
+      "hair_style": "messy",
+      "shirt": "#ff7b00",
+      "jacket": "#2b2d42",
+      "pants": "#3d405b",
+      "shoes": "#ffffff",
+      "sole": "#4cc9f0",
+      "accessory": "sunglasses",
+      "face": "neutral",
+      "backpack": "#e63946"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      6.6,
+      12
+     ],
+     "to": [
+      0,
+      6.4,
+      10.6
+     ],
+     "look": [
+      0,
+      5.8,
+      3
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "aura_meter",
+     "target": "max",
+     "ramp": 0,
+     "duration": 30,
+     "from": -9650,
+     "to": -9650,
+     "at": 0
+    },
+    {
+     "type": "aura_meter",
+     "target": "max",
+     "ramp": 0.5,
+     "duration": 30,
+     "from": -9650,
+     "to": -9850,
+     "on_word": "Minus"
+    },
+    {
+     "type": "comic_text",
+     "text": "-200",
+     "screen": [
+      0,
+      0.55
+     ],
+     "color": "#ff3b4f",
+     "size": 6,
+     "duration": 1.0,
+     "on_word": "Minus"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "power_down",
+     "on_word": "Minus",
+     "volume": 0.5
+    }
+   ],
+   "grade": "night",
+   "emotion": "funny",
+   "pause_after": 0.3
+  },
+  {
+   "id": "truck",
+   "narration": "But then, on a quiet evening, a delivery truck lost its brakes... and rolled straight towards a little girl!",
+   "setting": "main_street",
+   "time_of_day": "crimson",
+   "characters": [
+    {
+     "id": "mia",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      2
+     ],
+     "facing": 0
+    },
+    {
+     "id": "townsfolk",
+     "action": "scared",
+     "count": 6
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      3.2,
+      12
+     ],
+     "to": [
+      0,
+      3.4,
+      10.5
+     ],
+     "look": [
+      0,
+      3,
+      -20
+     ],
+     "fov": 50,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      -6,
+      2.4,
+      6
+     ],
+     "to": [
+      -5.4,
+      2.6,
+      5
+     ],
+     "look": [
+      0,
+      2.4,
+      -6
+     ],
+     "fov": 50,
+     "ease": "inout",
+     "at": 3.2
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "embers",
+     "count": 50,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "drive",
+     "target": "truck",
+     "duration": 6.5,
+     "face": "z",
+     "bounce": 0.1,
+     "from": [
+      0,
+      0,
+      -60
+     ],
+     "to": [
+      0,
+      0,
+      -6
+     ],
+     "at": 0.2
+    },
+    {
+     "type": "aura_meter",
+     "target": "mia",
+     "ramp": 0,
+     "duration": 30,
+     "from": 120,
+     "to": 120,
+     "scale": 0.9,
+     "at": 0
+    },
+    {
+     "type": "flicker",
+     "duration": 30,
+     "strength": 0.3,
+     "on_word": "brakes..."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "rumble",
+     "at": 0.2,
+     "volume": 0.6
+    },
+    {
+     "name": "alarm",
+     "on_word": "brakes...",
+     "volume": 0.4
+    },
+    {
+     "name": "vine_boom",
+     "on_word": "girl!",
+     "volume": 0.7
+    }
+   ],
+   "music": "tension",
+   "props": [
+    {
+     "type": "moving_truck",
+     "id": "truck",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -40
+     ],
+     "rotation": 0
+    }
+   ],
+   "grade": "crimson",
+   "emotion": "scared",
+   "pause_after": 0.2
+  },
+  {
+   "id": "chadrun",
+   "narration": "And Chad? Chad ran away.",
+   "setting": "main_street",
+   "time_of_day": "crimson",
+   "characters": [
+    {
+     "id": "chad",
+     "action": "run",
+     "position": "center",
+     "move": [
+      [
+       -1.5,
+       7
+      ],
+      [
+       -2,
+       -14
+      ]
+     ],
+     "look": {
+      "face": "shocked"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0.5,
+      5.6,
+      17
+     ],
+     "to": [
+      0.3,
+      5.4,
+      15.6
+     ],
+     "look": [
+      -1.6,
+      4.4,
+      -2
+     ],
+     "fov": 48,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "aura_meter",
+     "target": "chad",
+     "ramp": 0,
+     "duration": 30,
+     "from": 1000000,
+     "to": 1000000,
+     "at": 0
+    },
+    {
+     "type": "aura_meter",
+     "target": "chad",
+     "ramp": 0.9,
+     "duration": 30,
+     "from": 1000000,
+     "to": 0,
+     "on_word": "away."
+    },
+    {
+     "type": "comic_text",
+     "text": "-1,000,000",
+     "screen": [
+      0,
+      0.55
+     ],
+     "color": "#ff3b4f",
+     "size": 6,
+     "duration": 1.4,
+     "on_word": "away."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "on_word": "ran",
+     "volume": 0.6
+    },
+    {
+     "name": "power_down",
+     "on_word": "away.",
+     "volume": 0.7
+    }
+   ],
+   "grade": "crimson",
+   "emotion": "surprised",
+   "pause_after": 0.3
+  },
+  {
+   "id": "save",
+   "narration": "I didn't think. I ran, I jumped, and I pulled her out of the way!",
+   "setting": "main_street",
+   "time_of_day": "crimson",
+   "characters": [
+    {
+     "id": "max",
+     "action": "run",
+     "position": "center",
+     "move": [
+      [
+       8,
+       4
+      ],
+      [
+       1.5,
+       2.4
+      ]
+     ],
+     "facing": -90
+    },
+    {
+     "id": "mia",
+     "action": "scared",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      2
+     ],
+     "facing": 0
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      9,
+      4,
+      12
+     ],
+     "to": [
+      6,
+      4,
+      11
+     ],
+     "look": [
+      2,
+      3,
+      2
+     ],
+     "fov": 50,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      -10,
+      7,
+      18
+     ],
+     "to": [
+      -9,
+      6.5,
+      16.5
+     ],
+     "look": [
+      0,
+      2,
+      1
+     ],
+     "fov": 50,
+     "ease": "inout",
+     "at": 2.4
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "embers",
+     "count": 50,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "drive",
+     "target": "truck",
+     "duration": 1.4,
+     "face": "z",
+     "bounce": 0.1,
+     "from": [
+      0,
+      0,
+      -14
+     ],
+     "to": [
+      0,
+      0,
+      4
+     ],
+     "on_word": "jumped,"
+    },
+    {
+     "type": "action",
+     "target": "max",
+     "action": "jump",
+     "on_word": "jumped,"
+    },
+    {
+     "type": "flash",
+     "color": "#ffffff",
+     "duration": 0.4,
+     "on_word": "way!"
+    },
+    {
+     "type": "shake",
+     "on_word": "way!"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "on_word": "ran,",
+     "volume": 0.6
+    },
+    {
+     "name": "whoosh",
+     "on_word": "jumped,",
+     "volume": 0.6
+    },
+    {
+     "name": "explosion",
+     "on_word": "way!",
+     "volume": 0.6
+    }
+   ],
+   "music": "drop",
+   "props": [
+    {
+     "type": "moving_truck",
+     "id": "truck",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -40
+     ],
+     "rotation": 0
+    }
+   ],
+   "grade": "crimson",
+   "emotion": "excited",
+   "pause_after": 0.5
+  },
+  {
+   "id": "silent",
+   "narration": "When the dust cleared, she was safe. The whole street went silent.",
+   "setting": "main_street",
+   "time_of_day": "crimson",
+   "characters": [
+    {
+     "id": "max",
+     "action": "kneel",
+     "position": "sidewalk_right",
+     "offset": [
+      -1.2,
+      0,
+      1
+     ],
+     "facing": -60
+    },
+    {
+     "id": "mia",
+     "action": "idle",
+     "position": "sidewalk_right",
+     "offset": [
+      -3,
+      0,
+      1.6
+     ],
+     "facing": 60
+    },
+    {
+     "id": "townsfolk",
+     "action": "stare",
+     "count": 8
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      -2,
+      4,
+      14
+     ],
+     "to": [
+      -1,
+      4.2,
+      12.5
+     ],
+     "look": [
+      5.6,
+      2.6,
+      2.6
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "dust",
+     "count": 60,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "aura_meter",
+     "target": "max",
+     "ramp": 0,
+     "duration": 30,
+     "from": -9850,
+     "to": -9850,
+     "at": 0
+    },
+    {
+     "type": "aura_meter",
+     "target": "mia",
+     "ramp": 0,
+     "duration": 30,
+     "from": 120,
+     "to": 120,
+     "scale": 0.9,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "rumble",
+     "at": 0,
+     "volume": 0.3
+    },
+    {
+     "name": "heartbeat",
+     "on_word": "silent.",
+     "volume": 0.6
+    }
+   ],
+   "music": "silence",
+   "props": [
+    {
+     "type": "moving_truck",
+     "id": "truck2",
+     "position": "center",
+     "offset": [
+      -1.5,
+      0,
+      16
+     ],
+     "rotation": 25
+    }
+   ],
+   "grade": "crimson",
+   "emotion": "suspense",
+   "pause_after": 0.5
+  },
+  {
+   "id": "meter",
+   "narration": "Then my aura meter started going absolutely crazy.",
+   "setting": "main_street",
+   "time_of_day": "evening",
+   "characters": [
+    {
+     "id": "max",
+     "action": "float",
+     "position": "sidewalk_right",
+     "offset": [
+      -1.2,
+      0,
+      1
+     ],
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "low_angle",
+     "focus": "max"
+    },
+    {
+     "camera": "path",
+     "from": [
+      5.2,
+      6,
+      14
+     ],
+     "to": [
+      5.2,
+      7,
+      11
+     ],
+     "look": [
+      6.8,
+      6.2,
+      3
+     ],
+     "fov": 48,
+     "ease": "inout",
+     "at": 2.2
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "sparks",
+     "count": 90,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "aura_meter",
+     "target": "max",
+     "ramp": 2.4,
+     "duration": 30,
+     "from": -9850,
+     "to": 999999999,
+     "text": "ERROR",
+     "on_word": "aura"
+    },
+    {
+     "type": "gold_aura",
+     "target": "max",
+     "scale": 1.1,
+     "on_word": "crazy."
+    },
+    {
+     "type": "shake",
+     "on_word": "crazy."
+    },
+    {
+     "type": "glitch",
+     "duration": 0.5,
+     "on_word": "crazy.",
+     "offset_s": 0.8
+    },
+    {
+     "type": "flash",
+     "color": "#ffd23f",
+     "duration": 0.6,
+     "on_word": "crazy."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "riser",
+     "on_word": "aura",
+     "volume": 0.6
+    },
+    {
+     "name": "level_up",
+     "on_word": "crazy.",
+     "volume": 0.7
+    },
+    {
+     "name": "glitch",
+     "on_word": "crazy.",
+     "volume": 0.5,
+     "offset_s": 0.8
+    }
+   ],
+   "music": "drop",
+   "grade": "gold",
+   "emotion": "excited",
+   "pause_after": 0.4
+  },
+  {
+   "id": "cheer",
+   "narration": "Everyone went wild. Even Lily.",
+   "setting": "main_street",
+   "time_of_day": "evening",
+   "characters": [
+    {
+     "id": "max",
+     "action": "cheer",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      4
+     ],
+     "facing": "camera"
+    },
+    {
+     "id": "lily",
+     "action": "cheer",
+     "position": "center",
+     "offset": [
+      -3,
+      0,
+      2.4
+     ],
+     "facing": 30
+    },
+    {
+     "id": "townsfolk",
+     "action": "cheer",
+     "count": 10
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      3.4,
+      16
+     ],
+     "to": [
+      0,
+      5,
+      13
+     ],
+     "look": [
+      0,
+      4.5,
+      0
+     ],
+     "fov": 52,
+     "ease": "inout"
+    },
+    {
+     "camera": "medium",
+     "focus": "lily",
+     "at": 1.6
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "confetti",
+     "count": 90,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "aura_meter",
+     "target": "max",
+     "ramp": 0,
+     "duration": 30,
+     "from": 0,
+     "to": 0,
+     "text": "ERROR",
+     "color": "#ffd23f",
+     "at": 0
+    },
+    {
+     "type": "aura_meter",
+     "target": "lily",
+     "ramp": 0,
+     "duration": 30,
+     "from": 2400,
+     "to": 2400,
+     "at": 0
+    },
+    {
+     "type": "gold_aura",
+     "target": "max",
+     "scale": 0.9,
+     "at": 0
+    },
+    {
+     "type": "fireworks",
+     "duration": 5,
+     "rate": 2.2,
+     "height": 13,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crowd_cheer",
+     "at": 0.1,
+     "volume": 0.7
+    },
+    {
+     "name": "firework",
+     "at": 0.4,
+     "volume": 0.5
+    }
+   ],
+   "grade": "festival",
+   "emotion": "excited",
+   "pause_after": 0.2
+  },
+  {
+   "id": "lily",
+   "narration": "Max, that was the most aura I have ever seen in my life!",
+   "setting": "main_street",
+   "time_of_day": "evening",
+   "characters": [
+    {
+     "id": "lily",
+     "action": "talk",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      3
+     ],
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      5.6,
+      11
+     ],
+     "to": [
+      0,
+      5.4,
+      9.6
+     ],
+     "look": [
+      0,
+      4.8,
+      3
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "af_heart",
+    "prompt": "assets/voices/h_mom.wav"
+   },
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "confetti",
+     "count": 70,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "aura_meter",
+     "target": "lily",
+     "ramp": 0,
+     "duration": 30,
+     "from": 2400,
+     "to": 2400,
+     "at": 0
+    },
+    {
+     "type": "hearts",
+     "target": "lily",
+     "on_word": "aura"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "bling",
+     "on_word": "aura",
+     "volume": 0.4
+    }
+   ],
+   "grade": "festival",
+   "emotion": "excited",
+   "pause_after": 0.2
+  },
+  {
+   "id": "teach",
+   "narration": "Bro... please. Teach me your ways.",
+   "setting": "main_street",
+   "time_of_day": "evening",
+   "characters": [
+    {
+     "id": "chad",
+     "action": "kneel",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      3
+     ],
+     "facing": "camera",
+     "look": {
+      "skin": "#f1c27d",
+      "hair": "#f4d35e",
+      "hair_style": "spiky",
+      "shirt": "#ffffff",
+      "jacket": "#111111",
+      "pants": "#1d3557",
+      "shoes": "#ffffff",
+      "accessory": "sunglasses",
+      "face": "sad"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      4.8,
+      13
+     ],
+     "to": [
+      0,
+      4.8,
+      12
+     ],
+     "look": [
+      0,
+      3.8,
+      3
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_eric*0.6+am_liam*0.4",
+    "prompt": "assets/voices/h_friend.wav"
+   },
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "confetti",
+     "count": 50,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "aura_meter",
+     "target": "chad",
+     "ramp": 0,
+     "duration": 30,
+     "from": 0,
+     "to": 0,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vine_boom",
+     "on_word": "Teach",
+     "volume": 0.5
+    }
+   ],
+   "grade": "festival",
+   "emotion": "funny",
+   "pause_after": 0.3
+  },
+  {
+   "id": "lesson",
+   "narration": "Turns out, real aura isn't about looking cool. It's about doing the right thing.",
+   "setting": "main_street",
+   "time_of_day": "evening",
+   "characters": [
+    {
+     "id": "max",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      4
+     ],
+     "facing": "camera"
+    },
+    {
+     "id": "townsfolk",
+     "action": "idle",
+     "count": 8
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      3.6,
+      18
+     ],
+     "to": [
+      0,
+      4.4,
+      13
+     ],
+     "look": [
+      0,
+      4.6,
+      2
+     ],
+     "fov": 48,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "dust",
+     "count": 60,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "aura_meter",
+     "target": "max",
+     "ramp": 0,
+     "duration": 30,
+     "from": 0,
+     "to": 0,
+     "text": "ERROR",
+     "color": "#ffd23f",
+     "at": 0
+    },
+    {
+     "type": "gold_aura",
+     "target": "max",
+     "scale": 0.9,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "bling",
+     "on_word": "right",
+     "volume": 0.4
+    }
+   ],
+   "music": "break",
+   "grade": "warm",
+   "emotion": "warm",
+   "pause_after": 0.4
+  },
+  {
+   "id": "kid",
+   "narration": "Then the little girl tapped my leg and said: thanks, mister! Plus ten aura.",
+   "setting": "main_street",
+   "time_of_day": "evening",
+   "characters": [
+    {
+     "id": "max",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      1.4,
+      0,
+      3
+     ],
+     "facing": -70
+    },
+    {
+     "id": "mia",
+     "action": "wave",
+     "position": "center",
+     "offset": [
+      -1.2,
+      0,
+      3.4
+     ],
+     "facing": 60
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      4.6,
+      15
+     ],
+     "to": [
+      0,
+      4.4,
+      13.6
+     ],
+     "look": [
+      0,
+      3.8,
+      3
+     ],
+     "fov": 48,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "dust",
+     "count": 40,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "aura_meter",
+     "target": "max",
+     "ramp": 0,
+     "duration": 30,
+     "from": 0,
+     "to": 0,
+     "text": "ERROR",
+     "color": "#ffd23f",
+     "at": 0
+    },
+    {
+     "type": "aura_meter",
+     "target": "mia",
+     "ramp": 0,
+     "duration": 30,
+     "from": 120,
+     "to": 120,
+     "scale": 0.9,
+     "at": 0
+    },
+    {
+     "type": "speech",
+     "target": "mia",
+     "text": "+10 AURA!",
+     "duration": 2.2,
+     "color": "#b5ffb0",
+     "on_word": "thanks,"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "on_word": "thanks,",
+     "volume": 0.4
+    }
+   ],
+   "grade": "warm",
+   "emotion": "warm",
+   "pause_after": 0.3
+  },
+  {
+   "id": "ten",
+   "narration": "And my meter went... plus ten.",
+   "setting": "main_street",
+   "time_of_day": "evening",
+   "characters": [
+    {
+     "id": "max",
+     "action": "shocked",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      4
+     ],
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      7.2,
+      12
+     ],
+     "to": [
+      0,
+      7,
+      10.4
+     ],
+     "look": [
+      0,
+      6.4,
+      4
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "aura_meter",
+     "target": "max",
+     "ramp": 0,
+     "duration": 30,
+     "from": 0,
+     "to": 0,
+     "text": "ERROR",
+     "color": "#ffd23f",
+     "at": 0
+    },
+    {
+     "type": "aura_meter",
+     "target": "max",
+     "ramp": 0.35,
+     "duration": 30,
+     "from": 999999999,
+     "to": 10,
+     "on_word": "ten."
+    },
+    {
+     "type": "glitch",
+     "duration": 0.4,
+     "on_word": "ten."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "record_scratch",
+     "on_word": "ten.",
+     "volume": 0.6
+    }
+   ],
+   "music": "silence",
+   "grade": "warm",
+   "emotion": "surprised",
+   "pause_after": 0.5
+  },
+  {
+   "id": "final",
+   "narration": "Wait... I saved a whole life and I only get TEN?!",
+   "setting": "main_street",
+   "time_of_day": "evening",
+   "characters": [
+    {
+     "id": "max",
+     "action": "angry",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      4
+     ],
+     "facing": "camera"
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      6.4,
+      11
+     ],
+     "to": [
+      0,
+      6.2,
+      9.8
+     ],
+     "look": [
+      0,
+      5.8,
+      4
+     ],
+     "fov": 44,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "aura_meter",
+     "target": "max",
+     "ramp": 0,
+     "duration": 30,
+     "from": 10,
+     "to": 10,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "+10 AURA",
+     "screen": [
+      0,
+      0.55
+     ],
+     "color": "#5cff7a",
+     "size": 7,
+     "duration": 1.6,
+     "star": true,
+     "on_word": "TEN?!"
+    },
+    {
+     "type": "blackout",
+     "on_word": "TEN?!",
+     "offset_s": 1.0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vine_boom",
+     "on_word": "TEN?!",
+     "volume": 0.8
+    },
+    {
+     "name": "final_hit",
+     "on_word": "TEN?!",
+     "volume": 0.8,
+     "offset_s": 0.9
+    }
+   ],
+   "grade": "warm",
+   "pause_after": 1.2,
+   "emotion": "funny"
+  }
+ ]
+}
