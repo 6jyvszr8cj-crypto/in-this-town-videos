@@ -1,0 +1,1882 @@
+{
+ "id": "el-silbon-the-whistler",
+ "title": "Legend Roulette: El Silbón, The Whistler",
+ "premise": "Second-person horror short about the Venezuelan-Colombian folk legend El Silbón: lost on a night field, grandma's rule about the whistle, a sack of bones dragged through the grass, a dog saves you - and inside, you hear him counting bones.",
+ "duration": {
+  "min": 70,
+  "max": 120
+ },
+ "voice": {
+  "engine": "chatterbox",
+  "model": "turbo",
+  "no_stretch": true,
+  "max_gap": 0.4,
+  "temperature": 0.8,
+  "name": "bm_fable*0.5+am_onyx*0.5",
+  "prompt": "assets/voices/h_night.wav",
+  "default_tag": "[narration]",
+  "speed": 0.94,
+  "lang": "en-gb",
+  "pace": "natural",
+  "max_speed": 1.08
+ },
+ "captions": {
+  "max_words": 2
+ },
+ "music": {
+  "track": "synth:horror",
+  "volume": 0.3
+ },
+ "caption_keywords": [
+  "grandma",
+  "farmhouse",
+  "dog",
+  "safe",
+  "inside",
+  "light"
+ ],
+ "caption_keywords_red": [
+  "whistle",
+  "whistling",
+  "far",
+  "close",
+  "behind",
+  "bones",
+  "run",
+  "silbón",
+  "counting",
+  "stops.",
+  "dark",
+  "sack"
+ ],
+ "cast": [
+  {
+   "id": "you",
+   "name": "You",
+   "role": "kid",
+   "look": {
+    "skin": "#eac086",
+    "hair": "#2b1b10",
+    "hair_style": "messy",
+    "shirt": "#8fb3e8",
+    "pants": "#7fa3d8",
+    "shoes": "#eac086",
+    "accessory": "none",
+    "face": "worried"
+   }
+  },
+  {
+   "id": "grandma",
+   "name": "Grandma",
+   "role": "grandma",
+   "look": {
+    "skin": "#d9a066",
+    "hair": "#d8d8d8",
+    "hair_style": "ponytail",
+    "shirt": "#7b2d3b",
+    "jacket": "#4a3f5c",
+    "pants": "#3b3443",
+    "shoes": "#2a2a2a",
+    "accessory": "glasses",
+    "face": "worried"
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "id": "intro",
+   "narration": "Tonight's legend... El Silbón. The Whistler.",
+   "setting": "night_field",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "you",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "facing": 180
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      6,
+      12
+     ],
+     "to": [
+      0,
+      5,
+      9
+     ],
+     "look": [
+      0,
+      3,
+      -20
+     ],
+     "fov": 50,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "legend_roulette",
+     "duration": 6.5,
+     "name": "EL SILBÓN",
+     "sub": "THE WHISTLER",
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "riser",
+     "at": 0.2,
+     "volume": 0.5
+    },
+    {
+     "name": "whoosh",
+     "on_word": "legend...",
+     "volume": 0.4
+    },
+    {
+     "name": "vine_boom",
+     "on_word": "Whistler.",
+     "volume": 0.7
+    }
+   ],
+   "music": "intro",
+   "grade": "night",
+   "emotion": "mysterious",
+   "pause_after": 0.5
+  },
+  {
+   "id": "wake",
+   "narration": "You wake up on a dirt path in the middle of nowhere. Cold grass. Just the moon.",
+   "setting": "night_field",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "you",
+     "action": "kneel",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "facing": 0
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      30,
+      18
+     ],
+     "to": [
+      0,
+      14,
+      12
+     ],
+     "look": [
+      0,
+      0,
+      -6
+     ],
+     "fov": 50,
+     "ease": "inout",
+     "look_to": [
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "camera": "path",
+     "from": [
+      2.6,
+      2.6,
+      6
+     ],
+     "to": [
+      2.2,
+      2.7,
+      5.2
+     ],
+     "look": [
+      0,
+      2.8,
+      0
+     ],
+     "fov": 46,
+     "ease": "inout",
+     "at": 3.6
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "dust",
+     "count": 50,
+     "duration": 30,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crickets",
+     "at": 0,
+     "volume": 0.6
+    },
+    {
+     "name": "crickets",
+     "at": 5,
+     "volume": 0.6
+    }
+   ],
+   "music": "tension",
+   "grade": "night",
+   "emotion": "mysterious",
+   "pause_after": 0.5
+  },
+  {
+   "id": "fence",
+   "narration": "An old fence runs into the dark. And way down at the end... a farmhouse. One window lit.",
+   "setting": "night_field",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "you",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "facing": 180
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      3.6,
+      5.4,
+      5
+     ],
+     "to": [
+      3.4,
+      5.4,
+      3
+     ],
+     "look": [
+      -2,
+      3,
+      -60
+     ],
+     "fov": 48,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      3,
+      4,
+      -105
+     ],
+     "to": [
+      3.4,
+      4.2,
+      -112
+     ],
+     "look": [
+      5,
+      4,
+      -150
+     ],
+     "fov": 44,
+     "ease": "inout",
+     "at": 4.2
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "dust",
+     "count": 50,
+     "duration": 30,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crickets",
+     "at": 0,
+     "volume": 0.5
+    },
+    {
+     "name": "crickets",
+     "at": 5,
+     "volume": 0.5
+    }
+   ],
+   "grade": "night",
+   "emotion": "suspense",
+   "pause_after": 0.5
+  },
+  {
+   "id": "rule",
+   "narration": "Grandma told you about these fields. One rule.",
+   "setting": "night_field",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "you",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "facing": 0
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0.4,
+      3.8,
+      6.5
+     ],
+     "to": [
+      0.3,
+      3.7,
+      5.6
+     ],
+     "look": [
+      0,
+      3.6,
+      0
+     ],
+     "fov": 44,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "dust",
+     "count": 40,
+     "duration": 30,
+     "at": 0
+    }
+   ],
+   "grade": "night",
+   "emotion": "suspense",
+   "pause_after": 0.3
+  },
+  {
+   "id": "rule2",
+   "narration": "If his whistle sounds close... you're safe. If it sounds far away... he's right behind you.",
+   "setting": "night_field",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "you",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "facing": 0
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      -6,
+      4,
+      10
+     ],
+     "to": [
+      -5,
+      3.6,
+      8
+     ],
+     "look": [
+      -10,
+      4,
+      -12
+     ],
+     "fov": 50,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      0,
+      3.6,
+      5
+     ],
+     "to": [
+      0,
+      3.6,
+      4.4
+     ],
+     "look": [
+      0,
+      3.6,
+      0
+     ],
+     "fov": 44,
+     "ease": "inout",
+     "at": 3.4
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "dust",
+     "count": 40,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "CLOSE = SAFE",
+     "screen": [
+      0,
+      0.55
+     ],
+     "color": "#ffffff",
+     "size": 5,
+     "duration": 1.6,
+     "on_word": "close..."
+    },
+    {
+     "type": "comic_text",
+     "text": "FAR = BEHIND YOU",
+     "screen": [
+      0,
+      0.55
+     ],
+     "color": "#ff2b3a",
+     "size": 5,
+     "duration": 2.0,
+     "on_word": "far"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vine_boom",
+     "on_word": "behind",
+     "volume": 0.5
+    }
+   ],
+   "grade": "night",
+   "emotion": "suspense",
+   "pause_after": 0.6
+  },
+  {
+   "id": "walk",
+   "narration": "So you start walking.",
+   "setting": "night_field",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "you",
+     "action": "walk",
+     "position": "center",
+     "move": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       -6
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      3,
+      -14
+     ],
+     "to": [
+      0,
+      3.2,
+      -12
+     ],
+     "look": [
+      0,
+      3,
+      0
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "dust",
+     "count": 40,
+     "duration": 30,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crickets",
+     "at": 0,
+     "volume": 0.4
+    }
+   ],
+   "grade": "night",
+   "emotion": "suspense",
+   "pause_after": 0.3
+  },
+  {
+   "id": "hear",
+   "narration": "Then you hear it. Seven notes, climbing higher and higher. Loud. Close.",
+   "setting": "night_field",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "you",
+     "action": "shocked",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -6
+     ],
+     "facing": 0
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      3.8,
+      -0.5
+     ],
+     "to": [
+      0,
+      3.7,
+      -1.4
+     ],
+     "look": [
+      0,
+      3.6,
+      -6
+     ],
+     "fov": 44,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      -4,
+      3,
+      -2
+     ],
+     "to": [
+      -4.4,
+      3.2,
+      -3
+     ],
+     "look": [
+      -12,
+      5,
+      -20
+     ],
+     "fov": 50,
+     "ease": "inout",
+     "at": 2.6
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "dust",
+     "count": 40,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "♪ ♪ ♪",
+     "screen": [
+      0,
+      0.5
+     ],
+     "color": "#ffffff",
+     "size": 5,
+     "duration": 2.2,
+     "on_word": "notes,"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whistle",
+     "on_word": "hear",
+     "volume": 0.9,
+     "offset_s": 0.3
+    }
+   ],
+   "music": "silence",
+   "grade": "night",
+   "emotion": "scared",
+   "pause_after": 1.6
+  },
+  {
+   "id": "relief",
+   "narration": "Close means safe. Close means safe. You keep walking.",
+   "setting": "night_field",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "you",
+     "action": "walk",
+     "position": "center",
+     "move": [
+      [
+       0,
+       -6
+      ],
+      [
+       0,
+       -13
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      2.4,
+      3.4,
+      -2
+     ],
+     "to": [
+      2,
+      3.4,
+      -5
+     ],
+     "look": [
+      0,
+      3.2,
+      -11
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "dust",
+     "count": 40,
+     "duration": 30,
+     "at": 0
+    }
+   ],
+   "grade": "night",
+   "emotion": "suspense",
+   "pause_after": 0.3
+  },
+  {
+   "id": "fade",
+   "narration": "But the whistle gets quieter. Farther. And farther. Miles away.",
+   "setting": "night_field",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "you",
+     "action": "walk",
+     "position": "center",
+     "move": [
+      [
+       0,
+       -13
+      ],
+      [
+       0,
+       -21
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      2.8,
+      -26
+     ],
+     "to": [
+      0,
+      3,
+      -25
+     ],
+     "look": [
+      0,
+      3.4,
+      -15
+     ],
+     "fov": 44,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      -2,
+      9,
+      -2
+     ],
+     "to": [
+      -2,
+      10,
+      1
+     ],
+     "look": [
+      0,
+      1,
+      -22
+     ],
+     "fov": 50,
+     "ease": "inout",
+     "at": 3.0
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "dust",
+     "count": 40,
+     "duration": 30,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whistle_far",
+     "on_word": "quieter.",
+     "volume": 0.8
+    }
+   ],
+   "music": "tension",
+   "grade": "night",
+   "emotion": "suspense",
+   "pause_after": 0.8
+  },
+  {
+   "id": "realize",
+   "narration": "And that's when you remember what far means.",
+   "setting": "night_field",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "you",
+     "action": "scared",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -21
+     ],
+     "facing": 0
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      3.6,
+      -16
+     ],
+     "to": [
+      0,
+      3.6,
+      -16.8
+     ],
+     "look": [
+      0,
+      3.6,
+      -21
+     ],
+     "fov": 42,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "flicker",
+     "duration": 30,
+     "strength": 0.25,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": 0,
+     "volume": 0.8
+    },
+    {
+     "name": "vine_boom",
+     "on_word": "far",
+     "volume": 0.6
+    }
+   ],
+   "grade": "night",
+   "emotion": "scared",
+   "pause_after": 0.6
+  },
+  {
+   "id": "drag",
+   "narration": "Behind you, something is dragged through the grass. A heavy sack. Clack. Clack. Like bones.",
+   "setting": "night_field",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "you",
+     "action": "scared",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -21
+     ],
+     "facing": 0
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0.6,
+      3,
+      -27
+     ],
+     "to": [
+      0.4,
+      3.2,
+      -26
+     ],
+     "look": [
+      -4,
+      6,
+      -8
+     ],
+     "fov": 50,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      1.6,
+      2.2,
+      -18
+     ],
+     "to": [
+      1.4,
+      2.6,
+      -17
+     ],
+     "look": [
+      -7,
+      7,
+      -8
+     ],
+     "fov": 50,
+     "ease": "inout",
+     "at": 3.2
+    }
+   ],
+   "effects": [
+    {
+     "type": "drive",
+     "target": "silbon",
+     "duration": 12,
+     "face": "z",
+     "bounce": 0.0,
+     "from": [
+      -7,
+      0,
+      4
+     ],
+     "to": [
+      -7,
+      0,
+      -12
+     ],
+     "at": 0
+    },
+    {
+     "type": "ambient",
+     "kind": "dust",
+     "count": 50,
+     "duration": 30,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "bones",
+     "on_word": "dragged",
+     "volume": 0.7
+    },
+    {
+     "name": "bones",
+     "on_word": "Clack.",
+     "volume": 0.8
+    },
+    {
+     "name": "bones",
+     "on_word": "bones.",
+     "volume": 0.8
+    }
+   ],
+   "props": [
+    {
+     "type": "silbon",
+     "id": "silbon",
+     "position": "center",
+     "offset": [
+      -7,
+      0,
+      -4
+     ],
+     "rotation": 20
+    }
+   ],
+   "grade": "night",
+   "emotion": "suspense",
+   "pause_after": 0.5
+  },
+  {
+   "id": "run",
+   "narration": "You don't turn around. You run.",
+   "setting": "night_field",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "you",
+     "action": "run",
+     "position": "center",
+     "move": [
+      [
+       0,
+       -21
+      ],
+      [
+       0,
+       -36
+      ]
+     ],
+     "look": {
+      "face": "shocked"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      3.6,
+      -42
+     ],
+     "to": [
+      0,
+      3.6,
+      -40
+     ],
+     "look": [
+      0,
+      3.4,
+      -26
+     ],
+     "fov": 50,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "dust",
+     "count": 50,
+     "duration": 30,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "on_word": "run.",
+     "volume": 0.6
+    }
+   ],
+   "music": "drop",
+   "grade": "night",
+   "emotion": "scared",
+   "pause_after": 0.2
+  },
+  {
+   "id": "chase",
+   "narration": "Fence posts fly past. The light gets bigger. And the whistle sounds farther than ever.",
+   "setting": "night_field",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "you",
+     "action": "run",
+     "position": "center",
+     "move": [
+      [
+       0,
+       -60
+      ],
+      [
+       0,
+       -110
+      ]
+     ],
+     "look": {
+      "face": "shocked"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      1.5,
+      4,
+      -72
+     ],
+     "to": [
+      1.5,
+      4,
+      -118
+     ],
+     "look": [
+      -2.5,
+      4.5,
+      -55
+     ],
+     "fov": 52,
+     "ease": "linear",
+     "look_to": [
+      -2.5,
+      4.5,
+      -100
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "type": "drive",
+     "target": "silbon",
+     "duration": 9,
+     "face": "z",
+     "from": [
+      -6,
+      0,
+      -45
+     ],
+     "to": [
+      -6,
+      0,
+      -100
+     ],
+     "at": 0
+    },
+    {
+     "type": "ambient",
+     "kind": "dust",
+     "count": 60,
+     "duration": 30,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whistle_far",
+     "on_word": "whistle",
+     "volume": 0.9
+    },
+    {
+     "name": "heartbeat",
+     "at": 0,
+     "volume": 0.6
+    }
+   ],
+   "props": [
+    {
+     "type": "silbon",
+     "id": "silbon",
+     "position": "center",
+     "offset": [
+      -7,
+      0,
+      -60
+     ],
+     "rotation": 0
+    }
+   ],
+   "grade": "night",
+   "emotion": "scared",
+   "pause_after": 0.4
+  },
+  {
+   "id": "dog",
+   "narration": "Then a dog on the porch starts barking. Grandma's second rule. El Silbón hates dogs.",
+   "setting": "night_field",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "you",
+     "action": "run",
+     "position": "center",
+     "offset": [
+      2,
+      0,
+      -126
+     ],
+     "facing": 180
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      9,
+      2.4,
+      -134
+     ],
+     "to": [
+      8.6,
+      2.4,
+      -135
+     ],
+     "look": [
+      7.5,
+      1.2,
+      -142
+     ],
+     "fov": 44,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      1,
+      4,
+      -112
+     ],
+     "to": [
+      1.4,
+      4,
+      -116
+     ],
+     "look": [
+      4,
+      3,
+      -140
+     ],
+     "fov": 48,
+     "ease": "inout",
+     "at": 3.2
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "dust",
+     "count": 40,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "WOOF! WOOF!",
+     "screen": [
+      0,
+      0.5
+     ],
+     "color": "#ffd60a",
+     "size": 5,
+     "duration": 1.2,
+     "on_word": "barking."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "dog_bark",
+     "on_word": "barking.",
+     "volume": 0.9
+    },
+    {
+     "name": "dog_bark",
+     "on_word": "barking.",
+     "volume": 0.8,
+     "offset_s": 0.9
+    },
+    {
+     "name": "dog_bark",
+     "on_word": "hates",
+     "volume": 0.8
+    }
+   ],
+   "music": "break",
+   "props": [
+    {
+     "type": "dog",
+     "id": "dog",
+     "position": "center",
+     "offset": [
+      7.5,
+      0.4,
+      -142
+     ],
+     "rotation": 0,
+     "scale": 0.5
+    }
+   ],
+   "grade": "night",
+   "emotion": "surprised",
+   "pause_after": 0.5
+  },
+  {
+   "id": "stop",
+   "narration": "The whistle stops. The dragging stops.",
+   "setting": "night_field",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "you",
+     "action": "scared",
+     "position": "center",
+     "offset": [
+      2.5,
+      0,
+      -138
+     ],
+     "facing": 0
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      3,
+      3.8,
+      -143
+     ],
+     "to": [
+      3,
+      3.8,
+      -143.6
+     ],
+     "look": [
+      2,
+      3,
+      -110
+     ],
+     "fov": 50,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "dust",
+     "count": 40,
+     "duration": 30,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "dog_bark",
+     "at": 0.2,
+     "volume": 0.5
+    }
+   ],
+   "music": "silence",
+   "props": [
+    {
+     "type": "dog",
+     "id": "dog",
+     "position": "center",
+     "offset": [
+      7.5,
+      0.4,
+      -142
+     ],
+     "rotation": 0,
+     "scale": 0.5
+    }
+   ],
+   "grade": "night",
+   "emotion": "suspense",
+   "pause_after": 0.8
+  },
+  {
+   "id": "door",
+   "narration": "The door swings open. It's grandma.",
+   "setting": "night_field",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "you",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      0.5,
+      0,
+      -139
+     ],
+     "facing": 180
+    },
+    {
+     "id": "grandma",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      -2.5,
+      0.4,
+      -143.5
+     ],
+     "facing": 0
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      4,
+      4.4,
+      -130
+     ],
+     "to": [
+      3.4,
+      4.2,
+      -132
+     ],
+     "look": [
+      -1,
+      3.6,
+      -142
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "flash",
+     "color": "#ffcf6b",
+     "duration": 0.4,
+     "on_word": "open."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "slide_up",
+     "on_word": "swings",
+     "volume": 0.4
+    }
+   ],
+   "props": [
+    {
+     "type": "dog",
+     "id": "dog",
+     "position": "center",
+     "offset": [
+      7.5,
+      0.4,
+      -142
+     ],
+     "rotation": 0,
+     "scale": 0.5
+    }
+   ],
+   "grade": "night",
+   "emotion": "warm",
+   "pause_after": 0.3
+  },
+  {
+   "id": "grandmaline",
+   "narration": "Get inside, child! Quickly, before he comes back!",
+   "setting": "night_field",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "grandma",
+     "action": "point",
+     "position": "center",
+     "offset": [
+      -2.5,
+      0.4,
+      -143.5
+     ],
+     "facing": 0
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      -2.5,
+      4.8,
+      -137
+     ],
+     "to": [
+      -2.5,
+      4.7,
+      -137.8
+     ],
+     "look": [
+      -2.5,
+      4.6,
+      -143.5
+     ],
+     "fov": 44,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "af_heart",
+    "prompt": "assets/voices/h_mom.wav"
+   },
+   "props": [
+    {
+     "type": "dog",
+     "id": "dog",
+     "position": "center",
+     "offset": [
+      7.5,
+      0.4,
+      -142
+     ],
+     "rotation": 0,
+     "scale": 0.5
+    }
+   ],
+   "grade": "night",
+   "pause_after": 0.3
+  },
+  {
+   "id": "inside",
+   "narration": "Inside, by the fire, you're safe.",
+   "setting": "house_interior",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "you",
+     "action": "sit",
+     "position": "center",
+     "offset": [
+      0.9,
+      0,
+      0
+     ],
+     "facing": 0
+    },
+    {
+     "id": "grandma",
+     "action": "sit",
+     "position": "center",
+     "offset": [
+      -1.3,
+      0,
+      0
+     ],
+     "facing": 0
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      5,
+      12
+     ],
+     "to": [
+      0,
+      4.6,
+      10.5
+     ],
+     "look": [
+      0,
+      3.2,
+      0
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crickets",
+     "at": 0,
+     "volume": 0.2
+    }
+   ],
+   "music": "break",
+   "props": [
+    {
+     "type": "sofa",
+     "id": "sofa",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -0.6
+     ]
+    }
+   ],
+   "grade": "warm",
+   "emotion": "warm",
+   "pause_after": 0.5
+  },
+  {
+   "id": "count",
+   "narration": "Then, outside the window... someone is counting bones. One. Two. Three.",
+   "setting": "night_field",
+   "time_of_day": "night",
+   "characters": [],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      14,
+      3.5,
+      -124
+     ],
+     "to": [
+      13,
+      3.6,
+      -125
+     ],
+     "look": [
+      7,
+      6,
+      -140
+     ],
+     "fov": 46,
+     "ease": "inout"
+    },
+    {
+     "camera": "path",
+     "from": [
+      2,
+      1.5,
+      -128
+     ],
+     "to": [
+      2.2,
+      1.6,
+      -128.6
+     ],
+     "look": [
+      7,
+      9,
+      -139
+     ],
+     "fov": 46,
+     "ease": "inout",
+     "at": 3.6
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "dust",
+     "count": 40,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "1",
+     "screen": [
+      0,
+      0.45
+     ],
+     "color": "#ffffff",
+     "size": 8,
+     "duration": 0.7,
+     "on_word": "One."
+    },
+    {
+     "type": "comic_text",
+     "text": "2",
+     "screen": [
+      0,
+      0.45
+     ],
+     "color": "#ffffff",
+     "size": 8,
+     "duration": 0.7,
+     "on_word": "Two."
+    },
+    {
+     "type": "comic_text",
+     "text": "3",
+     "screen": [
+      0,
+      0.45
+     ],
+     "color": "#ff2b3a",
+     "size": 8,
+     "duration": 0.7,
+     "on_word": "Three."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "bones",
+     "on_word": "counting",
+     "volume": 0.7
+    },
+    {
+     "name": "bones",
+     "on_word": "One.",
+     "volume": 0.6
+    },
+    {
+     "name": "bones",
+     "on_word": "Two.",
+     "volume": 0.6
+    },
+    {
+     "name": "bones",
+     "on_word": "Three.",
+     "volume": 0.7
+    }
+   ],
+   "music": "tension",
+   "props": [
+    {
+     "type": "silbon",
+     "id": "silbon",
+     "position": "center",
+     "offset": [
+      7,
+      0,
+      -139
+     ],
+     "rotation": 160
+    }
+   ],
+   "grade": "night",
+   "emotion": "suspense",
+   "pause_after": 0.5
+  },
+  {
+   "id": "whisper",
+   "narration": "Shh. Good. As long as you can hear him counting... he isn't counting yours.",
+   "setting": "house_interior",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "grandma",
+     "action": "talk",
+     "position": "center",
+     "offset": [
+      -1.3,
+      0,
+      0
+     ],
+     "facing": 20
+    },
+    {
+     "id": "you",
+     "action": "scared",
+     "position": "center",
+     "offset": [
+      0.9,
+      0,
+      0
+     ],
+     "facing": -30
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0.5,
+      4.8,
+      11
+     ],
+     "to": [
+      0.3,
+      4.6,
+      10
+     ],
+     "look": [
+      -0.4,
+      3.6,
+      0
+     ],
+     "fov": 40,
+     "ease": "inout"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "af_heart",
+    "prompt": "assets/voices/h_mom.wav",
+    "fx": "whisper"
+   },
+   "props": [
+    {
+     "type": "sofa",
+     "id": "sofa",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -0.6
+     ]
+    }
+   ],
+   "grade": "warm",
+   "emotion": "mysterious",
+   "pause_after": 0.8
+  },
+  {
+   "id": "final",
+   "narration": "Then... the counting stops.",
+   "setting": "house_interior",
+   "time_of_day": "night",
+   "characters": [
+    {
+     "id": "you",
+     "action": "shocked",
+     "position": "center",
+     "offset": [
+      0.9,
+      0,
+      0
+     ],
+     "facing": 0
+    },
+    {
+     "id": "grandma",
+     "action": "scared",
+     "position": "center",
+     "offset": [
+      -1.3,
+      0,
+      0
+     ],
+     "facing": 0
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      4.2,
+      7
+     ],
+     "to": [
+      0,
+      4.1,
+      6.2
+     ],
+     "look": [
+      0,
+      3.6,
+      0
+     ],
+     "fov": 44,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "flicker",
+     "duration": 30,
+     "strength": 0.6,
+     "at": 0
+    },
+    {
+     "type": "blackout",
+     "on_word": "stops.",
+     "offset_s": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whistle_far",
+     "on_word": "stops.",
+     "volume": 0.9,
+     "offset_s": 0.9
+    },
+    {
+     "name": "final_hit",
+     "on_word": "stops.",
+     "volume": 0.6,
+     "offset_s": 0.8
+    }
+   ],
+   "music": "silence",
+   "props": [
+    {
+     "type": "sofa",
+     "id": "sofa",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      -0.6
+     ]
+    }
+   ],
+   "grade": "horror",
+   "pause_after": 3.0,
+   "emotion": "suspense"
+  }
+ ]
+}

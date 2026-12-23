@@ -367,7 +367,8 @@
               "modern_bathroom",
               "golden_bathroom",
               "luxury_bathroom",
-              "restaurant"
+              "restaurant",
+              "night_field"
             ],
             "description": "Umgebung"
           },
@@ -542,7 +543,10 @@
                     "seat5a",
                     "seat5b",
                     "seat6a",
-                    "seat6b"
+                    "seat6b",
+                    "porch",
+                    "road",
+                    "treeline"
                   ],
                   "description": "Platz auf der Spielfläche; Standard je nach Anzahl der Figuren"
                 },
@@ -796,7 +800,9 @@
                     "chest",
                     "treasure_chest",
                     "golden_key",
-                    "big_button"
+                    "big_button",
+                    "silbon",
+                    "farmhouse"
                   ]
                 },
                 "position": {
@@ -874,7 +880,10 @@
                     "seat5a",
                     "seat5b",
                     "seat6a",
-                    "seat6b"
+                    "seat6b",
+                    "porch",
+                    "road",
+                    "treeline"
                   ],
                   "default": "back"
                 },
@@ -1197,7 +1206,8 @@
                     "speech",
                     "tag",
                     "aura_meter",
-                    "lava"
+                    "lava",
+                    "legend_roulette"
                   ]
                 },
                 "target": {

@@ -829,6 +829,77 @@ def sfx_crowd(dur=2.4):
         out[i0:i0 + len(v)] += v[: len(out) - i0]
     return out * 0.8
 
+
+def sfx_whistle(far=False):
+    """El-Silbón-Pfiff: sieben aufsteigende Töne (do re mi fa sol la si), gehaucht, mit Hall; far = leiser, dumpfer."""
+    notes = [523.25, 587.33, 659.25, 698.46, 783.99, 880.0, 987.77]
+    out = []
+    for i, f in enumerate(notes):
+        d = 0.34 if i < 6 else 0.9
+        t = t_axis(d)
+        vib = 1 + 0.012 * np.sin(2 * np.pi * 5.5 * t)
+        ph = 2 * np.pi * np.cumsum(f * vib) / SR
+        env = np.minimum(1, t / 0.04) * np.minimum(1, (d - t) / 0.08)
+        tone = np.sin(ph) + 0.08 * np.sin(2 * ph)
+        breath = RNG.normal(0, 1, len(t))
+        breath = np.convolve(breath, np.ones(6) / 6, mode="same") * 0.18
+        out.append((tone * 0.55 + breath * (0.5 + 0.5 * np.sin(ph))) * env)
+        out.append(np.zeros(int(0.05 * SR)))
+    x = np.concatenate(out)
+    # einfacher Hall
+    rev = np.zeros(len(x) + int(1.2 * SR))
+    for k, (dl, g) in enumerate([(0.11, 0.5), (0.23, 0.35), (0.37, 0.25), (0.53, 0.18), (0.71, 0.12)]):
+        i = int(dl * SR); rev[i:i + len(x)] += x * g
+    rev[:len(x)] += x
+    if far:
+        rev = np.convolve(rev, np.ones(12) / 12, mode="same") * 0.45
+    return rev * 0.45
+
+
+def sfx_whistle_far():
+    return sfx_whistle(far=True)
+
+
+def sfx_bones():
+    """Knochen klappern in einem Sack: hohle, holzige Klicks in Gruppen."""
+    d = 1.6
+    out = np.zeros(int(d * SR))
+    for _ in range(14):
+        st = RNG.uniform(0, d - 0.1)
+        i = int(st * SR); n = int(0.05 * SR)
+        tt = t_axis(0.05)
+        f = RNG.uniform(500, 1100)
+        click = np.sin(2 * np.pi * f * tt) * np.exp(-tt * 90) + RNG.normal(0, 1, len(tt)) * np.exp(-tt * 160) * 0.4
+        out[i:i + n] += click[: len(out) - i] * RNG.uniform(0.3, 0.8)
+    return out * 0.7
+
+
+def sfx_dog_bark():
+    """Zwei Bellen: kurzer, rauer Formant-Stoß."""
+    out = []
+    for k in range(2):
+        d = 0.22
+        t = t_axis(d)
+        f0 = 380 * np.exp(-t * 3)
+        ph = 2 * np.pi * np.cumsum(f0) / SR
+        src = np.sign(np.sin(ph)) * 0.5 + RNG.normal(0, 0.35, len(t))
+        env = np.minimum(1, t / 0.01) * np.exp(-t * 9)
+        y = np.convolve(src, np.ones(5) / 5, mode="same") * env
+        out.append(y); out.append(np.zeros(int(0.16 * SR)))
+    return np.concatenate(out) * 0.8
+
+
+def sfx_crickets(dur=6.0):
+    """Grillenzirpen-Teppich für Nachtszenen."""
+    t = t_axis(dur)
+    out = np.zeros(len(t))
+    for _ in range(5):
+        f = RNG.uniform(4200, 5200); rate = RNG.uniform(2.5, 4.0); ph = RNG.uniform(0, 6)
+        gate = (np.sin(2 * np.pi * rate * t + ph) > 0.55).astype(float)
+        trill = (np.sin(2 * np.pi * 45 * t) > 0).astype(float)
+        out += np.sin(2 * np.pi * f * t) * gate * trill * RNG.uniform(0.02, 0.05)
+    return out * np.minimum(1, t / 0.5) * np.minimum(1, (dur - t) / 0.5)
+
 SFX = {
     "shower": sfx_shower, "water": sfx_shower, "vibrate": sfx_vibrate, "engine": sfx_engine, "drain": sfx_drain,
     "old_phone": sfx_old_phone, "ding": sfx_ding, "elevator_ding": sfx_ding, "footsteps": sfx_footsteps, "creak": sfx_creak,
@@ -846,7 +917,7 @@ SFX = {
     "honk": sfx_honk, "sad_trombone": sfx_sad_trombone, "record_scratch": sfx_record_scratch,
     "glitch": sfx_glitch, "bass_drop": sfx_bass_drop, "car_horn": sfx_car_horn, "final_hit": sfx_final_hit,
     # Kompatibilität mit älteren Episoden
-    "coin_pile": sfx_cha_ching, "crowd_cheer": sfx_crowd, "crowd": sfx_crowd, "firework": sfx_firework, "fireworks": sfx_firework, "slip": sfx_whoosh, "wood_hit": sfx_heartbeat,
+    "coin_pile": sfx_cha_ching, "crowd_cheer": sfx_crowd, "crowd": sfx_crowd, "firework": sfx_firework, "whistle": sfx_whistle, "whistle_far": sfx_whistle_far, "bones": sfx_bones, "dog_bark": sfx_dog_bark, "crickets": sfx_crickets, "fireworks": sfx_firework, "slip": sfx_whoosh, "wood_hit": sfx_heartbeat,
     "war_horn": sfx_riser, "metal_drop": sfx_impact,
 }
 
