@@ -112,10 +112,11 @@
 - Presets: H_NIGHT (Szenen), H_NIGHT_VOICE (Episoden-Standard). Hörprobe: output/stimmprobe-night-narrator.mp3
 - Ab jetzt Standard-Erzähler für Story-/Horror-Videos
 
-## Episode: El Silbón – The Whistler (23.12.2026)
+## Episode: El Silbón – The Whistler (fertig, 23.12.2026)
 - Referenz 4 (Horror-Erzählung "Nightmare Roulette", Du-Form) – eigene Fassung, nicht nacherzählt:
   Feldweg nachts → Omas Regel (nah = sicher, fern = hinter dir) → Pfiff wird leiser → Knochensack schleift → Flucht → Hund bellt
   (El Silbón hasst Hunde) → Oma holt dich rein → draußen zählt er Knochen → "Solange du ihn zählen hörst..." → das Zählen hört auf
 - Neu: Set `night_field` (Gras im Wind per Shader, Zaun, Wald, Farmhaus mit Licht, Mond), Requisiten `silbon` (12 hoch, Strohhut,
   Knochensack, eigenes Randlicht) und `farmhouse`, Intro-Effekt `legend_roulette`, Sounds whistle/whistle_far/bones/dog_bark/crickets
 - Skript: scripts/make_silbon_episode.py – 21 Szenen, Erzähler H_NIGHT, Oma H_MOM
+- Ergebnis: output/el-silbon-the-whistler.mp4 (89,9 s, -14 LUFS, Whisper-Check fehlerfrei), Render ~52 Min (fertig)
