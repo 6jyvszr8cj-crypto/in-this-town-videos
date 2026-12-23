@@ -104,3 +104,18 @@
 - Neu: Effekt `lava` (renderer/src/lava.js: glühende fließende Lava steigt/versinkt, Blasen, oranges Licht von unten; lava_level, rise, drain)
 - Figuren können auf Requisiten stehen (offset y: Bank 1.25, Autodach 3.45, Brunnenrand 1.2); Hund mit scale 0.55
 - Ergebnis: output/the-floor-is-lava-at-3pm.mp4 (81,2 s, -14 LUFS)
+
+## Neue Erzählerstimme H_NIGHT (23.12.2026) – ersetzt H_STORYTELLER (klang "nicht clean")
+- Ursache: h_storyteller.wav war tonhöhenverschoben → Artefakte. Neu: Prompt ist reine Kokoro-Mischung bm_fable 50 % + am_onyx 50 %
+  (britisch gefärbt, tief, ruhig), Tempo 0.94, Chatterbox Turbo klont diesen sauberen Prompt
+- Messung: F0 ~91 Hz (Referenz-Video 4: ~89 Hz), spektral sauber; kein Klonen fremder Stimmen
+- Presets: H_NIGHT (Szenen), H_NIGHT_VOICE (Episoden-Standard). Hörprobe: output/stimmprobe-night-narrator.mp3
+- Ab jetzt Standard-Erzähler für Story-/Horror-Videos
+
+## Episode: El Silbón – The Whistler (23.12.2026)
+- Referenz 4 (Horror-Erzählung "Nightmare Roulette", Du-Form) – eigene Fassung, nicht nacherzählt:
+  Feldweg nachts → Omas Regel (nah = sicher, fern = hinter dir) → Pfiff wird leiser → Knochensack schleift → Flucht → Hund bellt
+  (El Silbón hasst Hunde) → Oma holt dich rein → draußen zählt er Knochen → "Solange du ihn zählen hörst..." → das Zählen hört auf
+- Neu: Set `night_field` (Gras im Wind per Shader, Zaun, Wald, Farmhaus mit Licht, Mond), Requisiten `silbon` (12 hoch, Strohhut,
+  Knochensack, eigenes Randlicht) und `farmhouse`, Intro-Effekt `legend_roulette`, Sounds whistle/whistle_far/bones/dog_bark/crickets
+- Skript: scripts/make_silbon_episode.py – 21 Szenen, Erzähler H_NIGHT, Oma H_MOM
