@@ -210,7 +210,13 @@ export class Post {
     } else this.dof.enabled = false;
     this.renderPass.scene = scene;
     this.renderPass.camera = camera;
-    if (this.ao) { this.ao.scene = scene; this.ao.camera = camera; }
+    if (this.ao) {
+      this.ao.scene = scene; this.ao.camera = camera;
+      // Große Bild-Karten (Notizbuch, Titel) sollen keine Umgebungsverdeckung der Szene dahinter abbekommen
+      let cover = false;
+      for (const c of camera.children) if (c.visible && c.userData.noAO) { cover = true; break; }
+      this.ao.enabled = !cover;
+    }
     this.composer.render();
   }
 }

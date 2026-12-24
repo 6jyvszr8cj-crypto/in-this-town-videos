@@ -1,0 +1,2170 @@
+{
+ "id": "inshallah-means-no",
+ "title": "In My Town, Inshallah Means No",
+ "premise": "Comedy short: in my town everyone knows everyone and 'inshallah' means no. Omar owes Yusuf fifty euros since 2019, his BMW is 'at the workshop' since 2019. New guy Lukas thinks inshallah means yes - until he pays the shawarma bill for everyone and opens his street dictionary.",
+ "duration": {
+  "min": 65,
+  "max": 100
+ },
+ "voice": {
+  "engine": "chatterbox",
+  "model": "turbo",
+  "no_stretch": true,
+  "max_gap": 0.4,
+  "temperature": 0.8,
+  "name": "bm_fable*0.5+am_onyx*0.5",
+  "prompt": "assets/voices/h_night.wav",
+  "default_tag": "[narration]",
+  "speed": 1.03,
+  "lang": "en-gb",
+  "pace": "natural",
+  "max_speed": 1.15
+ },
+ "captions": {
+  "max_words": 1
+ },
+ "music": {
+  "track": "synth:fun",
+  "volume": 0.36
+ },
+ "caption_keywords": [
+  "inshallah",
+  "salaam",
+  "alaikum",
+  "shawarma",
+  "bmw",
+  "lukas",
+  "omar",
+  "dictionary",
+  "saturday",
+  "loves"
+ ],
+ "caption_keywords_red": [
+  "no.",
+  "no,",
+  "2019.",
+  "zero",
+  "nobody",
+  "money.",
+  "tomorrow",
+  "workshop,",
+  "fighting",
+  "never"
+ ],
+ "cast": [
+  {
+   "id": "omar",
+   "name": "Omar",
+   "role": "hero",
+   "look": {
+    "skin": "#c68642",
+    "hair": "#111111",
+    "hair_style": "cap",
+    "shirt": "#ffffff",
+    "jacket": "#151515",
+    "pants": "#151515",
+    "shoes": "#ffffff",
+    "beard": "#141414",
+    "chain": "gold",
+    "accessory": "none",
+    "face": "smug"
+   }
+  },
+  {
+   "id": "yusuf",
+   "name": "Yusuf",
+   "role": "friend",
+   "look": {
+    "skin": "#a8754a",
+    "hair": "#1a1a1a",
+    "hair_style": "curly",
+    "shirt": "#ffffff",
+    "jacket": "#d62828",
+    "pants": "#d62828",
+    "shoes": "#ffffff",
+    "chain": "gold",
+    "accessory": "none",
+    "face": "neutral"
+   }
+  },
+  {
+   "id": "deniz",
+   "name": "Deniz",
+   "role": "friend",
+   "look": {
+    "skin": "#d9a066",
+    "hair": "#2b1b10",
+    "hair_style": "spiky",
+    "shirt": "#1b2a6b",
+    "jacket": "#2541b2",
+    "pants": "#2541b2",
+    "shoes": "#ffffff",
+    "beard": "#2b1b10",
+    "accessory": "none",
+    "face": "grin"
+   }
+  },
+  {
+   "id": "ali",
+   "name": "Ali",
+   "role": "friend",
+   "look": {
+    "skin": "#8d5524",
+    "hair": "#0f0f0f",
+    "hair_style": "messy",
+    "shirt": "#f4a261",
+    "jacket": "#3d3d3d",
+    "pants": "#222222",
+    "shoes": "#e9e9e9",
+    "chain": "silver",
+    "accessory": "none",
+    "face": "happy"
+   }
+  },
+  {
+   "id": "lukas",
+   "name": "Lukas",
+   "role": "newcomer",
+   "look": {
+    "skin": "#ffe0bd",
+    "hair": "#f4d35e",
+    "hair_style": "messy",
+    "shirt": "#f1f1f1",
+    "pants": "#3a5a98",
+    "shoes": "#8b5a2b",
+    "tie": "#e63946",
+    "accessory": "glasses",
+    "face": "happy",
+    "backpack": "#2a9d8f"
+   }
+  },
+  {
+   "id": "waiter",
+   "name": "Waiter",
+   "role": "waiter",
+   "look": {
+    "skin": "#e0ac69",
+    "hair": "#555555",
+    "hair_style": "bald",
+    "shirt": "#ffffff",
+    "pants": "#111111",
+    "shoes": "#111111",
+    "beard": "#555555",
+    "accessory": "none",
+    "face": "grumpy"
+   }
+  },
+  {
+   "id": "townsfolk",
+   "role": "crowd",
+   "look": {}
+  }
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "narration": "In my town, everyone knows everyone. And inshallah... means no.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "omar",
+     "action": "wave",
+     "position": "center",
+     "offset": [
+      -1.6,
+      0,
+      6
+     ],
+     "facing": 0
+    },
+    {
+     "id": "yusuf",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      1.6,
+      0,
+      6
+     ],
+     "facing": 0
+    },
+    {
+     "id": "townsfolk",
+     "action": "walk",
+     "count": 12
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      14,
+      34
+     ],
+     "to": [
+      0,
+      6,
+      18
+     ],
+     "look": [
+      0,
+      3.5,
+      4
+     ],
+     "fov": 50,
+     "ease": "inout"
+    },
+    {
+     "camera": "medium",
+     "focus": "omar",
+     "at": 2.6
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "petals",
+     "count": 60,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "INSHALLAH = NO",
+     "screen": [
+      0,
+      0.55
+     ],
+     "color": "#ffd23f",
+     "size": 6,
+     "duration": 1.4,
+     "star": true,
+     "on_word": "no."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0,
+     "volume": 0.5
+    },
+    {
+     "name": "vine_boom",
+     "on_word": "no.",
+     "volume": 0.7
+    }
+   ],
+   "music": "intro",
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.4
+  },
+  {
+   "id": "omar",
+   "narration": "This is Omar. Gold chain, fresh beard, and zero euros in his bank account.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "omar",
+     "action": "flex",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      5
+     ],
+     "facing": 0
+    },
+    {
+     "id": "townsfolk",
+     "action": "walk",
+     "count": 8
+    }
+   ],
+   "shots": [
+    {
+     "camera": "close_up",
+     "focus": "omar"
+    },
+    {
+     "camera": "punch_in",
+     "focus": "omar",
+     "at": 2.4
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "petals",
+     "count": 60,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "€0.00",
+     "screen": [
+      0,
+      0.0
+     ],
+     "color": "#ff3b3b",
+     "size": 7,
+     "duration": 1.4,
+     "star": true,
+     "on_word": "zero"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "bling",
+     "on_word": "chain,",
+     "volume": 0.6
+    },
+    {
+     "name": "sad_trombone",
+     "on_word": "zero",
+     "volume": 0.5
+    }
+   ],
+   "music": "build",
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.3
+  },
+  {
+   "id": "owes",
+   "narration": "His friend Yusuf asks: Omar, when do I get my fifty euros back?",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "yusuf",
+     "action": "talk",
+     "position": "center",
+     "offset": [
+      1.4,
+      0,
+      5
+     ],
+     "facing": -15
+    },
+    {
+     "id": "omar",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      -1.4,
+      0,
+      5
+     ],
+     "facing": 60
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "yusuf"
+    },
+    {
+     "camera": "close_up",
+     "focus": "yusuf",
+     "at": 1.8
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "petals",
+     "count": 60,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "€50?",
+     "screen": [
+      0,
+      0.5
+     ],
+     "color": "#ffd23f",
+     "size": 6,
+     "duration": 1.2,
+     "on_word": "fifty"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "coin",
+     "on_word": "fifty",
+     "volume": 0.6
+    }
+   ],
+   "grade": "pop",
+   "emotion": "frustrated",
+   "pause_after": 0.2
+  },
+  {
+   "id": "omarline",
+   "narration": "Inshallah tomorrow, bro!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "omar",
+     "action": "talk",
+     "position": "center",
+     "offset": [
+      -1.4,
+      0,
+      5
+     ],
+     "facing": 20
+    },
+    {
+     "id": "yusuf",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      1.4,
+      0,
+      5
+     ],
+     "facing": -60
+    }
+   ],
+   "shots": [
+    {
+     "camera": "close_up",
+     "focus": "omar"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_eric*0.6+am_liam*0.4",
+    "prompt": "assets/voices/h_friend.wav"
+   },
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "petals",
+     "count": 60,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "INSHALLAH TOMORROW",
+     "screen": [
+      0,
+      0.55
+     ],
+     "color": "#ffd23f",
+     "size": 6,
+     "duration": 1.6,
+     "at": 0.2
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.2
+  },
+  {
+   "id": "since",
+   "narration": "He's been saying that since 2019.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "yusuf",
+     "action": "sad",
+     "position": "center",
+     "offset": [
+      1.4,
+      0,
+      5
+     ],
+     "facing": 0
+    },
+    {
+     "id": "omar",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      -1.4,
+      0,
+      5
+     ],
+     "facing": 0
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "yusuf"
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "petals",
+     "count": 60,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "day_card",
+     "text": "2019",
+     "sub": "STILL WAITING",
+     "color": "#ff6a1f",
+     "duration": 1.8,
+     "y": 0.25,
+     "on_word": "since"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "on_word": "since",
+     "volume": 0.5
+    },
+    {
+     "name": "sad_trombone",
+     "on_word": "2019.",
+     "volume": 0.4
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.5
+  },
+  {
+   "id": "car",
+   "narration": "And his BMW? It's at the workshop, bro, it's coming. Also since 2019.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "omar",
+     "action": "phone",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      5
+     ],
+     "facing": 0
+    },
+    {
+     "id": "townsfolk",
+     "action": "walk",
+     "count": 6
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "omar"
+    },
+    {
+     "camera": "close_up",
+     "focus": "omar",
+     "at": 2.6
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "petals",
+     "count": 60,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "WORKSHOP 🔧",
+     "screen": [
+      0,
+      0.5
+     ],
+     "color": "#4cc9f0",
+     "size": 5,
+     "duration": 1.4,
+     "on_word": "workshop,"
+    },
+    {
+     "type": "comic_text",
+     "text": "2019",
+     "screen": [
+      0,
+      0.0
+     ],
+     "color": "#ff3b3b",
+     "size": 7,
+     "duration": 1.4,
+     "star": true,
+     "on_word": "Also"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "phone_ring",
+     "at": 0,
+     "volume": 0.4
+    },
+    {
+     "name": "vine_boom",
+     "on_word": "Also",
+     "volume": 0.6
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.4
+  },
+  {
+   "id": "lukas",
+   "narration": "Then Lukas moves in. The only guy on the street who has never heard that word.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "lukas",
+     "action": "walk",
+     "position": "center",
+     "move": [
+      [
+       3,
+       -4
+      ],
+      [
+       0,
+       4
+      ]
+     ]
+    },
+    {
+     "id": "townsfolk",
+     "action": "idle",
+     "count": 8
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      -4,
+      4.5,
+      16
+     ],
+     "to": [
+      -3,
+      4.2,
+      13
+     ],
+     "look": [
+      1,
+      3,
+      -2
+     ],
+     "fov": 48,
+     "ease": "inout"
+    },
+    {
+     "camera": "close_up",
+     "focus": "lukas",
+     "at": 3.0
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "petals",
+     "count": 60,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "NEW GUY",
+     "screen": [
+      0,
+      0.55
+     ],
+     "color": "#2ec4b6",
+     "size": 6,
+     "duration": 1.2,
+     "on_word": "Lukas"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "engine",
+     "at": 0,
+     "volume": 0.3
+    },
+    {
+     "name": "pop",
+     "on_word": "Lukas",
+     "volume": 0.6
+    }
+   ],
+   "music": "break",
+   "props": [
+    {
+     "type": "moving_truck",
+     "id": "truck",
+     "position": "center",
+     "offset": [
+      5,
+      0,
+      -8
+     ],
+     "rotation": 0
+    },
+    {
+     "type": "boxes",
+     "id": "boxes",
+     "position": "center",
+     "offset": [
+      -2.2,
+      0,
+      4
+     ]
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.3
+  },
+  {
+   "id": "greet",
+   "narration": "The whole street shouts: Salaam alaikum!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "lukas",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      4
+     ],
+     "facing": 0
+    },
+    {
+     "id": "omar",
+     "action": "wave",
+     "position": "center",
+     "offset": [
+      -3,
+      0,
+      2
+     ],
+     "facing": 40
+    },
+    {
+     "id": "yusuf",
+     "action": "wave",
+     "position": "center",
+     "offset": [
+      3,
+      0,
+      2
+     ],
+     "facing": -40
+    },
+    {
+     "id": "townsfolk",
+     "action": "wave",
+     "count": 10
+    }
+   ],
+   "shots": [
+    {
+     "camera": "wide"
+    },
+    {
+     "camera": "medium",
+     "focus": "omar",
+     "at": 1.6
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "petals",
+     "count": 60,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "SALAAM ALAIKUM!",
+     "screen": [
+      0,
+      0.5
+     ],
+     "color": "#ffd23f",
+     "size": 6,
+     "duration": 1.6,
+     "star": true,
+     "on_word": "Salaam"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crowd_cheer",
+     "on_word": "shouts:",
+     "volume": 0.6
+    }
+   ],
+   "music": "build",
+   "props": [
+    {
+     "type": "moving_truck",
+     "id": "truck",
+     "position": "center",
+     "offset": [
+      5,
+      0,
+      -8
+     ],
+     "rotation": 0
+    },
+    {
+     "type": "boxes",
+     "id": "boxes",
+     "position": "center",
+     "offset": [
+      -2.2,
+      0,
+      4
+     ]
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.2
+  },
+  {
+   "id": "salami",
+   "narration": "Salami... a-lie-come? Is that a sandwich?",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "lukas",
+     "action": "shocked",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      4
+     ],
+     "facing": 0
+    }
+   ],
+   "shots": [
+    {
+     "camera": "close_up",
+     "focus": "lukas"
+    },
+    {
+     "camera": "punch_in",
+     "focus": "lukas",
+     "at": 1.6
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav"
+   },
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "petals",
+     "count": 60,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "🥪?",
+     "screen": [
+      0,
+      0.5
+     ],
+     "color": "#ffffff",
+     "size": 7,
+     "duration": 1.2,
+     "on_word": "sandwich?"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "record_scratch",
+     "at": 0,
+     "volume": 0.5
+    },
+    {
+     "name": "boing",
+     "on_word": "sandwich?",
+     "volume": 0.5
+    }
+   ],
+   "props": [
+    {
+     "type": "boxes",
+     "id": "boxes",
+     "position": "center",
+     "offset": [
+      -2.2,
+      0,
+      4
+     ]
+    }
+   ],
+   "grade": "pop",
+   "emotion": "surprised",
+   "pause_after": 0.4
+  },
+  {
+   "id": "help",
+   "narration": "Lukas asks Omar: can you help me carry my boxes on Saturday?",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "lukas",
+     "action": "talk",
+     "position": "center",
+     "offset": [
+      1.3,
+      0,
+      4
+     ],
+     "facing": -60
+    },
+    {
+     "id": "omar",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      -1.3,
+      0,
+      4
+     ],
+     "facing": 60
+    }
+   ],
+   "shots": [
+    {
+     "camera": "over_shoulder",
+     "focus": "lukas"
+    },
+    {
+     "camera": "medium",
+     "focus": "omar",
+     "at": 2.2
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "petals",
+     "count": 60,
+     "duration": 30,
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "boxes",
+     "id": "boxes",
+     "position": "center",
+     "offset": [
+      -2.2,
+      0,
+      4
+     ]
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.2
+  },
+  {
+   "id": "inshallah2",
+   "narration": "Inshallah, brother!",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "omar",
+     "action": "talk",
+     "position": "center",
+     "offset": [
+      -1.3,
+      0,
+      4
+     ],
+     "facing": 25
+    },
+    {
+     "id": "lukas",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      1.3,
+      0,
+      4
+     ],
+     "facing": -60
+    }
+   ],
+   "shots": [
+    {
+     "camera": "close_up",
+     "focus": "omar"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_eric*0.6+am_liam*0.4",
+    "prompt": "assets/voices/h_friend.wav"
+   },
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "petals",
+     "count": 60,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "INSHALLAH!",
+     "screen": [
+      0,
+      0.55
+     ],
+     "color": "#ffd23f",
+     "size": 6,
+     "duration": 1.2,
+     "star": true,
+     "at": 0.1
+    }
+   ],
+   "props": [
+    {
+     "type": "boxes",
+     "id": "boxes",
+     "position": "center",
+     "offset": [
+      -2.2,
+      0,
+      4
+     ]
+    }
+   ],
+   "grade": "pop",
+   "emotion": "excited",
+   "pause_after": 0.2
+  },
+  {
+   "id": "happy",
+   "narration": "Lukas is so happy. He thinks that means yes.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "lukas",
+     "action": "cheer",
+     "position": "center",
+     "offset": [
+      1.3,
+      0,
+      4
+     ],
+     "facing": 0
+    },
+    {
+     "id": "omar",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      -1.3,
+      0,
+      4
+     ],
+     "facing": 60
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "lukas"
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "petals",
+     "count": 60,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "YES?!",
+     "screen": [
+      0,
+      0.0
+     ],
+     "color": "#7ed957",
+     "size": 7,
+     "duration": 1.2,
+     "star": true,
+     "on_word": "yes."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "level_up",
+     "on_word": "happy.",
+     "volume": 0.5
+    }
+   ],
+   "props": [
+    {
+     "type": "boxes",
+     "id": "boxes",
+     "position": "center",
+     "offset": [
+      -2.2,
+      0,
+      4
+     ]
+    }
+   ],
+   "grade": "pop",
+   "emotion": "funny",
+   "pause_after": 0.3
+  },
+  {
+   "id": "saturday",
+   "narration": "Saturday. Lukas waits. And waits. Nobody comes.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "lukas",
+     "action": "sad",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      4
+     ],
+     "facing": 0
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      16,
+      26
+     ],
+     "to": [
+      0,
+      12,
+      20
+     ],
+     "look": [
+      0,
+      2,
+      3
+     ],
+     "fov": 46,
+     "ease": "inout"
+    },
+    {
+     "camera": "close_up",
+     "focus": "lukas",
+     "at": 2.6
+    }
+   ],
+   "effects": [
+    {
+     "type": "day_card",
+     "text": "SATURDAY",
+     "sub": "10:00 AM",
+     "color": "#4cc9f0",
+     "duration": 1.4,
+     "y": 0.25,
+     "at": 0
+    },
+    {
+     "type": "comic_text",
+     "text": "...",
+     "screen": [
+      0,
+      0.5
+     ],
+     "color": "#ffffff",
+     "size": 8,
+     "duration": 1.2,
+     "on_word": "Nobody"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crickets",
+     "at": 1.4,
+     "volume": 0.6
+    },
+    {
+     "name": "sad_trombone",
+     "on_word": "Nobody",
+     "volume": 0.5
+    }
+   ],
+   "music": "silence",
+   "props": [
+    {
+     "type": "boxes",
+     "id": "boxes",
+     "position": "center",
+     "offset": [
+      -2.2,
+      0,
+      4
+     ]
+    },
+    {
+     "type": "moving_truck",
+     "id": "truck",
+     "position": "center",
+     "offset": [
+      5,
+      0,
+      -8
+     ],
+     "rotation": 0
+    }
+   ],
+   "grade": "pop",
+   "emotion": "frustrated",
+   "pause_after": 0.6
+  },
+  {
+   "id": "dinner",
+   "narration": "That evening, the boys take him out for shawarma.",
+   "setting": "restaurant",
+   "time_of_day": "evening",
+   "characters": [
+    {
+     "id": "omar",
+     "action": "laugh",
+     "position": "center",
+     "offset": [
+      -1.5,
+      0,
+      -3.6
+     ],
+     "facing": 0
+    },
+    {
+     "id": "yusuf",
+     "action": "laugh",
+     "position": "center",
+     "offset": [
+      -4.5,
+      0,
+      -3.6
+     ],
+     "facing": 0
+    },
+    {
+     "id": "deniz",
+     "action": "laugh",
+     "position": "center",
+     "offset": [
+      1.5,
+      0,
+      -3.6
+     ],
+     "facing": 0
+    },
+    {
+     "id": "ali",
+     "action": "laugh",
+     "position": "center",
+     "offset": [
+      4.5,
+      0,
+      -3.6
+     ],
+     "facing": 0
+    },
+    {
+     "id": "lukas",
+     "action": "sit",
+     "position": "seat2a",
+     "facing": 90
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      6,
+      8,
+      14
+     ],
+     "to": [
+      4,
+      6.5,
+      10
+     ],
+     "look": [
+      0,
+      3,
+      -5
+     ],
+     "fov": 50,
+     "ease": "inout"
+    }
+   ],
+   "effects": [
+    {
+     "type": "comic_text",
+     "text": "SHAWARMA TIME 🌯",
+     "screen": [
+      0,
+      0.55
+     ],
+     "color": "#ffb703",
+     "size": 5,
+     "duration": 1.4,
+     "on_word": "shawarma."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crowd",
+     "at": 0,
+     "volume": 0.3
+    },
+    {
+     "name": "pop",
+     "on_word": "shawarma.",
+     "volume": 0.6
+    }
+   ],
+   "music": "build",
+   "grade": "warm",
+   "emotion": "funny",
+   "pause_after": 0.2
+  },
+  {
+   "id": "bill",
+   "narration": "Then the bill comes. And suddenly four guys are fighting over who gets to pay.",
+   "setting": "restaurant",
+   "time_of_day": "evening",
+   "characters": [
+    {
+     "id": "omar",
+     "action": "fight",
+     "position": "center",
+     "offset": [
+      -1.5,
+      0,
+      -3.6
+     ],
+     "facing": 0
+    },
+    {
+     "id": "yusuf",
+     "action": "fight",
+     "position": "center",
+     "offset": [
+      -4.5,
+      0,
+      -3.6
+     ],
+     "facing": 0
+    },
+    {
+     "id": "deniz",
+     "action": "fight",
+     "position": "center",
+     "offset": [
+      1.5,
+      0,
+      -3.6
+     ],
+     "facing": 0
+    },
+    {
+     "id": "ali",
+     "action": "fight",
+     "position": "center",
+     "offset": [
+      4.5,
+      0,
+      -3.6
+     ],
+     "facing": 0
+    },
+    {
+     "id": "lukas",
+     "action": "sit",
+     "position": "seat2a",
+     "facing": 90
+    },
+    {
+     "id": "waiter",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      7,
+      0,
+      -2
+     ],
+     "facing": -90
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "waiter"
+    },
+    {
+     "camera": "path",
+     "from": [
+      0,
+      6,
+      10
+     ],
+     "to": [
+      0,
+      5.6,
+      8.5
+     ],
+     "look": [
+      0,
+      3.2,
+      -4
+     ],
+     "fov": 50,
+     "ease": "inout",
+     "at": 1.6
+    }
+   ],
+   "effects": [
+    {
+     "type": "comic_text",
+     "text": "I PAY!",
+     "screen": [
+      -0.25,
+      0.45
+     ],
+     "color": "#ffd23f",
+     "size": 6,
+     "duration": 1.0,
+     "on_word": "fighting"
+    },
+    {
+     "type": "comic_text",
+     "text": "NO, I PAY!",
+     "screen": [
+      0.2,
+      0.3
+     ],
+     "color": "#ff6b6b",
+     "size": 6,
+     "duration": 1.0,
+     "on_word": "who"
+    },
+    {
+     "type": "comic_text",
+     "text": "MOVE!",
+     "screen": [
+      0,
+      0.5
+     ],
+     "color": "#4cc9f0",
+     "size": 6,
+     "duration": 1.0,
+     "on_word": "pay."
+    },
+    {
+     "type": "shake",
+     "duration": 1.2,
+     "on_word": "fighting"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "ding",
+     "on_word": "bill",
+     "volume": 0.6
+    },
+    {
+     "name": "wood_hit",
+     "on_word": "fighting",
+     "volume": 0.6
+    },
+    {
+     "name": "impact",
+     "on_word": "who",
+     "volume": 0.6
+    },
+    {
+     "name": "crash",
+     "on_word": "pay.",
+     "volume": 0.4
+    }
+   ],
+   "music": "drop",
+   "grade": "warm",
+   "emotion": "funny",
+   "pause_after": 0.3
+  },
+  {
+   "id": "broke",
+   "narration": "Until it turns out... nobody actually has any money.",
+   "setting": "restaurant",
+   "time_of_day": "evening",
+   "characters": [
+    {
+     "id": "omar",
+     "action": "still",
+     "position": "center",
+     "offset": [
+      -1.5,
+      0,
+      -3.6
+     ],
+     "facing": 0
+    },
+    {
+     "id": "yusuf",
+     "action": "still",
+     "position": "center",
+     "offset": [
+      -4.5,
+      0,
+      -3.6
+     ],
+     "facing": 0
+    },
+    {
+     "id": "deniz",
+     "action": "still",
+     "position": "center",
+     "offset": [
+      1.5,
+      0,
+      -3.6
+     ],
+     "facing": 0
+    },
+    {
+     "id": "ali",
+     "action": "still",
+     "position": "center",
+     "offset": [
+      4.5,
+      0,
+      -3.6
+     ],
+     "facing": 0
+    },
+    {
+     "id": "lukas",
+     "action": "sit",
+     "position": "seat2a",
+     "facing": 90
+    }
+   ],
+   "shots": [
+    {
+     "camera": "path",
+     "from": [
+      0,
+      6,
+      10
+     ],
+     "to": [
+      0,
+      5.6,
+      8.5
+     ],
+     "look": [
+      0,
+      3.2,
+      -4
+     ],
+     "fov": 50,
+     "ease": "inout"
+    },
+    {
+     "camera": "close_up",
+     "focus": "omar",
+     "at": 2.0
+    }
+   ],
+   "effects": [
+    {
+     "type": "comic_text",
+     "text": "€0",
+     "screen": [
+      0,
+      0.0
+     ],
+     "color": "#ff3b3b",
+     "size": 8,
+     "duration": 1.4,
+     "star": true,
+     "on_word": "nobody"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "record_scratch",
+     "on_word": "Until",
+     "volume": 0.6
+    },
+    {
+     "name": "crickets",
+     "on_word": "money.",
+     "volume": 0.5
+    }
+   ],
+   "music": "silence",
+   "grade": "warm",
+   "emotion": "surprised",
+   "pause_after": 0.5
+  },
+  {
+   "id": "waiter",
+   "narration": "Inshallah tomorrow, my friend!",
+   "setting": "restaurant",
+   "time_of_day": "evening",
+   "characters": [
+    {
+     "id": "omar",
+     "action": "talk",
+     "position": "center",
+     "offset": [
+      -1.3,
+      0,
+      -1
+     ],
+     "facing": 30
+    },
+    {
+     "id": "waiter",
+     "action": "angry",
+     "position": "center",
+     "offset": [
+      1.6,
+      0,
+      -1
+     ],
+     "facing": -30
+    }
+   ],
+   "shots": [
+    {
+     "camera": "close_up",
+     "focus": "omar"
+    },
+    {
+     "camera": "close_up",
+     "focus": "waiter",
+     "at": 1.3
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_eric*0.6+am_liam*0.4",
+    "prompt": "assets/voices/h_friend.wav"
+   },
+   "effects": [
+    {
+     "type": "comic_text",
+     "text": "INSHALLAH TOMORROW",
+     "screen": [
+      0,
+      0.55
+     ],
+     "color": "#ffd23f",
+     "size": 6,
+     "duration": 1.2,
+     "at": 0.1
+    },
+    {
+     "type": "comic_text",
+     "text": "😐",
+     "screen": [
+      0,
+      0.5
+     ],
+     "color": "#ffffff",
+     "size": 7,
+     "duration": 1.0,
+     "at": 1.5
+    }
+   ],
+   "grade": "warm",
+   "emotion": "funny",
+   "pause_after": 0.2
+  },
+  {
+   "id": "lukaspays",
+   "narration": "So Lukas pays for everyone. And now the whole street loves him.",
+   "setting": "restaurant",
+   "time_of_day": "evening",
+   "characters": [
+    {
+     "id": "omar",
+     "action": "cheer",
+     "position": "center",
+     "offset": [
+      -1.5,
+      0,
+      -3.6
+     ],
+     "facing": 0
+    },
+    {
+     "id": "yusuf",
+     "action": "cheer",
+     "position": "center",
+     "offset": [
+      -4.5,
+      0,
+      -3.6
+     ],
+     "facing": 0
+    },
+    {
+     "id": "deniz",
+     "action": "cheer",
+     "position": "center",
+     "offset": [
+      1.5,
+      0,
+      -3.6
+     ],
+     "facing": 0
+    },
+    {
+     "id": "ali",
+     "action": "cheer",
+     "position": "center",
+     "offset": [
+      4.5,
+      0,
+      -3.6
+     ],
+     "facing": 0
+    },
+    {
+     "id": "lukas",
+     "action": "flex",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "facing": 0
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "lukas"
+    },
+    {
+     "camera": "path",
+     "from": [
+      0,
+      6,
+      10
+     ],
+     "to": [
+      0,
+      5.6,
+      8.5
+     ],
+     "look": [
+      0,
+      3.2,
+      -4
+     ],
+     "fov": 50,
+     "ease": "inout",
+     "at": 2.0
+    }
+   ],
+   "effects": [
+    {
+     "type": "money_rain",
+     "duration": 2.0,
+     "on_word": "pays"
+    },
+    {
+     "type": "hearts",
+     "target": "lukas",
+     "duration": 2.0,
+     "on_word": "loves"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cha_ching",
+     "on_word": "pays",
+     "volume": 0.7
+    },
+    {
+     "name": "crowd_cheer",
+     "on_word": "loves",
+     "volume": 0.6
+    }
+   ],
+   "music": "reveal",
+   "grade": "warm",
+   "emotion": "funny",
+   "pause_after": 0.3
+  },
+  {
+   "id": "payback",
+   "narration": "Bro, I swear, I'll pay you back. Inshallah.",
+   "setting": "restaurant",
+   "time_of_day": "evening",
+   "characters": [
+    {
+     "id": "omar",
+     "action": "talk",
+     "position": "center",
+     "offset": [
+      -1.3,
+      0,
+      0
+     ],
+     "facing": 25
+    },
+    {
+     "id": "lukas",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      1.3,
+      0,
+      0
+     ],
+     "facing": -40
+    }
+   ],
+   "shots": [
+    {
+     "camera": "close_up",
+     "focus": "omar"
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_eric*0.6+am_liam*0.4",
+    "prompt": "assets/voices/h_friend.wav"
+   },
+   "effects": [
+    {
+     "type": "comic_text",
+     "text": "INSHALLAH 🙏",
+     "screen": [
+      0,
+      0.55
+     ],
+     "color": "#ffd23f",
+     "size": 6,
+     "duration": 1.2,
+     "on_word": "Inshallah."
+    }
+   ],
+   "grade": "warm",
+   "emotion": "funny",
+   "pause_after": 0.5
+  },
+  {
+   "id": "notebook",
+   "narration": "Lukas slowly opens his notebook.",
+   "setting": "restaurant",
+   "time_of_day": "evening",
+   "characters": [
+    {
+     "id": "lukas",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      1.3,
+      0,
+      0
+     ],
+     "facing": -30
+    },
+    {
+     "id": "omar",
+     "action": "idle",
+     "position": "center",
+     "offset": [
+      -1.3,
+      0,
+      0
+     ],
+     "facing": 60
+    }
+   ],
+   "shots": [
+    {
+     "camera": "close_up",
+     "focus": "lukas"
+    }
+   ],
+   "effects": [
+    {
+     "type": "note_card",
+     "duration": 4.2,
+     "title": "STREET DICTIONARY",
+     "lines": [
+      "Wallah = I swear",
+      "Yalla = let's go",
+      "Habibi = my friend",
+      "Inshallah = NO"
+     ],
+     "on_word": "notebook.",
+     "offset_s": -0.4
+    }
+   ],
+   "sfx": [
+    {
+     "name": "slide_up",
+     "on_word": "opens",
+     "volume": 0.5
+    },
+    {
+     "name": "vine_boom",
+     "on_word": "notebook.",
+     "volume": 0.7,
+     "offset_s": 2.4
+    }
+   ],
+   "music": "tension",
+   "grade": "warm",
+   "pause_after": 2.4,
+   "emotion": "funny"
+  },
+  {
+   "id": "twist",
+   "narration": "Inshallah means no... right?",
+   "setting": "restaurant",
+   "time_of_day": "evening",
+   "characters": [
+    {
+     "id": "lukas",
+     "action": "point",
+     "position": "center",
+     "offset": [
+      1.3,
+      0,
+      0
+     ],
+     "facing": -40
+    },
+    {
+     "id": "omar",
+     "action": "shocked",
+     "position": "center",
+     "offset": [
+      -1.3,
+      0,
+      0
+     ],
+     "facing": 60
+    }
+   ],
+   "shots": [
+    {
+     "camera": "close_up",
+     "focus": "lukas"
+    },
+    {
+     "camera": "punch_in",
+     "focus": "omar",
+     "at": 1.4
+    }
+   ],
+   "voice": {
+    "engine": "chatterbox",
+    "model": "turbo",
+    "no_stretch": true,
+    "max_gap": 0.4,
+    "temperature": 0.8,
+    "name": "am_puck*0.6+am_eric*0.4",
+    "prompt": "assets/voices/h_max.wav"
+   },
+   "effects": [
+    {
+     "type": "comic_text",
+     "text": "😳",
+     "screen": [
+      0,
+      0.5
+     ],
+     "color": "#ffffff",
+     "size": 8,
+     "duration": 1.0,
+     "at": 1.4
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vine_boom",
+     "at": 1.4,
+     "volume": 0.8
+    }
+   ],
+   "grade": "warm",
+   "emotion": "surprised",
+   "pause_after": 0.4
+  },
+  {
+   "id": "final",
+   "narration": "Two weeks in town, and he speaks it better than all of us. And Yusuf's fifty euros? Inshallah tomorrow.",
+   "setting": "main_street",
+   "time_of_day": "day",
+   "characters": [
+    {
+     "id": "lukas",
+     "action": "cheer",
+     "position": "center",
+     "offset": [
+      0,
+      0,
+      5
+     ],
+     "facing": 0
+    },
+    {
+     "id": "omar",
+     "action": "laugh",
+     "position": "center",
+     "offset": [
+      -2.6,
+      0,
+      4
+     ],
+     "facing": 20
+    },
+    {
+     "id": "yusuf",
+     "action": "sad",
+     "position": "center",
+     "offset": [
+      2.6,
+      0,
+      4
+     ],
+     "facing": -20
+    },
+    {
+     "id": "townsfolk",
+     "action": "cheer",
+     "count": 10
+    }
+   ],
+   "shots": [
+    {
+     "camera": "medium",
+     "focus": "lukas"
+    },
+    {
+     "camera": "close_up",
+     "focus": "yusuf",
+     "at": 3.2
+    }
+   ],
+   "effects": [
+    {
+     "type": "ambient",
+     "kind": "petals",
+     "count": 60,
+     "duration": 30,
+     "at": 0
+    },
+    {
+     "type": "title_card",
+     "text": "INSHALLAH",
+     "sub": "MEANS NO",
+     "duration": 2.6,
+     "y": 0.3,
+     "on_word": "Inshallah",
+     "offset_s": 0.2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crowd_cheer",
+     "at": 0,
+     "volume": 0.5
+    },
+    {
+     "name": "sad_trombone",
+     "on_word": "fifty",
+     "volume": 0.5
+    },
+    {
+     "name": "final_hit",
+     "on_word": "tomorrow.",
+     "volume": 0.6
+    }
+   ],
+   "music": "reveal",
+   "grade": "pop",
+   "pause_after": 1.4,
+   "emotion": "funny"
+  }
+ ]
+}

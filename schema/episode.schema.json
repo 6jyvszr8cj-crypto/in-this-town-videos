@@ -1207,7 +1207,9 @@
                     "tag",
                     "aura_meter",
                     "lava",
-                    "legend_roulette"
+                    "legend_roulette",
+                    "note_card",
+                    "title_card"
                   ]
                 },
                 "target": {
@@ -1699,6 +1701,15 @@
                   "minimum": -5,
                   "maximum": 10,
                   "description": "lava: Endhöhe der Lava"
+                },
+                "lines": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "highlight": {
+                  "type": "integer"
                 }
               }
             }
