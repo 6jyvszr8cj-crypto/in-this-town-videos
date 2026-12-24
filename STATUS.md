@@ -120,3 +120,13 @@
   Knochensack, eigenes Randlicht) und `farmhouse`, Intro-Effekt `legend_roulette`, Sounds whistle/whistle_far/bones/dog_bark/crickets
 - Skript: scripts/make_silbon_episode.py – 21 Szenen, Erzähler H_NIGHT, Oma H_MOM
 - Ergebnis: output/el-silbon-the-whistler.mp4 (89,9 s, -14 LUFS, Whisper-Check fehlerfrei), Render ~52 Min (fertig)
+
+## Episode: In My Town, Inshallah Means No (24.12.2026)
+- Referenz 5 (deutsche Comedy "In meiner Stadt heißt Inshallah nein") – eigene, abgewandelte Fassung auf Englisch, ohne
+  Beleidigungen/Klischees über Frauen, Drogen oder Polizei: Omar schuldet Yusuf seit 2019 €50, BMW "in der Werkstatt" seit 2019,
+  Neuer Lukas ("Salami... a-lie-come?") glaubt Inshallah = ja, wartet Samstag allein, Schawarma-Rechnung (alle prügeln sich ums
+  Zahlen, keiner hat Geld), Lukas zahlt, Notizbuch "STREET DICTIONARY: Inshallah = NO", Loop: "Yusufs €50? Inshallah tomorrow."
+- Neu: Effekte `note_card` (liniertes Notizbuch, Zeilen erscheinen, letzte rot eingekreist) und `title_card` (Abspann-Titel)
+  in renderer/src/notebook.js; post.js schaltet GTAO ab, solange eine Karte mit userData.noAO sichtbar ist (sonst Schatten auf der Karte)
+- Skript: scripts/make_inshallah_episode.py – 22 Szenen, Erzähler H_NIGHT (Tempo 1.03), Omar H_FRIEND, Lukas H_MAX, Kellner H_MANAGER
+- Tipp: Sprechblasen (`speech`) werden in Nahaufnahmen oben abgeschnitten → dort Comic-Text mit y 0.55 verwenden
