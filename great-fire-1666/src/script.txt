@@ -1,0 +1,188 @@
+# scene id | then one narration line per row. {p:0.6} = pause after the line
+@hook
+You wake up in London, in the last week of August, 1666, and you know something that nobody else in the city knows.
+In six days, a fire is going to start in a bakery. And by the time it stops, most of the city will be gone.
+You know the date. You know the street. You even know which oven.
+So stopping it should be pretty easy, right? You need one bucket of water. {p:0.5}
+Well, unfortunately, you're not the first person to say that London is going to burn. {p:0.3}
+You're not even the first person this morning. {p:0.9}
+@rules
+So here's the situation. It's Monday, and the fire starts in the early hours of Sunday.
+You've got no money, your phone has no signal, and your clothes make people cross the street.
+Also, the plague was here last year, so nobody wants to stand anywhere near you anyway.
+But the good news is that you don't have to save the whole city. You just have to save one bakery, for one night. {p:0.7}
+@barrel
+So what's the first thing you do? Well, you'd probably just tell people.
+You climb on a barrel, and you shout that on the second of September, London is going to burn to the ground.
+And it doesn't really work, because people have been hearing this all year.
+The year has three sixes in it, which is the number of the beast, so half the city already thinks the world is about to end.
+And a famous astrologer named William Lilly once published a picture of a city in flames. That was fifteen years ago, and he's still selling almanacs.
+But it's the date that gets you into real trouble.
+Because back in April, a group of old soldiers was convicted of plotting to kill the King and set fire to London. And the day they'd picked was the third of September.
+They were executed. And now here you are, on a barrel, with a very similar date. {p:0.5}
+So you get down off the barrel. {p:0.8}
+@king
+Okay, then you go straight to the top.
+Let's say that you somehow get into the palace, and you tell King Charles the Second that his capital is one giant fire hazard.
+The houses are made of wood. The upper floors stick out so far that people can almost shake hands across the street. And it's barely rained all summer.
+And the King says, I know. {p:0.8}
+And he really did. A year earlier, he'd written to the Lord Mayor to warn him about exactly this. He even gave him permission to throw builders in jail.
+So you try to prove that you're from the future, by predicting something else that's going to happen this week.
+And that's when you realize that you don't know a single other thing that happened this week. {p:0.6}
+You show him your phone instead. He watches four seconds of a cat falling off a piano, and then the battery dies.
+He does ask what happened to the cat. {p:0.6}
+But that's the real problem. Everybody important already knows that London could burn. They just don't think it's going to be this week. {p:0.8}
+@lane
+So if you can't warn the city, you're going to have to go to the bakery.
+It's on Pudding Lane, which sounds delicious, until you find out that pudding was an old word for the guts that fell off the butchers' carts. {p:0.4}
+The bakery belongs to a man named Thomas Farriner, and he makes biscuits for the King's navy.
+They're made of flour and water, they last for years, and they have roughly the same texture as a roof. {p:0.4}
+A maid hands you a loaf of bread, and she says that'll be a penny.
+You don't have a penny. So she hands you an apron. {p:0.6}
+And that's how you get a job in the most dangerous bakery in history. {p:0.6}
+On your first day, you meet everybody. There's Thomas, the baker. There's his son, who's also called Thomas.
+There's his daughter, Hanna. And there's his assistant, whose name is Thomas.
+And we know all of those names, because somebody wrote them down. {p:0.3}
+Then there's the maid. You're about to ask what she's called, but something's burning. {p:0.8}
+@plans
+So now it's Thursday, you've got three days left, and you're standing right next to the oven.
+Plan one. You tell the baker that his oven is dangerous.
+He tells you that he's been using it for years, and that so far, London is still here. {p:0.3}
+Which is annoyingly hard to argue with. {p:0.5}
+Plan two. You invent the smoke alarm.
+You know that a smoke alarm goes beep. And that turns out to be the only thing you know about smoke alarms. {p:0.3}
+So your smoke alarm is a pigeon. {p:0.9}
+Plan three. You start collecting buckets.
+By Friday, you've got eleven of them, full of water, all around your bed, and the whole house thinks that there's something wrong with you.
+The maid doesn't ask. She just looks at the buckets for a while. And then she goes and gets you a twelfth. {p:1.0}
+@saturday
+And then it's Saturday, the first of September.
+In the evening, the wind picks up. It's coming from the east, it's strong, and it's blowing straight across the city.
+The baker goes up to bed, and for the first time all week, you've got the oven to yourself.
+So you pick up one bucket. {p:0.5} And you pour it in. {p:1.2}
+And that's it. That's the Great Fire of London. Cancelled.
+You put your hand inside, just to be sure, and it's stone cold.
+You've just saved thirteen thousand houses, and it took about four seconds. {p:0.4}
+So you go upstairs, you lie down between your buckets, and for the first time in six days, you fall asleep. {p:1.8}
+And at one o'clock in the morning, you wake up, because you can smell smoke. {p:1.4}
+@why
+So what went wrong?
+Well, the baker always swore that it wasn't his oven.
+He said that he'd walked through every room after midnight, and there was only one fire left in the whole house. It was in a different fireplace, in a room with a brick floor, and he'd raked up the embers himself.
+Now, maybe he was lying. He had about thirteen thousand reasons to. {p:0.3}
+But the truth is that nobody has ever proved exactly how it started.
+You learned in school that it was the oven. So you put out the oven. {p:0.4}
+You just never asked if there was another fire. {p:1.0}
+@window
+There isn't much time to feel stupid about it, though, because the stairs are already full of smoke.
+The only way out is through an upstairs window, and along the gutter to the house next door.
+So Thomas goes first. Then Hanna. Then Thomas. Then Thomas. {p:0.5}
+And then it's the maid's turn. She looks down at the street, and she can't do it. {p:0.6}
+In real life, she never left that house. She was the first person to die in the Great Fire of London.
+And everyone who wrote about it just called her the maid. {p:0.9}
+So now you've got a choice. The fire is still small. You've got twelve buckets, and if you run down there right now, you might actually be able to stop it.
+Or you can stay up here, and talk to someone who's afraid of heights. {p:1.2}
+You stay. {p:0.8}
+You tell her not to look down. You tell her that where you come from, people live forty floors up in the air.
+She says that that's the stupidest thing she's ever heard. {p:0.3} And then she takes your hand. {p:0.8}
+It takes about four minutes. And by the time you're both standing on the neighbor's roof, the bakery is gone. And so is your plan. {p:1.0}
+@mayor
+Okay. New plan. It's three in the morning, and only a few houses are burning. That's still fixable.
+London doesn't have a fire brigade, but it does know what to do. You take long iron hooks, and you pull down the houses around the fire, so that it's got nothing left to eat.
+All you need is permission. So somebody wakes up the Lord Mayor, and his name is Sir Thomas Bloodworth. {p:0.3}
+Yes. Another one. {p:0.6}
+Now, if he orders people's houses to be torn down, he might have to pay for them. So he takes one look at the fire, and according to the story, he says: Pish! A woman might piss it out. {p:0.4}
+And then he goes back to bed. {p:0.7}
+A few streets away, the same thing happens to a man named Samuel Pepys, who keeps the most famous diary in England.
+His maid wakes him up, and we know that her name was Jane, because he wrote it down. {p:0.3}
+He looks out of the window, he decides that it's far enough away, and he goes back to bed too. {p:0.9}
+@thames
+By the time they're all awake again, it isn't a small fire anymore.
+The wind has pushed it down the hill to Thames Street, where all the warehouses are.
+And if you're wondering what people kept in those warehouses, it was mostly oil, tar, rope, coal, and brandy. {p:0.3}
+It's less of a street, and more of a shopping list for a fire. {p:0.6}
+Then it reaches London Bridge, which is completely covered in houses. And it starts eating its way across to the other side.
+And then it just stops.
+Because in the middle of the bridge, there's a gap. Another fire burned down some of the houses about thirty years ago, and that gap was still there.
+And that empty space saves everything on the south side of the river. {p:0.5}
+So remember the gap. {p:0.9}
+@order
+On Sunday morning, Pepys takes a boat to the palace, and he tells the King how bad it is.
+And the King gives the order that you've been waiting for since three o'clock in the morning. Pull down the houses.
+Pepys finds the Mayor out in the street, with a handkerchief around his neck, and he gives him the message.
+And the Mayor cries out: Lord, what can I do? I am spent. People will not obey me. {p:0.4}
+He says that they are pulling down houses. But the fire is faster than they are.
+And you can see why. They keep pulling down the house right next to the fire. And by the time they're done, the fire is already behind them.
+What you actually need is to go ten houses ahead, and knock down one that's still perfectly fine.
+So you find a man whose house is perfectly fine, and you explain that to him. {p:0.7}
+He asks how you can be so sure that the fire's going to get here. And you tell him that you're from the future. {p:0.4}
+That does not help. {p:0.9}
+@monday
+By Monday, nobody's fighting the fire anymore. They're all just trying to get out.
+On Saturday, you could rent a cart for a couple of shillings. Now it costs up to forty pounds.
+For a maid, that's more than ten years of wages. {p:0.5}
+And when people are scared, they start looking for somebody to blame.
+England is at war with the Dutch and the French, so anyone with a strange accent is suddenly a suspect. {p:0.3}
+And nobody in London has an accent as strange as yours. {p:0.6}
+So now you're running away from the fire, and also from the people who are running away from the fire.
+A crowd corners you in an alley, and they want to know where you're from.
+And the maid says, he's my cousin. He's from Wales. {p:0.7}
+And everybody goes, ah. {p:1.0}
+@pauls
+Then comes Tuesday, and Tuesday is the worst day of all.
+There's one building that everybody agrees is safe, and that's Saint Paul's Cathedral. It's got huge stone walls, and there's open space all around it.
+So the city's booksellers carry all of their books down into the crypt, and they seal it shut.
+And it would've been a pretty good plan. Except that the cathedral was being repaired, so the whole thing was wrapped in wooden scaffolding. {p:0.6}
+By that night, the roof is on fire. And the roof is covered in lead, so it melts, and it runs down the street like a river.
+And when the ceiling finally comes down into the crypt, it turns out that a sealed room full of paper isn't fireproof. It's an oven. {p:0.8}
+Meanwhile, Samuel Pepys is digging a hole in a garden, to save the things that he can't bear to lose.
+He puts in his wine. And then, very carefully, he puts in a Parmesan cheese. {p:0.4}
+And honestly, that's one of the better decisions that anybody makes all week. {p:0.9}
+@tower
+But now the fire's got a new target, because it's also creeping east, toward the Tower of London.
+And the Tower of London is where they keep the gunpowder. {p:0.7}
+So you think about the gap on the bridge. A gap works. The hooks are just too slow to make one.
+What you'd need is a way to make a really big gap, in about one second. {p:0.6}
+To be fair, the soldiers think of it before you do.
+They roll barrels of gunpowder into the empty houses, and they blow up the whole street before the fire can get there. {p:0.5}
+They do let you light one. {p:1.6}
+And then, on Tuesday night, the thing happens that nobody planned. {p:0.4}
+The wind stops. {p:1.3}
+And without the wind, the fire can't jump. It burns up to the gaps, it finds nothing on the other side, and it starts to die. {p:0.8}
+@count
+So on Thursday, you add everything up.
+Thirteen thousand, two hundred houses. Eighty-seven churches. One cathedral. And up to a hundred thousand people, sleeping in the fields.
+In real life, that's how many houses burned down when you weren't there. {p:0.4}
+And with your help, it's exactly the same number. {p:0.9}
+And people still want somebody to blame. So when a French watchmaker named Robert Hubert confesses, nobody asks a lot of questions.
+First he says that he started it in Westminster. But Westminster didn't burn.
+So then he says that he threw a fireball through the window of the bakery. But by most accounts, the bakery didn't have a window there.
+And the captain of his ship said that he hadn't even set foot in London until two days after it started.
+The judge himself told the King that he didn't believe a word of it. {p:0.4} And they hanged him anyway. {p:1.2}
+@answer
+So, could you stop the Great Fire of London, if you woke up in 1666? {p:0.4}
+Actually, yes. And you didn't need the King, or the Mayor, or a pigeon.
+You knew the house, you knew the hour, and you had twelve buckets of water.
+All you had to do was stay awake. {p:0.9}
+Because when you think about it, everybody in this story makes the same mistake.
+The Mayor looked at the problem, and he went back to bed. Pepys looked at the problem, and he went back to bed. {p:0.4}
+And you fixed the one thing that you were sure about, and then you went to bed. {p:1.1}
+But let's say that you do stay awake. You put it out, and on Sunday morning, London's still there.
+It's also still made of wood. It's still dry, the wind's still blowing, and there are thousands and thousands of other fireplaces.
+So you probably wouldn't have stopped the Great Fire. You'd have just moved it to a different street. {p:0.6}
+Because the city only changed after it burned.
+New houses had to be built out of brick and stone. Streets got wider. And within about fifteen years, you could buy fire insurance, and the insurance companies started hiring their own firefighters.
+The King had been asking for safer houses since before the fire. It just turns out that nobody listens to a warning until it's too late to need one. {p:0.5}
+Oh, and the bakers of London did apologize for it. {p:0.3} In 1986. {p:1.1}
+@end
+So a few weeks later, you're sitting on a pile of bricks, in what used to be Pudding Lane.
+The maid sits down next to you, and she hands you a loaf of bread. It's a little burnt.
+She says that's two pennies you owe her now. {p:0.7}
+And you think about how you didn't save the city, or the cathedral, or a single house.
+But in every history book, there's one person who dies in that bakery. {p:0.4} And in this one, there isn't. {p:1.0}
+And that's when you realize that you never asked. {p:0.4}
+The baker was Thomas. His son was Thomas. His assistant was Thomas. Even the Mayor was Thomas.
+So finally, you ask her what her name is. {p:1.0}
+She looks at you for a second. {p:0.5} And she says it's Thomasin. {p:1.3}
+Of course it is. {p:0.8}
+But this time, somebody writes it down. {p:3.5}
