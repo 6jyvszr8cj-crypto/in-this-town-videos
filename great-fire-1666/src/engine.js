@@ -35,5 +35,5 @@ function frame(g,T){let i=shots.findIndex((s,k)=>T>=s.T&&T<s.end);if(i<0)i=shots
  else drawShot(g,sh,T);
  // HUD persists between shots; swings when its value changes
  const h=hudFor(sh,T);if(h){let ch=9;for(let q=1;q<=24;q++){const T2=T-q/30;const s2=shots.find(s=>T2>=s.T&&T2<s.end);const h2=s2&&hudFor(s2,T2);if(!h2||h2.v!==h.v&&!h.live){ch=q/30;break}}hud(g,h,T,ch)}
- g.drawImage(post.v,0,0);g.drawImage(post.L[Math.floor(T*8)%3],0,0)}
+ g.drawImage(post.v,0,0);g.drawImage(post.L[0],0,0)}
 module.exports={C,S,TL,shots,sfx,scene,finish,frame,W,H,cue};
