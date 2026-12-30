@@ -55,7 +55,7 @@ const K={
  thorp:{skin:'#eec09a',hair:'#3a2a22',hs:'short',mod:1,body:'suit',c:'#4d6a58',c2:'#f6f1e4',tie:'#7a1f2d',leg:'#3a4a40',shoe:'#2a2020',gl:'#17151f'},
  terman:{skin:'#ecc8a6',hair:'#7a746c',hs:'slick',mod:1,body:'suit',c:'#5a4a3c',c2:'#f1e6cc',tie:'#33506b',leg:'#5a4a3c',shoe:'#2a2020',gl:'#2a2020'},
  sidis:{skin:'#f3cfae',hair:'#4a2f20',hs:'short',mod:1,body:'suit',c:'#33506b',c2:'#fff',tie:'#8d2f42',leg:'#7a6a55',shoe:'#2a2020'},
- sidisOld:{skin:'#ecc4a0',hair:'#4a2f20',hs:'short',mod:1,body:'suit',c:'#6d6458',c2:'#f1e6cc',tie:'#4a4440',leg:'#4a4440',shoe:'#2a2020',mo:'tiny',fat:1.2},
+ sidisOld:{skin:'#ecc4a0',hair:'#6b4a30',hs:'short',mod:1,body:'suit',c:'#6d6458',c2:'#f1e6cc',tie:'#4a4440',leg:'#4a4440',shoe:'#2a2020',gl:'#2a2020',fat:1.2},
  clerk:{skin:'#c98f66',hair:'#2a1c18',hs:'long',mod:1,body:'cardi',c:'#4d7a72',c2:'#f0e2ca',leg:'#3a4458',shoe:'#2a2830',gl:'#7a1f2d'},
  kid1:{skin:'#efc49f',hair:'#c98a3a',hs:'short',mod:1,body:'tee',c:'#c9503a',leg:'#4b5a6b',shoe:'#2a2020'},
  kid2:{skin:'#efc49f',hair:'#4a2f20',hs:'short',mod:1,body:'tee',c:'#3c62a8',leg:'#5a4b38',shoe:'#2a2020',gl:'#2a2020'},
