@@ -132,6 +132,12 @@ S['warm']=midi('warm',[(0,2.4,p,64) for p in (55,62,67,71)],49,3.4)
 S['angel']=midi('angel',[(0,2.2,p,100) for p in (60,67,72,76)],52,3.0)+midi('angel2',[(i*.05,.7,p,60) for i,p in enumerate([84,88,91,96])],46,3.0)
 S['clink']=midi('clink',[(0,.2,98,90),(.16,.4,101,80)],9,.8)
 S['clock1']=midi('clock1',[(0,3.,50,115)],14,3.6)
+def key(): return put(.07,[(0,bp(N(.03),1800,6000)*ex(.03,140),1),(.012,lp(N(.05),500)*ex(.05,70),.8)])
+S['typewriter']=put(1.5,[(i*.125+R.random()*.04,key(),.7+.3*R.random()) for i in range(10)]+[(1.32,np.sin(2*np.pi*2350*T(.17))*ex(.17,16),.25)])
+S['bark']=put(.75,[(0,voice(.13,420,260,AA,.7)*env(.13,.01,.07),1),(.3,voice(.15,460,250,AA,.7)*env(.15,.01,.08),1)])
+def key(): return put(.07,[(0,bp(N(.03),1800,6000)*ex(.03,140),1),(.012,lp(N(.05),500)*ex(.05,70),.8)])
+S['typewriter']=put(1.5,[(i*.125+R.random()*.04,key(),.7+.3*R.random()) for i in range(10)]+[(1.32,np.sin(2*np.pi*2350*T(.17))*ex(.17,16),.25)])
+S['bark']=put(.75,[(0,voice(.13,420,260,AA,.7)*env(.13,.01,.07),1),(.3,voice(.15,460,250,AA,.7)*env(.15,.01,.08),1)])
 if __name__=='__main__':
     LV={'firebed':.25}
     for k,x in S.items():
