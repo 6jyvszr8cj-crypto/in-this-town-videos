@@ -35,7 +35,7 @@ bed('firebed','thames_06','thames_07',.08);bed('firebed','order_02','order_05',.
 bed('firebed','tower_05','tower_07',.2,.8,.25);bed('firebed','tower_08','tower_09',.08);bed('wind','saturday_01','saturday_02',.10);bed('wind','tower_07','tower_07',.22,.3,.1);bed('windlow','count_00','count_03',.08);bed('birds','end_00','end_03',.05);bed('murmur','monday_03','monday_05',.05)
 M,_=sf.read(B+'/music.wav');M=np.pad(M,((0,max(0,n-len(M))),(0,0)))[:n]
 e=np.sqrt(uniform_filter1d(V**2,int(.05*SR)));act=(maximum_filter1d(e[::48],250)>.012).astype(float);act=uniform_filter1d(act,260);duck=np.interp(np.arange(n),np.arange(len(act))*48,act)
-M*=(db(-3.5)*(1-duck)+db(-14.5)*duck)[:,None]
+M*=(db(-2)*(1-duck)+db(-11)*duck)[:,None]
 # carve a little room for speech
 lo=sosfilt(butter(1,[1500,4500],'bandpass',fs=SR,output='sos'),M,axis=0);M-=lo*.35*duck[:,None]
 FX*=(1-.32*duck)[:,None]

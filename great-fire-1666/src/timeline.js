@@ -1,6 +1,6 @@
 // script.txt + measured narration -> absolute timeline
 const fs=require('fs'),path=require('path');
-const GX=+(process.env.GAP||.0);
+const GX=+(process.env.GAP||.09);
 module.exports=()=>{const nf=path.join(__dirname,'../build/narration.json');const N=fs.existsSync(nf)?JSON.parse(fs.readFileSync(nf)):{};
  const S=[];let cur;for(const r of fs.readFileSync(path.join(__dirname,'script.txt'),'utf8').split('\n')){const q=r.trim();if(!q||q[0]==='#')continue;if(q[0]==='@'){cur={id:q.slice(1),lines:[]};S.push(cur);continue}
   // {p:x} inside a line = internal pause, handled when narration is assembled; at the end = gap after the line

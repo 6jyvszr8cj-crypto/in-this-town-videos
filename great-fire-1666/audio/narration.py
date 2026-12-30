@@ -14,7 +14,7 @@ for r in open(H+'/../src/script.txt'):
     id=f'{sc}_{n:02d}';n+=1
     if not os.path.exists(f'{D}/{id}.json'):miss.append(id);continue
     body=re.sub(r'\s*\{p:[\d.]+\}\s*$','',r);parts=re.split(r'\s*\{p:([\d.]+)\}\s*',body);text=' '.join(parts[::2]);words=text.split()
-    j=json.load(open(f'{D}/{id}.json'));x,s0=sf.read(f'{D}/{id}.wav');x=resample_poly(x,SR,s0)
+    j=json.load(open(f'{D}/{id}.json'));ext=0;x,s0=sf.read(f'{D}/{id}.wav');x=resample_poly(x,SR,s0)
     W=j['words']
     # script words -> whisper times
     a=[nw(w) for w in words];b=[nw(w[0]) for w in W];tm=[None]*len(a)
@@ -29,7 +29,15 @@ for r in open(H+'/../src/script.txt'):
     h=480;en=np.sqrt(np.convolve(x**2,np.ones(h)/h,'same'));th=en.max()*.02;ix=np.where(en>th)[0];i0=max(0,ix[0]-int(.03*SR));i1=min(len(x),ix[-1]+int(.07*SR))
     # drop trailing junk (breath/noise) long after the last word
     lw=int((tm[-1][1]+.35)*SR)
-    if i1>lw>i0:i1=lw
+    ext=0
+    if i1>lw>i0:
+        # word end times run early now and then: keep the tail while it is still speech (ext does not move the timeline)
+        q=int(.03*SR);z=lw;last=lw
+        while z<i1 and z-last<int(.12*SR):
+            if np.sqrt((x[z:z+q]**2).mean())>.15*np.sqrt((x**2).mean()):last=z+q
+            z+=q
+        if last>lw:ext=min(i1,last+int(.06*SR))-lw
+        i1=lw+ext
     # level each line, gentle compression, eq
     x=sosfilt(hp,x);x=sosfilt(peak(180,-1.5,.9),x);x=sosfilt(peak(3400,2.2,.8),x);x=sosfilt(peak(7200,-1.5,1.5),x)
     v=en[(en>en.max()*.1)];g=.105/np.sqrt((v**2).mean());x=x*g
@@ -43,7 +51,8 @@ for r in open(H+'/../src/script.txt'):
     for c,d,k in cuts:
         y+=[fade(x[p:c]),np.zeros(int(d*SR))];p=c;add+=d
         for i in range(k,len(tm)):sh[i]=add
+    if ext:print(id,'tail +%.2fs'%(ext/SR))
     y.append(fade(x[p:i1]));y=np.concatenate(y)
-    out[id]={'dur':round(len(y)/SR,3),'words':[[w,round(max(0,t[0]-i0/SR+s),3),round(t[1]-i0/SR+s,3)] for w,t,s in zip(words,tm,sh)]}
+    out[id]={'dur':round((len(y)-ext)/SR,3),'words':[[w,round(max(0,t[0]-i0/SR+s),3),round(t[1]-i0/SR+s,3)] for w,t,s in zip(words,tm,sh)]}
     sf.write(f'{B}/voice/{id}.wav',y.astype('float32'),SR)
 json.dump(out,open(B+'/narration.json','w'));print(len(out),'lines, missing',len(miss),'speech s',round(sum(v['dur'] for v in out.values()),1))
