@@ -1,0 +1,6 @@
+// build/subtitles .srt from the measured word times
+const fs=require('fs');const S=require('./timeline.js')();const f=t=>{const m=Math.round(t*1000);const p=(n,l=2)=>String(n).padStart(l,'0');return`${p(m/3600000|0)}:${p((m/60000|0)%60)}:${p((m/1000|0)%60)},${p(m%1000,3)}`};
+const C=[];for(const s of S)for(const l of s.lines){const W=l.words;let i=0;while(i<W.length){let j=i,n=0;const rest=W.slice(i).reduce((a,w)=>a+w[0].length+1,0);const max=rest>84&&rest<130?rest/2+6:84;while(j<W.length&&n+W[j][0].length<=max){n+=W[j][0].length+1;j++;if(n>max*.45&&/[.!?:,]$/.test(W[j-1][0])&&(/[.!?]$/.test(W[j-1][0])||n>max*.7))break;if(j<W.length&&W[j][1]-W[j-1][2]>.45)break}C.push([l.start+W[i][1],l.start+W[j-1][2]+.15,W.slice(i,j).map(w=>w[0])]);i=j}}
+C.forEach((c,i)=>{if(i+1<C.length)c[1]=Math.min(Math.max(c[1],c[0]+1),C[i+1][0]-.02)});
+const wrap=w=>{const t=w.join(' ');if(t.length<=42)return t;let b=1,best=1e9;for(let k=1;k<w.length;k++){const a=w.slice(0,k).join(' ').length,d=Math.abs(a-(t.length-a-1))-(/[,.]$/.test(w[k-1])?8:0);if(d<best){best=d;b=k}}return w.slice(0,b).join(' ')+'\n'+w.slice(b).join(' ')};
+fs.writeFileSync(process.argv[2],C.map((c,i)=>`${i+1}\n${f(c[0])} --> ${f(c[1])}\n${wrap(c[2])}\n`).join('\n'));console.log(C.length,'cues, longest line',Math.max(...C.flatMap(c=>wrap(c[2]).split('\n').map(x=>x.length))));
