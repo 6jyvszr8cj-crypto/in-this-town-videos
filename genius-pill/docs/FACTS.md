@@ -6,7 +6,7 @@ The story (the pill, 3B, Walter, Dana, the coats) is invented. Inspired by the g
 |---|---|---|
 | "10 percent of the brain" is a myth; about 2 % of body weight, about 20 % of energy | supported | livescience.com/burn-calories-brain.html, scientificamerican.com |
 | 2023 study: three popular "smart drugs", healthy people, harder effort, more time, worse answers | supported (Bowman et al., Science Advances) | cam.ac.uk, unimelb.edu.au, PMC10266726 |
-| Edward Thorp proved blackjack can be beaten and published a book (1962) | general knowledge, not checked against a primary source | - |
+| Edward Thorp proved blackjack can be beaten and published a book (1962) | supported | exhibits.lib.uci.edu/thorp, Wikipedia: Edward O. Thorp |
 | Card counting is legal in Nevada, casinos may ask you to leave | supported | knpr.org, shouselaw.com |
 | Newton sold South Sea shares at a profit, bought back in near the top, lost a fortune | supported in outline; the amount is disputed, so none is given | physicstoday, newtonandthemint.history.ox.ac.uk |
 | 1998 fund, two Nobel laureates on the board, over $4 bn lost in under four months (LTCM) | supported | federalreservehistory.org, Wikipedia: Long-Term Capital Management |
